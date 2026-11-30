@@ -1,18 +1,33 @@
-# LemmaSwift Formal Verification Showcase Suite
+# LemmaSwift Formal Verification Showcase
 
-Twelve self-contained Swift 6 + Dafny 4.11 case studies verified end-to-end with **LemmaSwift** (`0` axioms, `0` `dafny audit` findings, native Swift 6 test suites, and runnable macOS SwiftUI apps).
+Twelve self-contained **Swift 6 + Dafny 4.11** case studies formally verified end-to-end with **[LemmaSwift](https://github.com/midspiral/LemmaSwift)** — **5,658 verified proof obligations**, **0 axioms**, **0 `dafny audit` findings**, native Swift 6 test suites, and **11 runnable macOS SwiftUI apps**.
 
-## Run Everything
+> **Platform & Preview Scope (`v0.1.0`)**: Validated on **macOS (Apple Silicon / macOS 14+)** with **Swift 6.3+ / Xcode** and **Dafny 4.11.0** (Linux is not yet validated for LemmaSwift's direct SourceKit/CryptoKit integration). See LemmaSwift's [Verified Swift Subset (`Docs/SUBSET.md`)](https://github.com/midspiral/LemmaSwift/blob/value-semantics-core/Docs/SUBSET.md) for the exact language boundary.
 
-```bash
-./verify-all.sh
-```
+---
+
+## Prerequisites & Quickstart
+
+1. **Install prerequisites** on macOS:
+   - Xcode with **Swift 6.3+** (`swift --version`)
+   - **Dafny 4.11.0** on your `PATH` (`dafny --version`)
+2. **Clone `LemmaSwift` beside `lemmaswift-showcase`**:
+   ```bash
+   git clone https://github.com/midspiral/LemmaSwift.git
+   git clone https://github.com/midspiral/lemmaswift-showcase.git
+   ```
+   > **Branch note**: Case studies 1–8 and 10–12 target `LemmaSwift`'s `value-semantics-core` branch (upcoming `main`). Case study 9 (`wire-lemmaswift`) exercises Swift 6 typed `throws(E)` + `UInt8` from the stacked `typed-throws` branch (`git -C LemmaSwift checkout typed-throws`), which also verifies all 12 studies together.
+3. **Build LemmaSwift and verify all 12 case studies**:
+   ```bash
+   cd lemmaswift-showcase
+   ./verify-all.sh
+   ```
 
 Every case study runs:
 1. `lemmaswift check --config lemmaswift.toml` (Swift 6 typecheck + SourceKit semantic extraction + Dafny verification)
 2. `dafny audit Proofs/<Module>/dfyconfig.toml` (strictly **0 findings** — zero axioms, zero `assume`)
 3. `lemmaswift freshness --config lemmaswift.toml` (reproducible manifest check)
-4. Native Swift 6 test suite (`xcrun swift build` + test execution)
+4. Native Swift 6 test suite (`swift build` + test execution)
 5. Zero-warning macOS SwiftUI app build
 
 ---
@@ -34,11 +49,22 @@ Every case study runs:
 | 11 | [`regex-lemmaswift`](regex-lemmaswift/) | `mathematical, opaque` | 227 | Brzozowski derivative regex engine with algebraic simplifiers: `matches(r, s) <==> InLanguage(r, s)` | [`RegexLab.app`](regex-lemmaswift/scripts/run-app.sh) |
 | 12 | [`rbtree-lemmaswift`](rbtree-lemmaswift/) | `mathematical, opaque` | 3,496 | Generic persistent Red-Black tree (Okasaki insert + Kahrs delete): strict BST, no red-red, uniform black-height, exact `map<int, V>` refinement | [`RBTreeLab.app`](rbtree-lemmaswift/scripts/run-app.sh) |
 
-## Launching Any App
+## Launching Any macOS SwiftUI App
 
 ```bash
 ./wire-lemmaswift/scripts/run-app.sh
 ./sat-lemmaswift/scripts/run-app.sh
 ./regex-lemmaswift/scripts/run-app.sh
 ./rbtree-lemmaswift/scripts/run-app.sh
+./compiler-lemmaswift/scripts/run-app.sh
+./rope-lemmaswift/scripts/run-app.sh
+./raft-lemmaswift/scripts/run-app.sh
+./ledger-lemmaswift/scripts/run-app.sh
+./policy-lemmaswift/scripts/run-app.sh
+./crdt-lemmaswift/scripts/run-app.sh
+./sayings-lemmaswift/scripts/run-app.sh
 ```
+
+## License
+
+MIT License — Copyright (c) 2026 midspiral. See [LICENSE](LICENSE).
