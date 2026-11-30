@@ -1,0 +1,9 @@
+version = 1
+
+[[modules]]
+name = "SATCore"
+sourceRoot = "Sources/SATCore"
+proofRoot = "Proofs/SATCore"
+integerModel = "mathematical"
+textProfile = "opaque"
+proofFiles = ["DPLLProofs.dfy"]

@@ -1,0 +1,9 @@
+version = 1
+
+[[modules]]
+name = "QuotaCore"
+sourceRoot = "Sources/QuotaCore"
+proofRoot = "Proofs/QuotaCore"
+integerModel = "mathematical"
+textProfile = "asciiNoCR"
+proofFiles = ["BookingProofs.dfy"]

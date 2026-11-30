@@ -1,0 +1,10 @@
+version = 1
+
+[[modules]]
+name = "CRDTCore"
+sourceRoot = "Sources/CRDTCore"
+proofRoot = "Proofs/CRDTCore"
+sources = ["Clock.swift", "RegistersAndCounters.swift", "ORSet.swift", "SyncedLibrary.swift"]
+proofFiles = ["SemilatticeProofs.dfy"]
+integerModel = "mathematical"
+textProfile = "opaque"

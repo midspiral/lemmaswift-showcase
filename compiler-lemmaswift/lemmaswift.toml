@@ -1,0 +1,10 @@
+version = 1
+
+[[modules]]
+name = "CompilerCore"
+sourceRoot = "Sources/CompilerCore"
+proofRoot = "Proofs/CompilerCore"
+sources = ["AST.swift", "BytecodeVM.swift"]
+proofFiles = ["CompilerCorrectnessProofs.dfy"]
+integerModel = "mathematical"
+textProfile = "opaque"

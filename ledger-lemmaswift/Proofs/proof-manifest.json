@@ -1,0 +1,52 @@
+{
+  "configurationHash" : "a8fa0c8fe7718552c5ac762d85c32aa87367bb5c9f73d4bb693d7d5226cf1873",
+  "generator" : "lemmaswift-flat-workspace-v1",
+  "modules" : [
+    {
+      "compilation" : {
+        "arguments" : [
+          "-sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+          "-working-directory",
+          "."
+        ],
+        "dependencyHashes" : {
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/SDKSettings.json" : "b393ee9043146a150d048a9448ccae6b940fe1c2fc56a4e761cd9bba4c796410",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/SDKSettings.plist" : "f69745f01cd38a021ed9cd8048f6324f312036abff36798e9f4f7267cf41379f"
+        },
+        "toolchain" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\nswift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx26.0"
+      },
+      "configuration" : {
+        "integerModel" : "swiftChecked",
+        "name" : "LedgerCore",
+        "proofFiles" : [
+          "ConservationAndPriorityProofs.dfy"
+        ],
+        "proofRoot" : "Proofs/LedgerCore",
+        "sourceRoot" : "Sources/LedgerCore",
+        "sources" : [
+          "DoubleEntryLedger.swift",
+          "OrderBook.swift"
+        ],
+        "textProfile" : "opaque"
+      },
+      "generatedHashes" : {
+        "DoubleEntryLedger.dfy" : "b929224a7a775bd231ac222eb4452f319dea27f26db8d02fdbae5ab370453de0",
+        "OrderBook.dfy" : "13699a2dc5952e48cae7803b3b62f65edd8c4d133e05cad5869ea2a4deabdbc5",
+        "__LemmaSwiftSupport.dfy" : "9a4ceedcd09e694b96090023b526fa2472306f35201a09f7b7396353f161053d"
+      },
+      "projectHash" : "b5618cc86a95a653e42e7713dfc6e4302ac5ce85e830108b448aed25d48e14c3",
+      "proofHashes" : {
+        "ConservationAndPriorityProofs.dfy" : "d2cb141a8efa95f6c0624992d7b71951865f1b70748d07f5633ba5fed1a97fdf",
+        "DoubleEntryLedger.dfy" : "b929224a7a775bd231ac222eb4452f319dea27f26db8d02fdbae5ab370453de0",
+        "OrderBook.dfy" : "13699a2dc5952e48cae7803b3b62f65edd8c4d133e05cad5869ea2a4deabdbc5",
+        "__LemmaSwiftSupport.dfy" : "9a4ceedcd09e694b96090023b526fa2472306f35201a09f7b7396353f161053d"
+      },
+      "sourceHashes" : {
+        "DoubleEntryLedger.swift" : "9bc31d892263fb329dccfab04913d247d2b7375501adef84793ccbd4c92357c0",
+        "OrderBook.swift" : "56c419f489c23179db8f9252cd3865b0735e72f76493bb52b603cb18ece3d1ad"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

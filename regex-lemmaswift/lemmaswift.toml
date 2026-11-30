@@ -1,0 +1,9 @@
+version = 1
+
+[[modules]]
+name = "RegexCore"
+sourceRoot = "Sources/RegexCore"
+proofRoot = "Proofs/RegexCore"
+integerModel = "mathematical"
+textProfile = "opaque"
+proofFiles = ["BrzozowskiProofs.dfy"]

@@ -1,0 +1,10 @@
+version = 1
+
+[[modules]]
+name = "PolicyCore"
+sourceRoot = "Sources/PolicyCore"
+proofRoot = "Proofs/PolicyCore"
+sources = ["PolicyAST.swift", "CapabilityGraph.swift"]
+proofFiles = ["SecurityProofs.dfy"]
+integerModel = "mathematical"
+textProfile = "opaque"

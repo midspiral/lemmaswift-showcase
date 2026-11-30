@@ -1,0 +1,10 @@
+version = 1
+
+[[modules]]
+name = "LedgerCore"
+sourceRoot = "Sources/LedgerCore"
+proofRoot = "Proofs/LedgerCore"
+sources = ["DoubleEntryLedger.swift", "OrderBook.swift"]
+proofFiles = ["ConservationAndPriorityProofs.dfy"]
+integerModel = "swiftChecked"
+textProfile = "opaque"

@@ -1,0 +1,48 @@
+{
+  "configurationHash" : "eb59dff8ebdc65892384b3e5c34231a9155890030d39eb0981f8d78e59a36e31",
+  "generator" : "lemmaswift-flat-workspace-v1",
+  "modules" : [
+    {
+      "compilation" : {
+        "arguments" : [
+          "-sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+          "-working-directory",
+          "."
+        ],
+        "dependencyHashes" : {
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/SDKSettings.json" : "b393ee9043146a150d048a9448ccae6b940fe1c2fc56a4e761cd9bba4c796410",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/SDKSettings.plist" : "f69745f01cd38a021ed9cd8048f6324f312036abff36798e9f4f7267cf41379f"
+        },
+        "toolchain" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\nswift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx26.0"
+      },
+      "configuration" : {
+        "integerModel" : "mathematical",
+        "name" : "SATCore",
+        "proofFiles" : [
+          "DPLLProofs.dfy"
+        ],
+        "proofRoot" : "Proofs/SATCore",
+        "sourceRoot" : "Sources/SATCore",
+        "textProfile" : "opaque"
+      },
+      "generatedHashes" : {
+        "DPLLSolver.dfy" : "9ae48d52c8a7a7ac325ae287cca016ad210563074f3d56257483e07a462c5206",
+        "SATTypes.dfy" : "eb495348a6c45654574013e550fe7a443dbd3f552194d2edb69b4d02d97b2979",
+        "__LemmaSwiftSupport.dfy" : "83bff3e97637a0c8c4fb9f7df85e630c6d8be17978b3bedb29aa1c3863930cbc"
+      },
+      "projectHash" : "6101737322c96bea16a7c982680eebed0d94f0c9887ec1ca29eb6612f4962aa0",
+      "proofHashes" : {
+        "DPLLProofs.dfy" : "f25cd3fec335dabe5b39991aaece00e32e476021b126c48280b6b89909599a57",
+        "DPLLSolver.dfy" : "9ae48d52c8a7a7ac325ae287cca016ad210563074f3d56257483e07a462c5206",
+        "SATTypes.dfy" : "eb495348a6c45654574013e550fe7a443dbd3f552194d2edb69b4d02d97b2979",
+        "__LemmaSwiftSupport.dfy" : "83bff3e97637a0c8c4fb9f7df85e630c6d8be17978b3bedb29aa1c3863930cbc"
+      },
+      "sourceHashes" : {
+        "DPLLSolver.swift" : "c16657ddf92447d9a9a30bb799fb6ee94c61e95ef5122c74332697ee234ae14b",
+        "SATTypes.swift" : "9b59540ffae3a10f839c6a345ea0cd9cfe2667f65df42cb48f6666f3727878e1"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

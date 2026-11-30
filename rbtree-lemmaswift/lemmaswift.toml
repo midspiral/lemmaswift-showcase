@@ -1,0 +1,9 @@
+version = 1
+
+[[modules]]
+name = "RBTreeCore"
+sourceRoot = "Sources/RBTreeCore"
+proofRoot = "Proofs/RBTreeCore"
+integerModel = "mathematical"
+textProfile = "opaque"
+proofFiles = ["RBTreeProofs.dfy"]

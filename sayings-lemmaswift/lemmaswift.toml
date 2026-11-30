@@ -1,0 +1,10 @@
+version = 1
+
+[[modules]]
+name = "SayingsCore"
+sourceRoot = "Sources/SayingsCore"
+proofRoot = "Proofs/SayingsCore"
+sources = ["Models.swift", "Scheduler.swift", "AppReducer.swift"]
+proofFiles = ["ScheduleProofs.dfy"]
+integerModel = "mathematical"
+textProfile = "opaque"

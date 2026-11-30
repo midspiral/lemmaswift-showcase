@@ -1,0 +1,9 @@
+version = 1
+
+[[modules]]
+name = "WireCore"
+sourceRoot = "Sources/WireCore"
+proofRoot = "Proofs/WireCore"
+integerModel = "swiftChecked"
+textProfile = "opaque"
+proofFiles = ["RoundTripProofs.dfy"]

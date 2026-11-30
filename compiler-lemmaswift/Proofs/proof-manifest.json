@@ -1,0 +1,52 @@
+{
+  "configurationHash" : "c9f379264c1b7c2e248f5d9f7ee026bbd445cf2e8a333669872227696d8a4a17",
+  "generator" : "lemmaswift-flat-workspace-v1",
+  "modules" : [
+    {
+      "compilation" : {
+        "arguments" : [
+          "-sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+          "-working-directory",
+          "."
+        ],
+        "dependencyHashes" : {
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/SDKSettings.json" : "b393ee9043146a150d048a9448ccae6b940fe1c2fc56a4e761cd9bba4c796410",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/SDKSettings.plist" : "f69745f01cd38a021ed9cd8048f6324f312036abff36798e9f4f7267cf41379f"
+        },
+        "toolchain" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\nswift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx26.0"
+      },
+      "configuration" : {
+        "integerModel" : "mathematical",
+        "name" : "CompilerCore",
+        "proofFiles" : [
+          "CompilerCorrectnessProofs.dfy"
+        ],
+        "proofRoot" : "Proofs/CompilerCore",
+        "sourceRoot" : "Sources/CompilerCore",
+        "sources" : [
+          "AST.swift",
+          "BytecodeVM.swift"
+        ],
+        "textProfile" : "opaque"
+      },
+      "generatedHashes" : {
+        "AST.dfy" : "1284b06447e3ecc5473ed3a8e4bc4a625421fd4ad2295f496d5c7ae07b9cfe7a",
+        "BytecodeVM.dfy" : "0ac319ee61b0cad2f812e27f7fa2a07734967ec99463876d0f5a668789e8e51c",
+        "__LemmaSwiftSupport.dfy" : "a789d875828940d43aecca72059e1b4388fa3efb62364561bbbaf3e64a10a0cb"
+      },
+      "projectHash" : "5e71966ba265f4803f47ea1c37e39bebceff5fb87dd4f231707da311e7b3e923",
+      "proofHashes" : {
+        "AST.dfy" : "1284b06447e3ecc5473ed3a8e4bc4a625421fd4ad2295f496d5c7ae07b9cfe7a",
+        "BytecodeVM.dfy" : "0ac319ee61b0cad2f812e27f7fa2a07734967ec99463876d0f5a668789e8e51c",
+        "CompilerCorrectnessProofs.dfy" : "4c28af8fdb4579c93ac72f4bd2483d4917d32f525a0f6d740d7afc74ecb2c435",
+        "__LemmaSwiftSupport.dfy" : "a789d875828940d43aecca72059e1b4388fa3efb62364561bbbaf3e64a10a0cb"
+      },
+      "sourceHashes" : {
+        "AST.swift" : "e5e22a1b23a2ad10aade0f3f67342456a09810dcbfefd874aeeb6df504340141",
+        "BytecodeVM.swift" : "c84b688b72820b09e4b3f67d4da09014dd246b716c24f4dffd8e1dcc1d1ec536"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

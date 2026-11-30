@@ -1,0 +1,10 @@
+version = 1
+
+[[modules]]
+name = "RaftCore"
+sourceRoot = "Sources/RaftCore"
+proofRoot = "Proofs/RaftCore"
+sources = ["RaftTypes.swift", "RaftNode.swift", "Cluster.swift"]
+proofFiles = ["RaftSafetyProofs.dfy"]
+integerModel = "mathematical"
+textProfile = "opaque"

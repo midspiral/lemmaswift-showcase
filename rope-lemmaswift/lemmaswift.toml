@@ -1,0 +1,10 @@
+version = 1
+
+[[modules]]
+name = "RopeCore"
+sourceRoot = "Sources/RopeCore"
+proofRoot = "Proofs/RopeCore"
+sources = ["Rope.swift", "UndoEditor.swift"]
+proofFiles = ["RopeRefinementProofs.dfy"]
+integerModel = "mathematical"
+textProfile = "opaque"

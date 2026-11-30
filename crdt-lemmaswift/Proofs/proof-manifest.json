@@ -1,0 +1,60 @@
+{
+  "configurationHash" : "ee17b530b9274a3dddeaa49e854398cfff227056e884bde06b656f72e4e4f40b",
+  "generator" : "lemmaswift-flat-workspace-v1",
+  "modules" : [
+    {
+      "compilation" : {
+        "arguments" : [
+          "-sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+          "-working-directory",
+          "."
+        ],
+        "dependencyHashes" : {
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/SDKSettings.json" : "b393ee9043146a150d048a9448ccae6b940fe1c2fc56a4e761cd9bba4c796410",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/SDKSettings.plist" : "f69745f01cd38a021ed9cd8048f6324f312036abff36798e9f4f7267cf41379f"
+        },
+        "toolchain" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\nswift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx26.0"
+      },
+      "configuration" : {
+        "integerModel" : "mathematical",
+        "name" : "CRDTCore",
+        "proofFiles" : [
+          "SemilatticeProofs.dfy"
+        ],
+        "proofRoot" : "Proofs/CRDTCore",
+        "sourceRoot" : "Sources/CRDTCore",
+        "sources" : [
+          "Clock.swift",
+          "RegistersAndCounters.swift",
+          "ORSet.swift",
+          "SyncedLibrary.swift"
+        ],
+        "textProfile" : "opaque"
+      },
+      "generatedHashes" : {
+        "Clock.dfy" : "772fa8a59184099118a7ba70f3d00b38ffd4ee50a34db4f2cf2642ef31eb6897",
+        "ORSet.dfy" : "727460adfec71c795d7236345228a6ec713411a5fa574530b7952a3958f1f102",
+        "RegistersAndCounters.dfy" : "d57e70ff3c9a3d9c7cf38347880ddbf2ca5a9a1fed389596b0b2674f7aaed52c",
+        "SyncedLibrary.dfy" : "e2861fb1e8b0835598888debd3a5ed36bd92aa9b60b2bd8aab4ccaffb70d42dd",
+        "__LemmaSwiftSupport.dfy" : "694db58c85d5e334ca3477fe34486b77811ece2d861fca9dc362121060fda3c5"
+      },
+      "projectHash" : "0776442df09ffbf86205371854ba6f41fc7a222404cef6882e6bb7b83cf4069e",
+      "proofHashes" : {
+        "Clock.dfy" : "772fa8a59184099118a7ba70f3d00b38ffd4ee50a34db4f2cf2642ef31eb6897",
+        "ORSet.dfy" : "727460adfec71c795d7236345228a6ec713411a5fa574530b7952a3958f1f102",
+        "RegistersAndCounters.dfy" : "d57e70ff3c9a3d9c7cf38347880ddbf2ca5a9a1fed389596b0b2674f7aaed52c",
+        "SemilatticeProofs.dfy" : "6b8bdfa0960f5dabbb5a17c193eb1a643f7572614c400a91fa97d08e40f90783",
+        "SyncedLibrary.dfy" : "e2861fb1e8b0835598888debd3a5ed36bd92aa9b60b2bd8aab4ccaffb70d42dd",
+        "__LemmaSwiftSupport.dfy" : "694db58c85d5e334ca3477fe34486b77811ece2d861fca9dc362121060fda3c5"
+      },
+      "sourceHashes" : {
+        "Clock.swift" : "b2f86d6b31405e62159bea0cb7c41b4318863ba648b29ea7be8a2a11841043d3",
+        "ORSet.swift" : "abf61400974fa1d9b45da99cc0a54523e0c998dbf08b7dc1209274c9fe91ddd5",
+        "RegistersAndCounters.swift" : "c0025b10c8a4bb44ea4aef9f05bdb42520f3e75c3fe618dfe7531229301874d7",
+        "SyncedLibrary.swift" : "1a3c9bbe2c26802406cce76234344e31f9122056aebb8087a65d8a40717d4018"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

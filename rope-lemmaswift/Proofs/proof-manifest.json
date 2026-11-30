@@ -1,0 +1,52 @@
+{
+  "configurationHash" : "2e8b768ebdc7b54bfe9507f6d2c99bcbb36cfccc4795512f3908236e12f10a41",
+  "generator" : "lemmaswift-flat-workspace-v1",
+  "modules" : [
+    {
+      "compilation" : {
+        "arguments" : [
+          "-sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+          "-working-directory",
+          "."
+        ],
+        "dependencyHashes" : {
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/SDKSettings.json" : "b393ee9043146a150d048a9448ccae6b940fe1c2fc56a4e761cd9bba4c796410",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/SDKSettings.plist" : "f69745f01cd38a021ed9cd8048f6324f312036abff36798e9f4f7267cf41379f"
+        },
+        "toolchain" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\nswift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx26.0"
+      },
+      "configuration" : {
+        "integerModel" : "mathematical",
+        "name" : "RopeCore",
+        "proofFiles" : [
+          "RopeRefinementProofs.dfy"
+        ],
+        "proofRoot" : "Proofs/RopeCore",
+        "sourceRoot" : "Sources/RopeCore",
+        "sources" : [
+          "Rope.swift",
+          "UndoEditor.swift"
+        ],
+        "textProfile" : "opaque"
+      },
+      "generatedHashes" : {
+        "Rope.dfy" : "f11b320dad7887e1e862f3e613e7c47e67d077a792eb34079fc52ae0504780eb",
+        "UndoEditor.dfy" : "d755cf3c3b47fea8bcf7fd92e3558a3728a00f693192dc52701f94398caa74d9",
+        "__LemmaSwiftSupport.dfy" : "679286a82fe882e9c770d93bb165da71e69adc844b7387a38292cd4e3860096f"
+      },
+      "projectHash" : "153110ba6d80de2c06f09d031c4d43e3e75d0a92cdb7e3efc426fc2db024981f",
+      "proofHashes" : {
+        "Rope.dfy" : "f11b320dad7887e1e862f3e613e7c47e67d077a792eb34079fc52ae0504780eb",
+        "RopeRefinementProofs.dfy" : "6a0c6a415bc9d5c693c1729c678d5fbde7219960201a8fe0f2e2e152ba6739a3",
+        "UndoEditor.dfy" : "d755cf3c3b47fea8bcf7fd92e3558a3728a00f693192dc52701f94398caa74d9",
+        "__LemmaSwiftSupport.dfy" : "679286a82fe882e9c770d93bb165da71e69adc844b7387a38292cd4e3860096f"
+      },
+      "sourceHashes" : {
+        "Rope.swift" : "aba4a458f61ad3f39b8678f7e5d23eda55f6510c6b25b512dd5dff44a9accc76",
+        "UndoEditor.swift" : "e0200f345dd7c54fe760afc4e2c6f7f8b1d6728b585f2f67364a626725711d5b"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}
