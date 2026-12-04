@@ -25,29 +25,33 @@ by method {
 // Swift: add
 function ORSet_add<Element(==)>(self: ORSet<Element>, element: Element, tag: Timestamp): ORSet<Element>
 {
-  MakeORSet((self).entries[element := ((var tmp1 := (if element in (self).entries then Some((self).entries[element]) else None); if tmp1.Some? then tmp1.value else {}) + {tag})], (self).tombstones)
+  MakeORSet((self).entries[element := ((var tmp2 := (if element in (self).entries then Some((self).entries[element]) else None); if tmp2.Some? then tmp2.value else {}) + {tag})], (self).tombstones)
 }
 by method {
-  var tmp1: map<Element, set<Timestamp>> := (self).entries;
-  var updated: map<Element, set<Timestamp>> := tmp1;
-  var tmp2: set<Timestamp>;
-  var tmp3: map<Element, set<Timestamp>> := (self).entries;
-  var tmp4: Option<set<Timestamp>> := (if element in tmp3 then Some(tmp3[element]) else None);
-  var tmp5: Option<set<Timestamp>> := tmp4;
-  if tmp5.Some? {
-    var tmp: set<Timestamp> := tmp5.value;
-    tmp2 := tmp;
+  var tmp2: map<Element, set<Timestamp>> := (self).entries;
+  var updated: map<Element, set<Timestamp>> := tmp2;
+  var tmp3: set<Timestamp>;
+  var tmp4: map<Element, set<Timestamp>> := (self).entries;
+  var tmp5: Option<set<Timestamp>> := (if element in tmp4 then Some(tmp4[element]) else None);
+  var tmp6: Option<set<Timestamp>> := tmp5;
+  if tmp6.Some? {
+    var tmp: set<Timestamp> := tmp6.value;
+    tmp3 := tmp;
   } else {
-    var tmp6: set<Timestamp> := {};
-    tmp2 := tmp6;
+    var tmp7: set<Timestamp> := {};
+    tmp3 := tmp7;
   }
-  var existing: set<Timestamp> := tmp2;
+  var existing: set<Timestamp> := tmp3;
   var nextTags: set<Timestamp> := existing;
-  nextTags := nextTags + {tag};
+  var v: Timestamp := tag;
+  var tmp8: bool := (v in nextTags);
+  var tmp9: (bool, Timestamp) := ((!tmp8), v);
+  var v0: (bool, Timestamp) := tmp9;
+  nextTags := nextTags + {v};
   updated := updated[element := nextTags];
-  var tmp7: set<Timestamp> := (self).tombstones;
-  var tmp8: ORSet<Element> := MakeORSet(updated, tmp7);
-  return tmp8;
+  var tmp10: set<Timestamp> := (self).tombstones;
+  var tmp11: ORSet<Element> := MakeORSet(updated, tmp10);
+  return tmp11;
   assert false;
 }
 

@@ -44,6 +44,7 @@ by method {
 
 lemma encodeUInt16BE_ensures(value: SwiftInt)
   requires (-9223372036854775808 <= value <= 9223372036854775807)
+  ensures (((encodeUInt16BE(value)).Ok? ==> (|(encodeUInt16BE(value)).value| <= 9223372036854775807)))
   ensures ((!((0 <= value) && (value <= 65535))) || (encodeUInt16BE(value) == Ok([AsUInt8(JSTruncDiv(value, 256)), AsUInt8(JSRem(value, 256))])))
   ensures ((!((value < 0) || (value > 65535))) || (encodeUInt16BE(value) == Err(valueOutOfRange(value))))
 {
@@ -318,6 +319,13 @@ by method {
     }
   }
   assert false;
+}
+
+lemma encodeFrame_ensures(frame: WireFrame, fuel: SwiftInt)
+  requires (-9223372036854775808 <= fuel <= 9223372036854775807)
+  requires (fuel >= 0)
+  ensures (((encodeFrame(frame, fuel)).Ok? ==> (|(encodeFrame(frame, fuel)).value| <= 9223372036854775807)))
+{
 }
 
 // Swift: decodeFrameAt
@@ -604,6 +612,13 @@ by method {
   var tmp18: SwiftArray<SwiftUInt8> := (tmp17 + payload);
   return Ok(tmp18);
   assert false;
+}
+
+lemma encodePacket_ensures(frame: WireFrame, fuel: SwiftInt)
+  requires (-9223372036854775808 <= fuel <= 9223372036854775807)
+  requires (fuel >= 0)
+  ensures (((encodePacket(frame, fuel)).Ok? ==> (|(encodePacket(frame, fuel)).value| <= 9223372036854775807)))
+{
 }
 
 // Swift: decodePacket

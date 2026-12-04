@@ -34,7 +34,7 @@
       },
       "generatedHashes" : {
         "Clock.dfy" : "772fa8a59184099118a7ba70f3d00b38ffd4ee50a34db4f2cf2642ef31eb6897",
-        "ORSet.dfy" : "727460adfec71c795d7236345228a6ec713411a5fa574530b7952a3958f1f102",
+        "ORSet.dfy" : "8312c30dd588c424585dab8b6369d73eaceee5f78b5b0ebfeeb08350ee59a101",
         "RegistersAndCounters.dfy" : "d57e70ff3c9a3d9c7cf38347880ddbf2ca5a9a1fed389596b0b2674f7aaed52c",
         "SyncedLibrary.dfy" : "e2861fb1e8b0835598888debd3a5ed36bd92aa9b60b2bd8aab4ccaffb70d42dd",
         "__LemmaSwiftSupport.dfy" : "694db58c85d5e334ca3477fe34486b77811ece2d861fca9dc362121060fda3c5"
@@ -42,7 +42,7 @@
       "projectHash" : "0776442df09ffbf86205371854ba6f41fc7a222404cef6882e6bb7b83cf4069e",
       "proofHashes" : {
         "Clock.dfy" : "772fa8a59184099118a7ba70f3d00b38ffd4ee50a34db4f2cf2642ef31eb6897",
-        "ORSet.dfy" : "727460adfec71c795d7236345228a6ec713411a5fa574530b7952a3958f1f102",
+        "ORSet.dfy" : "8312c30dd588c424585dab8b6369d73eaceee5f78b5b0ebfeeb08350ee59a101",
         "RegistersAndCounters.dfy" : "d57e70ff3c9a3d9c7cf38347880ddbf2ca5a9a1fed389596b0b2674f7aaed52c",
         "SemilatticeProofs.dfy" : "6b8bdfa0960f5dabbb5a17c193eb1a643f7572614c400a91fa97d08e40f90783",
         "SyncedLibrary.dfy" : "e2861fb1e8b0835598888debd3a5ed36bd92aa9b60b2bd8aab4ccaffb70d42dd",

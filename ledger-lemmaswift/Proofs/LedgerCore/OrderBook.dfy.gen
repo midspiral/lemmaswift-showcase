@@ -299,6 +299,13 @@ by method {
   assert false;
 }
 
+lemma matchBuyAgainstAsks_ensures(incoming: LimitOrder, asks: SwiftArray<LimitOrder>)
+  requires (|asks| <= 9223372036854775807)
+  requires ((LimitOrder_isValid(incoming) && (|asks| < 100000)) && (forall i3: int {:nowarn} :: 0 <= i3 < |asks| ==> LimitOrder_isValid((asks)[i3])))
+  ensures ((|(matchBuyAgainstAsks(incoming, asks)).0| <= 9223372036854775807) && (|(matchBuyAgainstAsks(incoming, asks)).1| <= 9223372036854775807))
+{
+}
+
 // Swift: matchSellAgainstBids
 function matchSellAgainstBids(incoming: LimitOrder, bids: SwiftArray<LimitOrder>): (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>)
   requires (|bids| <= 9223372036854775807)
@@ -435,8 +442,16 @@ by method {
   assert false;
 }
 
+lemma matchSellAgainstBids_ensures(incoming: LimitOrder, bids: SwiftArray<LimitOrder>)
+  requires (|bids| <= 9223372036854775807)
+  requires ((LimitOrder_isValid(incoming) && (|bids| < 100000)) && (forall i3: int {:nowarn} :: 0 <= i3 < |bids| ==> LimitOrder_isValid((bids)[i3])))
+  ensures ((|(matchSellAgainstBids(incoming, bids)).0| <= 9223372036854775807) && (|(matchSellAgainstBids(incoming, bids)).1| <= 9223372036854775807))
+{
+}
+
 // Swift: submitOrder
 function OrderBook_submitOrder(self: OrderBook, order: LimitOrder): OrderBook
+  requires ((|(self).bids| <= 9223372036854775807) && (|(self).asks| <= 9223372036854775807) && (|(self).trades| <= 9223372036854775807))
   requires LimitOrder_isValid(order)
   requires (((|(self).bids| < 50000) && (|(self).asks| < 50000)) && (|(self).trades| < 50000))
   requires ((forall i7: int {:nowarn} :: 0 <= i7 < |(self).bids| ==> LimitOrder_isValid(((self).bids)[i7])) && (forall i7: int {:nowarn} :: 0 <= i7 < |(self).asks| ==> LimitOrder_isValid(((self).asks)[i7])))
@@ -520,6 +535,15 @@ by method {
   assert false;
 }
 
+lemma OrderBook_submitOrder_ensures(self: OrderBook, order: LimitOrder)
+  requires ((|(self).bids| <= 9223372036854775807) && (|(self).asks| <= 9223372036854775807) && (|(self).trades| <= 9223372036854775807))
+  requires LimitOrder_isValid(order)
+  requires (((|(self).bids| < 50000) && (|(self).asks| < 50000)) && (|(self).trades| < 50000))
+  requires ((forall i7: int {:nowarn} :: 0 <= i7 < |(self).bids| ==> LimitOrder_isValid(((self).bids)[i7])) && (forall i7: int {:nowarn} :: 0 <= i7 < |(self).asks| ==> LimitOrder_isValid(((self).asks)[i7])))
+  ensures ((|(OrderBook_submitOrder(self, order)).bids| <= 9223372036854775807) && (|(OrderBook_submitOrder(self, order)).asks| <= 9223372036854775807) && (|(OrderBook_submitOrder(self, order)).trades| <= 9223372036854775807))
+{
+}
+
 // Swift: isValid
 function LimitOrder_isValid(self: LimitOrder): bool
 {
@@ -594,4 +618,9 @@ by method {
   var tmp4: OrderBook := MakeOrderBook(tmp1, tmp2, tmp3);
   return tmp4;
   assert false;
+}
+
+lemma OrderBook_empty_ensures()
+  ensures ((|(OrderBook_empty()).bids| <= 9223372036854775807) && (|(OrderBook_empty()).asks| <= 9223372036854775807) && (|(OrderBook_empty()).trades| <= 9223372036854775807))
+{
 }

@@ -28,14 +28,14 @@
       },
       "generatedHashes" : {
         "BookingEngine.dfy" : "bbe0e40a7636292fec2dc6eca3969a69ca331a832afedac9756484bf6420239d",
-        "Models.dfy" : "3ae6f6410200dbe2a2bb67e21c1aada33ced361c6ec31238ed3c40ae75e76582",
+        "Models.dfy" : "c188dfa3d6140aa5b6896e353d44661bdc017a37938efde54458658f30dc6b7a",
         "__LemmaSwiftSupport.dfy" : "0e93743ab210ecf6e086488d205215a71d75e110ec16edc27d365ad4925c55ce"
       },
       "projectHash" : "9859243b11b0fc7d50f30f1cebf96f09dbbff7180e61db391f3dec09fc04165d",
       "proofHashes" : {
         "BookingEngine.dfy" : "94f3562814489c01386a6da4a8a59ab4f7feb743e7e83ffb10ad46236d829215",
         "BookingProofs.dfy" : "202158f6b1b0f62070ce611385df40d549b68d762378471f6b3932871a6b85c1",
-        "Models.dfy" : "3ae6f6410200dbe2a2bb67e21c1aada33ced361c6ec31238ed3c40ae75e76582",
+        "Models.dfy" : "c188dfa3d6140aa5b6896e353d44661bdc017a37938efde54458658f30dc6b7a",
         "__LemmaSwiftSupport.dfy" : "0e93743ab210ecf6e086488d205215a71d75e110ec16edc27d365ad4925c55ce"
       },
       "sourceHashes" : {

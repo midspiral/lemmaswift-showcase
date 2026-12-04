@@ -3,6 +3,7 @@
 
 // Swift: transfer
 function Ledger_transfer(self: Ledger, from: SwiftInt, swift_to: SwiftInt, amount: SwiftInt): Ledger
+  requires ((|(self).accounts| <= 9223372036854775807))
   requires (-9223372036854775808 <= from <= 9223372036854775807)
   requires (-9223372036854775808 <= swift_to <= 9223372036854775807)
   requires (-9223372036854775808 <= amount <= 9223372036854775807)
@@ -69,8 +70,20 @@ by method {
   assert false;
 }
 
+lemma Ledger_transfer_ensures(self: Ledger, from: SwiftInt, swift_to: SwiftInt, amount: SwiftInt)
+  requires ((|(self).accounts| <= 9223372036854775807))
+  requires (-9223372036854775808 <= from <= 9223372036854775807)
+  requires (-9223372036854775808 <= swift_to <= 9223372036854775807)
+  requires (-9223372036854775808 <= amount <= 9223372036854775807)
+  requires Ledger_isValid(self)
+  requires ((((0 <= from) && (from < |(self).accounts|)) && (0 <= swift_to)) && (swift_to < |(self).accounts|))
+  ensures ((|(Ledger_transfer(self, from, swift_to, amount)).accounts| <= 9223372036854775807))
+{
+}
+
 // Swift: placeHold
 function Ledger_placeHold(self: Ledger, accountIndex: SwiftInt, amount: SwiftInt): Ledger
+  requires ((|(self).accounts| <= 9223372036854775807))
   requires (-9223372036854775808 <= accountIndex <= 9223372036854775807)
   requires (-9223372036854775808 <= amount <= 9223372036854775807)
   requires ((Ledger_isValid(self) && (0 <= accountIndex)) && (accountIndex < |(self).accounts|))
@@ -120,8 +133,18 @@ by method {
   assert false;
 }
 
+lemma Ledger_placeHold_ensures(self: Ledger, accountIndex: SwiftInt, amount: SwiftInt)
+  requires ((|(self).accounts| <= 9223372036854775807))
+  requires (-9223372036854775808 <= accountIndex <= 9223372036854775807)
+  requires (-9223372036854775808 <= amount <= 9223372036854775807)
+  requires ((Ledger_isValid(self) && (0 <= accountIndex)) && (accountIndex < |(self).accounts|))
+  ensures ((|(Ledger_placeHold(self, accountIndex, amount)).accounts| <= 9223372036854775807))
+{
+}
+
 // Swift: releaseHold
 function Ledger_releaseHold(self: Ledger, accountIndex: SwiftInt, amount: SwiftInt): Ledger
+  requires ((|(self).accounts| <= 9223372036854775807))
   requires (-9223372036854775808 <= accountIndex <= 9223372036854775807)
   requires (-9223372036854775808 <= amount <= 9223372036854775807)
   requires ((Ledger_isValid(self) && (0 <= accountIndex)) && (accountIndex < |(self).accounts|))
@@ -171,8 +194,18 @@ by method {
   assert false;
 }
 
+lemma Ledger_releaseHold_ensures(self: Ledger, accountIndex: SwiftInt, amount: SwiftInt)
+  requires ((|(self).accounts| <= 9223372036854775807))
+  requires (-9223372036854775808 <= accountIndex <= 9223372036854775807)
+  requires (-9223372036854775808 <= amount <= 9223372036854775807)
+  requires ((Ledger_isValid(self) && (0 <= accountIndex)) && (accountIndex < |(self).accounts|))
+  ensures ((|(Ledger_releaseHold(self, accountIndex, amount)).accounts| <= 9223372036854775807))
+{
+}
+
 // Swift: settleHeld
 function Ledger_settleHeld(self: Ledger, from: SwiftInt, swift_to: SwiftInt, amount: SwiftInt): Ledger
+  requires ((|(self).accounts| <= 9223372036854775807))
   requires (-9223372036854775808 <= from <= 9223372036854775807)
   requires (-9223372036854775808 <= swift_to <= 9223372036854775807)
   requires (-9223372036854775808 <= amount <= 9223372036854775807)
@@ -239,8 +272,20 @@ by method {
   assert false;
 }
 
+lemma Ledger_settleHeld_ensures(self: Ledger, from: SwiftInt, swift_to: SwiftInt, amount: SwiftInt)
+  requires ((|(self).accounts| <= 9223372036854775807))
+  requires (-9223372036854775808 <= from <= 9223372036854775807)
+  requires (-9223372036854775808 <= swift_to <= 9223372036854775807)
+  requires (-9223372036854775808 <= amount <= 9223372036854775807)
+  requires Ledger_isValid(self)
+  requires ((((0 <= from) && (from < |(self).accounts|)) && (0 <= swift_to)) && (swift_to < |(self).accounts|))
+  ensures ((|(Ledger_settleHeld(self, from, swift_to, amount)).accounts| <= 9223372036854775807))
+{
+}
+
 // Swift: splitPayment
 function Ledger_splitPayment(self: Ledger, from: SwiftInt, toA: SwiftInt, amountA: SwiftInt, toB: SwiftInt, amountB: SwiftInt): Ledger
+  requires ((|(self).accounts| <= 9223372036854775807))
   requires (-9223372036854775808 <= from <= 9223372036854775807)
   requires (-9223372036854775808 <= toA <= 9223372036854775807)
   requires (-9223372036854775808 <= amountA <= 9223372036854775807)
@@ -355,6 +400,20 @@ by method {
   assert false;
 }
 
+lemma Ledger_splitPayment_ensures(self: Ledger, from: SwiftInt, toA: SwiftInt, amountA: SwiftInt, toB: SwiftInt, amountB: SwiftInt)
+  requires ((|(self).accounts| <= 9223372036854775807))
+  requires (-9223372036854775808 <= from <= 9223372036854775807)
+  requires (-9223372036854775808 <= toA <= 9223372036854775807)
+  requires (-9223372036854775808 <= amountA <= 9223372036854775807)
+  requires (-9223372036854775808 <= toB <= 9223372036854775807)
+  requires (-9223372036854775808 <= amountB <= 9223372036854775807)
+  requires Ledger_isValid(self)
+  requires ((0 <= from) && (from < |(self).accounts|))
+  requires ((((0 <= toA) && (toA < |(self).accounts|)) && (0 <= toB)) && (toB < |(self).accounts|))
+  ensures ((|(Ledger_splitPayment(self, from, toA, amountA, toB, amountB)).accounts| <= 9223372036854775807))
+{
+}
+
 // Swift: isValid
 function Account_isValid(self: Account): bool
 {
@@ -412,6 +471,7 @@ lemma Account_totalBalance_ensures(self: Account)
 
 // Swift: isValid
 function Ledger_isValid(self: Ledger): bool
+  requires ((|(self).accounts| <= 9223372036854775807))
 {
   ((|(self).accounts| <= 10000) && (forall i1: int {:nowarn} :: 0 <= i1 < |(self).accounts| ==> Account_isValid(((self).accounts)[i1])))
 }

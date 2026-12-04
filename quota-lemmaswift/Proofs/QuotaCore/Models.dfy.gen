@@ -4,13 +4,17 @@
 // Swift: withTag
 function Slot_withTag(self: Slot, tag: SwiftText): Slot
 {
-  (self).(tags := ((self).tags + {tag}))
+  (var updatedTags2 := (self).tags; (self).(tags := (updatedTags2 + {tag})))
 }
 by method {
   var next: Slot := self;
-  var tmp1: set<SwiftText> := (next).tags;
-  var updatedTags: set<SwiftText> := tmp1;
-  updatedTags := updatedTags + {tag};
+  var tmp2: set<SwiftText> := (next).tags;
+  var updatedTags: set<SwiftText> := tmp2;
+  var v: SwiftText := tag;
+  var tmp3: bool := (v in updatedTags);
+  var tmp4: (bool, SwiftText) := ((!tmp3), v);
+  var v0: (bool, SwiftText) := tmp4;
+  updatedTags := updatedTags + {v};
   next := (next).(tags := updatedTags);
   return next;
   assert false;
@@ -19,13 +23,24 @@ by method {
 // Swift: withoutTag
 function Slot_withoutTag(self: Slot, tag: SwiftText): Slot
 {
-  (self).(tags := ((self).tags - {tag}))
+  (var updatedTags2 := (self).tags; (self).(tags := (updatedTags2 - {tag})))
 }
 by method {
   var next: Slot := self;
-  var tmp1: set<SwiftText> := (next).tags;
-  var updatedTags: set<SwiftText> := tmp1;
-  updatedTags := updatedTags - {tag};
+  var tmp2: set<SwiftText> := (next).tags;
+  var updatedTags: set<SwiftText> := tmp2;
+  var v: SwiftText := tag;
+  var tmp3: bool := (v in updatedTags);
+  var tmp4: Option<SwiftText>;
+  if tmp3 {
+    var tmp5: Option<SwiftText> := Some(v);
+    tmp4 := tmp5;
+  } else {
+    var tmp6: Option<SwiftText> := None;
+    tmp4 := tmp6;
+  }
+  var v0: Option<SwiftText> := tmp4;
+  updatedTags := updatedTags - {v};
   next := (next).(tags := updatedTags);
   return next;
   assert false;
@@ -69,9 +84,9 @@ by method {
 }
 
 lemma History_commit_ensures<State>(self: History<State>, nextState: State)
-  ensures ((History_commit(self, nextState)).present == nextState)
-  ensures (|(History_commit(self, nextState)).past| == (|(self).past| + 1))
-  ensures (|(History_commit(self, nextState)).future| == 0)
+  ensures ((History_commit<State>(self, nextState)).present == nextState)
+  ensures (|(History_commit<State>(self, nextState)).past| == (|(self).past| + 1))
+  ensures (|(History_commit<State>(self, nextState)).future| == 0)
 {
 }
 
@@ -107,7 +122,7 @@ by method {
 }
 
 lemma History_undo_ensures<State>(self: History<State>)
-  ensures ((!(!History_canUndo(self))) || (History_undo(self) == self))
+  ensures ((!(!History_canUndo(self))) || (History_undo<State>(self) == self))
 {
 }
 
@@ -140,7 +155,7 @@ by method {
 }
 
 lemma History_redo_ensures<State>(self: History<State>)
-  ensures ((!(!History_canRedo(self))) || (History_redo(self) == self))
+  ensures ((!(!History_canRedo(self))) || (History_redo<State>(self) == self))
 {
 }
 
@@ -156,7 +171,7 @@ by method {
 }
 
 lemma hasEntry_ensures<T>(items: seq<T>, target: T)
-  ensures (hasEntry(items, target) == (target in items))
+  ensures (hasEntry<T>(items, target) == (target in items))
 {
 }
 

@@ -4,15 +4,19 @@
 // Swift: revoking
 function CapabilityGraph_revoking(self: CapabilityGraph, entity: SwiftText): CapabilityGraph
 {
-  MakeCapabilityGraph((self).tuples, ((self).revoked + {entity}))
+  (var next2 := (self).revoked; MakeCapabilityGraph((self).tuples, (next2 + {entity})))
 }
 by method {
-  var tmp1: set<SwiftText> := (self).revoked;
-  var next: set<SwiftText> := tmp1;
-  next := next + {entity};
-  var tmp2: seq<RelationTuple> := (self).tuples;
-  var tmp3: CapabilityGraph := MakeCapabilityGraph(tmp2, next);
-  return tmp3;
+  var tmp2: set<SwiftText> := (self).revoked;
+  var next: set<SwiftText> := tmp2;
+  var v: SwiftText := entity;
+  var tmp3: bool := (v in next);
+  var tmp4: (bool, SwiftText) := ((!tmp3), v);
+  var v0: (bool, SwiftText) := tmp4;
+  next := next + {v};
+  var tmp5: seq<RelationTuple> := (self).tuples;
+  var tmp6: CapabilityGraph := MakeCapabilityGraph(tmp5, next);
+  return tmp6;
   assert false;
 }
 
