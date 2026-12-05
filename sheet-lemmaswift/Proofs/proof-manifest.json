@@ -1,0 +1,56 @@
+{
+  "configurationHash" : "ea022f084a14722686a581fe1dfc6975940240fa9b56fde74b50e13890e94705",
+  "generator" : "lemmaswift-flat-workspace-v1",
+  "modules" : [
+    {
+      "compilation" : {
+        "arguments" : [
+          "-sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+          "-working-directory",
+          "."
+        ],
+        "dependencyHashes" : {
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/SDKSettings.json" : "b393ee9043146a150d048a9448ccae6b940fe1c2fc56a4e761cd9bba4c796410",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/SDKSettings.plist" : "f69745f01cd38a021ed9cd8048f6324f312036abff36798e9f4f7267cf41379f"
+        },
+        "toolchain" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\nswift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx26.0"
+      },
+      "configuration" : {
+        "integerModel" : "swiftChecked",
+        "name" : "SheetCore",
+        "proofFiles" : [
+          "SheetProofs.dfy"
+        ],
+        "proofRoot" : "Proofs/SheetCore",
+        "sourceRoot" : "Sources/SheetCore",
+        "sources" : [
+          "SheetTypes.swift",
+          "SheetParser.swift",
+          "SheetEngine.swift"
+        ],
+        "textProfile" : "asciiNoCR"
+      },
+      "generatedHashes" : {
+        "SheetEngine.dfy" : "0873277932d5318cdf56653f472f18f9b32aa47d62366bf409040221d0a2d78b",
+        "SheetParser.dfy" : "1abd0bfc3d3132e28f7313cd412869df1d0d42f2f954f06044ce2edbdabfbb61",
+        "SheetTypes.dfy" : "74d06bfb53f5d317601d767efc7ee7de34fd3ee4f14d4c523af73ca813d1ba41",
+        "__LemmaSwiftSupport.dfy" : "825c341cba87b6e7221856f86c60f0b73ff655ce434d52e88fbce6f7f72cf802"
+      },
+      "projectHash" : "2fb53318b67195829437fdd22bf34118864d16164d8bad7d5aab894e1091e4b0",
+      "proofHashes" : {
+        "SheetEngine.dfy" : "0873277932d5318cdf56653f472f18f9b32aa47d62366bf409040221d0a2d78b",
+        "SheetParser.dfy" : "1abd0bfc3d3132e28f7313cd412869df1d0d42f2f954f06044ce2edbdabfbb61",
+        "SheetProofs.dfy" : "f3aa40c0676a418d88fe516c2581baade36b1e71871cf6df3046b18d2cc8f4ce",
+        "SheetTypes.dfy" : "74d06bfb53f5d317601d767efc7ee7de34fd3ee4f14d4c523af73ca813d1ba41",
+        "__LemmaSwiftSupport.dfy" : "825c341cba87b6e7221856f86c60f0b73ff655ce434d52e88fbce6f7f72cf802"
+      },
+      "sourceHashes" : {
+        "SheetEngine.swift" : "b3382570195746d9f4891abe32bd0e25a21fa2639ca8b8f414df4e1a875696f2",
+        "SheetParser.swift" : "d5dc230d02a399ba323bfafd172e60e06f4781b852239d5b6cf683f6a1616346",
+        "SheetTypes.swift" : "7134b243738327d29ddffd674df08a6bfb91df1d79622e0d52515c962f0f5feb"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

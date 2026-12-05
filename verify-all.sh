@@ -28,6 +28,7 @@ STUDIES=(
   regex-lemmaswift
   rbtree-lemmaswift
   vault-lemmaswift
+  sheet-lemmaswift
 )
 
 echo "============================================================"

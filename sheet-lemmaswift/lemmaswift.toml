@@ -1,0 +1,10 @@
+version = 1
+
+[[modules]]
+name = "SheetCore"
+sourceRoot = "Sources/SheetCore"
+proofRoot = "Proofs/SheetCore"
+integerModel = "swiftChecked"
+textProfile = "asciiNoCR"
+sources = ["SheetTypes.swift", "SheetParser.swift", "SheetEngine.swift"]
+proofFiles = ["SheetProofs.dfy"]
