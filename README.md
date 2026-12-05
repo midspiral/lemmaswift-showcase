@@ -1,8 +1,8 @@
 # LemmaSwift Formal Verification Showcase
 
-Twelve self-contained **Swift 6 + Dafny 4.11** case studies formally verified end-to-end with **[LemmaSwift](https://github.com/midspiral/LemmaSwift)** — **5,658 verified proof obligations**, **0 axioms**, **0 `dafny audit` findings**, native Swift 6 test suites, and **11 runnable macOS SwiftUI apps**.
+Thirteen self-contained **Swift 6 + Dafny 4.11** case studies formally verified end-to-end with **[LemmaSwift](https://github.com/midspiral/LemmaSwift)** — **5,841 verified proof obligations**, **0 axioms**, **0 `dafny audit` findings**, native Swift 6 test suites, and **12 runnable macOS SwiftUI apps**.
 
-> **Platform & Preview Scope (`v0.1.0`)**: Validated on **macOS (Apple Silicon / macOS 14+)** with **Swift 6.3+ / Xcode** and **Dafny 4.11.0** (Linux is not yet validated for LemmaSwift's direct SourceKit/CryptoKit integration). See LemmaSwift's [Verified Swift Subset (`Docs/SUBSET.md`)](https://github.com/midspiral/LemmaSwift/blob/value-semantics-core/Docs/SUBSET.md) for the exact language boundary.
+> **Platform & Preview Scope (`v0.1.0`)**: Validated on **macOS (Apple Silicon / macOS 14+)** with **Swift 6.3+ / Xcode** and **Dafny 4.11.0** (Linux is not yet validated for LemmaSwift's direct SourceKit/CryptoKit integration). See LemmaSwift's [Verified Swift Subset (`Docs/SUBSET.md`)](https://github.com/midspiral/LemmaSwift/blob/main/Docs/SUBSET.md) for the exact language boundary.
 
 ---
 
@@ -16,8 +16,8 @@ Twelve self-contained **Swift 6 + Dafny 4.11** case studies formally verified en
    git clone https://github.com/midspiral/LemmaSwift.git
    git clone https://github.com/midspiral/lemmaswift-showcase.git
    ```
-   > **Branch note**: Case studies 1–8 and 10–12 target `LemmaSwift`'s `value-semantics-core` branch (upcoming `main`). Case study 9 (`wire-lemmaswift`) exercises Swift 6 typed `throws(E)` + `UInt8` from the stacked `typed-throws` branch (`git -C LemmaSwift checkout typed-throws`), which also verifies all 12 studies together.
-3. **Build LemmaSwift and verify all 12 case studies**:
+   > **Branch note**: All 13 case studies target `LemmaSwift`'s `main` branch.
+3. **Build LemmaSwift and verify all 13 case studies**:
    ```bash
    cd lemmaswift-showcase
    ./verify-all.sh
@@ -32,7 +32,7 @@ Every case study runs:
 
 ---
 
-## Case Study Matrix (12 Verified Projects · 5,658 Verified Proof Obligations · 11 SwiftUI Apps)
+## Case Study Matrix (13 Verified Projects · 5,841 Verified Proof Obligations · 12 SwiftUI Apps)
 
 | # | Project | Model | Verified Obligations | Key Proven Theorems | SwiftUI App |
 | --- | --- | --- | ---: | --- | --- |
@@ -48,10 +48,12 @@ Every case study runs:
 | 10 | [`sat-lemmaswift`](sat-lemmaswift/) | `mathematical, opaque` | 184 | DPLL SAT solver with unit propagation & backtracking: **unconditional Soundness & Completeness** over all `map<int, bool>` | [`SATLab.app`](sat-lemmaswift/scripts/run-app.sh) |
 | 11 | [`regex-lemmaswift`](regex-lemmaswift/) | `mathematical, opaque` | 227 | Brzozowski derivative regex engine with algebraic simplifiers: `matches(r, s) <==> InLanguage(r, s)` | [`RegexLab.app`](regex-lemmaswift/scripts/run-app.sh) |
 | 12 | [`rbtree-lemmaswift`](rbtree-lemmaswift/) | `mathematical, opaque` | 3,496 | Generic persistent Red-Black tree (Okasaki insert + Kahrs delete): strict BST, no red-red, uniform black-height, exact `map<int, V>` refinement | [`RBTreeLab.app`](rbtree-lemmaswift/scripts/run-app.sh) |
+| 13 | [`vault-lemmaswift`](vault-lemmaswift/) | `swiftChecked, asciiNoCR` | 183 | `Foundation.Data` slices + `UUID` keyring + `UInt8/16/32/64`/`Int32` + bitwise/LEB128/Adler-32 + typed/untyped `throws` + `UInt32.random(in:)`: permanent UUID revocation, XOR self-inverse, sliced BE32 round-trip, 100% single-byte tamper detection, commutative ASCII fingerprints | [`SealedVault.app`](vault-lemmaswift/scripts/run-app.sh) |
 
 ## Launching Any macOS SwiftUI App
 
 ```bash
+./vault-lemmaswift/scripts/run-app.sh
 ./wire-lemmaswift/scripts/run-app.sh
 ./sat-lemmaswift/scripts/run-app.sh
 ./regex-lemmaswift/scripts/run-app.sh

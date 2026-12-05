@@ -1,0 +1,51 @@
+{
+  "configurationHash" : "0986178c472c263f20e5ecc02098543a548444b88bea676e19b14d6c35dbb393",
+  "generator" : "lemmaswift-flat-workspace-v1",
+  "modules" : [
+    {
+      "compilation" : {
+        "arguments" : [
+          "-sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+          "-working-directory",
+          "."
+        ],
+        "dependencyHashes" : {
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/SDKSettings.json" : "b393ee9043146a150d048a9448ccae6b940fe1c2fc56a4e761cd9bba4c796410",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/SDKSettings.plist" : "f69745f01cd38a021ed9cd8048f6324f312036abff36798e9f4f7267cf41379f"
+        },
+        "toolchain" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\nswift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx26.0"
+      },
+      "configuration" : {
+        "integerModel" : "swiftChecked",
+        "name" : "VaultCore",
+        "proofFiles" : [
+          "VaultProofs.dfy"
+        ],
+        "proofRoot" : "Proofs/VaultCore",
+        "sourceRoot" : "Sources/VaultCore",
+        "textProfile" : "asciiNoCR"
+      },
+      "generatedHashes" : {
+        "ByteCodec.dfy" : "a41c1e5893232bf6364691b5fa22da23607d70e34432e43a25c64bcc2861f931",
+        "Keyring.dfy" : "0f0e29661f781c321d1211ed0820bba65b23133258f94b298e6ef47865ba3ec2",
+        "VaultTypes.dfy" : "b6a837290a74d5dfba62159a9e1de3cf96d5cc05e16b36e5e738cd09742eb837",
+        "__LemmaSwiftSupport.dfy" : "40bfb124fb5fee9ca57958ffdc0f7108f6b6faa7329c3c43f2ca822d3a6663ad"
+      },
+      "projectHash" : "c2453deee75c068808b1d06946e8fd1aa8f67d060d09f1f0ef22861610b745c5",
+      "proofHashes" : {
+        "ByteCodec.dfy" : "a41c1e5893232bf6364691b5fa22da23607d70e34432e43a25c64bcc2861f931",
+        "Keyring.dfy" : "0f0e29661f781c321d1211ed0820bba65b23133258f94b298e6ef47865ba3ec2",
+        "VaultProofs.dfy" : "1ea644f358be5a1f5164a2d55c144faa0b5e7f6da571f247e8d5f5127797b39a",
+        "VaultTypes.dfy" : "b6a837290a74d5dfba62159a9e1de3cf96d5cc05e16b36e5e738cd09742eb837",
+        "__LemmaSwiftSupport.dfy" : "40bfb124fb5fee9ca57958ffdc0f7108f6b6faa7329c3c43f2ca822d3a6663ad"
+      },
+      "sourceHashes" : {
+        "ByteCodec.swift" : "44dea1d3458b5a664beb8176fd59781809560bafe16f90e01cbd751c3c4eaa79",
+        "Keyring.swift" : "dcf17faa7e978c0eeba4bfbaae0dc4f71b8afd935cacf7f12a11fe3b89447ef1",
+        "VaultTypes.swift" : "6207f2c230056bfdb636db0b066d911c3cae9247fe7eb71581489259f1f4ffe2"
+      }
+    }
+  ],
+  "schemaVersion" : 1
+}

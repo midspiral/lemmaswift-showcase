@@ -1,0 +1,9 @@
+version = 1
+
+[[modules]]
+name = "VaultCore"
+sourceRoot = "Sources/VaultCore"
+proofRoot = "Proofs/VaultCore"
+integerModel = "swiftChecked"
+textProfile = "asciiNoCR"
+proofFiles = ["VaultProofs.dfy"]

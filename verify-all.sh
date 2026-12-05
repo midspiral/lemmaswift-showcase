@@ -27,6 +27,7 @@ STUDIES=(
   sat-lemmaswift
   regex-lemmaswift
   rbtree-lemmaswift
+  vault-lemmaswift
 )
 
 echo "============================================================"
