@@ -235,8 +235,7 @@ public struct SealedEnvelope: Equatable, Sendable {
   public static let maxPayloadBytes: Int = 65536
 
   //@ verify
-  //@ ensures payload.count > 65536 ==> \result == .failure(.payloadTooLarge)
-  //@ ensures switch \result { case .success(let wire): wire.startIndex == 0 && wire.count >= 14 + payload.count && wire[0] == 0x56 && wire[1] == 0x4C && wire[2] == 0x54 && wire[3] == 0x31 && wire[4] == suite.rawValue; case .failure: payload.count > 65536 }
+  //@ ensures switch \result { case .success(let wire): payload.count <= 65536 && wire.startIndex == 0 && wire.count >= 14 + payload.count && wire[0] == 0x56 && wire[1] == 0x4C && wire[2] == 0x54 && wire[3] == 0x31 && wire[4] == suite.rawValue; case .failure(let err): payload.count > 65536 && err == .payloadTooLarge }
   public static func seal(
     payload: Data,
     suite: CipherSuite,
@@ -281,8 +280,7 @@ public struct SealedEnvelope: Equatable, Sendable {
   }
 
   //@ verify
-  //@ ensures wire.count < 14 ==> \result == .failure(.truncated)
-  //@ ensures switch \result { case .success(let opened): opened.payload.startIndex == 0 && opened.payload.count <= 65536; case .failure: true }
+  //@ ensures switch \result { case .success(let opened): wire.count >= 14 && opened.payload.startIndex == 0 && opened.payload.count <= 65536; case .failure(let err): wire.count < 14 ==> err == .truncated }
   public static func open(_ wire: Data, seed: UInt32) throws(VaultError) -> OpenedEnvelope {
     guard wire.count >= 14 else {
       throw .truncated

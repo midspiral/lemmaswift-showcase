@@ -57,14 +57,14 @@ lemma VaultTimestamp_earliest_ensures(lhs: VaultTimestamp, rhs: VaultTimestamp)
 function VaultTimestamp_latest(lhs: VaultTimestamp, rhs: VaultTimestamp): VaultTimestamp
   requires (VaultTimestamp_isNormalized(lhs) && VaultTimestamp_isNormalized(rhs))
 {
-  (var tmp1 := lhs; (var tmp2 := rhs; (if VaultTimestamp_op_lt(tmp1, tmp2) then tmp2 else tmp1)))
+  (var tmp1 := lhs; (var tmp2 := rhs; (if (!VaultTimestamp_op_lt(tmp2, tmp1)) then tmp2 else tmp1)))
 }
 by method {
   var tmp1: VaultTimestamp := lhs;
   var tmp2: VaultTimestamp := rhs;
-  var tmp3: bool := VaultTimestamp_op_lt(tmp1, tmp2);
+  var tmp3: bool := VaultTimestamp_op_lt(tmp2, tmp1);
   var tmp4: VaultTimestamp;
-  if tmp3 {
+  if (!tmp3) {
     tmp4 := tmp2;
   } else {
     tmp4 := tmp1;

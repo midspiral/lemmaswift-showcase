@@ -149,7 +149,7 @@ method Data_encodeVarintUInt32(value: SwiftUInt32) returns (res0: SwiftData)
   var out: SwiftData := tmp1;
   var remaining: SwiftUInt32 := value;
   var done: bool := false;
-  while (!done)
+  while true
     invariant ((out).startIndex == 0)
     invariant ((!(!done)) || (|(out).bytes| <= 4))
     invariant ((!done) || ((1 <= |(out).bytes|) && (|(out).bytes| <= 5)))
@@ -165,6 +165,7 @@ method Data_encodeVarintUInt32(value: SwiftUInt32) returns (res0: SwiftData)
     invariant (0 <= remaining <= 4294967295)
     decreases (if done then 0 else ((5 as int) - (|(out).bytes| as int)))
   {
+    if !((!done)) { break; }
     var tmp2: int := 127;
     assert 0 <= tmp2 <= 4294967295;
     var tmp3: int := BitAnd32(remaining, tmp2);
@@ -208,6 +209,7 @@ method Data_encodeVarintUInt32(value: SwiftUInt32) returns (res0: SwiftData)
 // Swift: readVarintUInt32
 method Data_readVarintUInt32(self_in1: SwiftData) returns (self: SwiftData, res0: SwiftResult<SwiftUInt32, VaultError>)
   requires (|self_in1.bytes| <= 9223372036854775807 && 0 <= self_in1.startIndex && self_in1.startIndex + |self_in1.bytes| <= 9223372036854775807)
+  ensures (|self.bytes| <= 9223372036854775807 && 0 <= self.startIndex && self.startIndex + |self.bytes| <= 9223372036854775807)
   ensures (match res0 { case Ok(tmp2) => (((|(self).bytes| < |(self_in1).bytes|) && (((|(self_in1).bytes| as int) - (|(self).bytes| as int)) <= 5)) && ((self).startIndex == (((self_in1).startIndex as int) + (((|(self_in1).bytes| as int) - (|(self).bytes| as int)) as int)))) case Err(tmp2) => (((self).bytes == (self_in1).bytes) && ((self).startIndex == (self_in1).startIndex)) })
 {
   self := self_in1;
@@ -446,7 +448,7 @@ method Data_deriveKeystream(seed: SwiftUInt32, nonce: SwiftUInt32, count: SwiftI
   var tmp9: int := 0;
   assert -9223372036854775808 <= tmp9 <= 9223372036854775807;
   var i: SwiftInt := tmp9;
-  while (i < count)
+  while true
     invariant ((0 <= i) && (i <= count))
     invariant ((out).startIndex == 0)
     invariant (|(out).bytes| == i)
@@ -459,6 +461,7 @@ method Data_deriveKeystream(seed: SwiftUInt32, nonce: SwiftUInt32, count: SwiftI
     invariant (-9223372036854775808 <= count <= 9223372036854775807)
     decreases ((count as int) - (i as int))
   {
+    if !((i < count)) { break; }
     var tmp10: int := 13;
     assert -9223372036854775808 <= tmp10 <= 9223372036854775807;
     assert 0 <= tmp10 < 32;
@@ -523,60 +526,78 @@ method Data_computeIntegrityTag(suite: CipherSuite, nonce: SwiftUInt32, payload:
   var mod: SwiftUInt32 := tmp1;
   var tmp2: int := 1;
   assert 0 <= tmp2 <= 4294967295;
-  assert 0 <= (match suite { case xorStream() => AsUInt8(1) case keyedMask() => AsUInt8(2) case authenticated() => AsUInt8(3) }) <= 4294967295;
-  var tmp3: SwiftUInt32 := AsSwiftUInt32((match suite { case xorStream() => AsUInt8(1) case keyedMask() => AsUInt8(2) case authenticated() => AsUInt8(3) }));
-  var tmp4: int := (tmp2 + tmp3);
-  assert 0 <= tmp4 <= 4294967295;
-  assert mod != 0;
-  var tmp5: int := JSRem(nonce, mod);
-  assert 0 <= tmp5 <= 4294967295;
-  var tmp6: int := (tmp4 + tmp5);
-  assert 0 <= tmp6 <= 4294967295;
-  assert mod != 0;
-  var tmp7: int := JSRem(tmp6, mod);
-  assert 0 <= tmp7 <= 4294967295;
-  var s1: SwiftUInt32 := tmp7;
-  assert mod != 0;
-  var tmp8: int := JSTruncDiv(nonce, mod);
+  var tmp3: SwiftUInt8;
+  match suite {
+    case xorStream() => {
+      var tmp4: int := 1;
+      assert 0 <= tmp4 <= 255;
+      tmp3 := tmp4;
+    }
+    case keyedMask() => {
+      var tmp5: int := 2;
+      assert 0 <= tmp5 <= 255;
+      tmp3 := tmp5;
+    }
+    case authenticated() => {
+      var tmp6: int := 3;
+      assert 0 <= tmp6 <= 255;
+      tmp3 := tmp6;
+    }
+  }
+  assert 0 <= tmp3 <= 4294967295;
+  var tmp7: SwiftUInt32 := AsSwiftUInt32(tmp3);
+  var tmp8: int := (tmp2 + tmp7);
   assert 0 <= tmp8 <= 4294967295;
   assert mod != 0;
-  var tmp9: int := JSRem(tmp8, mod);
+  var tmp9: int := JSRem(nonce, mod);
   assert 0 <= tmp9 <= 4294967295;
-  var tmp10: int := (tmp9 + s1);
+  var tmp10: int := (tmp8 + tmp9);
   assert 0 <= tmp10 <= 4294967295;
   assert mod != 0;
   var tmp11: int := JSRem(tmp10, mod);
   assert 0 <= tmp11 <= 4294967295;
-  var s2: SwiftUInt32 := tmp11;
-  var tmp12: SwiftArray<SwiftUInt8> := (payload).bytes;
-  var tmp13: SwiftArray<SwiftUInt8> := tmp12;
-  for tmp14: int := 0 to |tmp13|
+  var s1: SwiftUInt32 := tmp11;
+  assert mod != 0;
+  var tmp12: int := JSTruncDiv(nonce, mod);
+  assert 0 <= tmp12 <= 4294967295;
+  assert mod != 0;
+  var tmp13: int := JSRem(tmp12, mod);
+  assert 0 <= tmp13 <= 4294967295;
+  var tmp14: int := (tmp13 + s1);
+  assert 0 <= tmp14 <= 4294967295;
+  assert mod != 0;
+  var tmp15: int := JSRem(tmp14, mod);
+  assert 0 <= tmp15 <= 4294967295;
+  var s2: SwiftUInt32 := tmp15;
+  var tmp16: SwiftArray<SwiftUInt8> := (payload).bytes;
+  var tmp17: SwiftArray<SwiftUInt8> := tmp16;
+  for tmp18: int := 0 to |tmp17|
     invariant ((s1 < 65521) && (s2 < 65521))
   {
-    var byte: SwiftUInt8 := tmp13[tmp14];
+    var byte: SwiftUInt8 := tmp17[tmp18];
     assert 0 <= byte <= 4294967295;
-    var tmp15: SwiftUInt32 := AsSwiftUInt32(byte);
-    var tmp16: int := (s1 + tmp15);
-    assert 0 <= tmp16 <= 4294967295;
+    var tmp19: SwiftUInt32 := AsSwiftUInt32(byte);
+    var tmp20: int := (s1 + tmp19);
+    assert 0 <= tmp20 <= 4294967295;
     assert mod != 0;
-    var tmp17: int := JSRem(tmp16, mod);
-    assert 0 <= tmp17 <= 4294967295;
-    s1 := tmp17;
-    var tmp18: int := (s2 + s1);
-    assert 0 <= tmp18 <= 4294967295;
+    var tmp21: int := JSRem(tmp20, mod);
+    assert 0 <= tmp21 <= 4294967295;
+    s1 := tmp21;
+    var tmp22: int := (s2 + s1);
+    assert 0 <= tmp22 <= 4294967295;
     assert mod != 0;
-    var tmp19: int := JSRem(tmp18, mod);
-    assert 0 <= tmp19 <= 4294967295;
-    s2 := tmp19;
+    var tmp23: int := JSRem(tmp22, mod);
+    assert 0 <= tmp23 <= 4294967295;
+    s2 := tmp23;
   }
-  var tmp20: int := 16;
-  assert -9223372036854775808 <= tmp20 <= 9223372036854775807;
-  assert 0 <= tmp20 < 32;
-  var tmp21: int := BitShl32(s2, tmp20);
-  assert 0 <= tmp21 <= 4294967295;
-  var tmp22: int := BitOr32(tmp21, s1);
-  assert 0 <= tmp22 <= 4294967295;
-  res0 := tmp22;
+  var tmp24: int := 16;
+  assert -9223372036854775808 <= tmp24 <= 9223372036854775807;
+  assert 0 <= tmp24 < 32;
+  var tmp25: int := BitShl32(s2, tmp24);
+  assert 0 <= tmp25 <= 4294967295;
+  var tmp26: int := BitOr32(tmp25, s1);
+  assert 0 <= tmp26 <= 4294967295;
+  res0 := tmp26;
   return;
   assert false;
 }
@@ -587,8 +608,7 @@ method SealedEnvelope_seal(payload: SwiftData, suite: CipherSuite, seed: SwiftUI
   requires (0 <= seed <= 4294967295)
   requires (0 <= nonce <= 4294967295)
   ensures (((res0).Ok? ==> (|(res0).value.bytes| <= 9223372036854775807 && 0 <= (res0).value.startIndex && (res0).value.startIndex + |(res0).value.bytes| <= 9223372036854775807)))
-  ensures ((!(|(payload).bytes| > 65536)) || (res0 == Err(payloadTooLarge())))
-  ensures (match res0 { case Ok(tmp1) => ((((((((tmp1).startIndex == 0) && (|(tmp1).bytes| >= ((14 as int) + (|(payload).bytes| as int)))) && ((tmp1).bytes[(0) - (tmp1).startIndex] == 86)) && ((tmp1).bytes[(1) - (tmp1).startIndex] == 76)) && ((tmp1).bytes[(2) - (tmp1).startIndex] == 84)) && ((tmp1).bytes[(3) - (tmp1).startIndex] == 49)) && ((tmp1).bytes[(4) - (tmp1).startIndex] == (match suite { case xorStream() => 1 case keyedMask() => 2 case authenticated() => 3 }))) case Err(tmp1) => (|(payload).bytes| > 65536) })
+  ensures (match res0 { case Ok(tmp1) => ((((((((|(payload).bytes| <= 65536) && ((tmp1).startIndex == 0)) && (|(tmp1).bytes| >= ((14 as int) + (|(payload).bytes| as int)))) && ((tmp1).bytes[(0) - (tmp1).startIndex] == 86)) && ((tmp1).bytes[(1) - (tmp1).startIndex] == 76)) && ((tmp1).bytes[(2) - (tmp1).startIndex] == 84)) && ((tmp1).bytes[(3) - (tmp1).startIndex] == 49)) && ((tmp1).bytes[(4) - (tmp1).startIndex] == (match suite { case xorStream() => 1 case keyedMask() => 2 case authenticated() => 3 }))) case Err(tmp1) => ((|(payload).bytes| > 65536) && (tmp1 == payloadTooLarge())) })
 {
   var tmp1: SwiftInt := AsInt64(|(payload).bytes|);
   var tmp2: int := 65536;
@@ -612,7 +632,7 @@ method SealedEnvelope_seal(payload: SwiftData, suite: CipherSuite, seed: SwiftUI
     var tmp12: int := 0;
     assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
     var idx: SwiftInt := tmp12;
-    while (idx < AsInt64(|(payload).bytes|))
+    while true
       invariant ((0 <= idx) && (idx <= |(payload).bytes|))
       invariant ((cipher).startIndex == 0)
       invariant (|(cipher).bytes| == idx)
@@ -627,71 +647,91 @@ method SealedEnvelope_seal(payload: SwiftData, suite: CipherSuite, seed: SwiftUI
       invariant (0 <= nonce <= 4294967295)
       decreases ((|(payload).bytes| as int) - (idx as int))
     {
-      var tmp13: SwiftInt := (payload).startIndex;
-      var tmp14: int := (tmp13 + idx);
-      assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
-      assert (payload).startIndex <= tmp14 < (payload).startIndex + |(payload).bytes|;
-      var tmp15: SwiftUInt8 := (payload).bytes[(tmp14) - (payload).startIndex];
-      var p: SwiftUInt8 := tmp15;
+      var tmp13: SwiftInt := AsInt64(|(payload).bytes|);
+      if !((idx < tmp13)) { break; }
+      var tmp14: SwiftInt := (payload).startIndex;
+      var tmp15: int := (tmp14 + idx);
+      assert -9223372036854775808 <= tmp15 <= 9223372036854775807;
+      assert (payload).startIndex <= tmp15 < (payload).startIndex + |(payload).bytes|;
+      var tmp16: SwiftUInt8 := (payload).bytes[(tmp15) - (payload).startIndex];
+      var p: SwiftUInt8 := tmp16;
       assert (keystream).startIndex <= idx < (keystream).startIndex + |(keystream).bytes|;
-      var tmp16: SwiftUInt8 := (keystream).bytes[(idx) - (keystream).startIndex];
-      var k: SwiftUInt8 := tmp16;
-      var tmp17: int := BitXor8(p, k);
-      assert 0 <= tmp17 <= 255;
+      var tmp17: SwiftUInt8 := (keystream).bytes[(idx) - (keystream).startIndex];
+      var k: SwiftUInt8 := tmp17;
+      var tmp18: int := BitXor8(p, k);
+      assert 0 <= tmp18 <= 255;
       assert |(cipher).bytes| < 9223372036854775807;
       assert (cipher).startIndex + |(cipher).bytes| + 1 <= 9223372036854775807;
-      var tmp18: SwiftData := MakeSwiftData((cipher).bytes + [tmp17], (cipher).startIndex);
-      cipher := tmp18;
-      var tmp19: int := 1;
-      assert -9223372036854775808 <= tmp19 <= 9223372036854775807;
-      var tmp20: int := (idx + tmp19);
+      var tmp19: SwiftData := MakeSwiftData((cipher).bytes + [tmp18], (cipher).startIndex);
+      cipher := tmp19;
+      var tmp20: int := 1;
       assert -9223372036854775808 <= tmp20 <= 9223372036854775807;
-      idx := tmp20;
+      var tmp21: int := (idx + tmp20);
+      assert -9223372036854775808 <= tmp21 <= 9223372036854775807;
+      idx := tmp21;
     }
-    var tmp21: int := 86;
-    assert 0 <= tmp21 <= 255;
-    var tmp22: int := 76;
+    var tmp22: int := 86;
     assert 0 <= tmp22 <= 255;
-    var tmp23: int := 84;
+    var tmp23: int := 76;
     assert 0 <= tmp23 <= 255;
-    var tmp24: int := 49;
+    var tmp24: int := 84;
     assert 0 <= tmp24 <= 255;
-    var tmp25: SwiftArray<SwiftUInt8> := [tmp21, tmp22, tmp23, tmp24, (match suite { case xorStream() => AsUInt8(1) case keyedMask() => AsUInt8(2) case authenticated() => AsUInt8(3) })];
-    var tmp26: SwiftData := MakeSwiftData(tmp25, 0);
-    var wire: SwiftData := tmp26;
-    var tmp27: SwiftData := Data_packUInt32BE(nonce);
-    assert |(wire).bytes| + |(tmp27).bytes| <= 9223372036854775807;
-    assert (wire).startIndex + |(wire).bytes| + |(tmp27).bytes| <= 9223372036854775807;
-    var tmp28: SwiftData := MakeSwiftData((wire).bytes + (tmp27).bytes, (wire).startIndex);
-    wire := tmp28;
-    var tmp29: SwiftData := Data_packUInt32BE(tag);
-    assert |(wire).bytes| + |(tmp29).bytes| <= 9223372036854775807;
-    assert (wire).startIndex + |(wire).bytes| + |(tmp29).bytes| <= 9223372036854775807;
-    var tmp30: SwiftData := MakeSwiftData((wire).bytes + (tmp29).bytes, (wire).startIndex);
-    wire := tmp30;
+    var tmp25: int := 49;
+    assert 0 <= tmp25 <= 255;
+    var tmp26: SwiftUInt8;
+    match suite {
+      case xorStream() => {
+        var tmp27: int := 1;
+        assert 0 <= tmp27 <= 255;
+        tmp26 := tmp27;
+      }
+      case keyedMask() => {
+        var tmp28: int := 2;
+        assert 0 <= tmp28 <= 255;
+        tmp26 := tmp28;
+      }
+      case authenticated() => {
+        var tmp29: int := 3;
+        assert 0 <= tmp29 <= 255;
+        tmp26 := tmp29;
+      }
+    }
+    var tmp30: SwiftArray<SwiftUInt8> := [tmp22, tmp23, tmp24, tmp25, tmp26];
+    var tmp31: SwiftData := MakeSwiftData(tmp30, 0);
+    var wire: SwiftData := tmp31;
+    var tmp32: SwiftData := Data_packUInt32BE(nonce);
+    assert |(wire).bytes| + |(tmp32).bytes| <= 9223372036854775807;
+    assert (wire).startIndex + |(wire).bytes| + |(tmp32).bytes| <= 9223372036854775807;
+    var tmp33: SwiftData := MakeSwiftData((wire).bytes + (tmp32).bytes, (wire).startIndex);
+    wire := tmp33;
+    var tmp34: SwiftData := Data_packUInt32BE(tag);
+    assert |(wire).bytes| + |(tmp34).bytes| <= 9223372036854775807;
+    assert (wire).startIndex + |(wire).bytes| + |(tmp34).bytes| <= 9223372036854775807;
+    var tmp35: SwiftData := MakeSwiftData((wire).bytes + (tmp34).bytes, (wire).startIndex);
+    wire := tmp35;
     assert |(wire).bytes| + |(lenVarint).bytes| <= 9223372036854775807;
     assert (wire).startIndex + |(wire).bytes| + |(lenVarint).bytes| <= 9223372036854775807;
-    var tmp31: SwiftData := MakeSwiftData((wire).bytes + (lenVarint).bytes, (wire).startIndex);
-    wire := tmp31;
+    var tmp36: SwiftData := MakeSwiftData((wire).bytes + (lenVarint).bytes, (wire).startIndex);
+    wire := tmp36;
     assert |(wire).bytes| + |(cipher).bytes| <= 9223372036854775807;
     assert (wire).startIndex + |(wire).bytes| + |(cipher).bytes| <= 9223372036854775807;
-    var tmp32: SwiftData := MakeSwiftData((wire).bytes + (cipher).bytes, (wire).startIndex);
-    wire := tmp32;
-    var tmp33: SwiftInt := AsInt64(|(wire).bytes|);
-    var tmp34: int := 13;
-    assert -9223372036854775808 <= tmp34 <= 9223372036854775807;
-    var tmp35: SwiftInt := AsInt64(|(lenVarint).bytes|);
-    var tmp36: int := (tmp34 + tmp35);
-    assert -9223372036854775808 <= tmp36 <= 9223372036854775807;
-    var tmp37: SwiftInt := AsInt64(|(payload).bytes|);
-    var tmp38: int := (tmp36 + tmp37);
-    assert -9223372036854775808 <= tmp38 <= 9223372036854775807;
-    assert (tmp33 == tmp38);
+    var tmp37: SwiftData := MakeSwiftData((wire).bytes + (cipher).bytes, (wire).startIndex);
+    wire := tmp37;
+    var tmp38: SwiftInt := AsInt64(|(wire).bytes|);
+    var tmp39: int := 13;
+    assert -9223372036854775808 <= tmp39 <= 9223372036854775807;
+    var tmp40: SwiftInt := AsInt64(|(lenVarint).bytes|);
+    var tmp41: int := (tmp39 + tmp40);
+    assert -9223372036854775808 <= tmp41 <= 9223372036854775807;
+    var tmp42: SwiftInt := AsInt64(|(payload).bytes|);
+    var tmp43: int := (tmp41 + tmp42);
+    assert -9223372036854775808 <= tmp43 <= 9223372036854775807;
+    assert (tmp38 == tmp43);
     res0 := Ok(wire);
     return;
   } else {
-    var tmp39: VaultError := payloadTooLarge();
-    res0 := Err(tmp39);
+    var tmp44: VaultError := payloadTooLarge();
+    res0 := Err(tmp44);
     return;
   }
   assert false;
@@ -702,8 +742,7 @@ method SealedEnvelope_open(wire: SwiftData, seed: SwiftUInt32) returns (res0: Sw
   requires (|wire.bytes| <= 9223372036854775807 && 0 <= wire.startIndex && wire.startIndex + |wire.bytes| <= 9223372036854775807)
   requires (0 <= seed <= 4294967295)
   ensures (((res0).Ok? ==> ((|((res0).value).payload.bytes| <= 9223372036854775807 && 0 <= ((res0).value).payload.startIndex && ((res0).value).payload.startIndex + |((res0).value).payload.bytes| <= 9223372036854775807))))
-  ensures ((!(|(wire).bytes| < 14)) || (res0 == Err(truncated())))
-  ensures (match res0 { case Ok(tmp1) => ((((tmp1).payload).startIndex == 0) && (|((tmp1).payload).bytes| <= 65536)) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (((|(wire).bytes| >= 14) && (((tmp1).payload).startIndex == 0)) && (|((tmp1).payload).bytes| <= 65536)) case Err(tmp1) => ((!(|(wire).bytes| < 14)) || (tmp1 == truncated())) })
 {
   var tmp1: SwiftInt := AsInt64(|(wire).bytes|);
   var tmp2: int := 14;
@@ -865,7 +904,7 @@ method SealedEnvelope_open(wire: SwiftData, seed: SwiftUInt32) returns (res0: Sw
             var tmp68: int := 0;
             assert -9223372036854775808 <= tmp68 <= 9223372036854775807;
             var idx: SwiftInt := tmp68;
-            while (idx < declaredLen)
+            while true
               invariant ((0 <= idx) && (idx <= declaredLen))
               invariant ((plain).startIndex == 0)
               invariant (|(plain).bytes| == idx)
@@ -883,6 +922,7 @@ method SealedEnvelope_open(wire: SwiftData, seed: SwiftUInt32) returns (res0: Sw
               invariant (0 <= seed <= 4294967295)
               decreases ((declaredLen as int) - (idx as int))
             {
+              if !((idx < declaredLen)) { break; }
               var tmp69: SwiftInt := (cipherSlice).startIndex;
               var tmp70: int := (tmp69 + idx);
               assert -9223372036854775808 <= tmp70 <= 9223372036854775807;
@@ -1062,7 +1102,7 @@ method Data_init(hexString: SwiftText) returns (res0: Option<SwiftData>)
     var tmp11: int := JSTruncDiv(tmp9, tmp10);
     assert -9223372036854775808 <= tmp11 <= 9223372036854775807;
     var totalPairs: SwiftInt := tmp11;
-    while (pairsRead < totalPairs)
+    while true
       invariant ((0 <= pairsRead) && (pairsRead <= totalPairs))
       invariant ((bytes).startIndex == 0)
       invariant (|(bytes).bytes| == pairsRead)
@@ -1072,6 +1112,7 @@ method Data_init(hexString: SwiftText) returns (res0: Option<SwiftData>)
       invariant (-9223372036854775808 <= pairsRead <= 9223372036854775807)
       decreases ((totalPairs as int) - (pairsRead as int))
     {
+      if !((pairsRead < totalPairs)) { break; }
       var tmp12: int := 2;
       assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
       assert (cursor).source == normalized;
@@ -1097,7 +1138,7 @@ method Data_init(hexString: SwiftText) returns (res0: Option<SwiftData>)
       var tmp19: int := 16;
       assert -9223372036854775808 <= tmp19 <= 9223372036854775807;
       assert 2 <= tmp19 <= 36;
-      var tmp20: Option<SwiftUInt8> := (var parsedVal := ParseAsciiRadixSigned(pair, tmp19); if parsedVal.Some? && 0 <= parsedVal.value <= 255 then Some(AsUInt8(parsedVal.value)) else None);
+      var tmp20: Option<SwiftUInt8> := (var parsedVal := ParseAsciiRadixUnsigned(pair, tmp19); if parsedVal.Some? && parsedVal.value <= 255 then Some(AsUInt8(parsedVal.value)) else None);
       var tmp21: Option<SwiftUInt8> := tmp20;
       if tmp21.Some? {
         var parsed: SwiftUInt8 := tmp21.value;
