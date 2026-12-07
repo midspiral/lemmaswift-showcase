@@ -8,9 +8,14 @@ function BookingState_confirmedCount(self: BookingState, slotId: SwiftText): int
 }
 by method {
   var tmp1: seq<Booking> := (self).bookings;
-  var tmp2: seq<Booking> := SeqFilter(tmp1, (x2: Booking) => ((x2).slotId == slotId));
-  var tmp3: int := |tmp2|;
-  return tmp3;
+  forall i2: int {:nowarn} | 0 <= i2 < |tmp1| ensures true {
+    var x3: Booking := (tmp1)[i2];
+    var tmp4: SwiftText := (x3).slotId;
+    var tmp5: bool := (tmp4 == slotId);
+  }
+  var tmp6: seq<Booking> := SeqFilter(tmp1, (x6: Booking) => ((x6).slotId == slotId));
+  var tmp7: int := |tmp6|;
+  return tmp7;
   assert false;
 }
 
@@ -26,8 +31,19 @@ function BookingState_hasBooking(self: BookingState, slotId: SwiftText, userId: 
 }
 by method {
   var tmp1: seq<Booking> := (self).bookings;
-  var tmp2: bool := (exists i2: int {:nowarn} :: 0 <= i2 < |tmp1| && ((((tmp1)[i2]).slotId == slotId) && (((tmp1)[i2]).userId == userId)));
-  return tmp2;
+  forall i2: int {:nowarn} | 0 <= i2 < |tmp1| ensures true {
+    var x3: Booking := (tmp1)[i2];
+    var tmp4: SwiftText := (x3).slotId;
+    var tmp5: bool := (tmp4 == slotId);
+    var tmp6: bool := tmp5;
+    if tmp6 {
+      var tmp7: SwiftText := (x3).userId;
+      var tmp8: bool := (tmp7 == userId);
+      tmp6 := tmp8;
+    }
+  }
+  var tmp9: bool := (exists i9: int {:nowarn} :: 0 <= i9 < |tmp1| && ((((tmp1)[i9]).slotId == slotId) && (((tmp1)[i9]).userId == userId)));
+  return tmp9;
   assert false;
 }
 
@@ -63,9 +79,18 @@ function BookingState_bookedUsers(self: BookingState, slotId: SwiftText): seq<Sw
 }
 by method {
   var tmp1: seq<Booking> := (self).bookings;
-  var tmp2: seq<Booking> := SeqFilter(tmp1, (x2: Booking) => ((x2).slotId == slotId));
-  var tmp3: seq<SwiftText> := seq(|tmp2|, i3 requires 0 <= i3 < |tmp2| => var x4 := (tmp2)[i3]; (x4).userId);
-  return tmp3;
+  forall i2: int {:nowarn} | 0 <= i2 < |tmp1| ensures true {
+    var x3: Booking := (tmp1)[i2];
+    var tmp4: SwiftText := (x3).slotId;
+    var tmp5: bool := (tmp4 == slotId);
+  }
+  var tmp6: seq<Booking> := SeqFilter(tmp1, (x6: Booking) => ((x6).slotId == slotId));
+  forall i7: int {:nowarn} | 0 <= i7 < |tmp6| ensures true {
+    var x8: Booking := (tmp6)[i7];
+    var tmp9: SwiftText := (x8).userId;
+  }
+  var tmp10: seq<SwiftText> := seq(|tmp6|, i10 requires 0 <= i10 < |tmp6| => var x11 := (tmp6)[i10]; (x11).userId);
+  return tmp10;
   assert false;
 }
 
@@ -181,80 +206,91 @@ by method {
       }
       var next3: BookingState := self;
       var tmp67: seq<Booking> := (self).bookings;
-      var tmp68: seq<Booking> := SeqFilter(tmp67, (x68: Booking) => ((!((x68).slotId == slotId1)) || (!((x68).userId == userId2))));
-      next3 := (next3).(bookings := tmp68);
-      var tmp69: BookingEffect := cancelled(slotId1, userId2);
-      var tmp70: seq<BookingEffect> := [tmp69];
-      var tmp71: (BookingState, seq<BookingEffect>) := (next3, tmp70);
-      return tmp71;
+      forall i68: int {:nowarn} | 0 <= i68 < |tmp67| ensures true {
+        var x69: Booking := (tmp67)[i68];
+        var tmp70: SwiftText := (x69).slotId;
+        var tmp71: bool := (tmp70 == slotId1);
+        var tmp72: bool := (!tmp71);
+        if !tmp72 {
+          var tmp73: SwiftText := (x69).userId;
+          var tmp74: bool := (tmp73 == userId2);
+          tmp72 := (!tmp74);
+        }
+      }
+      var tmp75: seq<Booking> := SeqFilter(tmp67, (x75: Booking) => ((!((x75).slotId == slotId1)) || (!((x75).userId == userId2))));
+      next3 := (next3).(bookings := tmp75);
+      var tmp76: BookingEffect := cancelled(slotId1, userId2);
+      var tmp77: seq<BookingEffect> := [tmp76];
+      var tmp78: (BookingState, seq<BookingEffect>) := (next3, tmp77);
+      return tmp78;
     }
-    case setStatus(tmp72, tmp73) => {
-      var slotId4: SwiftText := tmp72;
-      var status: SlotStatus := tmp73;
-      var tmp74: map<SwiftText, Slot> := (self).slots;
-      var tmp75: Option<Slot> := (if slotId4 in tmp74 then Some(tmp74[slotId4]) else None);
-      var tmp76: Option<Slot> := tmp75;
-      if tmp76.Some? {
-        var slot5: Slot := tmp76.value;
+    case setStatus(tmp79, tmp80) => {
+      var slotId4: SwiftText := tmp79;
+      var status: SlotStatus := tmp80;
+      var tmp81: map<SwiftText, Slot> := (self).slots;
+      var tmp82: Option<Slot> := (if slotId4 in tmp81 then Some(tmp81[slotId4]) else None);
+      var tmp83: Option<Slot> := tmp82;
+      if tmp83.Some? {
+        var slot5: Slot := tmp83.value;
         slot5 := (slot5).(status := status);
         var next6: BookingState := self;
-        var tmp77: map<SwiftText, Slot> := (next6).slots;
-        var updatedSlots7: map<SwiftText, Slot> := tmp77;
+        var tmp84: map<SwiftText, Slot> := (next6).slots;
+        var updatedSlots7: map<SwiftText, Slot> := tmp84;
         updatedSlots7 := updatedSlots7[slotId4 := slot5];
         next6 := (next6).(slots := updatedSlots7);
-        var tmp78: seq<BookingEffect> := [];
-        var tmp79: (BookingState, seq<BookingEffect>) := (next6, tmp78);
-        return tmp79;
+        var tmp85: seq<BookingEffect> := [];
+        var tmp86: (BookingState, seq<BookingEffect>) := (next6, tmp85);
+        return tmp86;
       } else {
-        var tmp80: seq<BookingEffect> := [];
-        var tmp81: (BookingState, seq<BookingEffect>) := (self, tmp80);
-        return tmp81;
+        var tmp87: seq<BookingEffect> := [];
+        var tmp88: (BookingState, seq<BookingEffect>) := (self, tmp87);
+        return tmp88;
       }
     }
-    case addTag(tmp82, tmp83) => {
-      var slotId8: SwiftText := tmp82;
-      var tag: SwiftText := tmp83;
-      var tmp84: map<SwiftText, Slot> := (self).slots;
-      var tmp85: Option<Slot> := (if slotId8 in tmp84 then Some(tmp84[slotId8]) else None);
-      var tmp86: Option<Slot> := tmp85;
-      if tmp86.Some? {
-        var slot9: Slot := tmp86.value;
+    case addTag(tmp89, tmp90) => {
+      var slotId8: SwiftText := tmp89;
+      var tag: SwiftText := tmp90;
+      var tmp91: map<SwiftText, Slot> := (self).slots;
+      var tmp92: Option<Slot> := (if slotId8 in tmp91 then Some(tmp91[slotId8]) else None);
+      var tmp93: Option<Slot> := tmp92;
+      if tmp93.Some? {
+        var slot9: Slot := tmp93.value;
         var next10: BookingState := self;
-        var tmp87: map<SwiftText, Slot> := (next10).slots;
-        var updatedSlots11: map<SwiftText, Slot> := tmp87;
-        var tmp88: Slot := Slot_withTag(slot9, tag);
-        updatedSlots11 := updatedSlots11[slotId8 := tmp88];
+        var tmp94: map<SwiftText, Slot> := (next10).slots;
+        var updatedSlots11: map<SwiftText, Slot> := tmp94;
+        var tmp95: Slot := Slot_withTag(slot9, tag);
+        updatedSlots11 := updatedSlots11[slotId8 := tmp95];
         next10 := (next10).(slots := updatedSlots11);
-        var tmp89: seq<BookingEffect> := [];
-        var tmp90: (BookingState, seq<BookingEffect>) := (next10, tmp89);
-        return tmp90;
+        var tmp96: seq<BookingEffect> := [];
+        var tmp97: (BookingState, seq<BookingEffect>) := (next10, tmp96);
+        return tmp97;
       } else {
-        var tmp91: seq<BookingEffect> := [];
-        var tmp92: (BookingState, seq<BookingEffect>) := (self, tmp91);
-        return tmp92;
+        var tmp98: seq<BookingEffect> := [];
+        var tmp99: (BookingState, seq<BookingEffect>) := (self, tmp98);
+        return tmp99;
       }
     }
-    case removeTag(tmp93, tmp94) => {
-      var slotId12: SwiftText := tmp93;
-      var tag13: SwiftText := tmp94;
-      var tmp95: map<SwiftText, Slot> := (self).slots;
-      var tmp96: Option<Slot> := (if slotId12 in tmp95 then Some(tmp95[slotId12]) else None);
-      var tmp97: Option<Slot> := tmp96;
-      if tmp97.Some? {
-        var slot14: Slot := tmp97.value;
+    case removeTag(tmp100, tmp101) => {
+      var slotId12: SwiftText := tmp100;
+      var tag13: SwiftText := tmp101;
+      var tmp102: map<SwiftText, Slot> := (self).slots;
+      var tmp103: Option<Slot> := (if slotId12 in tmp102 then Some(tmp102[slotId12]) else None);
+      var tmp104: Option<Slot> := tmp103;
+      if tmp104.Some? {
+        var slot14: Slot := tmp104.value;
         var next15: BookingState := self;
-        var tmp98: map<SwiftText, Slot> := (next15).slots;
-        var updatedSlots16: map<SwiftText, Slot> := tmp98;
-        var tmp99: Slot := Slot_withoutTag(slot14, tag13);
-        updatedSlots16 := updatedSlots16[slotId12 := tmp99];
+        var tmp105: map<SwiftText, Slot> := (next15).slots;
+        var updatedSlots16: map<SwiftText, Slot> := tmp105;
+        var tmp106: Slot := Slot_withoutTag(slot14, tag13);
+        updatedSlots16 := updatedSlots16[slotId12 := tmp106];
         next15 := (next15).(slots := updatedSlots16);
-        var tmp100: seq<BookingEffect> := [];
-        var tmp101: (BookingState, seq<BookingEffect>) := (next15, tmp100);
-        return tmp101;
+        var tmp107: seq<BookingEffect> := [];
+        var tmp108: (BookingState, seq<BookingEffect>) := (next15, tmp107);
+        return tmp108;
       } else {
-        var tmp102: seq<BookingEffect> := [];
-        var tmp103: (BookingState, seq<BookingEffect>) := (self, tmp102);
-        return tmp103;
+        var tmp109: seq<BookingEffect> := [];
+        var tmp110: (BookingState, seq<BookingEffect>) := (self, tmp109);
+        return tmp110;
       }
     }
   }
@@ -352,8 +388,36 @@ function allCapacitiesRespected(slots: map<SwiftText, Slot>, bookings: seq<Booki
   (forall i1: int {:nowarn} :: 0 <= i1 < |bookings| ==> (var tmp2 := (if ((bookings)[i1]).slotId in slots then Some(slots[((bookings)[i1]).slotId]) else None); if tmp2.Some? then (((tmp2.value).capacity >= 0) && (|SeqFilter(bookings, (x3: Booking) => ((x3).slotId == ((bookings)[i1]).slotId))| <= (tmp2.value).capacity)) else false))
 }
 by method {
-  var tmp1: bool := (forall i1: int {:nowarn} :: 0 <= i1 < |bookings| ==> (var tmp2 := (if ((bookings)[i1]).slotId in slots then Some(slots[((bookings)[i1]).slotId]) else None); if tmp2.Some? then (((tmp2.value).capacity >= 0) && (|SeqFilter(bookings, (x3: Booking) => ((x3).slotId == ((bookings)[i1]).slotId))| <= (tmp2.value).capacity)) else false));
-  return tmp1;
+  forall i1: int {:nowarn} | 0 <= i1 < |bookings| ensures true {
+    var x2: Booking := (bookings)[i1];
+    var tmp3: bool;
+    var tmp4: SwiftText := (x2).slotId;
+    var tmp5: Option<Slot> := (if tmp4 in slots then Some(slots[tmp4]) else None);
+    var tmp6: Option<Slot> := tmp5;
+    if tmp6.Some? {
+      var slot: Slot := tmp6.value;
+      var tmp7: int := (slot).capacity;
+      var tmp8: int := 0;
+      var tmp9: bool := (tmp7 >= tmp8);
+      if tmp9 {
+        forall i10: int {:nowarn} | 0 <= i10 < |bookings| ensures true {
+          var x11: Booking := (bookings)[i10];
+          var tmp12: SwiftText := (x11).slotId;
+          var tmp13: SwiftText := (x2).slotId;
+          var tmp14: bool := (tmp12 == tmp13);
+        }
+        var tmp15: seq<Booking> := SeqFilter(bookings, (x15: Booking) => ((x15).slotId == (x2).slotId));
+        var tmp16: int := |tmp15|;
+        var tmp17: int := (slot).capacity;
+        tmp9 := (tmp16 <= tmp17);
+      }
+      tmp3 := tmp9;
+    } else {
+      tmp3 := false;
+    }
+  }
+  var tmp18: bool := (forall i18: int {:nowarn} :: 0 <= i18 < |bookings| ==> (var tmp19 := (if ((bookings)[i18]).slotId in slots then Some(slots[((bookings)[i18]).slotId]) else None); if tmp19.Some? then (((tmp19.value).capacity >= 0) && (|SeqFilter(bookings, (x20: Booking) => ((x20).slotId == ((bookings)[i18]).slotId))| <= (tmp19.value).capacity)) else false));
+  return tmp18;
   assert false;
 }
 
@@ -436,21 +500,27 @@ function BookingState_isValid(self: BookingState): bool
 }
 by method {
   var tmp1: seq<Booking> := (self).bookings;
-  var tmp2: bool := (forall i2: int {:nowarn} :: 0 <= i2 < |tmp1| ==> (((tmp1)[i2]).slotId in (self).slots));
-  var v: bool := tmp2;
-  var tmp3: bool := v;
-  if tmp3 {
-    var tmp4: seq<Booking> := (self).bookings;
-    var tmp5: bool := allBookingsUnique(tmp4);
-    tmp3 := tmp5;
+  forall i2: int {:nowarn} | 0 <= i2 < |tmp1| ensures true {
+    var x3: Booking := (tmp1)[i2];
+    var tmp4: map<SwiftText, Slot> := (self).slots;
+    var tmp5: SwiftText := (x3).slotId;
+    var tmp6: bool := (tmp5 in tmp4);
   }
-  var tmp6: bool := tmp3;
-  if tmp6 {
-    var tmp7: map<SwiftText, Slot> := (self).slots;
-    var tmp8: seq<Booking> := (self).bookings;
-    var tmp9: bool := allCapacitiesRespected(tmp7, tmp8);
-    tmp6 := tmp9;
+  var tmp7: bool := (forall i7: int {:nowarn} :: 0 <= i7 < |tmp1| ==> (((tmp1)[i7]).slotId in (self).slots));
+  var v: bool := tmp7;
+  var tmp8: bool := v;
+  if tmp8 {
+    var tmp9: seq<Booking> := (self).bookings;
+    var tmp10: bool := allBookingsUnique(tmp9);
+    tmp8 := tmp10;
   }
-  return tmp6;
+  var tmp11: bool := tmp8;
+  if tmp11 {
+    var tmp12: map<SwiftText, Slot> := (self).slots;
+    var tmp13: seq<Booking> := (self).bookings;
+    var tmp14: bool := allCapacitiesRespected(tmp12, tmp13);
+    tmp11 := tmp14;
+  }
+  return tmp11;
   assert false;
 }

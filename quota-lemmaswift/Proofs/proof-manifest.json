@@ -27,21 +27,22 @@
         "textProfile" : "asciiNoCR"
       },
       "generatedHashes" : {
-        "BookingEngine.dfy" : "bbe0e40a7636292fec2dc6eca3969a69ca331a832afedac9756484bf6420239d",
-        "Models.dfy" : "c188dfa3d6140aa5b6896e353d44661bdc017a37938efde54458658f30dc6b7a",
-        "__LemmaSwiftSupport.dfy" : "0e93743ab210ecf6e086488d205215a71d75e110ec16edc27d365ad4925c55ce"
+        "BookingEngine.dfy" : "e3bc97bf9b929418f20cc763bb87b2879552f61b383f12634d25ff602224a02a",
+        "Models.dfy" : "fda63bd9b66bf968c5e4efa993314546ac908fbd377499cd9a133ee4befe8768",
+        "__LemmaSwiftSupport.dfy" : "7a6d56a2e0294c8cae3cd050a34858f6d7cdfad0170eec5b1fe0f9ac40b3b663"
       },
       "projectHash" : "9859243b11b0fc7d50f30f1cebf96f09dbbff7180e61db391f3dec09fc04165d",
       "proofHashes" : {
-        "BookingEngine.dfy" : "94f3562814489c01386a6da4a8a59ab4f7feb743e7e83ffb10ad46236d829215",
+        "BookingEngine.dfy" : "7cdcb849be761f70728b948a948a53686194146ee8e1b8ffa577f592d4fff6b6",
         "BookingProofs.dfy" : "202158f6b1b0f62070ce611385df40d549b68d762378471f6b3932871a6b85c1",
-        "Models.dfy" : "c188dfa3d6140aa5b6896e353d44661bdc017a37938efde54458658f30dc6b7a",
-        "__LemmaSwiftSupport.dfy" : "0e93743ab210ecf6e086488d205215a71d75e110ec16edc27d365ad4925c55ce"
+        "Models.dfy" : "fda63bd9b66bf968c5e4efa993314546ac908fbd377499cd9a133ee4befe8768",
+        "__LemmaSwiftSupport.dfy" : "7a6d56a2e0294c8cae3cd050a34858f6d7cdfad0170eec5b1fe0f9ac40b3b663"
       },
       "sourceHashes" : {
         "BookingEngine.swift" : "4503dc2be794355b25280f4c4a67e995505997d8b16174b9770e1ed1d3caee25",
         "Models.swift" : "7a685dcc99e5188c8ba34d7e9103447affe77a7310351e3f19c0fa1932d76744"
-      }
+      },
+      "verified" : true
     }
   ],
   "schemaVersion" : 1

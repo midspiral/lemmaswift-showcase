@@ -28,18 +28,19 @@
       },
       "generatedHashes" : {
         "BrzozowskiEngine.dfy" : "bae3da01ae43c4cf1dcc3521017594a4693d1387e74fd4ba4526c491585978d3",
-        "__LemmaSwiftSupport.dfy" : "9582f3efca6b191c36fc578c550025f6d90d763c84ba5c39eb7d4f5012de68db"
+        "__LemmaSwiftSupport.dfy" : "5523006123ee68f5b1a3058409fc84c0d233c1f7cc2d32abd55c48bbd84c4e05"
       },
       "projectHash" : "2d0eb1b6a9bdb792005698e61bd7ff1a8ebfe73a23e0fa89bc372e139f52084e",
       "proofHashes" : {
         "BrzozowskiEngine.dfy" : "bae3da01ae43c4cf1dcc3521017594a4693d1387e74fd4ba4526c491585978d3",
         "BrzozowskiProofs.dfy" : "51d0107be3709a0cfa898b873cbd410d686b52f7505467a42addcb9fe0af90b5",
-        "__LemmaSwiftSupport.dfy" : "9582f3efca6b191c36fc578c550025f6d90d763c84ba5c39eb7d4f5012de68db"
+        "__LemmaSwiftSupport.dfy" : "5523006123ee68f5b1a3058409fc84c0d233c1f7cc2d32abd55c48bbd84c4e05"
       },
       "sourceHashes" : {
         "BrzozowskiEngine.swift" : "53202e6d729080ea258417a801021918bf2cccfd0f02c90f077723ecb7c6dba0",
         "RegexTypes.swift" : "a7c45e6d61c3ada7729c41356b7d8d860b66e2a8ad72982f9b22780201fecd7d"
-      }
+      },
+      "verified" : true
     }
   ],
   "schemaVersion" : 1

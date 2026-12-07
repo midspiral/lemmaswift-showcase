@@ -31,21 +31,22 @@
         "textProfile" : "opaque"
       },
       "generatedHashes" : {
-        "DoubleEntryLedger.dfy" : "a5130afb6053efedfd176fd11794f0cc371bb9c811c09fcc7766f9183c7324b8",
+        "DoubleEntryLedger.dfy" : "06529cf8ff6b600bb21787dfbdc0dfbd3f4dabf5b490c59c28d9d07207193dc6",
         "OrderBook.dfy" : "aa4106270249caa7445c13c707028cad9e6736da4155039fa5f800ac725fd74a",
-        "__LemmaSwiftSupport.dfy" : "9a4ceedcd09e694b96090023b526fa2472306f35201a09f7b7396353f161053d"
+        "__LemmaSwiftSupport.dfy" : "47ce8a7b5d8c09e392df530446b6ca986e4a22f9e980e4adeaa8430bffee595a"
       },
       "projectHash" : "b5618cc86a95a653e42e7713dfc6e4302ac5ce85e830108b448aed25d48e14c3",
       "proofHashes" : {
         "ConservationAndPriorityProofs.dfy" : "d2cb141a8efa95f6c0624992d7b71951865f1b70748d07f5633ba5fed1a97fdf",
-        "DoubleEntryLedger.dfy" : "a5130afb6053efedfd176fd11794f0cc371bb9c811c09fcc7766f9183c7324b8",
+        "DoubleEntryLedger.dfy" : "06529cf8ff6b600bb21787dfbdc0dfbd3f4dabf5b490c59c28d9d07207193dc6",
         "OrderBook.dfy" : "aa4106270249caa7445c13c707028cad9e6736da4155039fa5f800ac725fd74a",
-        "__LemmaSwiftSupport.dfy" : "9a4ceedcd09e694b96090023b526fa2472306f35201a09f7b7396353f161053d"
+        "__LemmaSwiftSupport.dfy" : "47ce8a7b5d8c09e392df530446b6ca986e4a22f9e980e4adeaa8430bffee595a"
       },
       "sourceHashes" : {
         "DoubleEntryLedger.swift" : "9bc31d892263fb329dccfab04913d247d2b7375501adef84793ccbd4c92357c0",
         "OrderBook.swift" : "56c419f489c23179db8f9252cd3865b0735e72f76493bb52b603cb18ece3d1ad"
-      }
+      },
+      "verified" : true
     }
   ],
   "schemaVersion" : 1

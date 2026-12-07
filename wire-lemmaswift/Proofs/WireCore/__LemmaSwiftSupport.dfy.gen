@@ -100,28 +100,6 @@ predicate TextSequenceContains(values: seq<SwiftText>, target: SwiftText)
 }
 type SwiftUInt8 = value: int | 0 <= value <= 255 witness 0
 function AsUInt8(value: int): SwiftUInt8 requires 0 <= value <= 255 { value }
-function AddUInt8(a: int, b: int): SwiftUInt8
-  requires 0 <= a <= 255 && 0 <= b <= 255
-  requires 0 <= a + b <= 255
-{ a + b }
-function SubtractUInt8(a: int, b: int): SwiftUInt8
-  requires 0 <= a <= 255 && 0 <= b <= 255
-  requires 0 <= a - b <= 255
-{ a - b }
-function MultiplyUInt8(a: int, b: int): SwiftUInt8
-  requires 0 <= a <= 255 && 0 <= b <= 255
-  requires 0 <= a * b <= 255
-{ a * b }
-function DivideUInt8(a: int, b: int): SwiftUInt8
-  requires 0 <= a <= 255 && 0 <= b <= 255
-  requires b != 0
-  requires 0 <= JSTruncDiv(a, b) <= 255
-{ JSTruncDiv(a, b) }
-function RemainderUInt8(a: int, b: int): SwiftUInt8
-  requires 0 <= a <= 255 && 0 <= b <= 255
-  requires b != 0
-  requires 0 <= JSRem(a, b) <= 255
-{ JSRem(a, b) }
 
 datatype WireError = truncated | invalidTag(value0: SwiftUInt8) | invalidBoolByte(value0: SwiftUInt8) | invalidMagic | unsupportedVersion(value0: SwiftUInt8) | checksumMismatch(expected: SwiftUInt8, actual: SwiftUInt8) | trailingBytes(value00: SwiftInt) | payloadTooLarge(value01: SwiftInt) | valueOutOfRange(value02: SwiftInt) | nestingTooDeep
 
@@ -143,31 +121,3 @@ lemma MapKeysUnionBound<K, V>(m: map<K, V>, a: map<K, V>, b: map<K, V>)
 }
 ghost predicate InInt64(value: int) { -9223372036854775808 <= value <= 9223372036854775807 }
 function AsInt64(value: int): SwiftInt requires InInt64(value) { value }
-function NegateInt64(value: int): SwiftInt requires InInt64(value) requires InInt64(-value) { -value }
-function AddInt64(a: int, b: int): SwiftInt
-  requires InInt64(a) && InInt64(b)
-  requires InInt64(a + b)
-{ a + b }
-
-function SubtractInt64(a: int, b: int): SwiftInt
-  requires InInt64(a) && InInt64(b)
-  requires InInt64(a - b)
-{ a - b }
-
-function MultiplyInt64(a: int, b: int): SwiftInt
-  requires InInt64(a) && InInt64(b)
-  requires InInt64(a * b)
-{ a * b }
-
-function DivideInt64(a: int, b: int): SwiftInt
-  requires InInt64(a) && InInt64(b)
-  requires b != 0
-  requires !(a == -9223372036854775808 && b == -1)
-{ JSTruncDiv(a, b) }
-
-function RemainderInt64(a: int, b: int): SwiftInt
-  requires InInt64(a) && InInt64(b)
-  requires b != 0
-  requires !(a == -9223372036854775808 && b == -1)
-{ JSRem(a, b) }
-

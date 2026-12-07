@@ -247,8 +247,21 @@ function eligibleSayingIds(order: seq<int>, sayings: map<int, Saying>, activeTag
   SeqFilter(order, (x1: int) => (var tmp2 := (if x1 in sayings then Some(sayings[x1]) else None); if tmp2.Some? then Saying_isEligible(tmp2.value, activeTags) else false))
 }
 by method {
-  var tmp1: seq<int> := SeqFilter(order, (x1: int) => (var tmp2 := (if x1 in sayings then Some(sayings[x1]) else None); if tmp2.Some? then Saying_isEligible(tmp2.value, activeTags) else false));
-  return tmp1;
+  forall i1: int {:nowarn} | 0 <= i1 < |order| ensures true {
+    var x2: int := (order)[i1];
+    var tmp3: bool;
+    var tmp4: Option<Saying> := (if x2 in sayings then Some(sayings[x2]) else None);
+    var tmp5: Option<Saying> := tmp4;
+    if tmp5.Some? {
+      var saying: Saying := tmp5.value;
+      var tmp6: bool := Saying_isEligible(saying, activeTags);
+      tmp3 := tmp6;
+    } else {
+      tmp3 := false;
+    }
+  }
+  var tmp7: seq<int> := SeqFilter(order, (x7: int) => (var tmp8 := (if x7 in sayings then Some(sayings[x7]) else None); if tmp8.Some? then Saying_isEligible(tmp8.value, activeTags) else false));
+  return tmp7;
   assert false;
 }
 
@@ -258,8 +271,21 @@ function pruneDeck(deck: seq<int>, sayings: map<int, Saying>, activeTags: set<Sw
   SeqFilter(deck, (x1: int) => (var tmp2 := (if x1 in sayings then Some(sayings[x1]) else None); if tmp2.Some? then Saying_isEligible(tmp2.value, activeTags) else false))
 }
 by method {
-  var tmp1: seq<int> := SeqFilter(deck, (x1: int) => (var tmp2 := (if x1 in sayings then Some(sayings[x1]) else None); if tmp2.Some? then Saying_isEligible(tmp2.value, activeTags) else false));
-  return tmp1;
+  forall i1: int {:nowarn} | 0 <= i1 < |deck| ensures true {
+    var x2: int := (deck)[i1];
+    var tmp3: bool;
+    var tmp4: Option<Saying> := (if x2 in sayings then Some(sayings[x2]) else None);
+    var tmp5: Option<Saying> := tmp4;
+    if tmp5.Some? {
+      var saying: Saying := tmp5.value;
+      var tmp6: bool := Saying_isEligible(saying, activeTags);
+      tmp3 := tmp6;
+    } else {
+      tmp3 := false;
+    }
+  }
+  var tmp7: seq<int> := SeqFilter(deck, (x7: int) => (var tmp8 := (if x7 in sayings then Some(sayings[x7]) else None); if tmp8.Some? then Saying_isEligible(tmp8.value, activeTags) else false));
+  return tmp7;
   assert false;
 }
 

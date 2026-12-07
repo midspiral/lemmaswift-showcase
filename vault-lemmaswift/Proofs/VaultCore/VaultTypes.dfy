@@ -223,8 +223,12 @@ function batchAuthorize(roles: SwiftArray<EnvelopeRole>, action: VaultAction): S
   seq(|roles|, i1 requires 0 <= i1 < |roles| => var x2 := (roles)[i1]; isActionAllowed(x2, action))
 }
 by method {
-  var tmp1: SwiftArray<bool> := seq(|roles|, i1 requires 0 <= i1 < |roles| => var x2 := (roles)[i1]; isActionAllowed(x2, action));
-  return tmp1;
+  forall i1: int {:nowarn} | 0 <= i1 < |roles| ensures true {
+    var x2: EnvelopeRole := (roles)[i1];
+    var tmp3: bool := isActionAllowed(x2, action);
+  }
+  var tmp4: SwiftArray<bool> := seq(|roles|, i4 requires 0 <= i4 < |roles| => var x5 := (roles)[i4]; isActionAllowed(x5, action));
+  return tmp4;
   assert false;
 }
 

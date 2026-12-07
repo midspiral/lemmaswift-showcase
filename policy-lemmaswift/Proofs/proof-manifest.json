@@ -32,20 +32,21 @@
       },
       "generatedHashes" : {
         "CapabilityGraph.dfy" : "4111073f739d2c8762a76a7f4416f3b9dea5a689b3f3b65cb6a38e8000ea574a",
-        "PolicyAST.dfy" : "f79443665a33d87179f0f205551b25ef7fcfa4ccee47e15f0a5c288d46f73def",
-        "__LemmaSwiftSupport.dfy" : "13eb77cc88ca865b4bc2cb4a022103105c08ff6074a6505d96c98873698c2606"
+        "PolicyAST.dfy" : "2757374a3f6197921f33761270cf9bdfb41523197829bef41aa6ca34307b226f",
+        "__LemmaSwiftSupport.dfy" : "c13ee3a73c6bc43bab03f6471606b3583a4c0918078b417037051eea2cac25c0"
       },
       "projectHash" : "a7347a6bfd0d58d3eea4e343bd3c45792b01ce8f49fbde55ae11cedc3b80b9f4",
       "proofHashes" : {
         "CapabilityGraph.dfy" : "4111073f739d2c8762a76a7f4416f3b9dea5a689b3f3b65cb6a38e8000ea574a",
-        "PolicyAST.dfy" : "f79443665a33d87179f0f205551b25ef7fcfa4ccee47e15f0a5c288d46f73def",
+        "PolicyAST.dfy" : "2757374a3f6197921f33761270cf9bdfb41523197829bef41aa6ca34307b226f",
         "SecurityProofs.dfy" : "48f952ae8a4dca6d4f3e20c33a34627a749539bc33285c08a8161e037517b7d0",
-        "__LemmaSwiftSupport.dfy" : "13eb77cc88ca865b4bc2cb4a022103105c08ff6074a6505d96c98873698c2606"
+        "__LemmaSwiftSupport.dfy" : "c13ee3a73c6bc43bab03f6471606b3583a4c0918078b417037051eea2cac25c0"
       },
       "sourceHashes" : {
         "CapabilityGraph.swift" : "33238b6bbb3457d012533c331ec62a8c3ca9d8be0e16875956544821e75dc62d",
         "PolicyAST.swift" : "62ae110067d695dbcc8735a92cce2cb0870a64f30b8ea3442b27c1a0e6652816"
-      }
+      },
+      "verified" : true
     }
   ],
   "schemaVersion" : 1

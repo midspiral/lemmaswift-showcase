@@ -1151,7 +1151,7 @@ method findNextReadyKey(keys: SwiftArray<CellRef>, depsMap: SwiftMap<CellRef, Sw
   var tmp1: int := 0;
   assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
   var i: SwiftInt := tmp1;
-  while (i < AsInt64(|keys|))
+  while true
     invariant ((0 <= i) && (i <= |keys|))
     invariant (forall q2: int {:nowarn} :: ((!(((0 <= q2) && (q2 < i)) && (keys[q2] in unresolved))) || (!(((if keys[q2] in depsMap then Some(depsMap[keys[q2]]) else None)).value <= resolved))))
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
@@ -1161,39 +1161,42 @@ method findNextReadyKey(keys: SwiftArray<CellRef>, depsMap: SwiftMap<CellRef, Sw
     invariant (|unresolved| <= 9223372036854775807)
     decreases ((|keys| as int) - (i as int))
   {
+    var tmp2: int := |keys|;
+    assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
+    if !((i < tmp2)) { break; }
     assert 0 <= i < |keys|;
-    var tmp2: CellRef := keys[i];
-    var k: CellRef := tmp2;
-    var tmp3: bool := (k in unresolved);
-    if tmp3 {
-      var tmp4: SwiftSet<CellRef>;
-      var tmp5: Option<SwiftSet<CellRef>> := (if k in depsMap then Some(depsMap[k]) else None);
-      var tmp6: Option<SwiftSet<CellRef>> := tmp5;
-      if tmp6.Some? {
-        var tmp: SwiftSet<CellRef> := tmp6.value;
-        tmp4 := tmp;
+    var tmp3: CellRef := keys[i];
+    var k: CellRef := tmp3;
+    var tmp4: bool := (k in unresolved);
+    if tmp4 {
+      var tmp5: SwiftSet<CellRef>;
+      var tmp6: Option<SwiftSet<CellRef>> := (if k in depsMap then Some(depsMap[k]) else None);
+      var tmp7: Option<SwiftSet<CellRef>> := tmp6;
+      if tmp7.Some? {
+        var tmp: SwiftSet<CellRef> := tmp7.value;
+        tmp5 := tmp;
       } else {
-        var tmp7: SwiftSet<CellRef> := {};
-        tmp4 := tmp7;
+        var tmp8: SwiftSet<CellRef> := {};
+        tmp5 := tmp8;
       }
-      var activeDeps: SwiftSet<CellRef> := tmp4;
-      var tmp8: bool := (activeDeps <= resolved);
-      if tmp8 {
-        var tmp9: Option<SwiftInt> := Some(i);
-        res0 := tmp9;
+      var activeDeps: SwiftSet<CellRef> := tmp5;
+      var tmp9: bool := (activeDeps <= resolved);
+      if tmp9 {
+        var tmp10: Option<SwiftInt> := Some(i);
+        res0 := tmp10;
         return;
       } else {
       }
     } else {
     }
-    var tmp10: int := 1;
-    assert -9223372036854775808 <= tmp10 <= 9223372036854775807;
-    var tmp11: int := (i + tmp10);
+    var tmp11: int := 1;
     assert -9223372036854775808 <= tmp11 <= 9223372036854775807;
-    i := tmp11;
+    var tmp12: int := (i + tmp11);
+    assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
+    i := tmp12;
   }
-  var tmp12: Option<SwiftInt> := None;
-  res0 := tmp12;
+  var tmp13: Option<SwiftInt> := None;
+  res0 := tmp13;
   return;
   assert false;
 }
@@ -1240,7 +1243,7 @@ method computeTopologicalPlan(keys: SwiftArray<CellRef>, depsMap: SwiftMap<CellR
   var tmp14: SwiftMap<CellRef, SwiftInt> := map[];
   var ranks: SwiftMap<CellRef, SwiftInt> := tmp14;
   var done: bool := false;
-  while (!done)
+  while true
     invariant (resolved !! unresolved)
     invariant (|order| == |resolved|)
     invariant (((|order| as int) + (|unresolved| as int)) == |keys|)
@@ -1259,6 +1262,7 @@ method computeTopologicalPlan(keys: SwiftArray<CellRef>, depsMap: SwiftMap<CellR
     invariant (|depsMap| <= 9223372036854775807)
     decreases (((if done then 0 else 1) as int) + (|unresolved| as int))
   {
+    if !((!done)) { break; }
     var tmp15: Option<SwiftInt> := findNextReadyKey(keys, depsMap, resolved, unresolved);
     var tmp16: Option<SwiftInt> := tmp15;
     if tmp16.Some? {
@@ -1534,13 +1538,16 @@ method SheetModel_init() returns (res2: SheetModel)
   ensures (((|(res2).cells| == 0) && (|(res2).undoStack| == 0)) && (|(res2).redoStack| == 0))
 {
   var tmp3: SwiftMap<CellRef, CellContent> := map[];
-  var v: SwiftMap<CellRef, CellContent> := tmp3;
   var tmp4: SwiftArray<SwiftMap<CellRef, CellContent>> := [];
-  var v0: SwiftArray<SwiftMap<CellRef, CellContent>> := tmp4;
   var tmp5: SwiftArray<SwiftMap<CellRef, CellContent>> := [];
-  var v1: SwiftArray<SwiftMap<CellRef, CellContent>> := tmp5;
-  var tmp6: SheetModel := MakeSheetModel(v, v0, v1);
-  var self: SheetModel := tmp6;
+  var tmp6: SwiftMap<CellRef, CellContent> := map[];
+  var v: SwiftMap<CellRef, CellContent> := tmp6;
+  var tmp7: SwiftArray<SwiftMap<CellRef, CellContent>> := [];
+  var v0: SwiftArray<SwiftMap<CellRef, CellContent>> := tmp7;
+  var tmp8: SwiftArray<SwiftMap<CellRef, CellContent>> := [];
+  var v1: SwiftArray<SwiftMap<CellRef, CellContent>> := tmp8;
+  var tmp9: SheetModel := MakeSheetModel(v, v0, v1);
+  var self: SheetModel := tmp9;
   res2 := self;
   return;
   assert false;

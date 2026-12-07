@@ -125,6 +125,13 @@ function ParseAsciiRadixSigned(s: string, radix: int): Option<int>
     var mag := ParseAsciiRadixDigits(s, radix);
     if mag.Some? then Some(mag.value as int) else None
 }
+function ParseAsciiRadixUnsigned(s: string, radix: int): Option<nat>
+  requires 2 <= radix <= 36
+{
+  if |s| == 0 then None
+  else if s[0] == '+' then ParseAsciiRadixDigits(s[1..], radix)
+  else ParseAsciiRadixDigits(s, radix)
+}
 
 function MapAddUnique<K, V>(values: map<K, V>, key: K, value: V): map<K, V>
   requires key !in values
@@ -171,28 +178,6 @@ function AsciiUppercased(s: SwiftText): SwiftText
 }
 type SwiftUInt8 = value: int | 0 <= value <= 255 witness 0
 function AsUInt8(value: int): SwiftUInt8 requires 0 <= value <= 255 { value }
-function AddUInt8(a: int, b: int): SwiftUInt8
-  requires 0 <= a <= 255 && 0 <= b <= 255
-  requires 0 <= a + b <= 255
-{ a + b }
-function SubtractUInt8(a: int, b: int): SwiftUInt8
-  requires 0 <= a <= 255 && 0 <= b <= 255
-  requires 0 <= a - b <= 255
-{ a - b }
-function MultiplyUInt8(a: int, b: int): SwiftUInt8
-  requires 0 <= a <= 255 && 0 <= b <= 255
-  requires 0 <= a * b <= 255
-{ a * b }
-function DivideUInt8(a: int, b: int): SwiftUInt8
-  requires 0 <= a <= 255 && 0 <= b <= 255
-  requires b != 0
-  requires 0 <= JSTruncDiv(a, b) <= 255
-{ JSTruncDiv(a, b) }
-function RemainderUInt8(a: int, b: int): SwiftUInt8
-  requires 0 <= a <= 255 && 0 <= b <= 255
-  requires b != 0
-  requires 0 <= JSRem(a, b) <= 255
-{ JSRem(a, b) }
 type SwiftUInt16 = value: int | 0 <= value <= 65535 witness 0
 function AsSwiftUInt16(value: int): SwiftUInt16 requires 0 <= value <= 65535 { value }
 
@@ -238,31 +223,3 @@ lemma MapKeysUnionBound<K, V>(m: map<K, V>, a: map<K, V>, b: map<K, V>)
 }
 ghost predicate InInt64(value: int) { -9223372036854775808 <= value <= 9223372036854775807 }
 function AsInt64(value: int): SwiftInt requires InInt64(value) { value }
-function NegateInt64(value: int): SwiftInt requires InInt64(value) requires InInt64(-value) { -value }
-function AddInt64(a: int, b: int): SwiftInt
-  requires InInt64(a) && InInt64(b)
-  requires InInt64(a + b)
-{ a + b }
-
-function SubtractInt64(a: int, b: int): SwiftInt
-  requires InInt64(a) && InInt64(b)
-  requires InInt64(a - b)
-{ a - b }
-
-function MultiplyInt64(a: int, b: int): SwiftInt
-  requires InInt64(a) && InInt64(b)
-  requires InInt64(a * b)
-{ a * b }
-
-function DivideInt64(a: int, b: int): SwiftInt
-  requires InInt64(a) && InInt64(b)
-  requires b != 0
-  requires !(a == -9223372036854775808 && b == -1)
-{ JSTruncDiv(a, b) }
-
-function RemainderInt64(a: int, b: int): SwiftInt
-  requires InInt64(a) && InInt64(b)
-  requires b != 0
-  requires !(a == -9223372036854775808 && b == -1)
-{ JSRem(a, b) }
-

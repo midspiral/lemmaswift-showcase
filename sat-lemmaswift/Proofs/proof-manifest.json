@@ -27,21 +27,22 @@
         "textProfile" : "opaque"
       },
       "generatedHashes" : {
-        "DPLLSolver.dfy" : "9ae48d52c8a7a7ac325ae287cca016ad210563074f3d56257483e07a462c5206",
+        "DPLLSolver.dfy" : "3a1f4e174f7ec778d0abd63651655f0cc8655a05039d84ee86d76340f2f2ec74",
         "SATTypes.dfy" : "eb495348a6c45654574013e550fe7a443dbd3f552194d2edb69b4d02d97b2979",
-        "__LemmaSwiftSupport.dfy" : "83bff3e97637a0c8c4fb9f7df85e630c6d8be17978b3bedb29aa1c3863930cbc"
+        "__LemmaSwiftSupport.dfy" : "5bd8b4619d2d6a1a8e1e728bedc2565591db98de19473a354d5212768a6ec311"
       },
       "projectHash" : "6101737322c96bea16a7c982680eebed0d94f0c9887ec1ca29eb6612f4962aa0",
       "proofHashes" : {
         "DPLLProofs.dfy" : "f25cd3fec335dabe5b39991aaece00e32e476021b126c48280b6b89909599a57",
-        "DPLLSolver.dfy" : "9ae48d52c8a7a7ac325ae287cca016ad210563074f3d56257483e07a462c5206",
+        "DPLLSolver.dfy" : "3a1f4e174f7ec778d0abd63651655f0cc8655a05039d84ee86d76340f2f2ec74",
         "SATTypes.dfy" : "eb495348a6c45654574013e550fe7a443dbd3f552194d2edb69b4d02d97b2979",
-        "__LemmaSwiftSupport.dfy" : "83bff3e97637a0c8c4fb9f7df85e630c6d8be17978b3bedb29aa1c3863930cbc"
+        "__LemmaSwiftSupport.dfy" : "5bd8b4619d2d6a1a8e1e728bedc2565591db98de19473a354d5212768a6ec311"
       },
       "sourceHashes" : {
         "DPLLSolver.swift" : "c16657ddf92447d9a9a30bb799fb6ee94c61e95ef5122c74332697ee234ae14b",
         "SATTypes.swift" : "9b59540ffae3a10f839c6a345ea0cd9cfe2667f65df42cb48f6666f3727878e1"
-      }
+      },
+      "verified" : true
     }
   ],
   "schemaVersion" : 1

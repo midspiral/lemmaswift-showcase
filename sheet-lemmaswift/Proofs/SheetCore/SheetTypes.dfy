@@ -467,7 +467,7 @@ method CellRef_parse(raw: SwiftText) returns (res0: Option<CellRef>)
       var tmp21: int := 10;
       assert -9223372036854775808 <= tmp21 <= 9223372036854775807;
       assert 2 <= tmp21 <= 36;
-      var tmp22: Option<SwiftUInt16> := (var parsedVal := ParseAsciiRadixSigned(rowStr, tmp21); if parsedVal.Some? && 0 <= parsedVal.value <= 65535 then Some(AsSwiftUInt16(parsedVal.value)) else None);
+      var tmp22: Option<SwiftUInt16> := (var parsedVal := ParseAsciiRadixUnsigned(rowStr, tmp21); if parsedVal.Some? && parsedVal.value <= 65535 then Some(AsSwiftUInt16(parsedVal.value)) else None);
       var tmp23: Option<SwiftUInt16> := tmp22;
       if tmp23.Some? {
         var rowNum: SwiftUInt16 := tmp23.value;

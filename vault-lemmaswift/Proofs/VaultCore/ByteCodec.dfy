@@ -402,14 +402,20 @@ method Data_op_xor(lhs: SwiftData, rhs: SwiftData) returns (res0: SwiftResult<Sw
   if (tmp1 == tmp2) {
     var tmp3: SwiftArray<SwiftUInt8> := (lhs).bytes;
     var tmp4: SwiftArray<SwiftUInt8> := (rhs).bytes;
-    var tmp5: SwiftArray<SwiftUInt8> := (var za5 := tmp3; var zb6 := tmp4; var zn7 := if |za5| <= |zb6| then |za5| else |zb6|; seq(zn7, zi8 requires 0 <= zi8 < zn7 => (var zx9 := za5[zi8]; var zy10 := zb6[zi8]; BitXor8(zx9, zy10))));
-    var tmp6: SwiftData := MakeSwiftData(tmp5, 0);
-    res0 := Ok(tmp6);
+    forall zi5: int {:nowarn} | 0 <= zi5 < (if |tmp3| <= |tmp4| then |tmp3| else |tmp4|) ensures true {
+      var x6: SwiftUInt8 := (tmp3)[zi5];
+      var x7: SwiftUInt8 := (tmp4)[zi5];
+      var tmp8: int := BitXor8(x6, x7);
+      assert 0 <= tmp8 <= 255;
+    }
+    var tmp9: SwiftArray<SwiftUInt8> := (var za9 := tmp3; var zb10 := tmp4; var zn11 := if |za9| <= |zb10| then |za9| else |zb10|; seq(zn11, zi12 requires 0 <= zi12 < zn11 => (var zx13 := za9[zi12]; var zy14 := zb10[zi12]; BitXor8(zx13, zy14))));
+    var tmp10: SwiftData := MakeSwiftData(tmp9, 0);
+    res0 := Ok(tmp10);
     return;
   } else {
-    var tmp7: VaultError := lengthMismatch();
-    var tmp8: SwiftAnyError := AnyError;
-    res0 := Err(tmp8);
+    var tmp11: VaultError := lengthMismatch();
+    var tmp12: SwiftAnyError := AnyError;
+    res0 := Err(tmp12);
     return;
   }
   assert false;

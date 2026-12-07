@@ -27,24 +27,25 @@
         "textProfile" : "asciiNoCR"
       },
       "generatedHashes" : {
-        "ByteCodec.dfy" : "3fc6e0560573a51d9c0704e5a156649302e0dda2579f41eba214988bb2504cd2",
-        "Keyring.dfy" : "0f0e29661f781c321d1211ed0820bba65b23133258f94b298e6ef47865ba3ec2",
-        "VaultTypes.dfy" : "2fa9eb7b915ca304c02a995a91acc5fec717216697d5e83cc820d40fa2429d66",
+        "ByteCodec.dfy" : "019b2d2a54ba7307897dbfb5c757fa83525626004d2170130f0ccf94a374d9ac",
+        "Keyring.dfy" : "6c261b693457e6fb2b02d5239be318a02ba038126b6b2f9b2cd02b24117965b4",
+        "VaultTypes.dfy" : "adc8f31f90b58bbc244f7cd66696ad5a74281e2c4038093771b4513fac78eeeb",
         "__LemmaSwiftSupport.dfy" : "c261bb89ccf02ccc8d9ff3d2c7f3da54691a281e2023daf0a9664621075ecb31"
       },
       "projectHash" : "c2453deee75c068808b1d06946e8fd1aa8f67d060d09f1f0ef22861610b745c5",
       "proofHashes" : {
-        "ByteCodec.dfy" : "3fc6e0560573a51d9c0704e5a156649302e0dda2579f41eba214988bb2504cd2",
-        "Keyring.dfy" : "0f0e29661f781c321d1211ed0820bba65b23133258f94b298e6ef47865ba3ec2",
+        "ByteCodec.dfy" : "019b2d2a54ba7307897dbfb5c757fa83525626004d2170130f0ccf94a374d9ac",
+        "Keyring.dfy" : "6c261b693457e6fb2b02d5239be318a02ba038126b6b2f9b2cd02b24117965b4",
         "VaultProofs.dfy" : "1ea644f358be5a1f5164a2d55c144faa0b5e7f6da571f247e8d5f5127797b39a",
-        "VaultTypes.dfy" : "2fa9eb7b915ca304c02a995a91acc5fec717216697d5e83cc820d40fa2429d66",
+        "VaultTypes.dfy" : "adc8f31f90b58bbc244f7cd66696ad5a74281e2c4038093771b4513fac78eeeb",
         "__LemmaSwiftSupport.dfy" : "c261bb89ccf02ccc8d9ff3d2c7f3da54691a281e2023daf0a9664621075ecb31"
       },
       "sourceHashes" : {
         "ByteCodec.swift" : "9fd59c028f2fc05ca1b51f676a145b13a0d79ebd92d902da70df4c9ab86d3218",
         "Keyring.swift" : "dcf17faa7e978c0eeba4bfbaae0dc4f71b8afd935cacf7f12a11fe3b89447ef1",
         "VaultTypes.swift" : "6207f2c230056bfdb636db0b066d911c3cae9247fe7eb71581489259f1f4ffe2"
-      }
+      },
+      "verified" : true
     }
   ],
   "schemaVersion" : 1

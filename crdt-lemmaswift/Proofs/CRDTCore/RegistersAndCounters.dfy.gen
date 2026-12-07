@@ -130,9 +130,19 @@ function GCounter_merge(self: GCounter, other: GCounter): GCounter
 by method {
   var tmp1: map<int, int> := (self).counts;
   var tmp2: map<int, int> := (other).counts;
-  var tmp3: map<int, int> := (map k3 | k3 in (tmp1).Keys + (tmp2).Keys :: if k3 in (tmp1) && k3 in (tmp2) then (var x4 := (tmp1)[k3]; var y5 := (tmp2)[k3]; (if (x4 >= y5) then x4 else y5)) else if k3 in (tmp1) then (tmp1)[k3] else (tmp2)[k3]);
-  var tmp4: GCounter := MakeGCounter(tmp3);
-  return tmp4;
+  forall mk3: int {:nowarn} | mk3 in (tmp1) && mk3 in (tmp2) ensures true {
+    var x4: int := (tmp1)[mk3];
+    var x5: int := (tmp2)[mk3];
+    var tmp6: int;
+    if (x4 >= x5) {
+      tmp6 := x4;
+    } else {
+      tmp6 := x5;
+    }
+  }
+  var tmp7: map<int, int> := (map k7 | k7 in (tmp1).Keys + (tmp2).Keys :: if k7 in (tmp1) && k7 in (tmp2) then (var x8 := (tmp1)[k7]; var y9 := (tmp2)[k7]; (if (x8 >= y9) then x8 else y9)) else if k7 in (tmp1) then (tmp1)[k7] else (tmp2)[k7]);
+  var tmp8: GCounter := MakeGCounter(tmp7);
+  return tmp8;
   assert false;
 }
 

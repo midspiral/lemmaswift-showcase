@@ -32,24 +32,25 @@
         "textProfile" : "opaque"
       },
       "generatedHashes" : {
-        "AppReducer.dfy" : "3d40a4141db13abedf5ac96bc0a735d3538936ad1882dc1a8af7b52e9c1c0a91",
+        "AppReducer.dfy" : "33dfcc3033671a4c41836041a47cdaaa678a0ff4b2a1fa9bba7149176f7709f6",
         "Models.dfy" : "9d186290c31dcf1ff20cdc6008f0e98f77b2a922bb58b3c18890288e88887f5a",
-        "Scheduler.dfy" : "d42b465994f93c04126671b02be93a6f1620887cbbef3e088f3ad6172138c558",
-        "__LemmaSwiftSupport.dfy" : "522efec2d9da32352f052b1433233f886d475c5b975d6a52430ed421c325f64c"
+        "Scheduler.dfy" : "c15cf75b07c20d2528a5f613c37a3833269c2729edc7d264944cecad3a4e3ceb",
+        "__LemmaSwiftSupport.dfy" : "af3dd9998a4fbc5955ddbe1cfb810e8f6f1483349f53d9c7faf35a4c71187b26"
       },
       "projectHash" : "5b99b8ae6d322f7f826be20376d5fd833721b872a19ef4146c85a3ea023ea245",
       "proofHashes" : {
-        "AppReducer.dfy" : "22be096fecad185e9295035d2827c3061b50ddbc5d6ef5aef6e8bacc8b2afb73",
+        "AppReducer.dfy" : "3efb41937ee4b14ce9b943b0f4830d15752955eb04e5a60b43053005fd44734d",
         "Models.dfy" : "9d186290c31dcf1ff20cdc6008f0e98f77b2a922bb58b3c18890288e88887f5a",
         "ScheduleProofs.dfy" : "701af3527bede7bd859b3811af09d64d18ccecf51a8f1bb439cc99bac9da3998",
-        "Scheduler.dfy" : "d42b465994f93c04126671b02be93a6f1620887cbbef3e088f3ad6172138c558",
-        "__LemmaSwiftSupport.dfy" : "522efec2d9da32352f052b1433233f886d475c5b975d6a52430ed421c325f64c"
+        "Scheduler.dfy" : "c15cf75b07c20d2528a5f613c37a3833269c2729edc7d264944cecad3a4e3ceb",
+        "__LemmaSwiftSupport.dfy" : "af3dd9998a4fbc5955ddbe1cfb810e8f6f1483349f53d9c7faf35a4c71187b26"
       },
       "sourceHashes" : {
         "AppReducer.swift" : "884e925ada607db1f1e005a4e283ae77642a0f3184e89728a2a0f666d9691d28",
         "Models.swift" : "d856eba0e526dfaa9c443c7bfe594e98fbac5e244bfaa07214f3bbca5512c835",
         "Scheduler.swift" : "7ca84f02b457b26a12fe7610cf4df5f2310c8c9de165d00b2f9aab8c1351efd4"
-      }
+      },
+      "verified" : true
     }
   ],
   "schemaVersion" : 1

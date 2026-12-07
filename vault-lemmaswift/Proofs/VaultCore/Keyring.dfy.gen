@@ -136,46 +136,60 @@ method VaultKeyring_totalActiveBudget(self: VaultKeyring, ids: SwiftArray<SwiftU
   ensures (res0 >= 0)
   ensures (res0 <= ((|ids| as int) * (65536 as int)))
 {
-  var tmp1: SwiftArray<KeyRecord> := SeqCompactMap(ids, (x1: SwiftUUID) => (if (x1 in (self).activeIds) then (if x1 in (self).records then Some((self).records[x1]) else None) else None));
-  var activeRecords: SwiftArray<KeyRecord> := tmp1;
-  var tmp2: int := 0;
-  assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
-  var total: SwiftInt := tmp2;
-  var tmp3: SwiftArray<KeyRecord> := activeRecords;
-  for tmp4: int := 0 to |tmp3|
-    invariant ((0 <= total) && (total <= ((tmp4 as int) * (65536 as int))))
+  forall i1: int {:nowarn} | 0 <= i1 < |ids| ensures true {
+    var x2: SwiftUUID := (ids)[i1];
+    var tmp3: SwiftSet<SwiftUUID> := (self).activeIds;
+    var tmp4: bool := (x2 in tmp3);
+    var tmp5: Option<KeyRecord>;
+    if tmp4 {
+      var tmp6: SwiftMap<SwiftUUID, KeyRecord> := (self).records;
+      var tmp7: Option<KeyRecord> := (if x2 in tmp6 then Some(tmp6[x2]) else None);
+      tmp5 := tmp7;
+    } else {
+      var tmp8: Option<KeyRecord> := None;
+      tmp5 := tmp8;
+    }
+  }
+  var tmp9: SwiftArray<KeyRecord> := SeqCompactMap(ids, (x9: SwiftUUID) => (if (x9 in (self).activeIds) then (if x9 in (self).records then Some((self).records[x9]) else None) else None));
+  var activeRecords: SwiftArray<KeyRecord> := tmp9;
+  var tmp10: int := 0;
+  assert -9223372036854775808 <= tmp10 <= 9223372036854775807;
+  var total: SwiftInt := tmp10;
+  var tmp11: SwiftArray<KeyRecord> := activeRecords;
+  for tmp12: int := 0 to |tmp11|
+    invariant ((0 <= total) && (total <= ((tmp12 as int) * (65536 as int))))
   {
-    var rec: KeyRecord := tmp3[tmp4];
-    var tmp5: bool := KeyRecord_isUnexpired(rec, now);
-    if tmp5 {
+    var rec: KeyRecord := tmp11[tmp12];
+    var tmp13: bool := KeyRecord_isUnexpired(rec, now);
+    if tmp13 {
       var clamped: SwiftInt;
-      var tmp6: SwiftInt := (rec).maxPayloadBytes;
-      var v: SwiftInt := tmp6;
+      var tmp14: SwiftInt := (rec).maxPayloadBytes;
+      var v: SwiftInt := tmp14;
       label localfn_4321: {
-        var tmp7: int := 0;
-        assert -9223372036854775808 <= tmp7 <= 9223372036854775807;
-        if (v < tmp7) {
-          var tmp8: int := 0;
-          assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
-          clamped := tmp8;
+        var tmp15: int := 0;
+        assert -9223372036854775808 <= tmp15 <= 9223372036854775807;
+        if (v < tmp15) {
+          var tmp16: int := 0;
+          assert -9223372036854775808 <= tmp16 <= 9223372036854775807;
+          clamped := tmp16;
           break localfn_4321;
         } else {
         }
-        var tmp9: int := 65536;
-        assert -9223372036854775808 <= tmp9 <= 9223372036854775807;
-        if (v > tmp9) {
-          var tmp10: int := 65536;
-          assert -9223372036854775808 <= tmp10 <= 9223372036854775807;
-          clamped := tmp10;
+        var tmp17: int := 65536;
+        assert -9223372036854775808 <= tmp17 <= 9223372036854775807;
+        if (v > tmp17) {
+          var tmp18: int := 65536;
+          assert -9223372036854775808 <= tmp18 <= 9223372036854775807;
+          clamped := tmp18;
           break localfn_4321;
         } else {
         }
         clamped := v;
         break localfn_4321;
       }
-      var tmp11: int := (total + clamped);
-      assert -9223372036854775808 <= tmp11 <= 9223372036854775807;
-      total := tmp11;
+      var tmp19: int := (total + clamped);
+      assert -9223372036854775808 <= tmp19 <= 9223372036854775807;
+      total := tmp19;
     } else {
     }
   }
@@ -237,8 +251,13 @@ function VaultKeyring_filterActive(self: VaultKeyring, candidates: SwiftArray<Sw
   SeqFilter(candidates, (x1: SwiftUUID) => (x1 in (self).activeIds))
 }
 by method {
-  var tmp1: SwiftArray<SwiftUUID> := SeqFilter(candidates, (x1: SwiftUUID) => (x1 in (self).activeIds));
-  return tmp1;
+  forall i1: int {:nowarn} | 0 <= i1 < |candidates| ensures true {
+    var x2: SwiftUUID := (candidates)[i1];
+    var tmp3: SwiftSet<SwiftUUID> := (self).activeIds;
+    var tmp4: bool := (x2 in tmp3);
+  }
+  var tmp5: SwiftArray<SwiftUUID> := SeqFilter(candidates, (x5: SwiftUUID) => (x5 in (self).activeIds));
+  return tmp5;
   assert false;
 }
 

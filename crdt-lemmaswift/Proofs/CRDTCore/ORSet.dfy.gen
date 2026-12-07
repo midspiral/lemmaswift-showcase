@@ -85,12 +85,17 @@ function ORSet_merge<Element(==)>(self: ORSet<Element>, other: ORSet<Element>): 
 by method {
   var tmp1: map<Element, set<Timestamp>> := (self).entries;
   var tmp2: map<Element, set<Timestamp>> := (other).entries;
-  var tmp3: map<Element, set<Timestamp>> := (map k3 | k3 in (tmp1).Keys + (tmp2).Keys :: if k3 in (tmp1) && k3 in (tmp2) then (var x4 := (tmp1)[k3]; var y5 := (tmp2)[k3]; (x4 + y5)) else if k3 in (tmp1) then (tmp1)[k3] else (tmp2)[k3]);
-  var tmp4: set<Timestamp> := (self).tombstones;
-  var tmp5: set<Timestamp> := (other).tombstones;
-  var tmp6: set<Timestamp> := (tmp4 + tmp5);
-  var tmp7: ORSet<Element> := MakeORSet(tmp3, tmp6);
-  return tmp7;
+  forall mk3: Element {:nowarn} | mk3 in (tmp1) && mk3 in (tmp2) ensures true {
+    var x4: set<Timestamp> := (tmp1)[mk3];
+    var x5: set<Timestamp> := (tmp2)[mk3];
+    var tmp6: set<Timestamp> := (x4 + x5);
+  }
+  var tmp7: map<Element, set<Timestamp>> := (map k7 | k7 in (tmp1).Keys + (tmp2).Keys :: if k7 in (tmp1) && k7 in (tmp2) then (var x8 := (tmp1)[k7]; var y9 := (tmp2)[k7]; (x8 + y9)) else if k7 in (tmp1) then (tmp1)[k7] else (tmp2)[k7]);
+  var tmp8: set<Timestamp> := (self).tombstones;
+  var tmp9: set<Timestamp> := (other).tombstones;
+  var tmp10: set<Timestamp> := (tmp8 + tmp9);
+  var tmp11: ORSet<Element> := MakeORSet(tmp7, tmp10);
+  return tmp11;
   assert false;
 }
 

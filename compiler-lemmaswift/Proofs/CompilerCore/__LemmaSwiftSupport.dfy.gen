@@ -100,28 +100,6 @@ predicate TextSequenceContains(values: seq<SwiftText>, target: SwiftText)
 }
 type SwiftUInt8 = value: int | 0 <= value <= 255 witness 0
 function AsUInt8(value: int): SwiftUInt8 requires 0 <= value <= 255 { value }
-function AddUInt8(a: int, b: int): SwiftUInt8
-  requires 0 <= a <= 255 && 0 <= b <= 255
-  requires 0 <= a + b <= 255
-{ a + b }
-function SubtractUInt8(a: int, b: int): SwiftUInt8
-  requires 0 <= a <= 255 && 0 <= b <= 255
-  requires 0 <= a - b <= 255
-{ a - b }
-function MultiplyUInt8(a: int, b: int): SwiftUInt8
-  requires 0 <= a <= 255 && 0 <= b <= 255
-  requires 0 <= a * b <= 255
-{ a * b }
-function DivideUInt8(a: int, b: int): SwiftUInt8
-  requires 0 <= a <= 255 && 0 <= b <= 255
-  requires b != 0
-  requires 0 <= JSTruncDiv(a, b) <= 255
-{ JSTruncDiv(a, b) }
-function RemainderUInt8(a: int, b: int): SwiftUInt8
-  requires 0 <= a <= 255 && 0 <= b <= 255
-  requires b != 0
-  requires 0 <= JSRem(a, b) <= 255
-{ JSRem(a, b) }
 
 datatype Expr = literal(value0: int) | variable(value00: SwiftText) | add(value01: Expr, value1: Expr) | sub(value02: Expr, value1: Expr) | mul(value03: Expr, value1: Expr) | neg(value04: Expr) | eq(value05: Expr, value1: Expr) | lt(value06: Expr, value1: Expr) | ifZero(cond: Expr, thenBranch: Expr, elseBranch: Expr) | letBind(name: SwiftText, value: Expr, body: Expr)
 

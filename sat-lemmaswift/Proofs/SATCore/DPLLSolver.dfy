@@ -34,8 +34,13 @@ function evalClause(clause: seq<Literal>, assignment: map<int, bool>): bool
   (exists i1: int {:nowarn} :: 0 <= i1 < |clause| && (evalLiteral((clause)[i1], assignment) == Some(true)))
 }
 by method {
-  var tmp1: bool := (exists i1: int {:nowarn} :: 0 <= i1 < |clause| && (evalLiteral((clause)[i1], assignment) == Some(true)));
-  return tmp1;
+  forall i1: int {:nowarn} | 0 <= i1 < |clause| ensures true {
+    var x2: Literal := (clause)[i1];
+    var tmp3: Option<bool> := evalLiteral(x2, assignment);
+    var tmp4: Option<bool> := Some(true);
+  }
+  var tmp5: bool := (exists i5: int {:nowarn} :: 0 <= i5 < |clause| && (evalLiteral((clause)[i5], assignment) == Some(true)));
+  return tmp5;
   assert false;
 }
 
@@ -45,8 +50,12 @@ function evalCNF(cnf: seq<seq<Literal>>, assignment: map<int, bool>): bool
   (forall i1: int {:nowarn} :: 0 <= i1 < |cnf| ==> evalClause((cnf)[i1], assignment))
 }
 by method {
-  var tmp1: bool := (forall i1: int {:nowarn} :: 0 <= i1 < |cnf| ==> evalClause((cnf)[i1], assignment));
-  return tmp1;
+  forall i1: int {:nowarn} | 0 <= i1 < |cnf| ensures true {
+    var x2: seq<Literal> := (cnf)[i1];
+    var tmp3: bool := evalClause(x2, assignment);
+  }
+  var tmp4: bool := (forall i4: int {:nowarn} :: 0 <= i4 < |cnf| ==> evalClause((cnf)[i4], assignment));
+  return tmp4;
   assert false;
 }
 
@@ -134,8 +143,13 @@ function hasConflict(cnf: seq<seq<Literal>>, assignment: map<int, bool>): bool
   (exists i1: int {:nowarn} :: 0 <= i1 < |cnf| && (classifyClause((cnf)[i1], assignment) == conflict()))
 }
 by method {
-  var tmp1: bool := (exists i1: int {:nowarn} :: 0 <= i1 < |cnf| && (classifyClause((cnf)[i1], assignment) == conflict()));
-  return tmp1;
+  forall i1: int {:nowarn} | 0 <= i1 < |cnf| ensures true {
+    var x2: seq<Literal> := (cnf)[i1];
+    var tmp3: ClauseStatus := classifyClause(x2, assignment);
+    var tmp4: ClauseStatus := conflict();
+  }
+  var tmp5: bool := (exists i5: int {:nowarn} :: 0 <= i5 < |cnf| && (classifyClause((cnf)[i5], assignment) == conflict()));
+  return tmp5;
   assert false;
 }
 

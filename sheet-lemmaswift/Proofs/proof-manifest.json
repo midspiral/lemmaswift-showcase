@@ -32,24 +32,25 @@
         "textProfile" : "asciiNoCR"
       },
       "generatedHashes" : {
-        "SheetEngine.dfy" : "0873277932d5318cdf56653f472f18f9b32aa47d62366bf409040221d0a2d78b",
-        "SheetParser.dfy" : "1abd0bfc3d3132e28f7313cd412869df1d0d42f2f954f06044ce2edbdabfbb61",
-        "SheetTypes.dfy" : "74d06bfb53f5d317601d767efc7ee7de34fd3ee4f14d4c523af73ca813d1ba41",
-        "__LemmaSwiftSupport.dfy" : "825c341cba87b6e7221856f86c60f0b73ff655ce434d52e88fbce6f7f72cf802"
+        "SheetEngine.dfy" : "8f4abb30dfeab51304b76d00023f35bf7e96261b52eb1e7a77ffc89e84787f7e",
+        "SheetParser.dfy" : "816b33df9b1cf74cccb3aa1513841530a3592f25527ee40b02eda5b9e3add5c1",
+        "SheetTypes.dfy" : "b81d7d63b4af7eb6cf5471f8caf9b1882ecb2dd3642fe202ef2110f695c037ae",
+        "__LemmaSwiftSupport.dfy" : "623b29caf34704a093fc3b774056932f09e57ccf3fafd1c4e7e09d72c6191a0d"
       },
       "projectHash" : "2fb53318b67195829437fdd22bf34118864d16164d8bad7d5aab894e1091e4b0",
       "proofHashes" : {
-        "SheetEngine.dfy" : "0873277932d5318cdf56653f472f18f9b32aa47d62366bf409040221d0a2d78b",
-        "SheetParser.dfy" : "1abd0bfc3d3132e28f7313cd412869df1d0d42f2f954f06044ce2edbdabfbb61",
+        "SheetEngine.dfy" : "8f4abb30dfeab51304b76d00023f35bf7e96261b52eb1e7a77ffc89e84787f7e",
+        "SheetParser.dfy" : "816b33df9b1cf74cccb3aa1513841530a3592f25527ee40b02eda5b9e3add5c1",
         "SheetProofs.dfy" : "f3aa40c0676a418d88fe516c2581baade36b1e71871cf6df3046b18d2cc8f4ce",
-        "SheetTypes.dfy" : "74d06bfb53f5d317601d767efc7ee7de34fd3ee4f14d4c523af73ca813d1ba41",
-        "__LemmaSwiftSupport.dfy" : "825c341cba87b6e7221856f86c60f0b73ff655ce434d52e88fbce6f7f72cf802"
+        "SheetTypes.dfy" : "b81d7d63b4af7eb6cf5471f8caf9b1882ecb2dd3642fe202ef2110f695c037ae",
+        "__LemmaSwiftSupport.dfy" : "623b29caf34704a093fc3b774056932f09e57ccf3fafd1c4e7e09d72c6191a0d"
       },
       "sourceHashes" : {
         "SheetEngine.swift" : "b3382570195746d9f4891abe32bd0e25a21fa2639ca8b8f414df4e1a875696f2",
         "SheetParser.swift" : "d5dc230d02a399ba323bfafd172e60e06f4781b852239d5b6cf683f6a1616346",
         "SheetTypes.swift" : "7134b243738327d29ddffd674df08a6bfb91df1d79622e0d52515c962f0f5feb"
-      }
+      },
+      "verified" : true
     }
   ],
   "schemaVersion" : 1

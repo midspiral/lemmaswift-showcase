@@ -28,18 +28,19 @@
       },
       "generatedHashes" : {
         "RBTreeOps.dfy" : "d0168c419d611c70d71a2bef98668cea935416f5881c74ebbfc76df22c70bb21",
-        "__LemmaSwiftSupport.dfy" : "1c4d58e44a90046cfd62aab28e184db6c394eb9cbbf92d66165e8500ad149b5f"
+        "__LemmaSwiftSupport.dfy" : "227d2492809df86f73b788d91f17153f38106e16282c8c537f3201440527d08c"
       },
       "projectHash" : "c9560ce502cfe411430e5fcb253475a1a4c52c9979a5ab9b69aa06609d9375d0",
       "proofHashes" : {
         "RBTreeOps.dfy" : "d0168c419d611c70d71a2bef98668cea935416f5881c74ebbfc76df22c70bb21",
         "RBTreeProofs.dfy" : "7f8ce316500b38d2e4c2b3691d62d0dcc9141d336ee6ff31aefb7e9b9f0ce044",
-        "__LemmaSwiftSupport.dfy" : "1c4d58e44a90046cfd62aab28e184db6c394eb9cbbf92d66165e8500ad149b5f"
+        "__LemmaSwiftSupport.dfy" : "227d2492809df86f73b788d91f17153f38106e16282c8c537f3201440527d08c"
       },
       "sourceHashes" : {
         "RBTreeOps.swift" : "dbd8aabf5009ad5ee0c6b6e60467a0b6d717db97e6b961c58b19815c55b2818c",
         "RBTypes.swift" : "b3ccd9fff8abe2dc619d6fcf5f0b33790868f8a1709aec996d783ea1147c0d7b"
-      }
+      },
+      "verified" : true
     }
   ],
   "schemaVersion" : 1

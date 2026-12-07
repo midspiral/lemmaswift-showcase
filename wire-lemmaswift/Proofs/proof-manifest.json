@@ -29,19 +29,20 @@
       "generatedHashes" : {
         "WireCodec.dfy" : "f50e5892f0613002c7fc71586a3298c2e6865026466e1b756e991db9ed843b44",
         "WireTypes.dfy" : "7b42a7d27e2bb68db3be51bac072c1b731bc8ad3f66f965e8fdfb21eb4ea5f1b",
-        "__LemmaSwiftSupport.dfy" : "7cad2fee14aa6cd76213c846f340133499572ed14236bddb464f7a1381ded4bc"
+        "__LemmaSwiftSupport.dfy" : "a761526e5dada306a0bbf5b7ac9099a43b900d762d9ba3d2c77c643a438d01b2"
       },
       "projectHash" : "87ac686b598adb2f9e3824e1e405ec732e60a05b05e91f200eb1d97aaadae7a5",
       "proofHashes" : {
         "RoundTripProofs.dfy" : "bd4b836179f0451b4f5dfb6d2c1f82d47d41430455f779593bfbc0e3642db1af",
         "WireCodec.dfy" : "f50e5892f0613002c7fc71586a3298c2e6865026466e1b756e991db9ed843b44",
         "WireTypes.dfy" : "7b42a7d27e2bb68db3be51bac072c1b731bc8ad3f66f965e8fdfb21eb4ea5f1b",
-        "__LemmaSwiftSupport.dfy" : "7cad2fee14aa6cd76213c846f340133499572ed14236bddb464f7a1381ded4bc"
+        "__LemmaSwiftSupport.dfy" : "a761526e5dada306a0bbf5b7ac9099a43b900d762d9ba3d2c77c643a438d01b2"
       },
       "sourceHashes" : {
         "WireCodec.swift" : "985f843eb0f34d10ec124674f734b9d9bf1bb05767007d6c67962a89a51cdd9e",
         "WireTypes.swift" : "4cebf82986639667f6ffef2a1b2fe281bede7f3917166fcadb0ff2343c2e6a12"
-      }
+      },
+      "verified" : true
     }
   ],
   "schemaVersion" : 1

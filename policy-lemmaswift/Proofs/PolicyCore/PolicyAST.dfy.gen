@@ -256,22 +256,42 @@ function evaluatePolicySet(rules: seq<PolicyRule>, request: AccessRequest, roles
   (if (exists i1: int {:nowarn} :: 0 <= i1 < |rules| && ((((rules)[i1]).effect == deny()) && PolicyRule_matches((rules)[i1], request, roles))) then forbid() else (if (exists i1: int {:nowarn} :: 0 <= i1 < |rules| && ((((rules)[i1]).effect == allow()) && PolicyRule_matches((rules)[i1], request, roles))) then permit() else notApplicable()))
 }
 by method {
-  var tmp1: bool := (exists i1: int {:nowarn} :: 0 <= i1 < |rules| && ((((rules)[i1]).effect == deny()) && PolicyRule_matches((rules)[i1], request, roles)));
-  var hasDeny: bool := tmp1;
+  forall i1: int {:nowarn} | 0 <= i1 < |rules| ensures true {
+    var x2: PolicyRule := (rules)[i1];
+    var tmp3: Effect := (x2).effect;
+    var tmp4: Effect := deny();
+    var tmp5: bool := (tmp3 == tmp4);
+    if tmp5 {
+      var tmp6: bool := PolicyRule_matches(x2, request, roles);
+      tmp5 := tmp6;
+    }
+  }
+  var tmp7: bool := (exists i7: int {:nowarn} :: 0 <= i7 < |rules| && ((((rules)[i7]).effect == deny()) && PolicyRule_matches((rules)[i7], request, roles)));
+  var hasDeny: bool := tmp7;
   if hasDeny {
-    var tmp2: Decision := forbid();
-    return tmp2;
+    var tmp8: Decision := forbid();
+    return tmp8;
   } else {
   }
-  var tmp3: bool := (exists i3: int {:nowarn} :: 0 <= i3 < |rules| && ((((rules)[i3]).effect == allow()) && PolicyRule_matches((rules)[i3], request, roles)));
-  var hasAllow: bool := tmp3;
+  forall i9: int {:nowarn} | 0 <= i9 < |rules| ensures true {
+    var x10: PolicyRule := (rules)[i9];
+    var tmp11: Effect := (x10).effect;
+    var tmp12: Effect := allow();
+    var tmp13: bool := (tmp11 == tmp12);
+    if tmp13 {
+      var tmp14: bool := PolicyRule_matches(x10, request, roles);
+      tmp13 := tmp14;
+    }
+  }
+  var tmp15: bool := (exists i15: int {:nowarn} :: 0 <= i15 < |rules| && ((((rules)[i15]).effect == allow()) && PolicyRule_matches((rules)[i15], request, roles)));
+  var hasAllow: bool := tmp15;
   if hasAllow {
-    var tmp4: Decision := permit();
-    return tmp4;
+    var tmp16: Decision := permit();
+    return tmp16;
   } else {
   }
-  var tmp5: Decision := notApplicable();
-  return tmp5;
+  var tmp17: Decision := notApplicable();
+  return tmp17;
   assert false;
 }
 
@@ -281,9 +301,18 @@ function compilePolicySet(rules: seq<PolicyRule>): seq<PolicyRule>
   SeqFilter(seq(|rules|, i1 requires 0 <= i1 < |rules| => var x2 := (rules)[i1]; PolicyRule_compiled(x2)), (x1: PolicyRule) => ((x1).condition != never()))
 }
 by method {
-  var tmp1: seq<PolicyRule> := seq(|rules|, i1 requires 0 <= i1 < |rules| => var x2 := (rules)[i1]; PolicyRule_compiled(x2));
-  var tmp2: seq<PolicyRule> := SeqFilter(tmp1, (x2: PolicyRule) => ((x2).condition != never()));
-  return tmp2;
+  forall i1: int {:nowarn} | 0 <= i1 < |rules| ensures true {
+    var x2: PolicyRule := (rules)[i1];
+    var tmp3: PolicyRule := PolicyRule_compiled(x2);
+  }
+  var tmp4: seq<PolicyRule> := seq(|rules|, i4 requires 0 <= i4 < |rules| => var x5 := (rules)[i4]; PolicyRule_compiled(x5));
+  forall i5: int {:nowarn} | 0 <= i5 < |tmp4| ensures true {
+    var x6: PolicyRule := (tmp4)[i5];
+    var tmp7: PolicyExpr := (x6).condition;
+    var tmp8: PolicyExpr := never();
+  }
+  var tmp9: seq<PolicyRule> := SeqFilter(tmp4, (x9: PolicyRule) => ((x9).condition != never()));
+  return tmp9;
   assert false;
 }
 

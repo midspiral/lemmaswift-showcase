@@ -199,7 +199,23 @@ function Slot_statusRank(self: Slot): int
   (match (self).status { case open() => 2 case paused() => 1 case closed() => 0 })
 }
 by method {
-  return (match (self).status { case open() => 2 case paused() => 1 case closed() => 0 });
+  var tmp1: int;
+  var tmp2: SlotStatus := (self).status;
+  match tmp2 {
+    case open() => {
+      var tmp3: int := 2;
+      tmp1 := tmp3;
+    }
+    case paused() => {
+      var tmp4: int := 1;
+      tmp1 := tmp4;
+    }
+    case closed() => {
+      var tmp5: int := 0;
+      tmp1 := tmp5;
+    }
+  }
+  return tmp1;
   assert false;
 }
 

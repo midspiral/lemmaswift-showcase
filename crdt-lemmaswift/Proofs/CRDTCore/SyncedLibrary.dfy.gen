@@ -212,12 +212,17 @@ function SyncedLibrary_merge(self: SyncedLibrary, other: SyncedLibrary): SyncedL
 by method {
   var tmp1: map<int, SyncedNote> := (self).notes;
   var tmp2: map<int, SyncedNote> := (other).notes;
-  var tmp3: map<int, SyncedNote> := (map k3 | k3 in (tmp1).Keys + (tmp2).Keys :: if k3 in (tmp1) && k3 in (tmp2) then (var x4 := (tmp1)[k3]; var y5 := (tmp2)[k3]; SyncedNote_merge(x4, y5)) else if k3 in (tmp1) then (tmp1)[k3] else (tmp2)[k3]);
-  var tmp4: Timestamp := (self).clock;
-  var tmp5: Timestamp := (other).clock;
-  var tmp6: Timestamp := Timestamp_join(tmp4, tmp5);
-  var tmp7: SyncedLibrary := MakeSyncedLibrary(tmp3, tmp6);
-  return tmp7;
+  forall mk3: int {:nowarn} | mk3 in (tmp1) && mk3 in (tmp2) ensures true {
+    var x4: SyncedNote := (tmp1)[mk3];
+    var x5: SyncedNote := (tmp2)[mk3];
+    var tmp6: SyncedNote := SyncedNote_merge(x4, x5);
+  }
+  var tmp7: map<int, SyncedNote> := (map k7 | k7 in (tmp1).Keys + (tmp2).Keys :: if k7 in (tmp1) && k7 in (tmp2) then (var x8 := (tmp1)[k7]; var y9 := (tmp2)[k7]; SyncedNote_merge(x8, y9)) else if k7 in (tmp1) then (tmp1)[k7] else (tmp2)[k7]);
+  var tmp8: Timestamp := (self).clock;
+  var tmp9: Timestamp := (other).clock;
+  var tmp10: Timestamp := Timestamp_join(tmp8, tmp9);
+  var tmp11: SyncedLibrary := MakeSyncedLibrary(tmp7, tmp10);
+  return tmp11;
   assert false;
 }
 

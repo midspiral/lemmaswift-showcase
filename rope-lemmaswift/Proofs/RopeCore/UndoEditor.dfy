@@ -198,16 +198,34 @@ by method {
   var tmp13: bool := tmp9;
   if tmp13 {
     var tmp14: seq<Rope<Element>> := (self).undoStack;
-    var tmp15: bool := (forall i15: int {:nowarn} :: 0 <= i15 < |tmp14| ==> (Rope_isWellFormed((tmp14)[i15]) && Rope_isBalanced((tmp14)[i15])));
-    tmp13 := tmp15;
+    forall i15: int {:nowarn} | 0 <= i15 < |tmp14| ensures true {
+      var x16: Rope<Element> := (tmp14)[i15];
+      var tmp17: bool := Rope_isWellFormed(x16);
+      var tmp18: bool := tmp17;
+      if tmp18 {
+        var tmp19: bool := Rope_isBalanced(x16);
+        tmp18 := tmp19;
+      }
+    }
+    var tmp20: bool := (forall i20: int {:nowarn} :: 0 <= i20 < |tmp14| ==> (Rope_isWellFormed((tmp14)[i20]) && Rope_isBalanced((tmp14)[i20])));
+    tmp13 := tmp20;
   }
-  var tmp16: bool := tmp13;
-  if tmp16 {
-    var tmp17: seq<Rope<Element>> := (self).redoStack;
-    var tmp18: bool := (forall i18: int {:nowarn} :: 0 <= i18 < |tmp17| ==> (Rope_isWellFormed((tmp17)[i18]) && Rope_isBalanced((tmp17)[i18])));
-    tmp16 := tmp18;
+  var tmp21: bool := tmp13;
+  if tmp21 {
+    var tmp22: seq<Rope<Element>> := (self).redoStack;
+    forall i23: int {:nowarn} | 0 <= i23 < |tmp22| ensures true {
+      var x24: Rope<Element> := (tmp22)[i23];
+      var tmp25: bool := Rope_isWellFormed(x24);
+      var tmp26: bool := tmp25;
+      if tmp26 {
+        var tmp27: bool := Rope_isBalanced(x24);
+        tmp26 := tmp27;
+      }
+    }
+    var tmp28: bool := (forall i28: int {:nowarn} :: 0 <= i28 < |tmp22| ==> (Rope_isWellFormed((tmp22)[i28]) && Rope_isBalanced((tmp22)[i28])));
+    tmp21 := tmp28;
   }
-  return tmp16;
+  return tmp21;
   assert false;
 }
 

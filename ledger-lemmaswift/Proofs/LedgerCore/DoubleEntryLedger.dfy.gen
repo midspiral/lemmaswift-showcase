@@ -484,8 +484,12 @@ by method {
   var tmp4: bool := (tmp2 <= tmp3);
   if tmp4 {
     var tmp5: SwiftArray<Account> := (self).accounts;
-    var tmp6: bool := (forall i6: int {:nowarn} :: 0 <= i6 < |tmp5| ==> Account_isValid((tmp5)[i6]));
-    tmp4 := tmp6;
+    forall i6: int {:nowarn} | 0 <= i6 < |tmp5| ensures true {
+      var x7: Account := (tmp5)[i6];
+      var tmp8: bool := Account_isValid(x7);
+    }
+    var tmp9: bool := (forall i9: int {:nowarn} :: 0 <= i9 < |tmp5| ==> Account_isValid((tmp5)[i9]));
+    tmp4 := tmp9;
   }
   return tmp4;
   assert false;
