@@ -203,17 +203,18 @@ method AppState_planUpcomingBatch(self: AppState, nowMinute: int, count: int) re
   ghost var baseCount: int := |(self).upcoming|;
   var tmp1: int := 0;
   assert tmp1 <= count;
-  var tmp2: int := count;
-  for step: int := tmp1 to tmp2
+  var tmp2: int := tmp1;
+  var tmp3: int := count;
+  for step: int := tmp2 to tmp3
     invariant AppState_isValid(current)
     invariant (|(current).upcoming| >= baseCount)
     invariant (|(current).upcoming| <= (baseCount + step))
   {
     AppState_scheduleOne_ensures(current, nowMinute);
-    var tmp3: (AppState, Option<ScheduledReminder>) := AppState_scheduleOne(current, nowMinute);
-    var stepped: (AppState, Option<ScheduledReminder>) := tmp3;
-    var tmp4: AppState := (stepped).0;
-    current := tmp4;
+    var tmp4: (AppState, Option<ScheduledReminder>) := AppState_scheduleOne(current, nowMinute);
+    var stepped: (AppState, Option<ScheduledReminder>) := tmp4;
+    var tmp5: AppState := (stepped).0;
+    current := tmp5;
   }
   res0 := current;
   return;

@@ -237,10 +237,12 @@ function AsSwiftInt32(value: int): SwiftInt32 requires -2147483648 <= value <= 2
 function Pow2(n: nat): nat
   ensures Pow2(n) >= 1
   ensures n > 0 ==> Pow2(n) >= 2
+  ensures n == 4 ==> Pow2(n) == 16
   ensures n == 7 ==> Pow2(n) == 128
   ensures n == 8 ==> Pow2(n) == 256
 {
   if n == 0 then 1
+  else if n == 4 then 16
   else if n == 7 then 128
   else if n == 8 then 256
   else 2 * Pow2(n - 1)
@@ -248,20 +250,32 @@ function Pow2(n: nat): nat
 function BitShrNat(a: nat, s: nat): nat
   ensures BitShrNat(a, s) <= a
   ensures s > 0 && a > 0 ==> BitShrNat(a, s) < a
+  ensures s == 4 ==> BitShrNat(a, s) == a / 16
   ensures s == 7 ==> BitShrNat(a, s) == a / 128
   ensures s == 8 ==> BitShrNat(a, s) == a / 256
   decreases s
 {
   if s == 0 then a
+  else if s == 4 then a / 16
   else if s == 7 then a / 128
   else if s == 8 then a / 256
   else BitShrNat(a / 2, s - 1)
 }
 function BitAndNat(a: nat, b: nat): nat
   ensures BitAndNat(a, b) <= a && BitAndNat(a, b) <= b
+  ensures b == 3 ==> BitAndNat(a, b) == a % 4
+  ensures b == 15 ==> BitAndNat(a, b) == a % 16
+  ensures b == 127 ==> BitAndNat(a, b) == a % 128
+  ensures b == 128 ==> BitAndNat(a, b) == (if (a / 128) % 2 == 1 then 128 else 0)
+  ensures b == 255 ==> BitAndNat(a, b) == a % 256
   decreases a
 {
   if a == 0 || b == 0 then 0
+  else if b == 3 then a % 4
+  else if b == 15 then a % 16
+  else if b == 127 then a % 128
+  else if b == 128 then (if (a / 128) % 2 == 1 then 128 else 0)
+  else if b == 255 then a % 256
   else (if a % 2 == 1 && b % 2 == 1 then 1 else 0) + 2 * BitAndNat(a / 2, b / 2)
 }
 function BitOrBounded(a: nat, b: nat, bound: nat): nat
@@ -269,11 +283,16 @@ function BitOrBounded(a: nat, b: nat, bound: nat): nat
   ensures BitOrBounded(a, b, bound) < bound
   ensures BitOrBounded(a, b, bound) >= a && BitOrBounded(a, b, bound) >= b
   ensures BitOrBounded(a, b, bound) <= a + b
+  ensures (BitOrBounded(a, b, bound) == 0) <==> (a == 0 && b == 0)
+  ensures bound % 256 == 0 && a % 256 == 0 && b < 256 ==> BitOrBounded(a, b, bound) == a + b
+  ensures bound % 256 == 0 && a == 128 && b < 128 ==> BitOrBounded(a, b, bound) == 128 + b
   decreases bound
 {
   if a == 0 then b
   else if b == 0 then a
   else if bound == 1 then 0
+  else if bound % 256 == 0 && a % 256 == 0 && b < 256 then a + b
+  else if bound % 256 == 0 && a == 128 && b < 128 then 128 + b
   else if bound % 2 == 0 then
     (if a % 2 == 1 || b % 2 == 1 then 1 else 0) + 2 * BitOrBounded(a / 2, b / 2, bound / 2)
   else if a >= b then a else b
@@ -282,6 +301,7 @@ function BitXorBounded(a: nat, b: nat, bound: nat): nat
   requires bound > 0 && a < bound && b < bound
   ensures BitXorBounded(a, b, bound) < bound
   ensures BitXorBounded(a, b, bound) <= a + b
+  ensures (BitXorBounded(a, b, bound) == 0) <==> (a == b)
   decreases bound
 {
   if a == 0 then b
@@ -289,43 +309,68 @@ function BitXorBounded(a: nat, b: nat, bound: nat): nat
   else if bound == 1 then 0
   else if bound % 2 == 0 then
     (if (a % 2) != (b % 2) then 1 else 0) + 2 * BitXorBounded(a / 2, b / 2, bound / 2)
-  else a
+  else if a == b then 0
+  else if a > b then a else b
 }
 function BitAnd8(a: SwiftUInt8, b: SwiftUInt8): SwiftUInt8
   ensures BitAnd8(a, b) <= a && BitAnd8(a, b) <= b
+  ensures b == 15 ==> BitAnd8(a, b) == a % 16
+  ensures b == 127 ==> BitAnd8(a, b) == a % 128
+  ensures b == 128 ==> BitAnd8(a, b) == (if (a / 128) % 2 == 1 then 128 else 0)
+  ensures b == 255 ==> BitAnd8(a, b) == a % 256
 { BitAndNat(a, b) }
 function BitOr8(a: SwiftUInt8, b: SwiftUInt8): SwiftUInt8
   ensures BitOr8(a, b) >= a && BitOr8(a, b) >= b
   ensures BitOr8(a, b) <= a + b
+  ensures (BitOr8(a, b) == 0) <==> (a == 0 && b == 0)
+  ensures a % 256 == 0 && b < 256 ==> BitOr8(a, b) == a + b
+  ensures a == 128 && b < 128 ==> BitOr8(a, b) == 128 + b
 { BitOrBounded(a, b, 256) }
 function BitXor8(a: SwiftUInt8, b: SwiftUInt8): SwiftUInt8
   ensures BitXor8(a, b) <= a + b
+  ensures (BitXor8(a, b) == 0) <==> (a == b)
 { BitXorBounded(a, b, 256) }
 function BitShl8(a: SwiftUInt8, s: int): SwiftUInt8
   requires 0 <= s < 8
+  ensures s == 8 && a * 256 < 256 ==> BitShl8(a, s) == a * 256 && BitShl8(a, s) % 256 == 0
 { (a * Pow2(s)) % 256 }
 function BitShr8(a: SwiftUInt8, s: int): SwiftUInt8
   requires 0 <= s < 8
   ensures BitShr8(a, s) <= a
   ensures s > 0 && a > 0 ==> BitShr8(a, s) < a
+  ensures s == 4 ==> BitShr8(a, s) == a / 16
+  ensures s == 7 ==> BitShr8(a, s) == a / 128
+  ensures s == 8 ==> BitShr8(a, s) == a / 256
 { BitShrNat(a, s) }
 function BitAnd32(a: SwiftUInt32, b: SwiftUInt32): SwiftUInt32
   ensures BitAnd32(a, b) <= a && BitAnd32(a, b) <= b
+  ensures b == 15 ==> BitAnd32(a, b) == a % 16
+  ensures b == 127 ==> BitAnd32(a, b) == a % 128
+  ensures b == 128 ==> BitAnd32(a, b) == (if (a / 128) % 2 == 1 then 128 else 0)
+  ensures b == 255 ==> BitAnd32(a, b) == a % 256
 { BitAndNat(a, b) }
 function BitOr32(a: SwiftUInt32, b: SwiftUInt32): SwiftUInt32
   ensures BitOr32(a, b) >= a && BitOr32(a, b) >= b
   ensures BitOr32(a, b) <= a + b
+  ensures (BitOr32(a, b) == 0) <==> (a == 0 && b == 0)
+  ensures a % 256 == 0 && b < 256 ==> BitOr32(a, b) == a + b
+  ensures a == 128 && b < 128 ==> BitOr32(a, b) == 128 + b
 { BitOrBounded(a, b, 4294967296) }
 function BitXor32(a: SwiftUInt32, b: SwiftUInt32): SwiftUInt32
   ensures BitXor32(a, b) <= a + b
+  ensures (BitXor32(a, b) == 0) <==> (a == b)
 { BitXorBounded(a, b, 4294967296) }
 function BitShl32(a: SwiftUInt32, s: int): SwiftUInt32
   requires 0 <= s < 32
+  ensures s == 8 && a * 256 < 4294967296 ==> BitShl32(a, s) == a * 256 && BitShl32(a, s) % 256 == 0
 { (a * Pow2(s)) % 4294967296 }
 function BitShr32(a: SwiftUInt32, s: int): SwiftUInt32
   requires 0 <= s < 32
   ensures BitShr32(a, s) <= a
   ensures s > 0 && a > 0 ==> BitShr32(a, s) < a
+  ensures s == 4 ==> BitShr32(a, s) == a / 16
+  ensures s == 7 ==> BitShr32(a, s) == a / 128
+  ensures s == 8 ==> BitShr32(a, s) == a / 256
 { BitShrNat(a, s) }
 
 datatype VaultError = truncated | malformedVarint | badMagic | unsupportedSuite | lengthMismatch | tagMismatch | keyRevoked | keyAlreadyExists | keyNotFound | deadlineOverflow | payloadTooLarge | invalidTimestamp

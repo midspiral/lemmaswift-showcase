@@ -432,19 +432,20 @@ method countConfirmedImperative(bookings: seq<Booking>, slotId: SwiftText) retur
   var tmp2: int := 0;
   var tmp3: int := |bookings|;
   assert tmp2 <= tmp3;
-  var tmp4: int := tmp3;
-  for i: int := tmp2 to tmp4
+  var tmp4: int := tmp2;
+  var tmp5: int := tmp3;
+  for i: int := tmp4 to tmp5
     invariant ((0 <= total) && (total <= i))
     invariant (seen == i)
   {
     assert 0 <= i < |bookings|;
-    var tmp5: Booking := bookings[i];
-    var tmp6: SwiftText := (tmp5).slotId;
-    var tmp7: bool := (tmp6 == slotId);
-    if tmp7 {
-      var tmp8: int := 1;
-      var tmp9: int := (total + tmp8);
-      total := tmp9;
+    var tmp6: Booking := bookings[i];
+    var tmp7: SwiftText := (tmp6).slotId;
+    var tmp8: bool := (tmp7 == slotId);
+    if tmp8 {
+      var tmp9: int := 1;
+      var tmp10: int := (total + tmp9);
+      total := tmp10;
     } else {
     }
     seen := (seen + 1);
@@ -463,17 +464,18 @@ method replay(initial: BookingState, actions: seq<BookingAction>) returns (res0:
   var tmp1: int := 0;
   var tmp2: int := |actions|;
   assert tmp1 <= tmp2;
-  var tmp3: int := tmp2;
-  for i: int := tmp1 to tmp3
+  var tmp3: int := tmp1;
+  var tmp4: int := tmp2;
+  for i: int := tmp3 to tmp4
     invariant BookingState_isValid(current)
   {
     assert 0 <= i < |actions|;
-    var tmp4: BookingAction := actions[i];
-    var tmp5: (BookingState, seq<BookingEffect>) := BookingState_reduce(current, tmp4);
-    BookingState_reduce_ensures(current, tmp4);
-    var step: (BookingState, seq<BookingEffect>) := tmp5;
-    var tmp6: BookingState := (step).0;
-    current := tmp6;
+    var tmp5: BookingAction := actions[i];
+    var tmp6: (BookingState, seq<BookingEffect>) := BookingState_reduce(current, tmp5);
+    BookingState_reduce_ensures(current, tmp5);
+    var step: (BookingState, seq<BookingEffect>) := tmp6;
+    var tmp7: BookingState := (step).0;
+    current := tmp7;
   }
   res0 := current;
   return;

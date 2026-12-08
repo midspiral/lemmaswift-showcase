@@ -158,7 +158,7 @@ lemma BitXor8SelfInverse(a: SwiftUInt8, b: SwiftUInt8)
   BitXorBoundedSelfInverse(a, b, 8);
 }
 
-method DataXorSelfInverse(a: SwiftData, b: SwiftData)
+method {:fuel BitXor8, 0} {:fuel BitXorBounded, 0} DataXorSelfInverse(a: SwiftData, b: SwiftData)
   requires |a.bytes| <= 9223372036854775807 && 0 <= a.startIndex && a.startIndex + |a.bytes| <= 9223372036854775807
   requires |b.bytes| <= 9223372036854775807 && 0 <= b.startIndex && b.startIndex + |b.bytes| <= 9223372036854775807
   requires |a.bytes| == |b.bytes|
@@ -170,15 +170,12 @@ method DataXorSelfInverse(a: SwiftData, b: SwiftData)
   assert r2.Ok?;
   var recovered := r2.value;
   assert |recovered.bytes| == |a.bytes|;
-  var idx := 0;
-  while idx < |a.bytes|
-    invariant 0 <= idx <= |a.bytes|
-    invariant forall i :: 0 <= i < idx ==> recovered.bytes[i] == a.bytes[i]
+  forall i | 0 <= i < |a.bytes|
+    ensures recovered.bytes[i] == a.bytes[i]
   {
-    assert masked.bytes[idx] == BitXor8(a.bytes[idx], b.bytes[idx]);
-    assert recovered.bytes[idx] == BitXor8(masked.bytes[idx], b.bytes[idx]);
-    BitXor8SelfInverse(a.bytes[idx], b.bytes[idx]);
-    idx := idx + 1;
+    assert masked.bytes[i] == BitXor8(a.bytes[i], b.bytes[i]);
+    assert recovered.bytes[i] == BitXor8(masked.bytes[i], b.bytes[i]);
+    BitXor8SelfInverse(a.bytes[i], b.bytes[i]);
   }
   assert recovered.bytes == a.bytes;
 }

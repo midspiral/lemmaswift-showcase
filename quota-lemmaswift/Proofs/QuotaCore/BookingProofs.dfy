@@ -105,7 +105,7 @@ lemma FilterCountPerm<T>(a: seq<T>, b: seq<T>, p: T -> bool)
   }
 }
 
-lemma FilterConcatCount<T>(a: seq<T>, b: seq<T>, p: T -> bool)
+lemma {:isolate_assertions} FilterConcatCount<T>(a: seq<T>, b: seq<T>, p: T -> bool)
   ensures |SeqFilter(a + b, p)| == |SeqFilter(a, p)| + |SeqFilter(b, p)|
   decreases |a|
 {

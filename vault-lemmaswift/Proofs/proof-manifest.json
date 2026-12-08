@@ -30,15 +30,15 @@
         "ByteCodec.dfy" : "019b2d2a54ba7307897dbfb5c757fa83525626004d2170130f0ccf94a374d9ac",
         "Keyring.dfy" : "6c261b693457e6fb2b02d5239be318a02ba038126b6b2f9b2cd02b24117965b4",
         "VaultTypes.dfy" : "adc8f31f90b58bbc244f7cd66696ad5a74281e2c4038093771b4513fac78eeeb",
-        "__LemmaSwiftSupport.dfy" : "c261bb89ccf02ccc8d9ff3d2c7f3da54691a281e2023daf0a9664621075ecb31"
+        "__LemmaSwiftSupport.dfy" : "88db8c3b5ff1eeddc85f4e9a7e66a12bd20d1cf76354a5688312f2b143c2883e"
       },
       "projectHash" : "c2453deee75c068808b1d06946e8fd1aa8f67d060d09f1f0ef22861610b745c5",
       "proofHashes" : {
         "ByteCodec.dfy" : "019b2d2a54ba7307897dbfb5c757fa83525626004d2170130f0ccf94a374d9ac",
         "Keyring.dfy" : "6c261b693457e6fb2b02d5239be318a02ba038126b6b2f9b2cd02b24117965b4",
-        "VaultProofs.dfy" : "1ea644f358be5a1f5164a2d55c144faa0b5e7f6da571f247e8d5f5127797b39a",
+        "VaultProofs.dfy" : "90ff20952f2ee2c176d3ca18755005315fc023348f880c62383242f03bc5fe99",
         "VaultTypes.dfy" : "adc8f31f90b58bbc244f7cd66696ad5a74281e2c4038093771b4513fac78eeeb",
-        "__LemmaSwiftSupport.dfy" : "c261bb89ccf02ccc8d9ff3d2c7f3da54691a281e2023daf0a9664621075ecb31"
+        "__LemmaSwiftSupport.dfy" : "88db8c3b5ff1eeddc85f4e9a7e66a12bd20d1cf76354a5688312f2b143c2883e"
       },
       "sourceHashes" : {
         "ByteCodec.swift" : "9fd59c028f2fc05ca1b51f676a145b13a0d79ebd92d902da70df4c9ab86d3218",
