@@ -1,28 +1,41 @@
 # LemmaSwift Redux Validation Report
 
-This report compares the pre-redux baseline (`baseline-pre-redux`, `db23d27`) against the `lemmaswift-redux` branch (`08d7d19`) across the LemmaSwift test suite, the 17 greenfield showcase applications, and the 14 live brownfield open-source repositories.
+This report compares the pre-redux baseline (`baseline-pre-redux`, `db23d27`) against the `lemmaswift-redux` branch — Phase 1 semantic hardening (`08d7d19`) and Phase 2 readability & LOC consolidation (`645c762`) — across the LemmaSwift test suite, the 17 greenfield showcase applications, and the 14 live brownfield open-source repositories.
 
 ## 1. Architecture & Codebase Summary
 
-| Metric | `baseline-pre-redux` (`db23d27`) | `lemmaswift-redux` (`08d7d19`) | Delta |
-| --- | --- | --- | --- |
-| Source files in `tools/src/` | 22 flat files | 23 files across 5 dependency layers (`Core/`, `Trust/`, `Compiler/`, `Frontend/`, `CLI/`) | +1 file (`Core/builtins.swift`) |
-| Production LOC (`tools/src/`) | 19,400 LOC | 20,416 LOC | +1,016 LOC (net after exhaustive `Core/builtins.swift` + `SI-09`/`SI-18`/`SI-19`/`SI-28`/`EN-25` hardening and `-226` LOC unified struct init) |
-| Longest non-lexer function | 275 LOC (`SpecificationSource.init`), 205 LOC (`DafnyContext.expression`), 198 LOC (`forStatement`), 196 LOC (`mapType`), 195 LOC (`emitDafny`), 190 LOC (`translateModuleCore`) | 189 LOC max across all 5 layers (all 6 top non-lexer hotspots decomposed) | -86 LOC peak |
-| Open Part I Soundness Issues (`SI-*`) | 4 open (`SI-09`, `SI-18`, `SI-19`, `SI-28`) | **0 open** (closed `SI-09`, `SI-18`, `SI-19`, `SI-28`, plus newly discovered `SI-29`) | **-4 open (+1 found & fixed)** |
-| Open Small Bugs (`EN-25`) | 1 open | **0 open** (unified per-field struct/enum/Data init, `init!`, `SelfInitFinder`, offset-keyed ghosts, `try derivedLogicalBody`, `mathematical`-mode nested `Data` validity, first-order `SeqCompact`) | **-1 open** |
-| Soundness regression checks (`test-soundness.sh`) | 174 checks | **226 checks** | +52 checks |
-| Differential Swift-vs-Dafny conformance oracle (`test-conformance.sh`) | None | **86 value + 18 opaque NFC + 9 real `SIGTRAP` trap pairs + 2 anti-vacuity mutations** | New independent oracle |
-| Hidden axioms in `__LemmaSwiftSupport.dfy` | 0 | **0** | Maintained |
-| Dropped features | — | **0** | Zero feature regressions |
+| Metric | `baseline-pre-redux` (`db23d27`) | Redux Phase 1 (`08d7d19`) | Redux Phase 2 (`645c762`) | Net Delta vs Baseline |
+| --- | --- | --- | --- | --- |
+| Source files in `tools/src/` | 22 flat files | 23 files across 5 layers | 23 files across 5 dependency layers (`Core/`, `Trust/`, `Compiler/`, `Frontend/`, `CLI/`) | +1 file (`Core/builtins.swift`) |
+| Production LOC (`tools/src/`) | 19,400 LOC | 20,416 LOC | **19,258 LOC** | **-142 LOC** (-1,158 LOC in Phase 2, even with +391 LOC `Core/builtins.swift` & full soundness hardening) |
+| Longest non-lexer function | 275 LOC (`SpecificationSource.init`), 205 LOC (`DafnyContext.expression`), 198 LOC (`forStatement`), 196 LOC (`mapType`), 195 LOC (`emitDafny`), 190 LOC (`translateModuleCore`) | 189 LOC max across all 5 layers | **187 LOC** max (`Core/transform.swift:expression`; all 6 original hotspots decomposed) | **-88 LOC peak** |
+| Swift compiler warnings (`swift build`) | — | 0 | **0** | Clean build |
+| Open Part I Soundness Issues (`SI-*`) | 4 open (`SI-09`, `SI-18`, `SI-19`, `SI-28`) | 0 open | **0 open** (closed `SI-09`, `SI-18`, `SI-19`, `SI-28`, plus newly discovered `SI-29`) | **-4 open (+1 found & fixed)** |
+| Open Small Bugs (`EN-25`) | 1 open | 0 open | **0 open** (unified per-field struct/enum/Data init, `init!`, `SelfInitFinder`, offset-keyed ghosts, `try derivedLogicalBody`, `mathematical`-mode nested `Data` validity, first-order `SeqCompact`) | **-1 open** |
+| Soundness regression checks (`test-soundness.sh`) | 174 checks | 226 checks | **226 checks** | +52 checks |
+| Differential Swift-vs-Dafny conformance oracle (`test-conformance.sh`) | None | 86 value + 18 opaque NFC + 9 real `SIGTRAP` trap pairs + 2 anti-vacuity mutations | **86 value + 18 opaque NFC + 9 real `SIGTRAP` trap pairs + 2 anti-vacuity mutations** | New independent oracle |
+| Hidden axioms in `__LemmaSwiftSupport.dfy` | 0 | 0 | **0** | Maintained |
+| Dropped features | — | 0 | **0** | Zero feature regressions |
 
-### Layer Breakdown (`tools/src/` on `08d7d19`)
-- `Core/` (`4,485` LOC): Verification IR, exhaustive `BuiltinOp` contracts (`Core/builtins.swift`), Dafny codegen, axiom-free support prelude, executable lowering, text profiles.
-- `Trust/` (`1,893` LOC): Workspace config, full Dafny lexer + additions-only structural proof gate (`ProofAdditions`), `dafny audit` reconciliation, atomic manifest staging.
-- `Compiler/` (`2,757` LOC): Toolchain-paired `swiftc` + `sourcekitdInProc`, SILGen witness-table oracle, spec dialect rewriter, annotation attachment, compiler-checked spec helper synthesis.
-- `Frontend/` (`10,352` LOC): Swift-to-IR translation (selection, nominal catalog, type mapping, expressions, stdlib/Foundation/extern allowlist, statements, switches, unified initializers).
-- `CLI/` (`929` LOC): Command dispatch and JSON extract export.
-- Authoritative semantic specification: `LemmaSwift/Docs/SEMANTICS.md` (maps every proof claim and representation invariant directly to `Core/` and `Trust/`).
+### Layer Breakdown (`tools/src/`: Phase 1 `08d7d19` -> Phase 2 `645c762`)
+
+| Layer | Files | Phase 1 (`08d7d19`) | Phase 2 (`645c762`) | Phase 2 Delta | Responsibility |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `Core/` | 6 | 4,485 | 4,318 | -167 | Verification IR + unified `forEachDirectPart` walker, exhaustive `BuiltinOp` contracts (`Core/builtins.swift`), Dafny codegen + `runDafnyProcess`, axiom-free support prelude, executable lowering, text profiles |
+| `Trust/` | 2 | 1,893 | 1,854 | -39 | Full Dafny lexer + additions-only structural proof gate (`ProofAdditions`), `dafny audit` reconciliation, atomic manifest staging |
+| `Compiler/` | 4 | 2,757 | 2,586 | -171 | Toolchain-paired `swiftc` + `sourcekitdInProc`, SILGen witness-table oracle, spec dialect rewriter, annotation attachment, compiler-checked spec helper synthesis |
+| `Frontend/` | 8 | 10,352 | 9,679 | -673 | Swift-to-IR translation (selection, nominal catalog, type mapping, expressions, stdlib/Foundation/extern allowlist, statements, switches, unified initializers) |
+| `CLI/` | 3 | 929 | 821 | -108 | Command dispatch, workspace config, and JSON extract export |
+| **Total** | **23** | **20,416** | **19,258** | **-1,158** | Authoritative spec in `LemmaSwift/Docs/SEMANTICS.md`; architecture map in `LemmaSwift/Docs/CODEBASE_MAP.md` |
+
+### Phase 2 Readability & LOC Consolidation Commits (`b24128b..645c762`)
+1. **`b24128b` (`Core/` + `CLI/`, `-286` LOC):** Unified `VerificationStatement.forEachDirectPart` walker across `DafnyContext.bind`, `DafnySupportNeeds`, and text-origin analysis; parametric signed/ASCII/byte-swap support emission; shared `ScopeSnapshot` and `ExtractedCallable` factories.
+2. **`e8f04d7` (`Compiler/`, `-171` LOC):** Unified `GhostClause` marker emission, `clone`/`cloneInit` ghost helpers, `HelperBuilder.appendClauses`, `SwiftCompiler.runSwiftc`, and `CompilerSession.decodeSymbol`.
+3. **`81d6dcb` (`Frontend/expressions*.swift`, `-222` LOC):** Shared `matchMemberCall`, `optionalCountArg`, unified `integerConversionCall`, declarative `setOps`, `invokeVerifiedSignature`, `memberwiseStructConstruction`, `rawValueInitExpression`, and `stdlibDataInitExpression`.
+4. **`009f301` (`Frontend/statements*.swift`, `resolve.swift`, `extract.swift`, `nominals.swift`, `types.swift`, `-389` LOC):** Unified `delegatingVerifiedInit` across Data/Struct/Enum, `resolveCallableOwner` (preserving caseless namespace enum static methods), `probeResultType`, `resolveMutatingCall`/`emitMutatingCall`, `CollectionMutationTarget.directOrPath`, `lowerForBody`, and `supportsStructuralTrait`.
+5. **`645c762` (`Frontend/`, `Core/`, `Trust/`, `-90` LOC):** Unified `lowerDirectEffectfulBinding`, `iterableSequence`, `decodeCharacterLiteral`, `flushNestedArms`, `qualifyModulePrefix`, shared `runDafnyProcess` + `StagedModuleSpec`, declarative `disallowedAttributePairs` in `ProofAdditions.trustsFact`, and synced `Docs/CODEBASE_MAP.md`.
+
+Every Phase 2 commit produced **zero generated `.dfy` / `.dfy.gen` artifact diffs** across all 31 live projects (`100%` byte-identical freshness).
 
 ## 2. Key Semantic Hardening Highlights
 
@@ -34,14 +47,14 @@ This report compares the pre-redux baseline (`baseline-pre-redux`, `db23d27`) ag
    - `SI-19`: Replaced the syntactic blocklist for ignored `//@ extern` arguments with a strict compiler-checked allowlist rejecting unverified `CustomStringConvertible.description`, custom string interpolations, postfix operators, unverified computed properties, and IUO coercions. On production `Signal-iOS`, this caught two real unverified `CustomStringConvertible.description` getters (`GroupV2Access.description`, now `//@ verify`; and `ValidatedMessageBodyAttachmentProtos.description`, now explicitly audited `//@ extern`).
 4. **Unified Initializers, `EN-25`, & First-Order `SeqCompact` (`40a732d`, `08d7d19`):** Replaced the 4-way struct initializer lowering with one per-field pipeline emitting readable `self_<field>` locals, wired `init!` into `implicitUnwraps`, keyed ghost variables by declaration offset, unified `mathematical`-mode nested `Data`/`Set<Data>`/`Dictionary<Data, V>` validity, surfaced `try derivedLogicalBody` errors, and replaced higher-order `SeqCompactMap` with first-order `SeqCompact`.
 
-## 3. LemmaSwift Tool Test Gate
+## 3. LemmaSwift Tool Test Gate (`645c762`)
 
-- **21 / 21 offline suites** in `tools/check.sh` passed (`test-verification.sh`, `test-soundness.sh` 226 checks, `test-conformance.sh`, `test-optionals.sh`, `test-root-proof.sh`, `test-all-satisfy.sh`, `test-compiler-context.sh`, `test-enums.sh`, `test-contains.sh`, `test-opaque-types.sh`, `test-structs.sh`, `test-untyped-throws.sh`, `test-annotations.sh`, `test-radix-closures.sh`, `test-workspace-proof.sh`, `test-text.sh`, `test-ls-b18.sh`, `test-naming.sh`, `test-nominals.sh`, `test-fixtures.sh`, `test-workspace.sh`).
+- **21 / 21 offline suites** in `tools/check.sh` passed with **0 compiler warnings** (`test-verification.sh`, `test-soundness.sh` 226 checks, `test-conformance.sh`, `test-optionals.sh`, `test-root-proof.sh`, `test-all-satisfy.sh`, `test-compiler-context.sh`, `test-enums.sh`, `test-contains.sh`, `test-opaque-types.sh`, `test-structs.sh`, `test-untyped-throws.sh`, `test-annotations.sh`, `test-radix-closures.sh`, `test-workspace-proof.sh`, `test-text.sh`, `test-ls-b18.sh`, `test-naming.sh`, `test-nominals.sh`, `test-fixtures.sh`, `test-workspace.sh`).
 - `test-pairs.sh`'s Swift fixture (`tools/fixtures/paired.swift`) verified independently (`24 verified, 0 errors`; the npmjs.org fetch of `lemmascript@0.6.1` requires network access outside the offline sandbox).
 
-## 4. Greenfield Showcase Suite (17 / 17 Passed)
+## 4. Greenfield Showcase Suite (17 / 17 Passed · 100% Byte-Identical Freshness on `645c762`)
 
-All 17 showcase apps passed full `./verify.sh` (LemmaSwift formal verification, strict 0-finding `dafny audit`, proof freshness, and native Swift 6 test suites):
+All 17 showcase apps passed full `./verify.sh` on `08d7d19` (LemmaSwift formal verification, strict 0-finding `dafny audit`, proof freshness, and native Swift 6 test suites) and re-validated **17 / 17 byte-identically fresh** (`lemmaswift freshness`) against `645c762` with zero artifact changes:
 
 | # | App | Status | Verified Obligations | Audit Findings | Proof Diff vs `main` (`dac0b2f`) |
 | --- | --- | --- | ---: | ---: | --- |
@@ -64,9 +77,9 @@ All 17 showcase apps passed full `./verify.sh` (LemmaSwift formal verification, 
 | 17 | `kitchenscale-lemmaswift` | PASS | 1,637 | 0 | Generated proofs refreshed (`self_<field>`) |
 | **Total** | **17 / 17 Showcase Apps** | **PASS** | **8,296** | **0** | Committed on `lemmaswift-redux` (`main` untouched) |
 
-## 5. Brownfield Open-Source Validation Suite (14 / 14 Live Repos Passed)
+## 5. Brownfield Open-Source Validation Suite (14 / 14 Live Repos Passed · Re-Validated on `645c762`)
 
-All baseline branches (`lemmaswift` / `main`) remain untouched at their pinned `BASELINE.md` SHAs. Repos whose generated `.dfy`/`.dfy.gen` or proof hints updated were committed on a separate `lemmaswift-redux` branch with zero executable Swift changes:
+All baseline branches (`lemmaswift` / `main`) remain untouched at their pinned `BASELINE.md` SHAs. On `645c762`, all 13 full brownfield repos confirmed **100% byte-identical freshness** (`lemmaswift freshness`), and `KeePassium`'s 10 non-Base64 modules confirmed **0 generated `.dfy.gen` diffs** plus full `lemmaswift check` verification (348 obligations, 0 errors, with a symmetric 3-line proof hint added to `KPURLReferenceCategory` for deterministic Z3 convergence):
 
 | # | Repository | Baseline Branch / SHA | Redux Branch / SHA | Status | Verified Obligations | Notes |
 | --- | --- | --- | --- | --- | ---: | --- |
@@ -83,7 +96,7 @@ All baseline branches (`lemmaswift` / `main`) remain untouched at their pinned `
 | 11 | `firebase-ios-sdk` | `main` (`90e94cc`) | `lemmaswift-redux` (`7bbfdc8`) | PASS | 303 | Generated proofs refreshed only (0 Swift changes; `String.Index` passed out of the box) |
 | 12 | `ultralytics-yolo-ios-app` | `main` (`ec7b560`) | *(unchanged on `main`)* | PASS | 199 | Clean (0 diff) |
 | 13 | `Signal-iOS` (23 / 23 modules) | `lemmaswift` (`620391a6e3`) | `lemmaswift-redux` (`79bba02905`) | PASS | 1,054 | Strictly comments-only Swift diff (+`//@ verify` on `GroupV2Access.description`, +`//@ extern` on `ValidatedMessageBodyAttachmentProtos.description`); ported `SignalVarintPrefix` (`SI-09`) and `SignalPaymentValidity` (`SeqCompact`) proof hints; exact `dafny audit` allowlist passed |
-| 14 | `KeePassium` (10 / 10 non-Base64 modules) | `lemmaswift` (`25f003a8`) | `lemmaswift-redux` (`ac5a7059`) | PASS | 348 | Updated `BitwardenImporter.dfy` proof hint from `SeqCompactMap` to `SeqCompact` (0 Swift changes; off-main `KPPasskeyBase64URL` skipped as in baseline) |
+| 14 | `KeePassium` (10 / 10 non-Base64 modules) | `lemmaswift` (`25f003a8`) | `lemmaswift-redux` (`67878953`) | PASS | 348 | Updated `BitwardenImporter.dfy` proof hint from `SeqCompactMap` to `SeqCompact` and stabilized symmetric `KPURLReferenceCategory` prepaid prefix hint (0 Swift changes; off-main `KPPasskeyBase64URL` skipped as in baseline) |
 | — | `FluidAudio` | `main` (`a93032f`) | *(unchanged on `main`)* | ARCHIVED | — | Same missing source (`Shared/AppLogger.swift`) as in baseline |
 | **Total** | **14 / 14 Live Brownfield Repos** | — | — | **PASS** | **4,833** | **0 executable Swift modifications** |
 
