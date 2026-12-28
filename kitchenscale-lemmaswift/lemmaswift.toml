@@ -1,0 +1,36 @@
+version = 1
+
+[[modules]]
+name = "KitchenScaleCore"
+sourceRoot = "Sources/KitchenScaleCore"
+proofRoot = "Proofs/KitchenScaleCore"
+integerModel = "swiftChecked"
+textProfile = "opaque"
+
+sources = [
+    "Errors.swift",
+    "Rational.swift",
+    "Units.swift",
+    "Recipe.swift",
+    "UndoHistory.swift",
+    "BakersMath.swift",
+    "Timeline.swift",
+]
+
+compilationSources = [
+    "Errors.swift",
+    "Rational.swift",
+    "Units.swift",
+    "Recipe.swift",
+    "UndoHistory.swift",
+    "BakersMath.swift",
+    "Timeline.swift",
+    "Formatting.swift",
+    "StarterData.swift",
+]
+
+proofFiles = [
+    "RationalProofs.dfy",
+    "BakersMathProofs.dfy",
+    "TimelineProofs.dfy",
+]

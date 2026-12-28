@@ -1,0 +1,34 @@
+version = 1
+
+[[modules]]
+name = "TalkTimerCore"
+sourceRoot = "Sources/TalkTimerCore"
+proofRoot = "Proofs/TalkTimerCore"
+integerModel = "swiftChecked"
+textProfile = "opaque"
+sources = [
+  "TalkModels.swift",
+  "TalkEditor.swift",
+  "EditorHistory.swift",
+  "PacingEngine.swift",
+  "PlaybackSession.swift",
+]
+compilationSources = [
+  "TalkModels.swift",
+  "TalkEditor.swift",
+  "EditorHistory.swift",
+  "PacingEngine.swift",
+  "PlaybackSession.swift",
+  "CodableConformances.swift",
+  "TalkPresets.swift",
+]
+proofFiles = ["TalkTimerProofs.dfy"]
+
+[[modules]]
+name = "TalkTimerCodec"
+sourceRoot = "Sources/TalkTimerCodec"
+proofRoot = "Proofs/TalkTimerCodec"
+integerModel = "swiftChecked"
+textProfile = "asciiNoCR"
+sources = ["OutlineCodec.swift"]
+proofFiles = ["CodecProofs.dfy"]

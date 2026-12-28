@@ -29,6 +29,9 @@ STUDIES=(
   rbtree-lemmaswift
   vault-lemmaswift
   sheet-lemmaswift
+  decido-lemmaswift
+  talktimer-lemmaswift
+  kitchenscale-lemmaswift
 )
 
 echo "============================================================"

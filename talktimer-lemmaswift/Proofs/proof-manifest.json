@@ -1,0 +1,118 @@
+{
+  "configurationHash" : "ced1fd391aa2844438fa766cf51806537af0e1a6fe8dff398d9424d39416621a",
+  "generator" : "lemmaswift-flat-workspace-v1",
+  "modules" : [
+    {
+      "compilation" : {
+        "arguments" : [
+          "-sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+          "-working-directory",
+          "."
+        ],
+        "dependencyHashes" : {
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.json" : "0f3c1fc8bfe9a562bd8c9b60f6d0d7ea11b55e787441f2ddff4d08764b414a3b",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.plist" : "8a8f1c2d5f35a67571b780501884a00202a9cf1d336e648f8d2bf66e536e3cdf"
+        },
+        "toolchain" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\nApple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)\nTarget: arm64-apple-macosx26.0"
+      },
+      "configuration" : {
+        "integerModel" : "swiftChecked",
+        "name" : "TalkTimerCodec",
+        "proofFiles" : [
+          "CodecProofs.dfy"
+        ],
+        "proofRoot" : "Proofs/TalkTimerCodec",
+        "sourceRoot" : "Sources/TalkTimerCodec",
+        "sources" : [
+          "OutlineCodec.swift"
+        ],
+        "textProfile" : "asciiNoCR"
+      },
+      "generatedHashes" : {
+        "OutlineCodec.dfy" : "e213a007ddf1102cba106d777b5e2e4fdcce751e1e1d530b6d884e221eaf51b0",
+        "__LemmaSwiftSupport.dfy" : "1717e4aa24705f68849ab63efe8c4e543b4df1ba31b3f6d91e51ff1695ef80f0"
+      },
+      "projectHash" : "793e2f2cdfd2462bd4a0e186fadab8612c1dd17b8488d33bf38ec88fbfd291cc",
+      "proofHashes" : {
+        "CodecProofs.dfy" : "ef6f023070c45735ca60512c52d7eca5e8a7a93d841bf83ce24d7df13b439221",
+        "OutlineCodec.dfy" : "e213a007ddf1102cba106d777b5e2e4fdcce751e1e1d530b6d884e221eaf51b0",
+        "__LemmaSwiftSupport.dfy" : "1717e4aa24705f68849ab63efe8c4e543b4df1ba31b3f6d91e51ff1695ef80f0"
+      },
+      "sourceHashes" : {
+        "OutlineCodec.swift" : "e262decb3c6c1d69c49a2c78abdd82c355ecc9836267e2a9be59a313837f8d20"
+      },
+      "verified" : true
+    },
+    {
+      "compilation" : {
+        "arguments" : [
+          "-sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+          "-working-directory",
+          "."
+        ],
+        "dependencyHashes" : {
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.json" : "0f3c1fc8bfe9a562bd8c9b60f6d0d7ea11b55e787441f2ddff4d08764b414a3b",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.plist" : "8a8f1c2d5f35a67571b780501884a00202a9cf1d336e648f8d2bf66e536e3cdf"
+        },
+        "toolchain" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\nApple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)\nTarget: arm64-apple-macosx26.0"
+      },
+      "configuration" : {
+        "compilationSources" : [
+          "TalkModels.swift",
+          "TalkEditor.swift",
+          "EditorHistory.swift",
+          "PacingEngine.swift",
+          "PlaybackSession.swift",
+          "CodableConformances.swift",
+          "TalkPresets.swift"
+        ],
+        "integerModel" : "swiftChecked",
+        "name" : "TalkTimerCore",
+        "proofFiles" : [
+          "TalkTimerProofs.dfy"
+        ],
+        "proofRoot" : "Proofs/TalkTimerCore",
+        "sourceRoot" : "Sources/TalkTimerCore",
+        "sources" : [
+          "TalkModels.swift",
+          "TalkEditor.swift",
+          "EditorHistory.swift",
+          "PacingEngine.swift",
+          "PlaybackSession.swift"
+        ],
+        "textProfile" : "opaque"
+      },
+      "generatedHashes" : {
+        "EditorHistory.dfy" : "00bf68e67494bbf270d4695c23ed55b8205f8fee28d5b4c3b71b7c3badc84495",
+        "PacingEngine.dfy" : "6c9d26896cf9f044667f193ebf13b64e38463e025333e4c7901a5780320b5aef",
+        "PlaybackSession.dfy" : "61c6b07538f5f6e8e961bca9abdc074d8ac874e9f19504fd2e9b033784e61cbd",
+        "TalkEditor.dfy" : "e548abef07f1acd0c7d85c8f9a1578db87c338343fdeaa4dde17625b31cda008",
+        "TalkModels.dfy" : "872cc92afbe0a5ad7270af70a15d512a3dd26a4684d353cf059cf83abb9be7f2",
+        "__LemmaSwiftSupport.dfy" : "d5613645ca7896ddba5cc78b8b09cab20caad34efdf940cbe7c48058a92984a7"
+      },
+      "projectHash" : "0d0c5a38e854996bb35f34b9cf1171ee5ef067d50cc4e344d7453d0b18e86576",
+      "proofHashes" : {
+        "EditorHistory.dfy" : "00bf68e67494bbf270d4695c23ed55b8205f8fee28d5b4c3b71b7c3badc84495",
+        "PacingEngine.dfy" : "6c9d26896cf9f044667f193ebf13b64e38463e025333e4c7901a5780320b5aef",
+        "PlaybackSession.dfy" : "61c6b07538f5f6e8e961bca9abdc074d8ac874e9f19504fd2e9b033784e61cbd",
+        "TalkEditor.dfy" : "e548abef07f1acd0c7d85c8f9a1578db87c338343fdeaa4dde17625b31cda008",
+        "TalkModels.dfy" : "872cc92afbe0a5ad7270af70a15d512a3dd26a4684d353cf059cf83abb9be7f2",
+        "TalkTimerProofs.dfy" : "96aff2cccbdb7cc9456e423d0e61fecd53e448aa86aa7132676ddfd92f1ff95a",
+        "__LemmaSwiftSupport.dfy" : "d5613645ca7896ddba5cc78b8b09cab20caad34efdf940cbe7c48058a92984a7"
+      },
+      "sourceHashes" : {
+        "CodableConformances.swift" : "cb29c2f6b33b878c9ab49aaef0180bdd49c8994b1ee66435e4724ab236afdae1",
+        "EditorHistory.swift" : "22ea9e46a91f884f241691907f9811e3c680c246bab7ece861afce2ae09ea51c",
+        "PacingEngine.swift" : "0d295b9bfc8f445b6d44a8a1a71b0651d4642465d7bc0bcdcc62649642ab9cb5",
+        "PlaybackSession.swift" : "f8c419c22c1e1ddeb501e8b5c043519271bf2a3b660f63a24cbc1efde04a880c",
+        "TalkEditor.swift" : "204162b96e0a014a4e5d2e2bedf24f6b9735cd11b30cf2ad194b38f53cc5a0d3",
+        "TalkModels.swift" : "103d64ca7341f7e89a2801819e4ad8311c5aaa313787985d97af4f5d109ffbbc",
+        "TalkPresets.swift" : "5014da7a0e29bb4bc5c8757daef7f8369ceeba7e26ffd3bda803427f4d30fab4"
+      },
+      "verified" : true
+    }
+  ],
+  "schemaVersion" : 1
+}

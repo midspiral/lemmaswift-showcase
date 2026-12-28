@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "description": "Brownfield OSS validation set for LemmaSwift (public-safe metadata; local clones live in gitignored validation/repos/)",
+  "repos": [
+    {
+      "name": "KeePassium",
+      "upstream": "https://github.com/keepassium/KeePassium",
+      "baselineBranch": "lemmaswift",
+      "configPath": "lemmaswift.toml",
+      "verifyScript": "verify-all.sh"
+    },
+    {
+      "name": "Signal-iOS",
+      "upstream": "https://github.com/signalapp/Signal-iOS",
+      "baselineBranch": "lemmaswift",
+      "configPath": "lemmaswift.toml",
+      "verifyScript": "verify-all.sh"
+    },
+    {
+      "name": "bitwarden-ios",
+      "upstream": "https://github.com/bitwarden/ios",
+      "baselineBranch": "lemmaswift",
+      "configPath": "lemmaswift.toml",
+      "verifyScript": "verify-all.sh"
+    },
+    {
+      "name": "duckduckgo-apple-browsers",
+      "upstream": "https://github.com/duckduckgo/apple-browsers",
+      "baselineBranch": "lemmaswift",
+      "configPath": "lemmaswift.toml",
+      "verifyScript": "verify-all.sh"
+    },
+    {
+      "name": "swift-asn1",
+      "upstream": "https://github.com/apple/swift-asn1",
+      "baselineBranch": "lemmaswift",
+      "configPath": "lemmaswift.toml",
+      "verifyScript": "verify-all.sh"
+    },
+    {
+      "name": "swift-certificates",
+      "upstream": "https://github.com/apple/swift-certificates",
+      "baselineBranch": "lemmaswift",
+      "configPath": "lemmaswift.toml",
+      "verifyScript": "verify-all.sh"
+    },
+    {
+      "name": "swift-http-types",
+      "upstream": "https://github.com/apple/swift-http-types",
+      "baselineBranch": "lemmaswift",
+      "configPath": "lemmaswift.toml",
+      "verifyScript": "verify-all.sh"
+    },
+    {
+      "name": "swiftlang-sourcekit-lsp",
+      "upstream": "https://github.com/swiftlang/sourcekit-lsp",
+      "baselineBranch": "lemmaswift",
+      "configPath": "lemmaswift.toml",
+      "verifyScript": "verify-all.sh"
+    },
+    {
+      "name": "apple-container",
+      "upstream": "https://github.com/apple/container",
+      "baselineBranch": "lemmaswift",
+      "configPath": "lemmaswift.toml",
+      "verifyScript": "verify-all.sh"
+    },
+    {
+      "name": "apple-swift-homomorphic-encryption",
+      "upstream": "https://github.com/apple/swift-homomorphic-encryption",
+      "baselineBranch": "lemmaswift",
+      "configPath": "lemmaswift.toml",
+      "verifyScript": "verify-all.sh"
+    },
+    {
+      "name": "purchases-ios",
+      "upstream": "https://github.com/RevenueCat/purchases-ios",
+      "baselineBranch": "main",
+      "configPath": "lemmaswift.toml",
+      "verifyScript": "verify-all.sh"
+    },
+    {
+      "name": "stripe-ios",
+      "upstream": "https://github.com/stripe/stripe-ios",
+      "baselineBranch": "main",
+      "configPath": "lemmaswift.toml",
+      "verifyScript": "verify-all.sh"
+    },
+    {
+      "name": "firebase-ios-sdk",
+      "upstream": "https://github.com/firebase/firebase-ios-sdk",
+      "baselineBranch": "main",
+      "configPath": "lemmaswift.toml",
+      "verifyScript": "verify-all.sh"
+    },
+    {
+      "name": "ultralytics-yolo-ios-app",
+      "upstream": "https://github.com/ultralytics/yolo-ios-app",
+      "baselineBranch": "main",
+      "configPath": "lemmaswift.toml",
+      "verifyScript": "verify-all.sh"
+    },
+    {
+      "name": "FluidAudio",
+      "upstream": "https://github.com/FluidInference/FluidAudio",
+      "baselineBranch": "main",
+      "configPath": "artifacts/brownfield/FluidAudio/lemmaswift.toml",
+      "verifyScript": null
+    }
+  ]
+}

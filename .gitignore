@@ -13,3 +13,8 @@ DerivedData/
 .DS_Store
 **/.DS_Store
 *~
+
+# Local brownfield validation checkouts & private remote coordinates
+validation/repos/
+validation/sources.local.json
+validation/logs/

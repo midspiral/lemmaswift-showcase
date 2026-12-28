@@ -457,8 +457,8 @@ by method {
     var tmp6: bool := (tmp5 in tmp4);
   }
   var tmp7: bool := (forall i7: int {:nowarn} :: 0 <= i7 < |tmp1| ==> (((tmp1)[i7]).slotId in (self).slots));
-  var v: bool := tmp7;
-  var tmp8: bool := v;
+  var slotsValid: bool := tmp7;
+  var tmp8: bool := slotsValid;
   if tmp8 {
     var tmp9: seq<Booking> := (self).bookings;
     var tmp10: bool := allBookingsUnique(tmp9);

@@ -1,0 +1,88 @@
+{
+  "configurationHash" : "23072c3f05aac8535a3ad51523c2c776fed4ba76dd01b7c517876418a256610a",
+  "generator" : "lemmaswift-flat-workspace-v1",
+  "modules" : [
+    {
+      "compilation" : {
+        "arguments" : [
+          "-sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+          "-working-directory",
+          "."
+        ],
+        "dependencyHashes" : {
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.json" : "0f3c1fc8bfe9a562bd8c9b60f6d0d7ea11b55e787441f2ddff4d08764b414a3b",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.plist" : "8a8f1c2d5f35a67571b780501884a00202a9cf1d336e648f8d2bf66e536e3cdf"
+        },
+        "toolchain" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\nApple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)\nTarget: arm64-apple-macosx26.0"
+      },
+      "configuration" : {
+        "compilationSources" : [
+          "Errors.swift",
+          "Rational.swift",
+          "Units.swift",
+          "Recipe.swift",
+          "UndoHistory.swift",
+          "BakersMath.swift",
+          "Timeline.swift",
+          "Formatting.swift",
+          "StarterData.swift"
+        ],
+        "integerModel" : "swiftChecked",
+        "name" : "KitchenScaleCore",
+        "proofFiles" : [
+          "RationalProofs.dfy",
+          "BakersMathProofs.dfy",
+          "TimelineProofs.dfy"
+        ],
+        "proofRoot" : "Proofs/KitchenScaleCore",
+        "sourceRoot" : "Sources/KitchenScaleCore",
+        "sources" : [
+          "Errors.swift",
+          "Rational.swift",
+          "Units.swift",
+          "Recipe.swift",
+          "UndoHistory.swift",
+          "BakersMath.swift",
+          "Timeline.swift"
+        ],
+        "textProfile" : "opaque"
+      },
+      "generatedHashes" : {
+        "BakersMath.dfy" : "fb344db616ccbd4bc14244e0c2ae8b601d1e413b6521894effc49fd04927ea74",
+        "Rational.dfy" : "25637005bb463286aa650849f3db0972984b00d3d19335ee36291440564e34d2",
+        "Recipe.dfy" : "1ea945e6082a67a1d33467f6de97804d02f05b138cbead7d4232db65bb573078",
+        "Timeline.dfy" : "4f311921f7b299f02b9c4472fd7a8245113b20c6427859a2b08a6c84de77b3f8",
+        "UndoHistory.dfy" : "638eb35888769b923989e80d77bb6c191e420545f366cd3e84246069e3b0b857",
+        "Units.dfy" : "1393eae158def1d1ce6437c37886269497cbcb53a6fbfb5746642b1ab1f742b9",
+        "__LemmaSwiftSupport.dfy" : "0b99cb996e3da2d0e4a4b97717957a37d025659369cd1541a6d29b96a3dcba69"
+      },
+      "projectHash" : "f0a73aca8a46e1eaa6bb754120601f050da780541c4c42b6a9dca5abcd70ae8c",
+      "proofHashes" : {
+        "BakersMath.dfy" : "8b21a83abac99f0236ae226ee8b6a74f6d2b282d4ef969648afd847ed29ab935",
+        "BakersMathProofs.dfy" : "5cb972cb39a1d1d3c8ad0372651b1d72a8d496044654657d68e1f0ecafe29805",
+        "Rational.dfy" : "08412059d6b1e0055b698886c9db375b3b78b325edc90df819c2aec17d6365f7",
+        "RationalProofs.dfy" : "be1a53bb3f65879ad4f03b5a5b49aacdf4eb42aef319ecd336865df14a46828d",
+        "Recipe.dfy" : "a0b545fae93f98b1ce45ceed2c214b124f34d0829a1b1a11bff50eae4f5a441a",
+        "Timeline.dfy" : "085e52cc7f1b933c8bebb3f1ef522379ac1266d1e0c697f0bfdd7acc390917b7",
+        "TimelineProofs.dfy" : "785e2fce92a42f8212e12ae66e1c8dd0ae13dec5184166fa24d96c7e7060e441",
+        "UndoHistory.dfy" : "638eb35888769b923989e80d77bb6c191e420545f366cd3e84246069e3b0b857",
+        "Units.dfy" : "6a0a16b38f2974833331928004a991f1d8c2041fe0b33295fe2bb9b57a373dc9",
+        "__LemmaSwiftSupport.dfy" : "0b99cb996e3da2d0e4a4b97717957a37d025659369cd1541a6d29b96a3dcba69"
+      },
+      "sourceHashes" : {
+        "BakersMath.swift" : "c50c9b4c7c7d4139072786f7ae3b3114b0f7c01645958c2c2fca7fb8b3911144",
+        "Errors.swift" : "1839aae73153ab9fe82a11911611d19b4526f5bd44f743b0aa664db8fab92c47",
+        "Formatting.swift" : "a93393e9082909f330b304e2e8792036edf0407e0ea3f641222908935196fb66",
+        "Rational.swift" : "7118ed94925ca2f20dda4b6078e0e553d3d541ac855e92133e0d1a50f6984152",
+        "Recipe.swift" : "7d7da95e84efefd0e2080696cb48adb68baf7053838c543e2e8df5c2deea835c",
+        "StarterData.swift" : "b9282cb9b2e7b3c00eab683461e36d2bfcc4c3696662d25d3f6d1813b84356b6",
+        "Timeline.swift" : "73f27554f990a152e225e7a4012ca0e3d1f4843a85b314bd66a9c6e2b859b432",
+        "UndoHistory.swift" : "54826aad57e9789a57ebafbcd10faf2cd5d1f7d52609ba33e2c5c2803e76dea3",
+        "Units.swift" : "7c5490b3ec5e556c9925af18594bf23c27b4d80bf2dc6f317c16016c62502303"
+      },
+      "verified" : true
+    }
+  ],
+  "schemaVersion" : 1
+}

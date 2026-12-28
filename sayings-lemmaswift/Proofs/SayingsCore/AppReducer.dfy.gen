@@ -560,11 +560,11 @@ by method {
       var tmp24: Option<Saying> := (if x21 in tmp23 then Some(tmp23[x21]) else None);
       var tmp25: Option<Saying> := tmp24;
       if tmp25.Some? {
-        var tmp: Saying := tmp25.value;
-        var tmp26: bool := Saying_isValid(tmp);
+        var saying: Saying := tmp25.value;
+        var tmp26: bool := Saying_isValid(saying);
         var tmp27: bool := tmp26;
         if tmp27 {
-          var tmp28: int := (tmp).id;
+          var tmp28: int := (saying).id;
           tmp27 := (tmp28 == x21);
         }
         var tmp29: bool := tmp27;

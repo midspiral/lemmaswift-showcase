@@ -1,0 +1,76 @@
+{
+  "configurationHash" : "b228e911ec7b5a15e58cd3516fcbc0298c0af141e63383f70f4bd494cc7bb340",
+  "generator" : "lemmaswift-flat-workspace-v1",
+  "modules" : [
+    {
+      "compilation" : {
+        "arguments" : [
+          "-sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+          "-working-directory",
+          "."
+        ],
+        "dependencyHashes" : {
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.json" : "0f3c1fc8bfe9a562bd8c9b60f6d0d7ea11b55e787441f2ddff4d08764b414a3b",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.plist" : "8a8f1c2d5f35a67571b780501884a00202a9cf1d336e648f8d2bf66e536e3cdf"
+        },
+        "toolchain" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\nApple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)\nTarget: arm64-apple-macosx26.0"
+      },
+      "configuration" : {
+        "compilationSources" : [
+          "DecisionModels.swift",
+          "ScoringEngine.swift",
+          "DecisionEditor.swift",
+          "SensitivityAnalyzer.swift",
+          "DecisionHistory.swift",
+          "DecisionRecord.swift",
+          "DecisionPresets.swift"
+        ],
+        "integerModel" : "swiftChecked",
+        "name" : "DecisionCore",
+        "proofFiles" : [
+          "DecisionProofs.dfy"
+        ],
+        "proofRoot" : "Proofs/DecisionCore",
+        "sourceRoot" : "Sources/DecisionCore",
+        "sources" : [
+          "DecisionModels.swift",
+          "ScoringEngine.swift",
+          "DecisionEditor.swift",
+          "SensitivityAnalyzer.swift",
+          "DecisionHistory.swift"
+        ],
+        "textProfile" : "opaque"
+      },
+      "generatedHashes" : {
+        "DecisionEditor.dfy" : "99604acd111d290e3a7929ae85a8f72d7c7ee4eb310324baf522a2bbe567fbf7",
+        "DecisionHistory.dfy" : "bb8c5387b1fb813deb6d150a1daa79b946c6b476db5ec4651df6c14643af8bd5",
+        "DecisionModels.dfy" : "27968ef88a57863ecb9b9b4df650eafc9a6d71ce460bd2383ee8b0f67d3a50d5",
+        "ScoringEngine.dfy" : "51b833212891a7e7cb0699e4c45da36bd42ace576217539881f3768540098f45",
+        "SensitivityAnalyzer.dfy" : "6a454ab319c598f2744d1add7efeee5ab50d4bd5a0b92d897687085be703d5e7",
+        "__LemmaSwiftSupport.dfy" : "c01defe93fa1101d5e8037ea657855092991fc7da3fa1cd29cd63445038e5d37"
+      },
+      "projectHash" : "8ba959eef41057bc7c3837ecc4abe622f9c45261a36cb4dac50c685c284d073e",
+      "proofHashes" : {
+        "DecisionEditor.dfy" : "99604acd111d290e3a7929ae85a8f72d7c7ee4eb310324baf522a2bbe567fbf7",
+        "DecisionHistory.dfy" : "bb8c5387b1fb813deb6d150a1daa79b946c6b476db5ec4651df6c14643af8bd5",
+        "DecisionModels.dfy" : "27968ef88a57863ecb9b9b4df650eafc9a6d71ce460bd2383ee8b0f67d3a50d5",
+        "DecisionProofs.dfy" : "bc713e61984c8308689a64f1d5ffa22a6ae9e8075f3ff9d6c52b105af87a90e2",
+        "ScoringEngine.dfy" : "51b833212891a7e7cb0699e4c45da36bd42ace576217539881f3768540098f45",
+        "SensitivityAnalyzer.dfy" : "6a454ab319c598f2744d1add7efeee5ab50d4bd5a0b92d897687085be703d5e7",
+        "__LemmaSwiftSupport.dfy" : "c01defe93fa1101d5e8037ea657855092991fc7da3fa1cd29cd63445038e5d37"
+      },
+      "sourceHashes" : {
+        "DecisionEditor.swift" : "cbf877b138b2f714696a8c30a98e33dd59122b2ab641040d61b15023fe7bde7b",
+        "DecisionHistory.swift" : "ede2f7ec67794419d816e9674a98623056e023a1b43d99e690546296615e5dff",
+        "DecisionModels.swift" : "3211bb3b40502f773a614766d6ef271e4a8195debeb298b4b6e2dd503655cc2e",
+        "DecisionPresets.swift" : "e82dd1b436f7aaa0390ab46f8f741b7a45805922b101688da955ffd050d7bbb5",
+        "DecisionRecord.swift" : "eef8d0431933e3aa7b2882c66fbcb5e1cf04b3641a0cef864b11fa83cab2fc30",
+        "ScoringEngine.swift" : "f46683bd6a9b6ba0e730f4688c4e5e52f70058d344930594e14c1a532d474a4e",
+        "SensitivityAnalyzer.swift" : "ce79364fcdf2dca293c33f4dc1cf007def09fba5a47b0245cfce124ef11fc47d"
+      },
+      "verified" : true
+    }
+  ],
+  "schemaVersion" : 1
+}

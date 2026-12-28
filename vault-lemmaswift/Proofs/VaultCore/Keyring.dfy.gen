@@ -306,12 +306,12 @@ lemma VaultKeyring_canonicalPairFingerprint_ensures(a: SwiftText, b: SwiftText)
 function VaultKeyring_isValid(self: VaultKeyring): bool
   requires ((|(self).records| <= 9223372036854775807) && (|(self).activeIds| <= 9223372036854775807) && (|(self).revokedIds| <= 9223372036854775807))
 {
-  (var v1 := ((self).records).Keys; ((((((self).nonceRange).lowerBound <= ((self).nonceRange).upperBound) && ((self).activeIds !! (self).revokedIds)) && ((self).activeIds <= v1)) && ((self).revokedIds <= v1)))
+  (var allKeys1 := ((self).records).Keys; ((((((self).nonceRange).lowerBound <= ((self).nonceRange).upperBound) && ((self).activeIds !! (self).revokedIds)) && ((self).activeIds <= allKeys1)) && ((self).revokedIds <= allKeys1)))
 }
 by method {
   var tmp1: SwiftMap<SwiftUUID, KeyRecord> := (self).records;
   var tmp2: SwiftSet<SwiftUUID> := (tmp1).Keys;
-  var v: SwiftSet<SwiftUUID> := tmp2;
+  var allKeys: SwiftSet<SwiftUUID> := tmp2;
   var tmp3: SwiftClosedRange<SwiftUInt32> := (self).nonceRange;
   var tmp4: SwiftUInt32 := (tmp3).lowerBound;
   var tmp5: SwiftClosedRange<SwiftUInt32> := (self).nonceRange;
@@ -326,13 +326,13 @@ by method {
   var tmp11: bool := tmp7;
   if tmp11 {
     var tmp12: SwiftSet<SwiftUUID> := (self).activeIds;
-    var tmp13: bool := (tmp12 <= v);
+    var tmp13: bool := (tmp12 <= allKeys);
     tmp11 := tmp13;
   }
   var tmp14: bool := tmp11;
   if tmp14 {
     var tmp15: SwiftSet<SwiftUUID> := (self).revokedIds;
-    var tmp16: bool := (tmp15 <= v);
+    var tmp16: bool := (tmp15 <= allKeys);
     tmp14 := tmp16;
   }
   return tmp14;
@@ -346,28 +346,31 @@ lemma VaultKeyring_isValid_ensures(self: VaultKeyring)
 }
 
 // Swift: init
-method VaultKeyring_init(minNonce: SwiftUInt32, maxNonce: SwiftUInt32) returns (res0: Option<VaultKeyring>)
+method VaultKeyring_init(minNonce: SwiftUInt32, maxNonce: SwiftUInt32) returns (res3: Option<VaultKeyring>)
   requires (0 <= minNonce <= 4294967295)
   requires (0 <= maxNonce <= 4294967295)
-  ensures ((res0).Some? ==> ((|((res0).value).records| <= 9223372036854775807) && (|((res0).value).activeIds| <= 9223372036854775807) && (|((res0).value).revokedIds| <= 9223372036854775807)))
-  ensures (var tmp1 := res0; if tmp1.Some? then (((((VaultKeyring_isValid(tmp1.value) && (|(tmp1.value).records| == 0)) && (|(tmp1.value).activeIds| == 0)) && (|(tmp1.value).revokedIds| == 0)) && (((tmp1.value).nonceRange).lowerBound == minNonce)) && (((tmp1.value).nonceRange).upperBound == maxNonce)) else (minNonce > maxNonce))
+  ensures ((res3).Some? ==> ((|((res3).value).records| <= 9223372036854775807) && (|((res3).value).activeIds| <= 9223372036854775807) && (|((res3).value).revokedIds| <= 9223372036854775807)))
+  ensures (var tmp4 := res3; if tmp4.Some? then (((((VaultKeyring_isValid(tmp4.value) && (|(tmp4.value).records| == 0)) && (|(tmp4.value).activeIds| == 0)) && (|(tmp4.value).revokedIds| == 0)) && (((tmp4.value).nonceRange).lowerBound == minNonce)) && (((tmp4.value).nonceRange).upperBound == maxNonce)) else (minNonce > maxNonce))
 {
+  var tmp4: SwiftMap<SwiftUUID, KeyRecord> := map[];
+  var v: SwiftMap<SwiftUUID, KeyRecord> := tmp4;
+  var tmp5: SwiftSet<SwiftUUID> := {};
+  var v0: SwiftSet<SwiftUUID> := tmp5;
+  var tmp6: SwiftSet<SwiftUUID> := {};
+  var v1: SwiftSet<SwiftUUID> := tmp6;
   if (minNonce <= maxNonce) {
   } else {
-    var tmp1: Option<VaultKeyring> := None;
-    res0 := tmp1;
+    var tmp7: Option<VaultKeyring> := None;
+    res3 := tmp7;
     return;
   }
   assert minNonce <= maxNonce;
-  var tmp2: SwiftClosedRange<SwiftUInt32> := MakeClosedRange(minNonce, maxNonce);
-  var v: SwiftClosedRange<SwiftUInt32> := tmp2;
-  var tmp3: SwiftMap<SwiftUUID, KeyRecord> := map[];
-  var tmp4: SwiftSet<SwiftUUID> := {};
-  var tmp5: SwiftSet<SwiftUUID> := {};
-  var tmp6: VaultKeyring := MakeVaultKeyring(tmp3, tmp4, tmp5, v);
-  var self: VaultKeyring := tmp6;
-  var tmp7: Option<VaultKeyring> := Some(self);
-  res0 := tmp7;
+  var tmp8: SwiftClosedRange<SwiftUInt32> := MakeClosedRange(minNonce, maxNonce);
+  var v2: SwiftClosedRange<SwiftUInt32> := tmp8;
+  var tmp9: VaultKeyring := MakeVaultKeyring(v, v0, v1, v2);
+  var self: VaultKeyring := tmp9;
+  var tmp10: Option<VaultKeyring> := Some(self);
+  res3 := tmp10;
   return;
   assert false;
 }

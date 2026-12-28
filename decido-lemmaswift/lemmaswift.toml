@@ -1,0 +1,11 @@
+version = 1
+
+[[modules]]
+name = "DecisionCore"
+sourceRoot = "Sources/DecisionCore"
+proofRoot = "Proofs/DecisionCore"
+integerModel = "swiftChecked"
+textProfile = "opaque"
+sources = ["DecisionModels.swift", "ScoringEngine.swift", "DecisionEditor.swift", "SensitivityAnalyzer.swift", "DecisionHistory.swift"]
+compilationSources = ["DecisionModels.swift", "ScoringEngine.swift", "DecisionEditor.swift", "SensitivityAnalyzer.swift", "DecisionHistory.swift", "DecisionRecord.swift", "DecisionPresets.swift"]
+proofFiles = ["DecisionProofs.dfy"]

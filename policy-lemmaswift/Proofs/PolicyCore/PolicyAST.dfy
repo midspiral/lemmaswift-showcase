@@ -319,7 +319,7 @@ by method {
 // Swift: isMonotoneInRoles
 function PolicyExpr_isMonotoneInRoles(self: PolicyExpr): bool
 {
-  (match self { case always() => true case never() => true case hasPrincipal(tmp4) => true case hasAction(tmp4) => true case hasResource(tmp4) => true case hasRole(tmp4) => true case hasTag(tmp4) => true case not(tmp4) => false case and(tmp4, tmp5) => (PolicyExpr_isMonotoneInRoles(tmp4) && PolicyExpr_isMonotoneInRoles(tmp5)) case or(tmp4, tmp5) => (PolicyExpr_isMonotoneInRoles(tmp4) && PolicyExpr_isMonotoneInRoles(tmp5)) })
+  (match self { case always() => true case never() => true case hasPrincipal(tmp3) => true case hasAction(tmp3) => true case hasResource(tmp3) => true case hasRole(tmp3) => true case hasTag(tmp3) => true case not(tmp3) => false case and(tmp3, tmp4) => (PolicyExpr_isMonotoneInRoles(tmp3) && PolicyExpr_isMonotoneInRoles(tmp4)) case or(tmp3, tmp4) => (PolicyExpr_isMonotoneInRoles(tmp3) && PolicyExpr_isMonotoneInRoles(tmp4)) })
 }
 by method {
   match self {
@@ -329,45 +329,45 @@ by method {
     case never() => {
       return true;
     }
-    case hasPrincipal(tmp4) => {
+    case hasPrincipal(tmp3) => {
       return true;
     }
-    case hasAction(tmp5) => {
+    case hasAction(tmp4) => {
       return true;
     }
-    case hasResource(tmp6) => {
+    case hasResource(tmp5) => {
       return true;
     }
-    case hasRole(tmp7) => {
+    case hasRole(tmp6) => {
       return true;
     }
-    case hasTag(tmp8) => {
+    case hasTag(tmp7) => {
       return true;
     }
-    case not(tmp9) => {
+    case not(tmp8) => {
       return false;
     }
-    case and(tmp10, tmp11) => {
-      var v: PolicyExpr := tmp10;
-      var v0: PolicyExpr := tmp11;
-      var tmp12: bool := PolicyExpr_isMonotoneInRoles(v);
-      var tmp13: bool := tmp12;
-      if tmp13 {
-        var tmp14: bool := PolicyExpr_isMonotoneInRoles(v0);
-        tmp13 := tmp14;
+    case and(tmp9, tmp10) => {
+      var lhs: PolicyExpr := tmp9;
+      var rhs: PolicyExpr := tmp10;
+      var tmp11: bool := PolicyExpr_isMonotoneInRoles(lhs);
+      var tmp12: bool := tmp11;
+      if tmp12 {
+        var tmp13: bool := PolicyExpr_isMonotoneInRoles(rhs);
+        tmp12 := tmp13;
       }
-      return tmp13;
+      return tmp12;
     }
-    case or(tmp15, tmp16) => {
-      var v1: PolicyExpr := tmp15;
-      var v2: PolicyExpr := tmp16;
-      var tmp17: bool := PolicyExpr_isMonotoneInRoles(v1);
-      var tmp18: bool := tmp17;
-      if tmp18 {
-        var tmp19: bool := PolicyExpr_isMonotoneInRoles(v2);
-        tmp18 := tmp19;
+    case or(tmp14, tmp15) => {
+      var lhs0: PolicyExpr := tmp14;
+      var rhs1: PolicyExpr := tmp15;
+      var tmp16: bool := PolicyExpr_isMonotoneInRoles(lhs0);
+      var tmp17: bool := tmp16;
+      if tmp17 {
+        var tmp18: bool := PolicyExpr_isMonotoneInRoles(rhs1);
+        tmp17 := tmp18;
       }
-      return tmp18;
+      return tmp17;
     }
   }
   assert false;

@@ -479,22 +479,22 @@ by method {
 // Swift: length
 function Rope_length<Element(==)>(self: Rope<Element>): int
 {
-  (match self { case empty() => 0 case leaf(tmp2) => |tmp2| case branch(tmp2, tmp3, tmp4, tmp5, tmp6) => tmp5 })
+  (match self { case empty() => 0 case leaf(tmp1) => |tmp1| case branch(tmp1, tmp2, tmp3, tmp4, tmp5) => tmp4 })
 }
 by method {
   match self {
     case empty() => {
-      var tmp2: int := 0;
-      return tmp2;
+      var tmp1: int := 0;
+      return tmp1;
     }
-    case leaf(tmp3) => {
-      var v: seq<Element> := tmp3;
-      var tmp4: int := |v|;
-      return tmp4;
+    case leaf(tmp2) => {
+      var elements: seq<Element> := tmp2;
+      var tmp3: int := |elements|;
+      return tmp3;
     }
-    case branch(tmp5, tmp6, tmp7, tmp8, tmp9) => {
-      var v0: int := tmp8;
-      return v0;
+    case branch(tmp4, tmp5, tmp6, tmp7, tmp8) => {
+      var totalLength: int := tmp7;
+      return totalLength;
     }
   }
   assert false;
@@ -516,8 +516,8 @@ by method {
       return tmp3;
     }
     case branch(tmp4, tmp5, tmp6, tmp7, tmp8) => {
-      var v: int := tmp8;
-      return v;
+      var h: int := tmp8;
+      return h;
     }
   }
   assert false;
@@ -526,22 +526,22 @@ by method {
 // Swift: isEmpty
 function Rope_isEmpty<Element(==)>(self: Rope<Element>): bool
 {
-  (match self { case empty() => true case leaf(tmp2) => (|tmp2| == 0) case branch(tmp2, tmp3, tmp4, tmp5, tmp6) => (tmp5 == 0) })
+  (match self { case empty() => true case leaf(tmp1) => (|tmp1| == 0) case branch(tmp1, tmp2, tmp3, tmp4, tmp5) => (tmp4 == 0) })
 }
 by method {
   match self {
     case empty() => {
       return true;
     }
-    case leaf(tmp2) => {
-      var v: seq<Element> := tmp2;
-      var tmp3: bool := (|v| == 0);
-      return tmp3;
+    case leaf(tmp1) => {
+      var elements: seq<Element> := tmp1;
+      var tmp2: bool := (|elements| == 0);
+      return tmp2;
     }
-    case branch(tmp4, tmp5, tmp6, tmp7, tmp8) => {
-      var v0: int := tmp7;
-      var tmp9: int := 0;
-      return (v0 == tmp9);
+    case branch(tmp3, tmp4, tmp5, tmp6, tmp7) => {
+      var totalLength: int := tmp6;
+      var tmp8: int := 0;
+      return (totalLength == tmp8);
     }
   }
   assert false;
@@ -550,25 +550,25 @@ by method {
 // Swift: balanceFactor
 function Rope_balanceFactor<Element(==)>(self: Rope<Element>): int
 {
-  (match self { case empty() => 0 case leaf(tmp2) => 0 case branch(tmp2, tmp3, tmp4, tmp5, tmp6) => (Rope_height(tmp2) - Rope_height(tmp3)) })
+  (match self { case empty() => 0 case leaf(tmp1) => 0 case branch(tmp1, tmp2, tmp3, tmp4, tmp5) => (Rope_height(tmp1) - Rope_height(tmp2)) })
 }
 by method {
   match self {
     case empty() => {
-      var tmp2: int := 0;
-      return tmp2;
+      var tmp1: int := 0;
+      return tmp1;
     }
-    case leaf(tmp3) => {
-      var tmp4: int := 0;
-      return tmp4;
+    case leaf(tmp2) => {
+      var tmp3: int := 0;
+      return tmp3;
     }
-    case branch(tmp5, tmp6, tmp7, tmp8, tmp9) => {
-      var v: Rope<Element> := tmp5;
-      var v0: Rope<Element> := tmp6;
-      var tmp10: int := Rope_height(v);
-      var tmp11: int := Rope_height(v0);
-      var tmp12: int := (tmp10 - tmp11);
-      return tmp12;
+    case branch(tmp4, tmp5, tmp6, tmp7, tmp8) => {
+      var left: Rope<Element> := tmp4;
+      var right: Rope<Element> := tmp5;
+      var tmp9: int := Rope_height(left);
+      var tmp10: int := Rope_height(right);
+      var tmp11: int := (tmp9 - tmp10);
+      return tmp11;
     }
   }
   assert false;
@@ -577,72 +577,72 @@ by method {
 // Swift: isWellFormed
 function Rope_isWellFormed<Element(==)>(self: Rope<Element>): bool
 {
-  (match self { case empty() => true case leaf(tmp7) => (!(|tmp7| == 0)) case branch(tmp7, tmp8, tmp9, tmp10, tmp11) => ((((((Rope_isWellFormed(tmp7) && Rope_isWellFormed(tmp8)) && (Rope_length(tmp7) > 0)) && (Rope_length(tmp8) > 0)) && (tmp9 == Rope_length(tmp7))) && (tmp10 == (Rope_length(tmp7) + Rope_length(tmp8)))) && (tmp11 == (1 + (if (Rope_height(tmp7) >= Rope_height(tmp8)) then Rope_height(tmp7) else Rope_height(tmp8))))) })
+  (match self { case empty() => true case leaf(tmp1) => (!(|tmp1| == 0)) case branch(tmp1, tmp2, tmp3, tmp4, tmp5) => ((((((Rope_isWellFormed(tmp1) && Rope_isWellFormed(tmp2)) && (Rope_length(tmp1) > 0)) && (Rope_length(tmp2) > 0)) && (tmp3 == Rope_length(tmp1))) && (tmp4 == (Rope_length(tmp1) + Rope_length(tmp2)))) && (tmp5 == (1 + (if (Rope_height(tmp1) >= Rope_height(tmp2)) then Rope_height(tmp1) else Rope_height(tmp2))))) })
 }
 by method {
   match self {
     case empty() => {
       return true;
     }
-    case leaf(tmp7) => {
-      var v: seq<Element> := tmp7;
-      var tmp8: bool := (|v| == 0);
-      return (!tmp8);
+    case leaf(tmp1) => {
+      var elements: seq<Element> := tmp1;
+      var tmp2: bool := (|elements| == 0);
+      return (!tmp2);
     }
-    case branch(tmp9, tmp10, tmp11, tmp12, tmp13) => {
-      var v0: Rope<Element> := tmp9;
-      var v1: Rope<Element> := tmp10;
-      var v2: int := tmp11;
-      var v3: int := tmp12;
-      var v4: int := tmp13;
-      var tmp14: int := Rope_height(v0);
-      var tmp15: int := Rope_height(v1);
-      var tmp16: int;
-      if (tmp14 >= tmp15) {
-        var tmp17: int := Rope_height(v0);
-        tmp16 := tmp17;
+    case branch(tmp3, tmp4, tmp5, tmp6, tmp7) => {
+      var left: Rope<Element> := tmp3;
+      var right: Rope<Element> := tmp4;
+      var leftWeight: int := tmp5;
+      var totalLength: int := tmp6;
+      var h: int := tmp7;
+      var tmp8: int := Rope_height(left);
+      var tmp9: int := Rope_height(right);
+      var tmp10: int;
+      if (tmp8 >= tmp9) {
+        var tmp11: int := Rope_height(left);
+        tmp10 := tmp11;
       } else {
-        var tmp18: int := Rope_height(v1);
-        tmp16 := tmp18;
+        var tmp12: int := Rope_height(right);
+        tmp10 := tmp12;
       }
-      var v5: int := tmp16;
-      var tmp19: bool := Rope_isWellFormed(v0);
-      var tmp20: bool := tmp19;
-      if tmp20 {
-        var tmp21: bool := Rope_isWellFormed(v1);
-        tmp20 := tmp21;
+      var maxChild: int := tmp10;
+      var tmp13: bool := Rope_isWellFormed(left);
+      var tmp14: bool := tmp13;
+      if tmp14 {
+        var tmp15: bool := Rope_isWellFormed(right);
+        tmp14 := tmp15;
       }
-      var tmp22: bool := tmp20;
+      var tmp16: bool := tmp14;
+      if tmp16 {
+        var tmp17: int := Rope_length(left);
+        var tmp18: int := 0;
+        tmp16 := (tmp17 > tmp18);
+      }
+      var tmp19: bool := tmp16;
+      if tmp19 {
+        var tmp20: int := Rope_length(right);
+        var tmp21: int := 0;
+        tmp19 := (tmp20 > tmp21);
+      }
+      var tmp22: bool := tmp19;
       if tmp22 {
-        var tmp23: int := Rope_length(v0);
-        var tmp24: int := 0;
-        tmp22 := (tmp23 > tmp24);
+        var tmp23: int := Rope_length(left);
+        tmp22 := (leftWeight == tmp23);
       }
-      var tmp25: bool := tmp22;
-      if tmp25 {
-        var tmp26: int := Rope_length(v1);
-        var tmp27: int := 0;
-        tmp25 := (tmp26 > tmp27);
+      var tmp24: bool := tmp22;
+      if tmp24 {
+        var tmp25: int := Rope_length(left);
+        var tmp26: int := Rope_length(right);
+        var tmp27: int := (tmp25 + tmp26);
+        tmp24 := (totalLength == tmp27);
       }
-      var tmp28: bool := tmp25;
+      var tmp28: bool := tmp24;
       if tmp28 {
-        var tmp29: int := Rope_length(v0);
-        tmp28 := (v2 == tmp29);
+        var tmp29: int := 1;
+        var tmp30: int := (tmp29 + maxChild);
+        tmp28 := (h == tmp30);
       }
-      var tmp30: bool := tmp28;
-      if tmp30 {
-        var tmp31: int := Rope_length(v0);
-        var tmp32: int := Rope_length(v1);
-        var tmp33: int := (tmp31 + tmp32);
-        tmp30 := (v3 == tmp33);
-      }
-      var tmp34: bool := tmp30;
-      if tmp34 {
-        var tmp35: int := 1;
-        var tmp36: int := (tmp35 + v5);
-        tmp34 := (v4 == tmp36);
-      }
-      return tmp34;
+      return tmp28;
     }
   }
   assert false;
@@ -651,40 +651,40 @@ by method {
 // Swift: isBalanced
 function Rope_isBalanced<Element(==)>(self: Rope<Element>): bool
 {
-  (match self { case empty() => true case leaf(tmp3) => true case branch(tmp3, tmp4, tmp5, tmp6, tmp7) => (var v8 := (Rope_height(tmp3) - Rope_height(tmp4)); (((((-1) <= v8) && (v8 <= 1)) && Rope_isBalanced(tmp3)) && Rope_isBalanced(tmp4))) })
+  (match self { case empty() => true case leaf(tmp1) => true case branch(tmp1, tmp2, tmp3, tmp4, tmp5) => (var diff6 := (Rope_height(tmp1) - Rope_height(tmp2)); (((((-1) <= diff6) && (diff6 <= 1)) && Rope_isBalanced(tmp1)) && Rope_isBalanced(tmp2))) })
 }
 by method {
   match self {
     case empty() => {
       return true;
     }
-    case leaf(tmp3) => {
+    case leaf(tmp1) => {
       return true;
     }
-    case branch(tmp4, tmp5, tmp6, tmp7, tmp8) => {
-      var v: Rope<Element> := tmp4;
-      var v0: Rope<Element> := tmp5;
-      var tmp9: int := Rope_height(v);
-      var tmp10: int := Rope_height(v0);
-      var tmp11: int := (tmp9 - tmp10);
-      var v1: int := tmp11;
-      var tmp12: int := (-1);
-      var tmp13: bool := (tmp12 <= v1);
+    case branch(tmp2, tmp3, tmp4, tmp5, tmp6) => {
+      var left: Rope<Element> := tmp2;
+      var right: Rope<Element> := tmp3;
+      var tmp7: int := Rope_height(left);
+      var tmp8: int := Rope_height(right);
+      var tmp9: int := (tmp7 - tmp8);
+      var diff: int := tmp9;
+      var tmp10: int := (-1);
+      var tmp11: bool := (tmp10 <= diff);
+      if tmp11 {
+        var tmp12: int := 1;
+        tmp11 := (diff <= tmp12);
+      }
+      var tmp13: bool := tmp11;
       if tmp13 {
-        var tmp14: int := 1;
-        tmp13 := (v1 <= tmp14);
+        var tmp14: bool := Rope_isBalanced(left);
+        tmp13 := tmp14;
       }
       var tmp15: bool := tmp13;
       if tmp15 {
-        var tmp16: bool := Rope_isBalanced(v);
+        var tmp16: bool := Rope_isBalanced(right);
         tmp15 := tmp16;
       }
-      var tmp17: bool := tmp15;
-      if tmp17 {
-        var tmp18: bool := Rope_isBalanced(v0);
-        tmp17 := tmp18;
-      }
-      return tmp17;
+      return tmp15;
     }
   }
   assert false;

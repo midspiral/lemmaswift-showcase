@@ -841,31 +841,31 @@ function CellRange_cellCount(self: CellRange): SwiftInt
   (((((((CellRange_maxRow(self) as int) as int) - ((CellRange_minRow(self) as int) as int)) as int) + (1 as int)) as int) * ((((((CellRange_maxCol(self) as int) as int) - ((CellRange_minCol(self) as int) as int)) as int) + (1 as int)) as int))
 }
 by method {
-  var tmp2: SwiftUInt16 := CellRange_maxRow(self);
-  var tmp3: SwiftInt := AsInt64(tmp2);
-  var tmp4: SwiftUInt16 := CellRange_minRow(self);
-  var tmp5: SwiftInt := AsInt64(tmp4);
-  var tmp6: int := (tmp3 - tmp5);
+  var tmp1: SwiftUInt16 := CellRange_maxRow(self);
+  var tmp2: SwiftInt := AsInt64(tmp1);
+  var tmp3: SwiftUInt16 := CellRange_minRow(self);
+  var tmp4: SwiftInt := AsInt64(tmp3);
+  var tmp5: int := (tmp2 - tmp4);
+  assert -9223372036854775808 <= tmp5 <= 9223372036854775807;
+  var tmp6: int := 1;
   assert -9223372036854775808 <= tmp6 <= 9223372036854775807;
-  var tmp7: int := 1;
+  var tmp7: int := (tmp5 + tmp6);
   assert -9223372036854775808 <= tmp7 <= 9223372036854775807;
-  var tmp8: int := (tmp6 + tmp7);
-  assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
-  var v: SwiftInt := tmp8;
-  var tmp9: SwiftUInt8 := CellRange_maxCol(self);
-  var tmp10: SwiftInt := AsInt64(tmp9);
-  var tmp11: SwiftUInt8 := CellRange_minCol(self);
-  var tmp12: SwiftInt := AsInt64(tmp11);
-  var tmp13: int := (tmp10 - tmp12);
+  var rows: SwiftInt := tmp7;
+  var tmp8: SwiftUInt8 := CellRange_maxCol(self);
+  var tmp9: SwiftInt := AsInt64(tmp8);
+  var tmp10: SwiftUInt8 := CellRange_minCol(self);
+  var tmp11: SwiftInt := AsInt64(tmp10);
+  var tmp12: int := (tmp9 - tmp11);
+  assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
+  var tmp13: int := 1;
   assert -9223372036854775808 <= tmp13 <= 9223372036854775807;
-  var tmp14: int := 1;
+  var tmp14: int := (tmp12 + tmp13);
   assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
-  var tmp15: int := (tmp13 + tmp14);
+  var cols: SwiftInt := tmp14;
+  var tmp15: int := (rows * cols);
   assert -9223372036854775808 <= tmp15 <= 9223372036854775807;
-  var v0: SwiftInt := tmp15;
-  var tmp16: int := (v * v0);
-  assert -9223372036854775808 <= tmp16 <= 9223372036854775807;
-  return tmp16;
+  return tmp15;
   assert false;
 }
 
