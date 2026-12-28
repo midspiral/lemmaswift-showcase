@@ -374,23 +374,23 @@ function BitShr32(a: SwiftUInt32, s: int): SwiftUInt32
   ensures s == 8 ==> BitShr32(a, s) == a / 256
 { BitShrNat(a, s) }
 
-datatype VaultError = truncated | malformedVarint | badMagic | unsupportedSuite | lengthMismatch | tagMismatch | keyRevoked | keyAlreadyExists | keyNotFound | deadlineOverflow | payloadTooLarge | invalidTimestamp
-
 datatype CipherSuite = xorStream | keyedMask | authenticated
-
-datatype OpenedEnvelope = MakeOpenedEnvelope(suite: CipherSuite, nonce: SwiftUInt32, tag: SwiftUInt32, payload: SwiftData)
-
-datatype EnvelopeRole = owner | editor | viewer | revoked
-
-datatype VaultTimestamp = MakeVaultTimestamp(seconds: SwiftUInt64, nanos: SwiftUInt32)
-
-datatype KeyRecord = MakeKeyRecord(keyId: SwiftUUID, seed: SwiftUInt32, role: EnvelopeRole, swift_label: SwiftText, createdAt: VaultTimestamp, expiresAtSeconds: SwiftUInt64, maxPayloadBytes: SwiftInt)
-
-datatype VaultKeyring = MakeVaultKeyring(records: SwiftMap<SwiftUUID, KeyRecord>, activeIds: SwiftSet<SwiftUUID>, revokedIds: SwiftSet<SwiftUUID>, nonceRange: SwiftClosedRange<SwiftUInt32>)
 
 datatype EnvelopeReceipt<Tag(==)> = MakeEnvelopeReceipt(vaultId: SwiftUUID, suite: CipherSuite, nonce: SwiftUInt32, payloadCount: SwiftInt, tag: Tag)
 
+datatype EnvelopeRole = owner | editor | viewer | revoked
+
+datatype KeyRecord = MakeKeyRecord(keyId: SwiftUUID, seed: SwiftUInt32, role: EnvelopeRole, swift_label: SwiftText, createdAt: VaultTimestamp, expiresAtSeconds: SwiftUInt64, maxPayloadBytes: SwiftInt)
+
+datatype OpenedEnvelope = MakeOpenedEnvelope(suite: CipherSuite, nonce: SwiftUInt32, tag: SwiftUInt32, payload: SwiftData)
+
 datatype VaultAction = read | seal | rotate | revoke
+
+datatype VaultError = truncated | malformedVarint | badMagic | unsupportedSuite | lengthMismatch | tagMismatch | keyRevoked | keyAlreadyExists | keyNotFound | deadlineOverflow | payloadTooLarge | invalidTimestamp
+
+datatype VaultKeyring = MakeVaultKeyring(records: SwiftMap<SwiftUUID, KeyRecord>, activeIds: SwiftSet<SwiftUUID>, revokedIds: SwiftSet<SwiftUUID>, nonceRange: SwiftClosedRange<SwiftUInt32>)
+
+datatype VaultTimestamp = MakeVaultTimestamp(seconds: SwiftUInt64, nanos: SwiftUInt32)
 
 type SwiftInt = value: int | -9223372036854775808 <= value <= 9223372036854775807 witness 0
 type SwiftArray<T> = value: seq<T> | |value| <= 9223372036854775807 witness []

@@ -103,7 +103,7 @@ function AsUInt8(value: int): SwiftUInt8 requires 0 <= value <= 255 { value }
 
 datatype Expr = literal(value0: int) | variable(value00: SwiftText) | add(value01: Expr, value1: Expr) | sub(value02: Expr, value1: Expr) | mul(value03: Expr, value1: Expr) | neg(value04: Expr) | eq(value05: Expr, value1: Expr) | lt(value06: Expr, value1: Expr) | ifZero(cond: Expr, thenBranch: Expr, elseBranch: Expr) | letBind(name: SwiftText, value: Expr, body: Expr)
 
-datatype OpCode = push(value0: int) | load(value00: SwiftText) | add0 | sub1 | mul2 | neg3 | eq4 | lt5 | jumpIfNonZero(value0: int) | jump(value0: int) | pushEnv | bind(value01: SwiftText) | popEnv
+datatype OpCode = push(value0: int) | load(value00: SwiftText) | add0 | sub0 | mul0 | neg0 | eq0 | lt0 | jumpIfNonZero(value0: int) | jump(value0: int) | pushEnv | bind(value01: SwiftText) | popEnv
 
 datatype VMState = MakeVMState(pc: int, stack: seq<int>, env: map<SwiftText, int>, envStack: seq<map<SwiftText, int>>)
 

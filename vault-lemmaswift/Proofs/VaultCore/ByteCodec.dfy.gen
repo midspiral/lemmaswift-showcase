@@ -142,7 +142,7 @@ method Data_encodeVarintUInt32(value: SwiftUInt32) returns (res0: SwiftData)
   ensures (|res0.bytes| <= 9223372036854775807 && 0 <= res0.startIndex && res0.startIndex + |res0.bytes| <= 9223372036854775807)
   ensures ((1 <= |(res0).bytes|) && (|(res0).bytes| <= 5))
   ensures ((res0).startIndex == 0)
-  ensures (forall q1: int {:nowarn} :: ((!((0 <= q1) && (q1 < ((|(res0).bytes| as int) - (1 as int))))) || ((res0).bytes[((((res0).startIndex as int) + (q1 as int))) - (res0).startIndex] >= 128)))
+  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < ((|(res0).bytes| as int) - (1 as int))))) || ((res0).bytes[((((res0).startIndex as int) + (q0 as int))) - (res0).startIndex] >= 128)))
   ensures ((res0).bytes[((((((res0).startIndex as int) + (|(res0).bytes| as int)) as int) - (1 as int))) - (res0).startIndex] < 128)
 {
   var tmp1: SwiftData := MakeSwiftData([], 0);
@@ -157,8 +157,8 @@ method Data_encodeVarintUInt32(value: SwiftUInt32) returns (res0: SwiftData)
     invariant ((!((!done) && (|(out).bytes| == 2))) || (remaining < 262144))
     invariant ((!((!done) && (|(out).bytes| == 3))) || (remaining < 2048))
     invariant ((!((!done) && (|(out).bytes| == 4))) || (remaining < 16))
-    invariant ((!(!done)) || (forall q2: int {:nowarn} :: ((!((0 <= q2) && (q2 < |(out).bytes|))) || ((out).bytes[((((out).startIndex as int) + (q2 as int))) - (out).startIndex] >= 128))))
-    invariant ((!done) || (forall q2: int {:nowarn} :: ((!((0 <= q2) && (q2 < ((|(out).bytes| as int) - (1 as int))))) || ((out).bytes[((((out).startIndex as int) + (q2 as int))) - (out).startIndex] >= 128))))
+    invariant ((!(!done)) || (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(out).bytes|))) || ((out).bytes[((((out).startIndex as int) + (q0 as int))) - (out).startIndex] >= 128))))
+    invariant ((!done) || (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < ((|(out).bytes| as int) - (1 as int))))) || ((out).bytes[((((out).startIndex as int) + (q0 as int))) - (out).startIndex] >= 128))))
     invariant ((!done) || ((out).bytes[((((((out).startIndex as int) + (|(out).bytes| as int)) as int) - (1 as int))) - (out).startIndex] < 128))
     invariant (|out.bytes| <= 9223372036854775807 && 0 <= out.startIndex && out.startIndex + |out.bytes| <= 9223372036854775807)
     invariant (0 <= value <= 4294967295)
@@ -207,22 +207,22 @@ method Data_encodeVarintUInt32(value: SwiftUInt32) returns (res0: SwiftData)
 }
 
 // Swift: readVarintUInt32
-method Data_readVarintUInt32(self_in1: SwiftData) returns (self: SwiftData, res0: SwiftResult<SwiftUInt32, VaultError>)
-  requires (|self_in1.bytes| <= 9223372036854775807 && 0 <= self_in1.startIndex && self_in1.startIndex + |self_in1.bytes| <= 9223372036854775807)
+method Data_readVarintUInt32(self_in0: SwiftData) returns (self: SwiftData, res0: SwiftResult<SwiftUInt32, VaultError>)
+  requires (|self_in0.bytes| <= 9223372036854775807 && 0 <= self_in0.startIndex && self_in0.startIndex + |self_in0.bytes| <= 9223372036854775807)
   ensures (|self.bytes| <= 9223372036854775807 && 0 <= self.startIndex && self.startIndex + |self.bytes| <= 9223372036854775807)
-  ensures (match res0 { case Ok(tmp2) => (((|(self).bytes| < |(self_in1).bytes|) && (((|(self_in1).bytes| as int) - (|(self).bytes| as int)) <= 5)) && ((self).startIndex == (((self_in1).startIndex as int) + (((|(self_in1).bytes| as int) - (|(self).bytes| as int)) as int)))) case Err(tmp2) => (((self).bytes == (self_in1).bytes) && ((self).startIndex == (self_in1).startIndex)) })
+  ensures (match res0 { case Ok(tmp1) => (((|(self).bytes| < |(self_in0).bytes|) && (((|(self_in0).bytes| as int) - (|(self).bytes| as int)) <= 5)) && ((self).startIndex == (((self_in0).startIndex as int) + (((|(self_in0).bytes| as int) - (|(self).bytes| as int)) as int)))) case Err(tmp1) => (((self).bytes == (self_in0).bytes) && ((self).startIndex == (self_in0).startIndex)) })
 {
-  self := self_in1;
+  self := self_in0;
   var cursor: SwiftData := self;
+  var tmp1: int := 0;
+  assert 0 <= tmp1 <= 4294967295;
+  var result: SwiftUInt32 := tmp1;
   var tmp2: int := 0;
   assert 0 <= tmp2 <= 4294967295;
-  var result: SwiftUInt32 := tmp2;
+  var shift: SwiftUInt32 := tmp2;
   var tmp3: int := 0;
-  assert 0 <= tmp3 <= 4294967295;
-  var shift: SwiftUInt32 := tmp3;
-  var tmp4: int := 0;
-  assert -9223372036854775808 <= tmp4 <= 9223372036854775807;
-  var consumed: SwiftInt := tmp4;
+  assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
+  var consumed: SwiftInt := tmp3;
   while true
     invariant ((cursor).startIndex == (((self).startIndex as int) + (consumed as int)))
     invariant (|(cursor).bytes| == ((|(self).bytes| as int) - (consumed as int)))
@@ -236,90 +236,90 @@ method Data_readVarintUInt32(self_in1: SwiftData) returns (self: SwiftData, res0
     invariant (|self.bytes| <= 9223372036854775807 && 0 <= self.startIndex && self.startIndex + |self.bytes| <= 9223372036854775807)
     decreases ((5 as int) - (consumed as int))
   {
-    var tmp5: bool := (|(cursor).bytes| == 0);
-    if (!tmp5) {
-      var tmp6: SwiftInt := (cursor).startIndex;
-      assert (cursor).startIndex <= tmp6 < (cursor).startIndex + |(cursor).bytes|;
-      var tmp7: SwiftUInt8 := (cursor).bytes[(tmp6) - (cursor).startIndex];
-      var byte: SwiftUInt8 := tmp7;
+    var tmp4: bool := (|(cursor).bytes| == 0);
+    if (!tmp4) {
+      var tmp5: SwiftInt := (cursor).startIndex;
+      assert (cursor).startIndex <= tmp5 < (cursor).startIndex + |(cursor).bytes|;
+      var tmp6: SwiftUInt8 := (cursor).bytes[(tmp5) - (cursor).startIndex];
+      var byte: SwiftUInt8 := tmp6;
       assert |(cursor).bytes| > 0;
-      var tmp8: SwiftUInt8 := (cursor).bytes[0];
-      var v: SwiftUInt8 := tmp8;
+      var tmp7: SwiftUInt8 := (cursor).bytes[0];
+      var v: SwiftUInt8 := tmp7;
       assert |(cursor).bytes| > 0;
-      var tmp9: SwiftData := MakeSwiftData((cursor).bytes[1..], (cursor).startIndex + 1);
-      cursor := tmp9;
-      var tmp10: int := 1;
+      var tmp8: SwiftData := MakeSwiftData((cursor).bytes[1..], (cursor).startIndex + 1);
+      cursor := tmp8;
+      var tmp9: int := 1;
+      assert -9223372036854775808 <= tmp9 <= 9223372036854775807;
+      var tmp10: int := (consumed + tmp9);
       assert -9223372036854775808 <= tmp10 <= 9223372036854775807;
-      var tmp11: int := (consumed + tmp10);
-      assert -9223372036854775808 <= tmp11 <= 9223372036854775807;
-      consumed := tmp11;
-      var tmp12: int := 127;
+      consumed := tmp10;
+      var tmp11: int := 127;
+      assert 0 <= tmp11 <= 255;
+      var tmp12: int := BitAnd8(byte, tmp11);
       assert 0 <= tmp12 <= 255;
-      var tmp13: int := BitAnd8(byte, tmp12);
-      assert 0 <= tmp13 <= 255;
-      assert 0 <= tmp13 <= 4294967295;
-      var tmp14: SwiftUInt32 := AsSwiftUInt32(tmp13);
-      var payload: SwiftUInt32 := tmp14;
-      var tmp15: int := 28;
-      assert 0 <= tmp15 <= 4294967295;
-      if (shift == tmp15) {
-        var tmp16: int := 15;
-        assert 0 <= tmp16 <= 4294967295;
-        var tmp17: bool := (payload <= tmp16);
-        if tmp17 {
-          var tmp18: int := 128;
+      assert 0 <= tmp12 <= 4294967295;
+      var tmp13: SwiftUInt32 := AsSwiftUInt32(tmp12);
+      var payload: SwiftUInt32 := tmp13;
+      var tmp14: int := 28;
+      assert 0 <= tmp14 <= 4294967295;
+      if (shift == tmp14) {
+        var tmp15: int := 15;
+        assert 0 <= tmp15 <= 4294967295;
+        var tmp16: bool := (payload <= tmp15);
+        if tmp16 {
+          var tmp17: int := 128;
+          assert 0 <= tmp17 <= 255;
+          var tmp18: int := BitAnd8(byte, tmp17);
           assert 0 <= tmp18 <= 255;
-          var tmp19: int := BitAnd8(byte, tmp18);
+          var tmp19: int := 0;
           assert 0 <= tmp19 <= 255;
-          var tmp20: int := 0;
-          assert 0 <= tmp20 <= 255;
-          tmp17 := (tmp19 == tmp20);
+          tmp16 := (tmp18 == tmp19);
         }
-        if tmp17 {
-          var tmp21: int := 28;
-          assert -9223372036854775808 <= tmp21 <= 9223372036854775807;
-          assert 0 <= tmp21 < 32;
-          var tmp22: int := BitShl32(payload, tmp21);
+        if tmp16 {
+          var tmp20: int := 28;
+          assert -9223372036854775808 <= tmp20 <= 9223372036854775807;
+          assert 0 <= tmp20 < 32;
+          var tmp21: int := BitShl32(payload, tmp20);
+          assert 0 <= tmp21 <= 4294967295;
+          var tmp22: int := BitOr32(result, tmp21);
           assert 0 <= tmp22 <= 4294967295;
-          var tmp23: int := BitOr32(result, tmp22);
-          assert 0 <= tmp23 <= 4294967295;
-          result := tmp23;
+          result := tmp22;
           self := cursor;
           res0 := Ok(result);
           return;
         } else {
-          var tmp24: VaultError := malformedVarint();
-          res0 := Err(tmp24);
+          var tmp23: VaultError := malformedVarint();
+          res0 := Err(tmp23);
           return;
         }
       } else {
       }
       assert 0 <= shift < 32;
-      var tmp25: int := BitShl32(payload, shift);
+      var tmp24: int := BitShl32(payload, shift);
+      assert 0 <= tmp24 <= 4294967295;
+      var tmp25: int := BitOr32(result, tmp24);
       assert 0 <= tmp25 <= 4294967295;
-      var tmp26: int := BitOr32(result, tmp25);
-      assert 0 <= tmp26 <= 4294967295;
-      result := tmp26;
-      var tmp27: int := 128;
+      result := tmp25;
+      var tmp26: int := 128;
+      assert 0 <= tmp26 <= 255;
+      var tmp27: int := BitAnd8(byte, tmp26);
       assert 0 <= tmp27 <= 255;
-      var tmp28: int := BitAnd8(byte, tmp27);
+      var tmp28: int := 0;
       assert 0 <= tmp28 <= 255;
-      var tmp29: int := 0;
-      assert 0 <= tmp29 <= 255;
-      if (tmp28 == tmp29) {
+      if (tmp27 == tmp28) {
         self := cursor;
         res0 := Ok(result);
         return;
       } else {
       }
-      var tmp30: int := 7;
+      var tmp29: int := 7;
+      assert 0 <= tmp29 <= 4294967295;
+      var tmp30: int := (shift + tmp29);
       assert 0 <= tmp30 <= 4294967295;
-      var tmp31: int := (shift + tmp30);
-      assert 0 <= tmp31 <= 4294967295;
-      shift := tmp31;
+      shift := tmp30;
     } else {
-      var tmp32: VaultError := truncated();
-      res0 := Err(tmp32);
+      var tmp31: VaultError := truncated();
+      res0 := Err(tmp31);
       return;
     }
   }
@@ -395,27 +395,27 @@ method Data_op_xor(lhs: SwiftData, rhs: SwiftData) returns (res0: SwiftResult<Sw
   requires (|lhs.bytes| <= 9223372036854775807 && 0 <= lhs.startIndex && lhs.startIndex + |lhs.bytes| <= 9223372036854775807)
   requires (|rhs.bytes| <= 9223372036854775807 && 0 <= rhs.startIndex && rhs.startIndex + |rhs.bytes| <= 9223372036854775807)
   ensures (((res0).Ok? ==> (|(res0).value.bytes| <= 9223372036854775807 && 0 <= (res0).value.startIndex && (res0).value.startIndex + |(res0).value.bytes| <= 9223372036854775807)))
-  ensures (match res0 { case Ok(tmp1) => ((((|(lhs).bytes| == |(rhs).bytes|) && ((tmp1).startIndex == 0)) && (|(tmp1).bytes| == |(lhs).bytes|)) && (forall q2: int {:nowarn} :: ((!((0 <= q2) && (q2 < |(lhs).bytes|))) || ((tmp1).bytes[(q2) - (tmp1).startIndex] == BitXor8((lhs).bytes[((((lhs).startIndex as int) + (q2 as int))) - (lhs).startIndex], (rhs).bytes[((((rhs).startIndex as int) + (q2 as int))) - (rhs).startIndex]))))) case Err(tmp1) => (|(lhs).bytes| != |(rhs).bytes|) })
+  ensures (match res0 { case Ok(tmp1) => ((((|(lhs).bytes| == |(rhs).bytes|) && ((tmp1).startIndex == 0)) && (|(tmp1).bytes| == |(lhs).bytes|)) && (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(lhs).bytes|))) || ((tmp1).bytes[(q0) - (tmp1).startIndex] == BitXor8((lhs).bytes[((((lhs).startIndex as int) + (q0 as int))) - (lhs).startIndex], (rhs).bytes[((((rhs).startIndex as int) + (q0 as int))) - (rhs).startIndex]))))) case Err(tmp1) => (|(lhs).bytes| != |(rhs).bytes|) })
 {
   var tmp1: SwiftInt := AsInt64(|(lhs).bytes|);
   var tmp2: SwiftInt := AsInt64(|(rhs).bytes|);
   if (tmp1 == tmp2) {
     var tmp3: SwiftArray<SwiftUInt8> := (lhs).bytes;
     var tmp4: SwiftArray<SwiftUInt8> := (rhs).bytes;
-    forall zi5: int {:nowarn} | 0 <= zi5 < (if |tmp3| <= |tmp4| then |tmp3| else |tmp4|) ensures true {
-      var x6: SwiftUInt8 := (tmp3)[zi5];
-      var x7: SwiftUInt8 := (tmp4)[zi5];
-      var tmp8: int := BitXor8(x6, x7);
-      assert 0 <= tmp8 <= 255;
+    forall zi0: int {:nowarn} | 0 <= zi0 < (if |tmp3| <= |tmp4| then |tmp3| else |tmp4|) ensures true {
+      var x0: SwiftUInt8 := (tmp3)[zi0];
+      var x1: SwiftUInt8 := (tmp4)[zi0];
+      var tmp5: int := BitXor8(x0, x1);
+      assert 0 <= tmp5 <= 255;
     }
-    var tmp9: SwiftArray<SwiftUInt8> := (var za9 := tmp3; var zb10 := tmp4; var zn11 := if |za9| <= |zb10| then |za9| else |zb10|; seq(zn11, zi12 requires 0 <= zi12 < zn11 => (var zx13 := za9[zi12]; var zy14 := zb10[zi12]; BitXor8(zx13, zy14))));
-    var tmp10: SwiftData := MakeSwiftData(tmp9, 0);
-    res0 := Ok(tmp10);
+    var tmp6: SwiftArray<SwiftUInt8> := (var za0 := tmp3; var zb0 := tmp4; var zn0 := if |za0| <= |zb0| then |za0| else |zb0|; seq(zn0, zi1 requires 0 <= zi1 < zn0 => (var zx0 := za0[zi1]; var zy0 := zb0[zi1]; BitXor8(zx0, zy0))));
+    var tmp7: SwiftData := MakeSwiftData(tmp6, 0);
+    res0 := Ok(tmp7);
     return;
   } else {
-    var tmp11: VaultError := lengthMismatch();
-    var tmp12: SwiftAnyError := AnyError;
-    res0 := Err(tmp12);
+    var tmp8: VaultError := lengthMismatch();
+    var tmp9: SwiftAnyError := AnyError;
+    res0 := Err(tmp9);
     return;
   }
   assert false;
@@ -642,7 +642,7 @@ method SealedEnvelope_seal(payload: SwiftData, suite: CipherSuite, seed: SwiftUI
       invariant ((0 <= idx) && (idx <= |(payload).bytes|))
       invariant ((cipher).startIndex == 0)
       invariant (|(cipher).bytes| == idx)
-      invariant (forall q13: int {:nowarn} :: ((!((0 <= q13) && (q13 < idx))) || ((cipher).bytes[(q13) - (cipher).startIndex] == BitXor8((payload).bytes[((((payload).startIndex as int) + (q13 as int))) - (payload).startIndex], (keystream).bytes[(q13) - (keystream).startIndex]))))
+      invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < idx))) || ((cipher).bytes[(q0) - (cipher).startIndex] == BitXor8((payload).bytes[((((payload).startIndex as int) + (q0 as int))) - (payload).startIndex], (keystream).bytes[(q0) - (keystream).startIndex]))))
       invariant (-9223372036854775808 <= idx <= 9223372036854775807)
       invariant (0 <= tag <= 4294967295)
       invariant (|cipher.bytes| <= 9223372036854775807 && 0 <= cipher.startIndex && cipher.startIndex + |cipher.bytes| <= 9223372036854775807)
@@ -1056,13 +1056,13 @@ method SealedEnvelope_verifyIntegrity(wire: SwiftData, seed: SwiftUInt32) return
   ensures ((!(|(wire).bytes| < 14)) || (!res0))
 {
   var tmp1: Option<SwiftAnyError> := None;
-  label do_block2: {
-    var tmp3: SwiftResult<OpenedEnvelope, SwiftAnyError> := SealedEnvelope_openUntyped(wire, seed);
-    if (tmp3).Err? {
-      tmp1 := Some((tmp3).error);
-      break do_block2;
+  label do_block0: {
+    var tmp2: SwiftResult<OpenedEnvelope, SwiftAnyError> := SealedEnvelope_openUntyped(wire, seed);
+    if (tmp2).Err? {
+      tmp1 := Some((tmp2).error);
+      break do_block0;
     }
-    var tmp4: OpenedEnvelope := (tmp3).value;
+    var tmp3: OpenedEnvelope := (tmp2).value;
     res0 := true;
     return;
   }
@@ -1080,35 +1080,35 @@ method Data_init(hexString: SwiftText) returns (res0: Option<SwiftData>)
   ensures ((res0).Some? ==> (|(res0).value.bytes| <= 9223372036854775807 && 0 <= (res0).value.startIndex && (res0).value.startIndex + |(res0).value.bytes| <= 9223372036854775807))
   ensures (var tmp1 := res0; if tmp1.Some? then (((tmp1.value).startIndex == 0) && (((|(tmp1.value).bytes| as int) * (2 as int)) == |hexString|)) else true)
 {
-  var textOriginCounter1: int := 2;
+  var textOriginCounter0: int := 2;
   var self: SwiftData;
-  var tmp2: SwiftText := AsciiUppercased(hexString);
-  var normalized: SwiftText := tmp2;
-  var tmp3: SwiftInt := |normalized|;
-  var tmp4: int := 2;
+  var tmp1: SwiftText := AsciiUppercased(hexString);
+  var normalized: SwiftText := tmp1;
+  var tmp2: SwiftInt := |normalized|;
+  var tmp3: int := 2;
+  assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
+  assert tmp3 != 0;
+  assert !(tmp2 == -9223372036854775808 && tmp3 == -1);
+  var tmp4: int := JSRem(tmp2, tmp3);
   assert -9223372036854775808 <= tmp4 <= 9223372036854775807;
-  assert tmp4 != 0;
-  assert !(tmp3 == -9223372036854775808 && tmp4 == -1);
-  var tmp5: int := JSRem(tmp3, tmp4);
+  var tmp5: int := 0;
   assert -9223372036854775808 <= tmp5 <= 9223372036854775807;
-  var tmp6: int := 0;
-  assert -9223372036854775808 <= tmp6 <= 9223372036854775807;
-  if (tmp5 == tmp6) {
-    var tmp7: SwiftData := MakeSwiftData([], 0);
-    var bytes: SwiftData := tmp7;
-    var tmp8: SwiftTextIndex := SwiftTextIndex(normalized, 2, 0);
-    var cursor: SwiftTextIndex := tmp8;
-    var tmp9: int := 0;
-    assert -9223372036854775808 <= tmp9 <= 9223372036854775807;
-    var pairsRead: SwiftInt := tmp9;
-    var tmp10: SwiftInt := |normalized|;
-    var tmp11: int := 2;
+  if (tmp4 == tmp5) {
+    var tmp6: SwiftData := MakeSwiftData([], 0);
+    var bytes: SwiftData := tmp6;
+    var tmp7: SwiftTextIndex := SwiftTextIndex(normalized, 2, 0);
+    var cursor: SwiftTextIndex := tmp7;
+    var tmp8: int := 0;
+    assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
+    var pairsRead: SwiftInt := tmp8;
+    var tmp9: SwiftInt := |normalized|;
+    var tmp10: int := 2;
+    assert -9223372036854775808 <= tmp10 <= 9223372036854775807;
+    assert tmp10 != 0;
+    assert !(tmp9 == -9223372036854775808 && tmp10 == -1);
+    var tmp11: int := JSTruncDiv(tmp9, tmp10);
     assert -9223372036854775808 <= tmp11 <= 9223372036854775807;
-    assert tmp11 != 0;
-    assert !(tmp10 == -9223372036854775808 && tmp11 == -1);
-    var tmp12: int := JSTruncDiv(tmp10, tmp11);
-    assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
-    var totalPairs: SwiftInt := tmp12;
+    var totalPairs: SwiftInt := tmp11;
     while true
       invariant ((0 <= pairsRead) && (pairsRead <= totalPairs))
       invariant ((bytes).startIndex == 0)
@@ -1120,62 +1120,62 @@ method Data_init(hexString: SwiftText) returns (res0: Option<SwiftData>)
       decreases ((totalPairs as int) - (pairsRead as int))
     {
       if !((pairsRead < totalPairs)) { break; }
-      var tmp13: int := 2;
-      assert -9223372036854775808 <= tmp13 <= 9223372036854775807;
+      var tmp12: int := 2;
+      assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
       assert (cursor).source == normalized && (cursor).origin == 2;
-      assert 0 <= (cursor).offset + tmp13 <= |normalized|;
-      var tmp14: SwiftTextIndex := SwiftTextIndex(normalized, 2, (cursor).offset + tmp13);
-      var nextCursor: SwiftTextIndex := tmp14;
+      assert 0 <= (cursor).offset + tmp12 <= |normalized|;
+      var tmp13: SwiftTextIndex := SwiftTextIndex(normalized, 2, (cursor).offset + tmp12);
+      var nextCursor: SwiftTextIndex := tmp13;
       assert (cursor).source == normalized && (cursor).origin == 2 && (nextCursor).source == normalized && (nextCursor).origin == 2;
       assert 0 <= (cursor).offset <= (nextCursor).offset <= |normalized|;
-      var tmp15: SwiftText := (normalized)[(cursor).offset..(nextCursor).offset];
-      var tmp16: SwiftText := tmp15;
-      var pair: SwiftText := tmp16;
-      textOriginCounter1 := textOriginCounter1 + 1;
-      var pair_origin17: int := textOriginCounter1;
-      var tmp18: bool := (|"+"| <= |pair| && pair[..|"+"|] == "+");
-      var tmp19: bool := tmp18;
-      if !tmp19 {
-        var tmp20: bool := (|"-"| <= |pair| && pair[..|"-"|] == "-");
-        tmp19 := tmp20;
+      var tmp14: SwiftText := (normalized)[(cursor).offset..(nextCursor).offset];
+      var tmp15: SwiftText := tmp14;
+      var pair: SwiftText := tmp15;
+      textOriginCounter0 := textOriginCounter0 + 1;
+      var pair_origin0: int := textOriginCounter0;
+      var tmp16: bool := (|"+"| <= |pair| && pair[..|"+"|] == "+");
+      var tmp17: bool := tmp16;
+      if !tmp17 {
+        var tmp18: bool := (|"-"| <= |pair| && pair[..|"-"|] == "-");
+        tmp17 := tmp18;
       }
-      if tmp19 {
-        var tmp21: Option<SwiftData> := None;
-        res0 := tmp21;
+      if tmp17 {
+        var tmp19: Option<SwiftData> := None;
+        res0 := tmp19;
         return;
       } else {
       }
-      var tmp22: int := 16;
-      assert -9223372036854775808 <= tmp22 <= 9223372036854775807;
-      assert 2 <= tmp22 <= 36;
-      var tmp23: Option<SwiftUInt8> := (var parsedVal := ParseAsciiRadixUnsigned(pair, tmp22); if parsedVal.Some? && parsedVal.value <= 255 then Some(AsUInt8(parsedVal.value)) else None);
-      var tmp24: Option<SwiftUInt8> := tmp23;
-      if tmp24.Some? {
-        var parsed: SwiftUInt8 := tmp24.value;
+      var tmp20: int := 16;
+      assert -9223372036854775808 <= tmp20 <= 9223372036854775807;
+      assert 2 <= tmp20 <= 36;
+      var tmp21: Option<SwiftUInt8> := (var parsedVal := ParseAsciiRadixUnsigned(pair, tmp20); if parsedVal.Some? && parsedVal.value <= 255 then Some(AsUInt8(parsedVal.value)) else None);
+      var tmp22: Option<SwiftUInt8> := tmp21;
+      if tmp22.Some? {
+        var parsed: SwiftUInt8 := tmp22.value;
         assert |(bytes).bytes| < 9223372036854775807;
         assert (bytes).startIndex + |(bytes).bytes| + 1 <= 9223372036854775807;
-        var tmp25: SwiftData := MakeSwiftData((bytes).bytes + [parsed], (bytes).startIndex);
-        bytes := tmp25;
+        var tmp23: SwiftData := MakeSwiftData((bytes).bytes + [parsed], (bytes).startIndex);
+        bytes := tmp23;
         cursor := nextCursor;
-        var tmp26: int := 1;
-        assert -9223372036854775808 <= tmp26 <= 9223372036854775807;
-        var tmp27: int := (pairsRead + tmp26);
-        assert -9223372036854775808 <= tmp27 <= 9223372036854775807;
-        pairsRead := tmp27;
+        var tmp24: int := 1;
+        assert -9223372036854775808 <= tmp24 <= 9223372036854775807;
+        var tmp25: int := (pairsRead + tmp24);
+        assert -9223372036854775808 <= tmp25 <= 9223372036854775807;
+        pairsRead := tmp25;
       } else {
-        var tmp28: Option<SwiftData> := None;
-        res0 := tmp28;
+        var tmp26: Option<SwiftData> := None;
+        res0 := tmp26;
         return;
       }
     }
     self := bytes;
   } else {
-    var tmp29: Option<SwiftData> := None;
-    res0 := tmp29;
+    var tmp27: Option<SwiftData> := None;
+    res0 := tmp27;
     return;
   }
-  var tmp30: Option<SwiftData> := Some(self);
-  res0 := tmp30;
+  var tmp28: Option<SwiftData> := Some(self);
+  res0 := tmp28;
   return;
   assert false;
 }

@@ -32,18 +32,18 @@
         "textProfile" : "opaque"
       },
       "generatedHashes" : {
-        "Cluster.dfy" : "fd5cc1e3530ff801c1be3d9e560f7d5e6ce6486ab1b369dea6d292e45ebad758",
-        "RaftNode.dfy" : "dcad30542b9dda477baa73946ff3b77f41499c39089f5de3f9e4b153de7fbffe",
+        "Cluster.dfy" : "c29659713ce03440121d9c5795b0a7cfe13a48fa048ecc32cdaabd6e7a769539",
+        "RaftNode.dfy" : "d170e6ce2da6335bea5428835fdf5029c71d94f98139cabcb423e64d6241dbea",
         "RaftTypes.dfy" : "532e9eeaa8fbd5bc6588526a52bef8f0c12445a65e5ed1644775e7b596346fe2",
-        "__LemmaSwiftSupport.dfy" : "7cabd6dce683fb936668775d0caf049a268b05ceeccb910f15485a50a996545c"
+        "__LemmaSwiftSupport.dfy" : "2378a3f2478bc32a94e0c87263b2ce8083f708aec4d86ef22c2093bff1b9eda4"
       },
       "projectHash" : "9fda7730507eb65a7e4dd3ebb83ac871ed0d39d1e707c72b1c385b3b99b0a289",
       "proofHashes" : {
-        "Cluster.dfy" : "fd5cc1e3530ff801c1be3d9e560f7d5e6ce6486ab1b369dea6d292e45ebad758",
-        "RaftNode.dfy" : "dcad30542b9dda477baa73946ff3b77f41499c39089f5de3f9e4b153de7fbffe",
+        "Cluster.dfy" : "c29659713ce03440121d9c5795b0a7cfe13a48fa048ecc32cdaabd6e7a769539",
+        "RaftNode.dfy" : "d170e6ce2da6335bea5428835fdf5029c71d94f98139cabcb423e64d6241dbea",
         "RaftSafetyProofs.dfy" : "151fa641bc628dc33eebeca63ca88e604b5698e2d8218f6351a07a4b43dc6e85",
         "RaftTypes.dfy" : "532e9eeaa8fbd5bc6588526a52bef8f0c12445a65e5ed1644775e7b596346fe2",
-        "__LemmaSwiftSupport.dfy" : "7cabd6dce683fb936668775d0caf049a268b05ceeccb910f15485a50a996545c"
+        "__LemmaSwiftSupport.dfy" : "2378a3f2478bc32a94e0c87263b2ce8083f708aec4d86ef22c2093bff1b9eda4"
       },
       "sourceHashes" : {
         "Cluster.swift" : "5130666ce5c8850f1fbd804f48202b59d5351b9edd3a4a86f02af3d9f45b8a75",

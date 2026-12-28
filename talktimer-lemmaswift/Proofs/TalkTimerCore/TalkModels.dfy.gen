@@ -47,7 +47,7 @@ function TalkPart_defaultWarnBefore(plannedSeconds: SwiftInt): SwiftInt
   requires (plannedSeconds >= 1)
   requires (plannedSeconds <= 14400)
 {
-  (var quarter1 := JSTruncDiv(plannedSeconds, 4); (if (quarter1 < 30) then quarter1 else 30))
+  (var quarter0 := JSTruncDiv(plannedSeconds, 4); (if (quarter0 < 30) then quarter0 else 30))
 }
 by method {
   var tmp1: int := 4;
@@ -89,7 +89,7 @@ function TalkPart_clampedThresholds(plannedSeconds: SwiftInt, minExpectedSeconds
   requires (plannedSeconds >= 1)
   requires (plannedSeconds <= 14400)
 {
-  (if (warnBeforeSeconds < 0) then (var maxMin1 := ((plannedSeconds as int) - (0 as int)); (if (minExpectedSeconds < 0) then (0, 0) else (if (minExpectedSeconds > maxMin1) then (maxMin1, 0) else (minExpectedSeconds, 0)))) else (if (warnBeforeSeconds > plannedSeconds) then (var maxMin1 := ((plannedSeconds as int) - (plannedSeconds as int)); (if (minExpectedSeconds < 0) then (0, plannedSeconds) else (if (minExpectedSeconds > maxMin1) then (maxMin1, plannedSeconds) else (minExpectedSeconds, plannedSeconds)))) else (var maxMin1 := ((plannedSeconds as int) - (warnBeforeSeconds as int)); (if (minExpectedSeconds < 0) then (0, warnBeforeSeconds) else (if (minExpectedSeconds > maxMin1) then (maxMin1, warnBeforeSeconds) else (minExpectedSeconds, warnBeforeSeconds))))))
+  (if (warnBeforeSeconds < 0) then (var maxMin0 := ((plannedSeconds as int) - (0 as int)); (if (minExpectedSeconds < 0) then (0, 0) else (if (minExpectedSeconds > maxMin0) then (maxMin0, 0) else (minExpectedSeconds, 0)))) else (if (warnBeforeSeconds > plannedSeconds) then (var maxMin0 := ((plannedSeconds as int) - (plannedSeconds as int)); (if (minExpectedSeconds < 0) then (0, plannedSeconds) else (if (minExpectedSeconds > maxMin0) then (maxMin0, plannedSeconds) else (minExpectedSeconds, plannedSeconds)))) else (var maxMin0 := ((plannedSeconds as int) - (warnBeforeSeconds as int)); (if (minExpectedSeconds < 0) then (0, warnBeforeSeconds) else (if (minExpectedSeconds > maxMin0) then (maxMin0, warnBeforeSeconds) else (minExpectedSeconds, warnBeforeSeconds))))))
 }
 by method {
   var clampedWarn: SwiftInt;
@@ -225,14 +225,14 @@ method TalkPart_makeWithDefaults(id: SwiftUUID, title: SwiftText, notes: SwiftTe
 method TalkPlan_hasDistinctPartIds(parts: SwiftArray<TalkPart>) returns (res0: bool)
   requires (|parts| <= 9223372036854775807)
   requires (|parts| <= 100)
-  ensures ((!(!res0)) == (!(!(forall q1: int {:nowarn} :: (forall q2: int {:nowarn} :: ((!(((0 <= q1) && (q1 < q2)) && (q2 < |parts|))) || ((parts[q1]).id != (parts[q2]).id)))))))
+  ensures ((!(!res0)) == (!(!(forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |parts|))) || ((parts[q0]).id != (parts[q1]).id)))))))
 {
   var tmp1: int := 0;
   assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
   var i: SwiftInt := tmp1;
   while true
     invariant ((0 <= i) && (i <= |parts|))
-    invariant (forall q2: int {:nowarn} :: (forall q3: int {:nowarn} :: ((!((((0 <= q2) && (q2 < i)) && (q2 < q3)) && (q3 < |parts|))) || ((parts[q2]).id != (parts[q3]).id))))
+    invariant (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!((((0 <= q0) && (q0 < i)) && (q0 < q1)) && (q1 < |parts|))) || ((parts[q0]).id != (parts[q1]).id))))
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant (|parts| <= 9223372036854775807)
     decreases ((|parts| as int) - (i as int))
@@ -247,7 +247,7 @@ method TalkPlan_hasDistinctPartIds(parts: SwiftArray<TalkPart>) returns (res0: b
     var j: SwiftInt := tmp4;
     while true
       invariant ((((i as int) + (1 as int)) <= j) && (j <= |parts|))
-      invariant (forall q5: int {:nowarn} :: ((!((((i as int) + (1 as int)) <= q5) && (q5 < j))) || ((parts[i]).id != (parts[q5]).id)))
+      invariant (forall q0: int {:nowarn} :: ((!((((i as int) + (1 as int)) <= q0) && (q0 < j))) || ((parts[i]).id != (parts[q0]).id)))
       invariant (-9223372036854775808 <= i <= 9223372036854775807)
       invariant (-9223372036854775808 <= j <= 9223372036854775807)
       invariant (|parts| <= 9223372036854775807)
@@ -289,7 +289,7 @@ method TalkPlan_make(id: SwiftUUID, title: SwiftText, parts: SwiftArray<TalkPart
   requires (|parts| <= 9223372036854775807)
   requires (-9223372036854775808 <= scheduleToleranceSeconds <= 9223372036854775807)
   ensures (((res0).Ok? ==> ((|((res0).value).parts| <= 9223372036854775807))))
-  ensures (match res0 { case Ok(tmp1) => (TalkPlan_isValid(tmp1) && (forall q2: int {:nowarn} :: (forall q3: int {:nowarn} :: ((!(((0 <= q2) && (q2 < q3)) && (q3 < |(tmp1).parts|))) || (((tmp1).parts[q2]).id != ((tmp1).parts[q3]).id))))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (TalkPlan_isValid(tmp1) && (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |(tmp1).parts|))) || (((tmp1).parts[q0]).id != ((tmp1).parts[q1]).id))))) case Err(tmp1) => true })
 {
   var tmp1: bool := (|parts| == 0);
   if tmp1 {
@@ -308,63 +308,63 @@ method TalkPlan_make(id: SwiftUUID, title: SwiftText, parts: SwiftArray<TalkPart
     return;
   } else {
   }
-  forall i6: int {:nowarn} | 0 <= i6 < |parts| ensures true {
-    var x7: TalkPart := (parts)[i6];
-    var tmp8: bool := TalkPart_isValid(x7);
+  forall i0: int {:nowarn} | 0 <= i0 < |parts| ensures true {
+    var x0: TalkPart := (parts)[i0];
+    var tmp6: bool := TalkPart_isValid(x0);
   }
-  var tmp9: bool := (forall i9: int {:nowarn} :: 0 <= i9 < |parts| ==> TalkPart_isValid((parts)[i9]));
+  var tmp7: bool := (forall i1: int {:nowarn} :: 0 <= i1 < |parts| ==> TalkPart_isValid((parts)[i1]));
+  if (!tmp7) {
+    var tmp8: TalkTimerError := invalidDuration();
+    res0 := Err(tmp8);
+    return;
+  } else {
+  }
+  var tmp9: bool := TalkPlan_hasDistinctPartIds(parts);
   if (!tmp9) {
-    var tmp10: TalkTimerError := invalidDuration();
+    var tmp10: TalkTimerError := duplicatePartId();
     res0 := Err(tmp10);
     return;
   } else {
   }
-  var tmp11: bool := TalkPlan_hasDistinctPartIds(parts);
-  if (!tmp11) {
-    var tmp12: TalkTimerError := duplicatePartId();
-    res0 := Err(tmp12);
-    return;
-  } else {
-  }
-  var tmp13: Option<SwiftInt> := targetSlotSeconds;
-  if tmp13.Some? {
-    var slot: SwiftInt := tmp13.value;
-    var tmp14: int := 1;
-    assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
-    var tmp15: bool := (slot < tmp14);
-    if !tmp15 {
-      var tmp16: int := 100;
+  var tmp11: Option<SwiftInt> := targetSlotSeconds;
+  if tmp11.Some? {
+    var slot: SwiftInt := tmp11.value;
+    var tmp12: int := 1;
+    assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
+    var tmp13: bool := (slot < tmp12);
+    if !tmp13 {
+      var tmp14: int := 100;
+      assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
+      var tmp15: int := 14400;
+      assert -9223372036854775808 <= tmp15 <= 9223372036854775807;
+      var tmp16: int := (tmp14 * tmp15);
       assert -9223372036854775808 <= tmp16 <= 9223372036854775807;
-      var tmp17: int := 14400;
-      assert -9223372036854775808 <= tmp17 <= 9223372036854775807;
-      var tmp18: int := (tmp16 * tmp17);
-      assert -9223372036854775808 <= tmp18 <= 9223372036854775807;
-      tmp15 := (slot > tmp18);
+      tmp13 := (slot > tmp16);
     }
-    if tmp15 {
-      var tmp19: TalkTimerError := invalidTargetSlot();
-      res0 := Err(tmp19);
+    if tmp13 {
+      var tmp17: TalkTimerError := invalidTargetSlot();
+      res0 := Err(tmp17);
       return;
     } else {
     }
   } else {
   }
-  var tmp20: int := 0;
-  assert -9223372036854775808 <= tmp20 <= 9223372036854775807;
-  var tmp21: bool := (scheduleToleranceSeconds < tmp20);
-  if !tmp21 {
-    var tmp22: int := 3600;
-    assert -9223372036854775808 <= tmp22 <= 9223372036854775807;
-    tmp21 := (scheduleToleranceSeconds > tmp22);
+  var tmp18: int := 0;
+  assert -9223372036854775808 <= tmp18 <= 9223372036854775807;
+  var tmp19: bool := (scheduleToleranceSeconds < tmp18);
+  if !tmp19 {
+    var tmp20: int := 3600;
+    assert -9223372036854775808 <= tmp20 <= 9223372036854775807;
+    tmp19 := (scheduleToleranceSeconds > tmp20);
   }
-  if tmp21 {
-    var tmp23: TalkTimerError := invalidTolerance();
-    res0 := Err(tmp23);
+  if tmp19 {
+    var tmp21: TalkTimerError := invalidTolerance();
+    res0 := Err(tmp21);
     return;
   } else {
   }
-  var tmp24: TalkPlan := MakeTalkPlan(id, title, parts, targetSlotSeconds, pacingMode, scheduleToleranceSeconds);
-  res0 := Ok(tmp24);
+  var tmp22: TalkPlan := MakeTalkPlan(id, title, parts, targetSlotSeconds, pacingMode, scheduleToleranceSeconds);
+  res0 := Ok(tmp22);
   return;
   assert false;
 }
@@ -375,7 +375,7 @@ method TalkPlan_sumPlannedPrefix(parts: SwiftArray<TalkPart>, count: SwiftInt) r
   requires (-9223372036854775808 <= count <= 9223372036854775807)
   requires (|parts| <= 100)
   requires ((0 <= count) && (count <= |parts|))
-  requires (forall i1: int {:nowarn} :: 0 <= i1 < |parts| ==> TalkPart_isValid((parts)[i1]))
+  requires (forall i0: int {:nowarn} :: 0 <= i0 < |parts| ==> TalkPart_isValid((parts)[i0]))
   ensures (-9223372036854775808 <= res0 <= 9223372036854775807)
   ensures (res0 >= ((count as int) * (1 as int)))
   ensures (res0 <= ((count as int) * (14400 as int)))
@@ -560,7 +560,7 @@ by method {
 function TalkPlan_isValid(self: TalkPlan): bool
   requires ((|(self).parts| <= 9223372036854775807))
 {
-  (((((|(self).parts| >= 1) && (|(self).parts| <= 100)) && (forall i1: int {:nowarn} :: 0 <= i1 < |(self).parts| ==> TalkPart_isValid(((self).parts)[i1]))) && TalkPlan_hasValidTargetSlot(self)) && TalkPlan_hasValidTolerance(self))
+  (((((|(self).parts| >= 1) && (|(self).parts| <= 100)) && (forall i0: int {:nowarn} :: 0 <= i0 < |(self).parts| ==> TalkPart_isValid(((self).parts)[i0]))) && TalkPlan_hasValidTargetSlot(self)) && TalkPlan_hasValidTolerance(self))
 }
 by method {
   var tmp1: SwiftArray<TalkPart> := (self).parts;
@@ -580,23 +580,23 @@ by method {
   var tmp8: bool := tmp4;
   if tmp8 {
     var tmp9: SwiftArray<TalkPart> := (self).parts;
-    forall i10: int {:nowarn} | 0 <= i10 < |tmp9| ensures true {
-      var x11: TalkPart := (tmp9)[i10];
-      var tmp12: bool := TalkPart_isValid(x11);
+    forall i0: int {:nowarn} | 0 <= i0 < |tmp9| ensures true {
+      var x0: TalkPart := (tmp9)[i0];
+      var tmp10: bool := TalkPart_isValid(x0);
     }
-    var tmp13: bool := (forall i13: int {:nowarn} :: 0 <= i13 < |tmp9| ==> TalkPart_isValid((tmp9)[i13]));
-    tmp8 := tmp13;
+    var tmp11: bool := (forall i1: int {:nowarn} :: 0 <= i1 < |tmp9| ==> TalkPart_isValid((tmp9)[i1]));
+    tmp8 := tmp11;
   }
-  var tmp14: bool := tmp8;
+  var tmp12: bool := tmp8;
+  if tmp12 {
+    var tmp13: bool := TalkPlan_hasValidTargetSlot(self);
+    tmp12 := tmp13;
+  }
+  var tmp14: bool := tmp12;
   if tmp14 {
-    var tmp15: bool := TalkPlan_hasValidTargetSlot(self);
+    var tmp15: bool := TalkPlan_hasValidTolerance(self);
     tmp14 := tmp15;
   }
-  var tmp16: bool := tmp14;
-  if tmp16 {
-    var tmp17: bool := TalkPlan_hasValidTolerance(self);
-    tmp16 := tmp17;
-  }
-  return tmp16;
+  return tmp14;
   assert false;
 }

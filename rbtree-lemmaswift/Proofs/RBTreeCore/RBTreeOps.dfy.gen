@@ -580,125 +580,125 @@ by method {
 // Swift: fuse
 function fuse<Value(==)>(left: RBTree<Value>, right: RBTree<Value>): RBTree<Value>
 {
-  (match left { case empty() => right case node(tmp7, tmp8, tmp9, tmp10, tmp11) => (match right { case empty() => left case node(tmp12, tmp13, tmp14, tmp15, tmp16) => (if ((tmp7 == red()) && (tmp12 == red())) then (var mid17 := fuse(tmp11, tmp13); (match mid17 { case node(tmp18, tmp19, tmp20, tmp21, tmp22) => (if (tmp18 == red()) then node(red(), node(red(), tmp8, tmp9, tmp10, tmp19), tmp20, tmp21, node(red(), tmp22, tmp14, tmp15, tmp16)) else node(red(), tmp8, tmp9, tmp10, node(red(), mid17, tmp14, tmp15, tmp16))) case empty() => node(red(), tmp8, tmp9, tmp10, node(red(), mid17, tmp14, tmp15, tmp16)) })) else (if ((tmp7 == black()) && (tmp12 == black())) then (var mid17 := fuse(tmp11, tmp13); (match mid17 { case node(tmp18, tmp19, tmp20, tmp21, tmp22) => (if (tmp18 == red()) then node(red(), node(black(), tmp8, tmp9, tmp10, tmp19), tmp20, tmp21, node(black(), tmp22, tmp14, tmp15, tmp16)) else balLeft(tmp8, tmp9, tmp10, node(black(), mid17, tmp14, tmp15, tmp16))) case empty() => balLeft(tmp8, tmp9, tmp10, node(black(), mid17, tmp14, tmp15, tmp16)) })) else (if (tmp12 == red()) then node(red(), fuse(left, tmp13), tmp14, tmp15, tmp16) else node(red(), tmp8, tmp9, tmp10, fuse(tmp11, right))))) }) })
+  (match left { case empty() => right case node(tmp1, tmp2, tmp3, tmp4, tmp5) => (match right { case empty() => left case node(tmp6, tmp7, tmp8, tmp9, tmp10) => (if ((tmp1 == red()) && (tmp6 == red())) then (var mid1 := fuse(tmp5, tmp7); (match mid1 { case node(tmp11, tmp12, tmp13, tmp14, tmp15) => (if (tmp11 == red()) then node(red(), node(red(), tmp2, tmp3, tmp4, tmp12), tmp13, tmp14, node(red(), tmp15, tmp8, tmp9, tmp10)) else node(red(), tmp2, tmp3, tmp4, node(red(), mid1, tmp8, tmp9, tmp10))) case empty() => node(red(), tmp2, tmp3, tmp4, node(red(), mid1, tmp8, tmp9, tmp10)) })) else (if ((tmp1 == black()) && (tmp6 == black())) then (var mid1 := fuse(tmp5, tmp7); (match mid1 { case node(tmp11, tmp12, tmp13, tmp14, tmp15) => (if (tmp11 == red()) then node(red(), node(black(), tmp2, tmp3, tmp4, tmp12), tmp13, tmp14, node(black(), tmp15, tmp8, tmp9, tmp10)) else balLeft(tmp2, tmp3, tmp4, node(black(), mid1, tmp8, tmp9, tmp10))) case empty() => balLeft(tmp2, tmp3, tmp4, node(black(), mid1, tmp8, tmp9, tmp10)) })) else (if (tmp6 == red()) then node(red(), fuse(left, tmp7), tmp8, tmp9, tmp10) else node(red(), tmp2, tmp3, tmp4, fuse(tmp5, right))))) }) })
 }
 by method {
   match left {
     case empty() => {
       return right;
     }
-    case node(tmp7, tmp8, tmp9, tmp10, tmp11) => {
-      var lc: RBColor := tmp7;
-      var l1: RBTree<Value> := tmp8;
-      var lx: int := tmp9;
-      var lv: Value := tmp10;
-      var l2: RBTree<Value> := tmp11;
+    case node(tmp1, tmp2, tmp3, tmp4, tmp5) => {
+      var lc: RBColor := tmp1;
+      var l1: RBTree<Value> := tmp2;
+      var lx: int := tmp3;
+      var lv: Value := tmp4;
+      var l2: RBTree<Value> := tmp5;
       match right {
         case empty() => {
           return left;
         }
-        case node(tmp12, tmp13, tmp14, tmp15, tmp16) => {
-          var rc: RBColor := tmp12;
-          var r1: RBTree<Value> := tmp13;
-          var rx: int := tmp14;
-          var rv: Value := tmp15;
-          var r2: RBTree<Value> := tmp16;
-          var tmp17: RBColor := red();
-          var tmp18: bool := (lc == tmp17);
-          if tmp18 {
-            var tmp19: RBColor := red();
-            tmp18 := (rc == tmp19);
+        case node(tmp6, tmp7, tmp8, tmp9, tmp10) => {
+          var rc: RBColor := tmp6;
+          var r1: RBTree<Value> := tmp7;
+          var rx: int := tmp8;
+          var rv: Value := tmp9;
+          var r2: RBTree<Value> := tmp10;
+          var tmp11: RBColor := red();
+          var tmp12: bool := (lc == tmp11);
+          if tmp12 {
+            var tmp13: RBColor := red();
+            tmp12 := (rc == tmp13);
           }
-          if tmp18 {
-            var tmp20: RBTree<Value> := fuse(l2, r1);
-            var mid: RBTree<Value> := tmp20;
+          if tmp12 {
+            var tmp14: RBTree<Value> := fuse(l2, r1);
+            var mid: RBTree<Value> := tmp14;
             match mid {
-              case node(tmp21, tmp22, tmp23, tmp24, tmp25) => {
-                var mc: RBColor := tmp21;
-                var m1: RBTree<Value> := tmp22;
-                var mx: int := tmp23;
-                var mv: Value := tmp24;
-                var m2: RBTree<Value> := tmp25;
-                var tmp26: RBColor := red();
-                if (mc == tmp26) {
-                  var tmp27: RBColor := red();
-                  var tmp28: RBColor := red();
-                  var tmp29: RBTree<Value> := node(tmp28, l1, lx, lv, m1);
-                  var tmp30: RBColor := red();
-                  var tmp31: RBTree<Value> := node(tmp30, m2, rx, rv, r2);
-                  var tmp32: RBTree<Value> := node(tmp27, tmp29, mx, mv, tmp31);
-                  return tmp32;
+              case node(tmp15, tmp16, tmp17, tmp18, tmp19) => {
+                var mc: RBColor := tmp15;
+                var m1: RBTree<Value> := tmp16;
+                var mx: int := tmp17;
+                var mv: Value := tmp18;
+                var m2: RBTree<Value> := tmp19;
+                var tmp20: RBColor := red();
+                if (mc == tmp20) {
+                  var tmp21: RBColor := red();
+                  var tmp22: RBColor := red();
+                  var tmp23: RBTree<Value> := node(tmp22, l1, lx, lv, m1);
+                  var tmp24: RBColor := red();
+                  var tmp25: RBTree<Value> := node(tmp24, m2, rx, rv, r2);
+                  var tmp26: RBTree<Value> := node(tmp21, tmp23, mx, mv, tmp25);
+                  return tmp26;
                 } else {
                 }
-                var tmp33: RBColor := red();
-                var tmp34: RBColor := red();
-                var tmp35: RBTree<Value> := node(tmp34, mid, rx, rv, r2);
-                var tmp36: RBTree<Value> := node(tmp33, l1, lx, lv, tmp35);
-                return tmp36;
+                var tmp27: RBColor := red();
+                var tmp28: RBColor := red();
+                var tmp29: RBTree<Value> := node(tmp28, mid, rx, rv, r2);
+                var tmp30: RBTree<Value> := node(tmp27, l1, lx, lv, tmp29);
+                return tmp30;
               }
               case empty() => {
-                var tmp37: RBColor := red();
-                var tmp38: RBColor := red();
-                var tmp39: RBTree<Value> := node(tmp38, mid, rx, rv, r2);
-                var tmp40: RBTree<Value> := node(tmp37, l1, lx, lv, tmp39);
-                return tmp40;
+                var tmp31: RBColor := red();
+                var tmp32: RBColor := red();
+                var tmp33: RBTree<Value> := node(tmp32, mid, rx, rv, r2);
+                var tmp34: RBTree<Value> := node(tmp31, l1, lx, lv, tmp33);
+                return tmp34;
               }
             }
           } else {
           }
-          var tmp41: RBColor := black();
-          var tmp42: bool := (lc == tmp41);
-          if tmp42 {
-            var tmp43: RBColor := black();
-            tmp42 := (rc == tmp43);
+          var tmp35: RBColor := black();
+          var tmp36: bool := (lc == tmp35);
+          if tmp36 {
+            var tmp37: RBColor := black();
+            tmp36 := (rc == tmp37);
           }
-          if tmp42 {
-            var tmp44: RBTree<Value> := fuse(l2, r1);
-            var mid0: RBTree<Value> := tmp44;
+          if tmp36 {
+            var tmp38: RBTree<Value> := fuse(l2, r1);
+            var mid0: RBTree<Value> := tmp38;
             match mid0 {
-              case node(tmp45, tmp46, tmp47, tmp48, tmp49) => {
-                var mc1: RBColor := tmp45;
-                var m12: RBTree<Value> := tmp46;
-                var mx3: int := tmp47;
-                var mv4: Value := tmp48;
-                var m25: RBTree<Value> := tmp49;
-                var tmp50: RBColor := red();
-                if (mc1 == tmp50) {
-                  var tmp51: RBColor := red();
-                  var tmp52: RBColor := black();
-                  var tmp53: RBTree<Value> := node(tmp52, l1, lx, lv, m12);
-                  var tmp54: RBColor := black();
-                  var tmp55: RBTree<Value> := node(tmp54, m25, rx, rv, r2);
-                  var tmp56: RBTree<Value> := node(tmp51, tmp53, mx3, mv4, tmp55);
-                  return tmp56;
+              case node(tmp39, tmp40, tmp41, tmp42, tmp43) => {
+                var mc0: RBColor := tmp39;
+                var m10: RBTree<Value> := tmp40;
+                var mx0: int := tmp41;
+                var mv0: Value := tmp42;
+                var m20: RBTree<Value> := tmp43;
+                var tmp44: RBColor := red();
+                if (mc0 == tmp44) {
+                  var tmp45: RBColor := red();
+                  var tmp46: RBColor := black();
+                  var tmp47: RBTree<Value> := node(tmp46, l1, lx, lv, m10);
+                  var tmp48: RBColor := black();
+                  var tmp49: RBTree<Value> := node(tmp48, m20, rx, rv, r2);
+                  var tmp50: RBTree<Value> := node(tmp45, tmp47, mx0, mv0, tmp49);
+                  return tmp50;
                 } else {
                 }
-                var tmp57: RBColor := black();
-                var tmp58: RBTree<Value> := node(tmp57, mid0, rx, rv, r2);
-                var tmp59: RBTree<Value> := balLeft(l1, lx, lv, tmp58);
-                return tmp59;
+                var tmp51: RBColor := black();
+                var tmp52: RBTree<Value> := node(tmp51, mid0, rx, rv, r2);
+                var tmp53: RBTree<Value> := balLeft(l1, lx, lv, tmp52);
+                return tmp53;
               }
               case empty() => {
-                var tmp60: RBColor := black();
-                var tmp61: RBTree<Value> := node(tmp60, mid0, rx, rv, r2);
-                var tmp62: RBTree<Value> := balLeft(l1, lx, lv, tmp61);
-                return tmp62;
+                var tmp54: RBColor := black();
+                var tmp55: RBTree<Value> := node(tmp54, mid0, rx, rv, r2);
+                var tmp56: RBTree<Value> := balLeft(l1, lx, lv, tmp55);
+                return tmp56;
               }
             }
           } else {
           }
-          var tmp63: RBColor := red();
-          if (rc == tmp63) {
-            var tmp64: RBColor := red();
-            var tmp65: RBTree<Value> := fuse(left, r1);
-            var tmp66: RBTree<Value> := node(tmp64, tmp65, rx, rv, r2);
-            return tmp66;
+          var tmp57: RBColor := red();
+          if (rc == tmp57) {
+            var tmp58: RBColor := red();
+            var tmp59: RBTree<Value> := fuse(left, r1);
+            var tmp60: RBTree<Value> := node(tmp58, tmp59, rx, rv, r2);
+            return tmp60;
           } else {
           }
-          var tmp67: RBColor := red();
-          var tmp68: RBTree<Value> := fuse(l2, right);
-          var tmp69: RBTree<Value> := node(tmp67, l1, lx, lv, tmp68);
-          return tmp69;
+          var tmp61: RBColor := red();
+          var tmp62: RBTree<Value> := fuse(l2, right);
+          var tmp63: RBTree<Value> := node(tmp61, l1, lx, lv, tmp62);
+          return tmp63;
         }
       }
     }

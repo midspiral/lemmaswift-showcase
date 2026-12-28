@@ -52,46 +52,46 @@ lemma encodeUInt16BE_ensures(value: SwiftInt)
 
 // Swift: decodeUInt16BE
 function decodeUInt16BE(bytes0: SwiftArray<SwiftUInt8>, offset: SwiftInt): SwiftResult<SwiftInt, WireError>
-  requires ((|bytes0| <= 9223372036854775807) && (forall i2: int :: 0 <= i2 < |bytes0| ==> (0 <= bytes0[i2] <= 255)))
+  requires ((|bytes0| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |bytes0| ==> (0 <= bytes0[i0] <= 255)))
   requires (-9223372036854775808 <= offset <= 9223372036854775807)
   requires (offset >= 0)
 {
   (if (offset > ((|bytes0| as int) - (2 as int))) then Err(truncated()) else Ok((((((bytes0[offset] as int) as int) * (256 as int)) as int) + ((bytes0[((offset as int) + (1 as int))] as int) as int))))
 }
 by method {
-  var tmp2: int := |bytes0|;
+  var tmp1: int := |bytes0|;
+  assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
+  var tmp2: int := 2;
   assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
-  var tmp3: int := 2;
+  var tmp3: int := (tmp1 - tmp2);
   assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
-  var tmp4: int := (tmp2 - tmp3);
-  assert -9223372036854775808 <= tmp4 <= 9223372036854775807;
-  if (offset > tmp4) {
-    var tmp5: WireError := truncated();
-    return Err(tmp5);
+  if (offset > tmp3) {
+    var tmp4: WireError := truncated();
+    return Err(tmp4);
   } else {
   }
   assert 0 <= offset < |bytes0|;
-  var tmp6: SwiftUInt8 := bytes0[offset];
-  var tmp7: SwiftInt := AsInt64(tmp6);
-  var tmp8: int := 256;
+  var tmp5: SwiftUInt8 := bytes0[offset];
+  var tmp6: SwiftInt := AsInt64(tmp5);
+  var tmp7: int := 256;
+  assert -9223372036854775808 <= tmp7 <= 9223372036854775807;
+  var tmp8: int := (tmp6 * tmp7);
   assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
-  var tmp9: int := (tmp7 * tmp8);
+  var tmp9: int := 1;
   assert -9223372036854775808 <= tmp9 <= 9223372036854775807;
-  var tmp10: int := 1;
+  var tmp10: int := (offset + tmp9);
   assert -9223372036854775808 <= tmp10 <= 9223372036854775807;
-  var tmp11: int := (offset + tmp10);
-  assert -9223372036854775808 <= tmp11 <= 9223372036854775807;
-  assert 0 <= tmp11 < |bytes0|;
-  var tmp12: SwiftUInt8 := bytes0[tmp11];
-  var tmp13: SwiftInt := AsInt64(tmp12);
-  var tmp14: int := (tmp9 + tmp13);
-  assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
-  return Ok(tmp14);
+  assert 0 <= tmp10 < |bytes0|;
+  var tmp11: SwiftUInt8 := bytes0[tmp10];
+  var tmp12: SwiftInt := AsInt64(tmp11);
+  var tmp13: int := (tmp8 + tmp12);
+  assert -9223372036854775808 <= tmp13 <= 9223372036854775807;
+  return Ok(tmp13);
   assert false;
 }
 
 lemma decodeUInt16BE_ensures(bytes0: SwiftArray<SwiftUInt8>, offset: SwiftInt)
-  requires ((|bytes0| <= 9223372036854775807) && (forall i2: int :: 0 <= i2 < |bytes0| ==> (0 <= bytes0[i2] <= 255)))
+  requires ((|bytes0| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |bytes0| ==> (0 <= bytes0[i0] <= 255)))
   requires (-9223372036854775808 <= offset <= 9223372036854775807)
   requires (offset >= 0)
   ensures ((!(offset > ((|bytes0| as int) - (2 as int)))) || (decodeUInt16BE(bytes0, offset) == Err(truncated())))
@@ -101,7 +101,7 @@ lemma decodeUInt16BE_ensures(bytes0: SwiftArray<SwiftUInt8>, offset: SwiftInt)
 
 // Swift: checksumFrom
 function checksumFrom(bytes0: SwiftArray<SwiftUInt8>, index: SwiftInt): SwiftUInt8
-  requires ((|bytes0| <= 9223372036854775807) && (forall i2: int :: 0 <= i2 < |bytes0| ==> (0 <= bytes0[i2] <= 255)))
+  requires ((|bytes0| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |bytes0| ==> (0 <= bytes0[i0] <= 255)))
   requires (-9223372036854775808 <= index <= 9223372036854775807)
   requires ((0 <= index) && (index <= |bytes0|))
   decreases ((|bytes0| as int) - (index as int))
@@ -109,39 +109,39 @@ function checksumFrom(bytes0: SwiftArray<SwiftUInt8>, index: SwiftInt): SwiftUIn
   (if (index == |bytes0|) then 0 else AsUInt8(JSRem((((bytes0[index] as int) as int) + ((checksumFrom(bytes0, ((index as int) + (1 as int))) as int) as int)), 256)))
 }
 by method {
-  var tmp2: int := |bytes0|;
-  assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
-  if (index == tmp2) {
-    var tmp3: int := 0;
-    assert 0 <= tmp3 <= 255;
-    return tmp3;
+  var tmp1: int := |bytes0|;
+  assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
+  if (index == tmp1) {
+    var tmp2: int := 0;
+    assert 0 <= tmp2 <= 255;
+    return tmp2;
   } else {
   }
-  var tmp4: int := 1;
+  var tmp3: int := 1;
+  assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
+  var tmp4: int := (index + tmp3);
   assert -9223372036854775808 <= tmp4 <= 9223372036854775807;
-  var tmp5: int := (index + tmp4);
-  assert -9223372036854775808 <= tmp5 <= 9223372036854775807;
-  var tmp6: SwiftUInt8 := checksumFrom(bytes0, tmp5);
-  var rest: SwiftUInt8 := tmp6;
+  var tmp5: SwiftUInt8 := checksumFrom(bytes0, tmp4);
+  var rest: SwiftUInt8 := tmp5;
   assert 0 <= index < |bytes0|;
-  var tmp7: SwiftUInt8 := bytes0[index];
-  var tmp8: SwiftInt := AsInt64(tmp7);
-  var tmp9: SwiftInt := AsInt64(rest);
-  var tmp10: int := (tmp8 + tmp9);
+  var tmp6: SwiftUInt8 := bytes0[index];
+  var tmp7: SwiftInt := AsInt64(tmp6);
+  var tmp8: SwiftInt := AsInt64(rest);
+  var tmp9: int := (tmp7 + tmp8);
+  assert -9223372036854775808 <= tmp9 <= 9223372036854775807;
+  var tmp10: int := 256;
   assert -9223372036854775808 <= tmp10 <= 9223372036854775807;
-  var tmp11: int := 256;
+  assert tmp10 != 0;
+  assert !(tmp9 == -9223372036854775808 && tmp10 == -1);
+  var tmp11: int := JSRem(tmp9, tmp10);
   assert -9223372036854775808 <= tmp11 <= 9223372036854775807;
-  assert tmp11 != 0;
-  assert !(tmp10 == -9223372036854775808 && tmp11 == -1);
-  var tmp12: int := JSRem(tmp10, tmp11);
-  assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
-  var tmp13: SwiftUInt8 := AsUInt8(tmp12);
-  return tmp13;
+  var tmp12: SwiftUInt8 := AsUInt8(tmp11);
+  return tmp12;
   assert false;
 }
 
 lemma checksumFrom_ensures(bytes0: SwiftArray<SwiftUInt8>, index: SwiftInt)
-  requires ((|bytes0| <= 9223372036854775807) && (forall i2: int :: 0 <= i2 < |bytes0| ==> (0 <= bytes0[i2] <= 255)))
+  requires ((|bytes0| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |bytes0| ==> (0 <= bytes0[i0] <= 255)))
   requires (-9223372036854775808 <= index <= 9223372036854775807)
   requires ((0 <= index) && (index <= |bytes0|))
   ensures (0 <= checksumFrom(bytes0, index) <= 255)
@@ -150,7 +150,7 @@ lemma checksumFrom_ensures(bytes0: SwiftArray<SwiftUInt8>, index: SwiftInt)
 
 // Swift: packetChecksum
 function packetChecksum(payload: SwiftArray<SwiftUInt8>): SwiftUInt8
-  requires ((|payload| <= 9223372036854775807) && (forall i1: int :: 0 <= i1 < |payload| ==> (0 <= payload[i1] <= 255)))
+  requires ((|payload| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |payload| ==> (0 <= payload[i0] <= 255)))
 {
   checksumFrom(payload, 0)
 }
@@ -163,7 +163,7 @@ by method {
 }
 
 lemma packetChecksum_ensures(payload: SwiftArray<SwiftUInt8>)
-  requires ((|payload| <= 9223372036854775807) && (forall i1: int :: 0 <= i1 < |payload| ==> (0 <= payload[i1] <= 255)))
+  requires ((|payload| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |payload| ==> (0 <= payload[i0] <= 255)))
   ensures (0 <= packetChecksum(payload) <= 255)
 {
 }
@@ -174,7 +174,7 @@ function encodeFrame(frame: WireFrame, fuel: SwiftInt): SwiftResult<SwiftArray<S
   requires (fuel >= 0)
   decreases fuel
 {
-  (if (fuel <= 0) then Err(nestingTooDeep()) else (match frame { case flag(tmp1) => Ok([tagFlag(), (if tmp1 then 1 else 0)]) case uint16(tmp1) => (var tryRes2 := encodeUInt16BE(tmp1); if tryRes2.Err? then Err(tryRes2.error) else Ok(([tagUInt16()] + tryRes2.value))) case bytes(tmp1) => (if (|tmp1| > maxBytesFieldLength()) then Err(payloadTooLarge(|tmp1|)) else (var tryRes2 := encodeUInt16BE(|tmp1|); if tryRes2.Err? then Err(tryRes2.error) else Ok((([tagBytes()] + tryRes2.value) + tmp1)))) case pair(tmp1, tmp2) => (var tryRes3 := encodeFrame(tmp1, ((fuel as int) - (1 as int))); if tryRes3.Err? then Err(tryRes3.error) else (var leftBytes4 := tryRes3.value; (var tryRes5 := encodeFrame(tmp2, ((fuel as int) - (1 as int))); if tryRes5.Err? then Err(tryRes5.error) else (var rightBytes6 := tryRes5.value; (if ((|leftBytes4| > maxPacketPayloadBytes()) || (|rightBytes6| > maxPacketPayloadBytes())) then Err(payloadTooLarge(((maxPacketPayloadBytes() as int) + (1 as int)))) else (if (((|leftBytes4| as int) + (|rightBytes6| as int)) >= maxPacketPayloadBytes()) then Err(payloadTooLarge(((((|leftBytes4| as int) + (|rightBytes6| as int)) as int) + (1 as int)))) else Ok((([tagPair()] + leftBytes4) + rightBytes6)))))))) }))
+  (if (fuel <= 0) then Err(nestingTooDeep()) else (match frame { case flag(tmp1) => Ok([tagFlag(), (if tmp1 then 1 else 0)]) case uint16(tmp1) => (var tryRes0 := encodeUInt16BE(tmp1); if tryRes0.Err? then Err(tryRes0.error) else Ok(([tagUInt16()] + tryRes0.value))) case bytes(tmp1) => (if (|tmp1| > maxBytesFieldLength()) then Err(payloadTooLarge(|tmp1|)) else (var tryRes0 := encodeUInt16BE(|tmp1|); if tryRes0.Err? then Err(tryRes0.error) else Ok((([tagBytes()] + tryRes0.value) + tmp1)))) case pair(tmp1, tmp2) => (var tryRes0 := encodeFrame(tmp1, ((fuel as int) - (1 as int))); if tryRes0.Err? then Err(tryRes0.error) else (var leftBytes0 := tryRes0.value; (var tryRes1 := encodeFrame(tmp2, ((fuel as int) - (1 as int))); if tryRes1.Err? then Err(tryRes1.error) else (var rightBytes0 := tryRes1.value; (if ((|leftBytes0| > maxPacketPayloadBytes()) || (|rightBytes0| > maxPacketPayloadBytes())) then Err(payloadTooLarge(((maxPacketPayloadBytes() as int) + (1 as int)))) else (if (((|leftBytes0| as int) + (|rightBytes0| as int)) >= maxPacketPayloadBytes()) then Err(payloadTooLarge(((((|leftBytes0| as int) + (|rightBytes0| as int)) as int) + (1 as int)))) else Ok((([tagPair()] + leftBytes0) + rightBytes0)))))))) }))
 }
 by method {
   var tmp1: int := 0;
@@ -330,235 +330,235 @@ lemma encodeFrame_ensures(frame: WireFrame, fuel: SwiftInt)
 
 // Swift: decodeFrameAt
 function decodeFrameAt(bytes0: SwiftArray<SwiftUInt8>, offset: SwiftInt, fuel: SwiftInt): SwiftResult<(WireFrame, SwiftInt), WireError>
-  requires ((|bytes0| <= 9223372036854775807) && (forall i3: int :: 0 <= i3 < |bytes0| ==> (0 <= bytes0[i3] <= 255)))
+  requires ((|bytes0| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |bytes0| ==> (0 <= bytes0[i0] <= 255)))
   requires (-9223372036854775808 <= offset <= 9223372036854775807)
   requires (-9223372036854775808 <= fuel <= 9223372036854775807)
   requires ((0 <= offset) && (offset <= |bytes0|))
   requires (fuel >= 0)
   decreases fuel
 {
-  (if (fuel <= 0) then Err(nestingTooDeep()) else (if (offset >= |bytes0|) then Err(truncated()) else (var tag3 := bytes0[offset]; (var bodyStart4 := ((offset as int) + (1 as int)); (if (tag3 == tagFlag()) then (if (bodyStart4 >= |bytes0|) then Err(truncated()) else (var raw5 := bytes0[bodyStart4]; (if (raw5 == 0) then Ok((flag(false), ((bodyStart4 as int) + (1 as int)))) else (if (raw5 == 1) then Ok((flag(true), ((bodyStart4 as int) + (1 as int)))) else Err(invalidBoolByte(raw5)))))) else (if (tag3 == tagUInt16()) then (var tryRes5 := decodeUInt16BE(bytes0, bodyStart4); if tryRes5.Err? then Err(tryRes5.error) else Ok((uint16(tryRes5.value), ((bodyStart4 as int) + (2 as int))))) else (if (tag3 == tagBytes()) then (var tryRes5 := decodeUInt16BE(bytes0, bodyStart4); if tryRes5.Err? then Err(tryRes5.error) else (var length6 := tryRes5.value; (if (length6 > maxBytesFieldLength()) then Err(payloadTooLarge(length6)) else (var dataStart7 := ((bodyStart4 as int) + (2 as int)); (if (dataStart7 > ((|bytes0| as int) - (length6 as int))) then Err(truncated()) else Ok((bytes(bytes0[dataStart7..((dataStart7 as int) + (length6 as int))]), ((dataStart7 as int) + (length6 as int))))))))) else (if (tag3 == tagPair()) then (var tryRes5 := decodeFrameAt(bytes0, bodyStart4, ((fuel as int) - (1 as int))); if tryRes5.Err? then Err(tryRes5.error) else (var v6 := tryRes5.value; (var afterLeft7 := (v6).1; (if ((afterLeft7 < 0) || (afterLeft7 > |bytes0|)) then Err(truncated()) else (var tryRes8 := decodeFrameAt(bytes0, afterLeft7, ((fuel as int) - (1 as int))); if tryRes8.Err? then Err(tryRes8.error) else (var v9 := tryRes8.value; Ok((pair((v6).0, (v9).0), (v9).1)))))))) else Err(invalidTag(tag3))))))))))
+  (if (fuel <= 0) then Err(nestingTooDeep()) else (if (offset >= |bytes0|) then Err(truncated()) else (var tag0 := bytes0[offset]; (var bodyStart0 := ((offset as int) + (1 as int)); (if (tag0 == tagFlag()) then (if (bodyStart0 >= |bytes0|) then Err(truncated()) else (var raw0 := bytes0[bodyStart0]; (if (raw0 == 0) then Ok((flag(false), ((bodyStart0 as int) + (1 as int)))) else (if (raw0 == 1) then Ok((flag(true), ((bodyStart0 as int) + (1 as int)))) else Err(invalidBoolByte(raw0)))))) else (if (tag0 == tagUInt16()) then (var tryRes0 := decodeUInt16BE(bytes0, bodyStart0); if tryRes0.Err? then Err(tryRes0.error) else Ok((uint16(tryRes0.value), ((bodyStart0 as int) + (2 as int))))) else (if (tag0 == tagBytes()) then (var tryRes0 := decodeUInt16BE(bytes0, bodyStart0); if tryRes0.Err? then Err(tryRes0.error) else (var length0 := tryRes0.value; (if (length0 > maxBytesFieldLength()) then Err(payloadTooLarge(length0)) else (var dataStart0 := ((bodyStart0 as int) + (2 as int)); (if (dataStart0 > ((|bytes0| as int) - (length0 as int))) then Err(truncated()) else Ok((bytes(bytes0[dataStart0..((dataStart0 as int) + (length0 as int))]), ((dataStart0 as int) + (length0 as int))))))))) else (if (tag0 == tagPair()) then (var tryRes0 := decodeFrameAt(bytes0, bodyStart0, ((fuel as int) - (1 as int))); if tryRes0.Err? then Err(tryRes0.error) else (var v1 := tryRes0.value; (var afterLeft0 := (v1).1; (if ((afterLeft0 < 0) || (afterLeft0 > |bytes0|)) then Err(truncated()) else (var tryRes1 := decodeFrameAt(bytes0, afterLeft0, ((fuel as int) - (1 as int))); if tryRes1.Err? then Err(tryRes1.error) else (var v2 := tryRes1.value; Ok((pair((v1).0, (v2).0), (v2).1)))))))) else Err(invalidTag(tag0))))))))))
 }
 by method {
-  var tmp3: int := 0;
+  var tmp1: int := 0;
+  assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
+  if (fuel <= tmp1) {
+    var tmp2: WireError := nestingTooDeep();
+    return Err(tmp2);
+  } else {
+  }
+  var tmp3: int := |bytes0|;
   assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
-  if (fuel <= tmp3) {
-    var tmp4: WireError := nestingTooDeep();
+  if (offset >= tmp3) {
+    var tmp4: WireError := truncated();
     return Err(tmp4);
   } else {
   }
-  var tmp5: int := |bytes0|;
-  assert -9223372036854775808 <= tmp5 <= 9223372036854775807;
-  if (offset >= tmp5) {
-    var tmp6: WireError := truncated();
-    return Err(tmp6);
-  } else {
-  }
   assert 0 <= offset < |bytes0|;
-  var tmp7: SwiftUInt8 := bytes0[offset];
-  var tag: SwiftUInt8 := tmp7;
-  var tmp8: int := 1;
-  assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
-  var tmp9: int := (offset + tmp8);
-  assert -9223372036854775808 <= tmp9 <= 9223372036854775807;
-  var bodyStart: SwiftInt := tmp9;
-  var tmp10: SwiftUInt8 := tagFlag();
-  if (tag == tmp10) {
-    var tmp11: int := |bytes0|;
-    assert -9223372036854775808 <= tmp11 <= 9223372036854775807;
-    if (bodyStart >= tmp11) {
-      var tmp12: WireError := truncated();
-      return Err(tmp12);
+  var tmp5: SwiftUInt8 := bytes0[offset];
+  var tag: SwiftUInt8 := tmp5;
+  var tmp6: int := 1;
+  assert -9223372036854775808 <= tmp6 <= 9223372036854775807;
+  var tmp7: int := (offset + tmp6);
+  assert -9223372036854775808 <= tmp7 <= 9223372036854775807;
+  var bodyStart: SwiftInt := tmp7;
+  var tmp8: SwiftUInt8 := tagFlag();
+  if (tag == tmp8) {
+    var tmp9: int := |bytes0|;
+    assert -9223372036854775808 <= tmp9 <= 9223372036854775807;
+    if (bodyStart >= tmp9) {
+      var tmp10: WireError := truncated();
+      return Err(tmp10);
     } else {
     }
     assert 0 <= bodyStart < |bytes0|;
-    var tmp13: SwiftUInt8 := bytes0[bodyStart];
-    var raw: SwiftUInt8 := tmp13;
-    var tmp14: int := 0;
-    assert 0 <= tmp14 <= 255;
-    if (raw == tmp14) {
-      var tmp15: WireFrame := flag(false);
-      var tmp16: int := 1;
-      assert -9223372036854775808 <= tmp16 <= 9223372036854775807;
-      var tmp17: int := (bodyStart + tmp16);
-      assert -9223372036854775808 <= tmp17 <= 9223372036854775807;
-      var tmp18: (WireFrame, SwiftInt) := (tmp15, tmp17);
-      return Ok(tmp18);
+    var tmp11: SwiftUInt8 := bytes0[bodyStart];
+    var raw: SwiftUInt8 := tmp11;
+    var tmp12: int := 0;
+    assert 0 <= tmp12 <= 255;
+    if (raw == tmp12) {
+      var tmp13: WireFrame := flag(false);
+      var tmp14: int := 1;
+      assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
+      var tmp15: int := (bodyStart + tmp14);
+      assert -9223372036854775808 <= tmp15 <= 9223372036854775807;
+      var tmp16: (WireFrame, SwiftInt) := (tmp13, tmp15);
+      return Ok(tmp16);
     } else {
     }
-    var tmp19: int := 1;
-    assert 0 <= tmp19 <= 255;
-    if (raw == tmp19) {
-      var tmp20: WireFrame := flag(true);
-      var tmp21: int := 1;
-      assert -9223372036854775808 <= tmp21 <= 9223372036854775807;
-      var tmp22: int := (bodyStart + tmp21);
-      assert -9223372036854775808 <= tmp22 <= 9223372036854775807;
-      var tmp23: (WireFrame, SwiftInt) := (tmp20, tmp22);
-      return Ok(tmp23);
+    var tmp17: int := 1;
+    assert 0 <= tmp17 <= 255;
+    if (raw == tmp17) {
+      var tmp18: WireFrame := flag(true);
+      var tmp19: int := 1;
+      assert -9223372036854775808 <= tmp19 <= 9223372036854775807;
+      var tmp20: int := (bodyStart + tmp19);
+      assert -9223372036854775808 <= tmp20 <= 9223372036854775807;
+      var tmp21: (WireFrame, SwiftInt) := (tmp18, tmp20);
+      return Ok(tmp21);
     } else {
     }
-    var tmp24: WireError := invalidBoolByte(raw);
-    return Err(tmp24);
+    var tmp22: WireError := invalidBoolByte(raw);
+    return Err(tmp22);
   } else {
   }
-  var tmp25: SwiftUInt8 := tagUInt16();
-  if (tag == tmp25) {
-    var tmp26: SwiftResult<SwiftInt, WireError> := decodeUInt16BE(bytes0, bodyStart);
-    if (tmp26).Err? {
-      return Err((tmp26).error);
+  var tmp23: SwiftUInt8 := tagUInt16();
+  if (tag == tmp23) {
+    var tmp24: SwiftResult<SwiftInt, WireError> := decodeUInt16BE(bytes0, bodyStart);
+    if (tmp24).Err? {
+      return Err((tmp24).error);
     }
-    var tmp27: SwiftInt := (tmp26).value;
-    var value: SwiftInt := tmp27;
-    var tmp28: WireFrame := uint16(value);
-    var tmp29: int := 2;
-    assert -9223372036854775808 <= tmp29 <= 9223372036854775807;
-    var tmp30: int := (bodyStart + tmp29);
-    assert -9223372036854775808 <= tmp30 <= 9223372036854775807;
-    var tmp31: (WireFrame, SwiftInt) := (tmp28, tmp30);
-    return Ok(tmp31);
+    var tmp25: SwiftInt := (tmp24).value;
+    var value: SwiftInt := tmp25;
+    var tmp26: WireFrame := uint16(value);
+    var tmp27: int := 2;
+    assert -9223372036854775808 <= tmp27 <= 9223372036854775807;
+    var tmp28: int := (bodyStart + tmp27);
+    assert -9223372036854775808 <= tmp28 <= 9223372036854775807;
+    var tmp29: (WireFrame, SwiftInt) := (tmp26, tmp28);
+    return Ok(tmp29);
   } else {
   }
-  var tmp32: SwiftUInt8 := tagBytes();
-  if (tag == tmp32) {
-    var tmp33: SwiftResult<SwiftInt, WireError> := decodeUInt16BE(bytes0, bodyStart);
-    if (tmp33).Err? {
-      return Err((tmp33).error);
+  var tmp30: SwiftUInt8 := tagBytes();
+  if (tag == tmp30) {
+    var tmp31: SwiftResult<SwiftInt, WireError> := decodeUInt16BE(bytes0, bodyStart);
+    if (tmp31).Err? {
+      return Err((tmp31).error);
     }
-    var tmp34: SwiftInt := (tmp33).value;
-    var length: SwiftInt := tmp34;
-    var tmp35: SwiftInt := maxBytesFieldLength();
-    if (length > tmp35) {
-      var tmp36: WireError := payloadTooLarge(length);
-      return Err(tmp36);
+    var tmp32: SwiftInt := (tmp31).value;
+    var length: SwiftInt := tmp32;
+    var tmp33: SwiftInt := maxBytesFieldLength();
+    if (length > tmp33) {
+      var tmp34: WireError := payloadTooLarge(length);
+      return Err(tmp34);
     } else {
     }
-    var tmp37: int := 2;
+    var tmp35: int := 2;
+    assert -9223372036854775808 <= tmp35 <= 9223372036854775807;
+    var tmp36: int := (bodyStart + tmp35);
+    assert -9223372036854775808 <= tmp36 <= 9223372036854775807;
+    var dataStart: SwiftInt := tmp36;
+    var tmp37: int := |bytes0|;
     assert -9223372036854775808 <= tmp37 <= 9223372036854775807;
-    var tmp38: int := (bodyStart + tmp37);
+    var tmp38: int := (tmp37 - length);
     assert -9223372036854775808 <= tmp38 <= 9223372036854775807;
-    var dataStart: SwiftInt := tmp38;
-    var tmp39: int := |bytes0|;
-    assert -9223372036854775808 <= tmp39 <= 9223372036854775807;
-    var tmp40: int := (tmp39 - length);
+    if (dataStart > tmp38) {
+      var tmp39: WireError := truncated();
+      return Err(tmp39);
+    } else {
+    }
+    var tmp40: int := (dataStart + length);
     assert -9223372036854775808 <= tmp40 <= 9223372036854775807;
-    if (dataStart > tmp40) {
-      var tmp41: WireError := truncated();
-      return Err(tmp41);
-    } else {
-    }
-    var tmp42: int := (dataStart + length);
-    assert -9223372036854775808 <= tmp42 <= 9223372036854775807;
-    assert 0 <= dataStart && dataStart <= tmp42 && tmp42 <= |bytes0|;
-    var tmp43: SwiftArray<SwiftUInt8> := bytes0[dataStart..tmp42];
-    var slice: SwiftArray<SwiftUInt8> := tmp43;
-    var tmp44: WireFrame := bytes(slice);
-    var tmp45: int := (dataStart + length);
-    assert -9223372036854775808 <= tmp45 <= 9223372036854775807;
-    var tmp46: (WireFrame, SwiftInt) := (tmp44, tmp45);
-    return Ok(tmp46);
+    assert 0 <= dataStart && dataStart <= tmp40 && tmp40 <= |bytes0|;
+    var tmp41: SwiftArray<SwiftUInt8> := bytes0[dataStart..tmp40];
+    var slice: SwiftArray<SwiftUInt8> := tmp41;
+    var tmp42: WireFrame := bytes(slice);
+    var tmp43: int := (dataStart + length);
+    assert -9223372036854775808 <= tmp43 <= 9223372036854775807;
+    var tmp44: (WireFrame, SwiftInt) := (tmp42, tmp43);
+    return Ok(tmp44);
   } else {
   }
-  var tmp47: SwiftUInt8 := tagPair();
-  if (tag == tmp47) {
-    var tmp48: int := 1;
-    assert -9223372036854775808 <= tmp48 <= 9223372036854775807;
-    var tmp49: int := (fuel - tmp48);
-    assert -9223372036854775808 <= tmp49 <= 9223372036854775807;
-    var tmp50: SwiftResult<(WireFrame, SwiftInt), WireError> := decodeFrameAt(bytes0, bodyStart, tmp49);
-    if (tmp50).Err? {
-      return Err((tmp50).error);
+  var tmp45: SwiftUInt8 := tagPair();
+  if (tag == tmp45) {
+    var tmp46: int := 1;
+    assert -9223372036854775808 <= tmp46 <= 9223372036854775807;
+    var tmp47: int := (fuel - tmp46);
+    assert -9223372036854775808 <= tmp47 <= 9223372036854775807;
+    var tmp48: SwiftResult<(WireFrame, SwiftInt), WireError> := decodeFrameAt(bytes0, bodyStart, tmp47);
+    if (tmp48).Err? {
+      return Err((tmp48).error);
     }
-    var tmp51: (WireFrame, SwiftInt) := (tmp50).value;
-    var v: (WireFrame, SwiftInt) := tmp51;
-    var tmp52: WireFrame := (v).0;
-    var left: WireFrame := tmp52;
-    var tmp53: SwiftInt := (v).1;
-    var afterLeft: SwiftInt := tmp53;
-    var tmp54: int := 0;
-    assert -9223372036854775808 <= tmp54 <= 9223372036854775807;
-    var tmp55: bool := (afterLeft < tmp54);
-    if !tmp55 {
-      var tmp56: int := |bytes0|;
-      assert -9223372036854775808 <= tmp56 <= 9223372036854775807;
-      tmp55 := (afterLeft > tmp56);
+    var tmp49: (WireFrame, SwiftInt) := (tmp48).value;
+    var v: (WireFrame, SwiftInt) := tmp49;
+    var tmp50: WireFrame := (v).0;
+    var left: WireFrame := tmp50;
+    var tmp51: SwiftInt := (v).1;
+    var afterLeft: SwiftInt := tmp51;
+    var tmp52: int := 0;
+    assert -9223372036854775808 <= tmp52 <= 9223372036854775807;
+    var tmp53: bool := (afterLeft < tmp52);
+    if !tmp53 {
+      var tmp54: int := |bytes0|;
+      assert -9223372036854775808 <= tmp54 <= 9223372036854775807;
+      tmp53 := (afterLeft > tmp54);
     }
-    if tmp55 {
-      var tmp57: WireError := truncated();
-      return Err(tmp57);
+    if tmp53 {
+      var tmp55: WireError := truncated();
+      return Err(tmp55);
     } else {
     }
-    var tmp58: int := 1;
-    assert -9223372036854775808 <= tmp58 <= 9223372036854775807;
-    var tmp59: int := (fuel - tmp58);
-    assert -9223372036854775808 <= tmp59 <= 9223372036854775807;
-    var tmp60: SwiftResult<(WireFrame, SwiftInt), WireError> := decodeFrameAt(bytes0, afterLeft, tmp59);
-    if (tmp60).Err? {
-      return Err((tmp60).error);
+    var tmp56: int := 1;
+    assert -9223372036854775808 <= tmp56 <= 9223372036854775807;
+    var tmp57: int := (fuel - tmp56);
+    assert -9223372036854775808 <= tmp57 <= 9223372036854775807;
+    var tmp58: SwiftResult<(WireFrame, SwiftInt), WireError> := decodeFrameAt(bytes0, afterLeft, tmp57);
+    if (tmp58).Err? {
+      return Err((tmp58).error);
     }
-    var tmp61: (WireFrame, SwiftInt) := (tmp60).value;
-    var v1: (WireFrame, SwiftInt) := tmp61;
-    var tmp62: WireFrame := (v1).0;
-    var right: WireFrame := tmp62;
-    var tmp63: SwiftInt := (v1).1;
-    var afterRight: SwiftInt := tmp63;
-    var tmp64: WireFrame := pair(left, right);
-    var tmp65: (WireFrame, SwiftInt) := (tmp64, afterRight);
-    return Ok(tmp65);
+    var tmp59: (WireFrame, SwiftInt) := (tmp58).value;
+    var v0: (WireFrame, SwiftInt) := tmp59;
+    var tmp60: WireFrame := (v0).0;
+    var right: WireFrame := tmp60;
+    var tmp61: SwiftInt := (v0).1;
+    var afterRight: SwiftInt := tmp61;
+    var tmp62: WireFrame := pair(left, right);
+    var tmp63: (WireFrame, SwiftInt) := (tmp62, afterRight);
+    return Ok(tmp63);
   } else {
   }
-  var tmp66: WireError := invalidTag(tag);
-  return Err(tmp66);
+  var tmp64: WireError := invalidTag(tag);
+  return Err(tmp64);
   assert false;
 }
 
 // Swift: decodeFrame
 function decodeFrame(bytes0: SwiftArray<SwiftUInt8>, fuel: SwiftInt): SwiftResult<WireFrame, WireError>
-  requires ((|bytes0| <= 9223372036854775807) && (forall i2: int :: 0 <= i2 < |bytes0| ==> (0 <= bytes0[i2] <= 255)))
+  requires ((|bytes0| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |bytes0| ==> (0 <= bytes0[i0] <= 255)))
   requires (-9223372036854775808 <= fuel <= 9223372036854775807)
   requires (fuel >= 0)
 {
-  (var tryRes2 := decodeFrameAt(bytes0, 0, fuel); if tryRes2.Err? then Err(tryRes2.error) else (var v3 := tryRes2.value; (var next4 := (v3).1; (if (next4 != |bytes0|) then Err(trailingBytes((if ((next4 >= 0) && (|bytes0| >= next4)) then ((|bytes0| as int) - (next4 as int)) else 0))) else Ok((v3).0)))))
+  (var tryRes0 := decodeFrameAt(bytes0, 0, fuel); if tryRes0.Err? then Err(tryRes0.error) else (var v0 := tryRes0.value; (var next0 := (v0).1; (if (next0 != |bytes0|) then Err(trailingBytes((if ((next0 >= 0) && (|bytes0| >= next0)) then ((|bytes0| as int) - (next0 as int)) else 0))) else Ok((v0).0)))))
 }
 by method {
-  var tmp2: int := 0;
-  assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
-  var tmp3: SwiftResult<(WireFrame, SwiftInt), WireError> := decodeFrameAt(bytes0, tmp2, fuel);
-  if (tmp3).Err? {
-    return Err((tmp3).error);
+  var tmp1: int := 0;
+  assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
+  var tmp2: SwiftResult<(WireFrame, SwiftInt), WireError> := decodeFrameAt(bytes0, tmp1, fuel);
+  if (tmp2).Err? {
+    return Err((tmp2).error);
   }
-  var tmp4: (WireFrame, SwiftInt) := (tmp3).value;
-  var v: (WireFrame, SwiftInt) := tmp4;
-  var tmp5: WireFrame := (v).0;
-  var frame: WireFrame := tmp5;
-  var tmp6: SwiftInt := (v).1;
-  var next: SwiftInt := tmp6;
-  var tmp7: int := |bytes0|;
-  assert -9223372036854775808 <= tmp7 <= 9223372036854775807;
-  if (next != tmp7) {
-    var tmp8: int := 0;
-    assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
-    var tmp9: bool := (next >= tmp8);
-    if tmp9 {
-      var tmp10: int := |bytes0|;
-      assert -9223372036854775808 <= tmp10 <= 9223372036854775807;
-      tmp9 := (tmp10 >= next);
+  var tmp3: (WireFrame, SwiftInt) := (tmp2).value;
+  var v: (WireFrame, SwiftInt) := tmp3;
+  var tmp4: WireFrame := (v).0;
+  var frame: WireFrame := tmp4;
+  var tmp5: SwiftInt := (v).1;
+  var next: SwiftInt := tmp5;
+  var tmp6: int := |bytes0|;
+  assert -9223372036854775808 <= tmp6 <= 9223372036854775807;
+  if (next != tmp6) {
+    var tmp7: int := 0;
+    assert -9223372036854775808 <= tmp7 <= 9223372036854775807;
+    var tmp8: bool := (next >= tmp7);
+    if tmp8 {
+      var tmp9: int := |bytes0|;
+      assert -9223372036854775808 <= tmp9 <= 9223372036854775807;
+      tmp8 := (tmp9 >= next);
     }
-    var tmp11: SwiftInt;
-    if tmp9 {
-      var tmp12: int := |bytes0|;
+    var tmp10: SwiftInt;
+    if tmp8 {
+      var tmp11: int := |bytes0|;
+      assert -9223372036854775808 <= tmp11 <= 9223372036854775807;
+      var tmp12: int := (tmp11 - next);
       assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
-      var tmp13: int := (tmp12 - next);
-      assert -9223372036854775808 <= tmp13 <= 9223372036854775807;
-      tmp11 := tmp13;
+      tmp10 := tmp12;
     } else {
-      var tmp14: int := 0;
-      assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
-      tmp11 := tmp14;
+      var tmp13: int := 0;
+      assert -9223372036854775808 <= tmp13 <= 9223372036854775807;
+      tmp10 := tmp13;
     }
-    var trailing: SwiftInt := tmp11;
-    var tmp15: WireError := trailingBytes(trailing);
-    return Err(tmp15);
+    var trailing: SwiftInt := tmp10;
+    var tmp14: WireError := trailingBytes(trailing);
+    return Err(tmp14);
   } else {
   }
   return Ok(frame);
@@ -570,7 +570,7 @@ function encodePacket(frame: WireFrame, fuel: SwiftInt): SwiftResult<SwiftArray<
   requires (-9223372036854775808 <= fuel <= 9223372036854775807)
   requires (fuel >= 0)
 {
-  (var tryRes1 := encodeFrame(frame, fuel); if tryRes1.Err? then Err(tryRes1.error) else (var payload2 := tryRes1.value; (if (|payload2| > maxPacketPayloadBytes()) then Err(payloadTooLarge(|payload2|)) else (var tryRes3 := encodeUInt16BE(|payload2|); if tryRes3.Err? then Err(tryRes3.error) else Ok(((([wireMagic0(), wireMagic1(), wireProtocolVersion()] + tryRes3.value) + [packetChecksum(payload2)]) + payload2))))))
+  (var tryRes0 := encodeFrame(frame, fuel); if tryRes0.Err? then Err(tryRes0.error) else (var payload0 := tryRes0.value; (if (|payload0| > maxPacketPayloadBytes()) then Err(payloadTooLarge(|payload0|)) else (var tryRes1 := encodeUInt16BE(|payload0|); if tryRes1.Err? then Err(tryRes1.error) else Ok(((([wireMagic0(), wireMagic1(), wireProtocolVersion()] + tryRes1.value) + [packetChecksum(payload0)]) + payload0))))))
 }
 by method {
   var tmp1: SwiftResult<SwiftArray<SwiftUInt8>, WireError> := encodeFrame(frame, fuel);
@@ -623,131 +623,131 @@ lemma encodePacket_ensures(frame: WireFrame, fuel: SwiftInt)
 
 // Swift: decodePacket
 function decodePacket(bytes0: SwiftArray<SwiftUInt8>, fuel: SwiftInt): SwiftResult<WirePacket, WireError>
-  requires ((|bytes0| <= 9223372036854775807) && (forall i2: int :: 0 <= i2 < |bytes0| ==> (0 <= bytes0[i2] <= 255)))
+  requires ((|bytes0| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |bytes0| ==> (0 <= bytes0[i0] <= 255)))
   requires (-9223372036854775808 <= fuel <= 9223372036854775807)
   requires (fuel >= 0)
 {
-  (if (|bytes0| < 6) then Err(truncated()) else (if ((bytes0[0] != wireMagic0()) || (bytes0[1] != wireMagic1())) then Err(invalidMagic()) else (if (bytes0[2] != wireProtocolVersion()) then Err(unsupportedVersion(bytes0[2])) else (var tryRes2 := decodeUInt16BE(bytes0, 3); if tryRes2.Err? then Err(tryRes2.error) else (var declaredLen3 := tryRes2.value; (if (declaredLen3 > maxPacketPayloadBytes()) then Err(payloadTooLarge(declaredLen3)) else (var expectedSum4 := bytes0[5]; (if (((|bytes0| as int) - (6 as int)) < declaredLen3) then Err(truncated()) else (if (((|bytes0| as int) - (6 as int)) > declaredLen3) then Err(trailingBytes(((((|bytes0| as int) - (6 as int)) as int) - (declaredLen3 as int)))) else (var payload5 := bytes0[6..((6 as int) + (declaredLen3 as int))]; (var actualSum6 := packetChecksum(payload5); (if (actualSum6 != expectedSum4) then Err(checksumMismatch(expectedSum4, actualSum6)) else (var tryRes7 := decodeFrame(payload5, fuel); if tryRes7.Err? then Err(tryRes7.error) else Ok(MakeWirePacket(bytes0[2], tryRes7.value)))))))))))))))
+  (if (|bytes0| < 6) then Err(truncated()) else (if ((bytes0[0] != wireMagic0()) || (bytes0[1] != wireMagic1())) then Err(invalidMagic()) else (if (bytes0[2] != wireProtocolVersion()) then Err(unsupportedVersion(bytes0[2])) else (var tryRes0 := decodeUInt16BE(bytes0, 3); if tryRes0.Err? then Err(tryRes0.error) else (var declaredLen0 := tryRes0.value; (if (declaredLen0 > maxPacketPayloadBytes()) then Err(payloadTooLarge(declaredLen0)) else (var expectedSum0 := bytes0[5]; (if (((|bytes0| as int) - (6 as int)) < declaredLen0) then Err(truncated()) else (if (((|bytes0| as int) - (6 as int)) > declaredLen0) then Err(trailingBytes(((((|bytes0| as int) - (6 as int)) as int) - (declaredLen0 as int)))) else (var payload0 := bytes0[6..((6 as int) + (declaredLen0 as int))]; (var actualSum0 := packetChecksum(payload0); (if (actualSum0 != expectedSum0) then Err(checksumMismatch(expectedSum0, actualSum0)) else (var tryRes1 := decodeFrame(payload0, fuel); if tryRes1.Err? then Err(tryRes1.error) else Ok(MakeWirePacket(bytes0[2], tryRes1.value)))))))))))))))
 }
 by method {
-  var tmp2: int := |bytes0|;
+  var tmp1: int := |bytes0|;
+  assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
+  var tmp2: int := 6;
   assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
-  var tmp3: int := 6;
-  assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
-  if (tmp2 < tmp3) {
-    var tmp4: WireError := truncated();
-    return Err(tmp4);
+  if (tmp1 < tmp2) {
+    var tmp3: WireError := truncated();
+    return Err(tmp3);
   } else {
   }
-  var tmp5: int := 0;
-  assert -9223372036854775808 <= tmp5 <= 9223372036854775807;
-  assert 0 <= tmp5 < |bytes0|;
-  var tmp6: SwiftUInt8 := bytes0[tmp5];
-  var tmp7: SwiftUInt8 := wireMagic0();
-  var tmp8: bool := (tmp6 != tmp7);
-  if !tmp8 {
-    var tmp9: int := 1;
-    assert -9223372036854775808 <= tmp9 <= 9223372036854775807;
-    assert 0 <= tmp9 < |bytes0|;
-    var tmp10: SwiftUInt8 := bytes0[tmp9];
-    var tmp11: SwiftUInt8 := wireMagic1();
-    tmp8 := (tmp10 != tmp11);
+  var tmp4: int := 0;
+  assert -9223372036854775808 <= tmp4 <= 9223372036854775807;
+  assert 0 <= tmp4 < |bytes0|;
+  var tmp5: SwiftUInt8 := bytes0[tmp4];
+  var tmp6: SwiftUInt8 := wireMagic0();
+  var tmp7: bool := (tmp5 != tmp6);
+  if !tmp7 {
+    var tmp8: int := 1;
+    assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
+    assert 0 <= tmp8 < |bytes0|;
+    var tmp9: SwiftUInt8 := bytes0[tmp8];
+    var tmp10: SwiftUInt8 := wireMagic1();
+    tmp7 := (tmp9 != tmp10);
   }
-  if tmp8 {
-    var tmp12: WireError := invalidMagic();
-    return Err(tmp12);
+  if tmp7 {
+    var tmp11: WireError := invalidMagic();
+    return Err(tmp11);
   } else {
   }
-  var tmp13: int := 2;
-  assert -9223372036854775808 <= tmp13 <= 9223372036854775807;
-  assert 0 <= tmp13 < |bytes0|;
-  var tmp14: SwiftUInt8 := bytes0[tmp13];
-  var tmp15: SwiftUInt8 := wireProtocolVersion();
-  if (tmp14 != tmp15) {
-    var tmp16: int := 2;
-    assert -9223372036854775808 <= tmp16 <= 9223372036854775807;
-    assert 0 <= tmp16 < |bytes0|;
-    var tmp17: SwiftUInt8 := bytes0[tmp16];
-    var tmp18: WireError := unsupportedVersion(tmp17);
-    return Err(tmp18);
+  var tmp12: int := 2;
+  assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
+  assert 0 <= tmp12 < |bytes0|;
+  var tmp13: SwiftUInt8 := bytes0[tmp12];
+  var tmp14: SwiftUInt8 := wireProtocolVersion();
+  if (tmp13 != tmp14) {
+    var tmp15: int := 2;
+    assert -9223372036854775808 <= tmp15 <= 9223372036854775807;
+    assert 0 <= tmp15 < |bytes0|;
+    var tmp16: SwiftUInt8 := bytes0[tmp15];
+    var tmp17: WireError := unsupportedVersion(tmp16);
+    return Err(tmp17);
   } else {
   }
-  var tmp19: int := 3;
-  assert -9223372036854775808 <= tmp19 <= 9223372036854775807;
-  var tmp20: SwiftResult<SwiftInt, WireError> := decodeUInt16BE(bytes0, tmp19);
-  if (tmp20).Err? {
-    return Err((tmp20).error);
+  var tmp18: int := 3;
+  assert -9223372036854775808 <= tmp18 <= 9223372036854775807;
+  var tmp19: SwiftResult<SwiftInt, WireError> := decodeUInt16BE(bytes0, tmp18);
+  if (tmp19).Err? {
+    return Err((tmp19).error);
   }
-  var tmp21: SwiftInt := (tmp20).value;
-  var declaredLen: SwiftInt := tmp21;
-  var tmp22: SwiftInt := maxPacketPayloadBytes();
-  if (declaredLen > tmp22) {
-    var tmp23: WireError := payloadTooLarge(declaredLen);
-    return Err(tmp23);
+  var tmp20: SwiftInt := (tmp19).value;
+  var declaredLen: SwiftInt := tmp20;
+  var tmp21: SwiftInt := maxPacketPayloadBytes();
+  if (declaredLen > tmp21) {
+    var tmp22: WireError := payloadTooLarge(declaredLen);
+    return Err(tmp22);
   } else {
   }
-  var tmp24: int := 5;
-  assert -9223372036854775808 <= tmp24 <= 9223372036854775807;
-  assert 0 <= tmp24 < |bytes0|;
-  var tmp25: SwiftUInt8 := bytes0[tmp24];
-  var expectedSum: SwiftUInt8 := tmp25;
-  var tmp26: int := |bytes0|;
+  var tmp23: int := 5;
+  assert -9223372036854775808 <= tmp23 <= 9223372036854775807;
+  assert 0 <= tmp23 < |bytes0|;
+  var tmp24: SwiftUInt8 := bytes0[tmp23];
+  var expectedSum: SwiftUInt8 := tmp24;
+  var tmp25: int := |bytes0|;
+  assert -9223372036854775808 <= tmp25 <= 9223372036854775807;
+  var tmp26: int := 6;
   assert -9223372036854775808 <= tmp26 <= 9223372036854775807;
-  var tmp27: int := 6;
+  var tmp27: int := (tmp25 - tmp26);
   assert -9223372036854775808 <= tmp27 <= 9223372036854775807;
-  var tmp28: int := (tmp26 - tmp27);
-  assert -9223372036854775808 <= tmp28 <= 9223372036854775807;
-  if (tmp28 < declaredLen) {
-    var tmp29: WireError := truncated();
-    return Err(tmp29);
+  if (tmp27 < declaredLen) {
+    var tmp28: WireError := truncated();
+    return Err(tmp28);
   } else {
   }
-  var tmp30: int := |bytes0|;
+  var tmp29: int := |bytes0|;
+  assert -9223372036854775808 <= tmp29 <= 9223372036854775807;
+  var tmp30: int := 6;
   assert -9223372036854775808 <= tmp30 <= 9223372036854775807;
-  var tmp31: int := 6;
+  var tmp31: int := (tmp29 - tmp30);
   assert -9223372036854775808 <= tmp31 <= 9223372036854775807;
-  var tmp32: int := (tmp30 - tmp31);
-  assert -9223372036854775808 <= tmp32 <= 9223372036854775807;
-  if (tmp32 > declaredLen) {
-    var tmp33: int := |bytes0|;
+  if (tmp31 > declaredLen) {
+    var tmp32: int := |bytes0|;
+    assert -9223372036854775808 <= tmp32 <= 9223372036854775807;
+    var tmp33: int := 6;
     assert -9223372036854775808 <= tmp33 <= 9223372036854775807;
-    var tmp34: int := 6;
+    var tmp34: int := (tmp32 - tmp33);
     assert -9223372036854775808 <= tmp34 <= 9223372036854775807;
-    var tmp35: int := (tmp33 - tmp34);
+    var tmp35: int := (tmp34 - declaredLen);
     assert -9223372036854775808 <= tmp35 <= 9223372036854775807;
-    var tmp36: int := (tmp35 - declaredLen);
-    assert -9223372036854775808 <= tmp36 <= 9223372036854775807;
-    var tmp37: WireError := trailingBytes(tmp36);
-    return Err(tmp37);
+    var tmp36: WireError := trailingBytes(tmp35);
+    return Err(tmp36);
   } else {
   }
+  var tmp37: int := 6;
+  assert -9223372036854775808 <= tmp37 <= 9223372036854775807;
   var tmp38: int := 6;
   assert -9223372036854775808 <= tmp38 <= 9223372036854775807;
-  var tmp39: int := 6;
+  var tmp39: int := (tmp38 + declaredLen);
   assert -9223372036854775808 <= tmp39 <= 9223372036854775807;
-  var tmp40: int := (tmp39 + declaredLen);
-  assert -9223372036854775808 <= tmp40 <= 9223372036854775807;
-  assert 0 <= tmp38 && tmp38 <= tmp40 && tmp40 <= |bytes0|;
-  var tmp41: SwiftArray<SwiftUInt8> := bytes0[tmp38..tmp40];
-  var payload: SwiftArray<SwiftUInt8> := tmp41;
-  var tmp42: SwiftUInt8 := packetChecksum(payload);
-  var actualSum: SwiftUInt8 := tmp42;
+  assert 0 <= tmp37 && tmp37 <= tmp39 && tmp39 <= |bytes0|;
+  var tmp40: SwiftArray<SwiftUInt8> := bytes0[tmp37..tmp39];
+  var payload: SwiftArray<SwiftUInt8> := tmp40;
+  var tmp41: SwiftUInt8 := packetChecksum(payload);
+  var actualSum: SwiftUInt8 := tmp41;
   if (actualSum != expectedSum) {
-    var tmp43: WireError := checksumMismatch(expectedSum, actualSum);
-    return Err(tmp43);
+    var tmp42: WireError := checksumMismatch(expectedSum, actualSum);
+    return Err(tmp42);
   } else {
   }
-  var tmp44: SwiftResult<WireFrame, WireError> := decodeFrame(payload, fuel);
-  if (tmp44).Err? {
-    return Err((tmp44).error);
+  var tmp43: SwiftResult<WireFrame, WireError> := decodeFrame(payload, fuel);
+  if (tmp43).Err? {
+    return Err((tmp43).error);
   }
-  var tmp45: WireFrame := (tmp44).value;
-  var frame: WireFrame := tmp45;
-  var tmp46: int := 2;
-  assert -9223372036854775808 <= tmp46 <= 9223372036854775807;
-  assert 0 <= tmp46 < |bytes0|;
-  var tmp47: SwiftUInt8 := bytes0[tmp46];
-  var tmp48: WirePacket := MakeWirePacket(tmp47, frame);
-  return Ok(tmp48);
+  var tmp44: WireFrame := (tmp43).value;
+  var frame: WireFrame := tmp44;
+  var tmp45: int := 2;
+  assert -9223372036854775808 <= tmp45 <= 9223372036854775807;
+  assert 0 <= tmp45 < |bytes0|;
+  var tmp46: SwiftUInt8 := bytes0[tmp45];
+  var tmp47: WirePacket := MakeWirePacket(tmp46, frame);
+  return Ok(tmp47);
   assert false;
 }

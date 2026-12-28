@@ -4,16 +4,16 @@
 // Swift: withTag
 function Slot_withTag(self: Slot, tag: SwiftText): Slot
 {
-  (var updatedTags2 := (self).tags; (self).(tags := (updatedTags2 + {tag})))
+  (var updatedTags0 := (self).tags; (self).(tags := (updatedTags0 + {tag})))
 }
 by method {
   var next: Slot := self;
-  var tmp2: set<SwiftText> := (next).tags;
-  var updatedTags: set<SwiftText> := tmp2;
+  var tmp1: set<SwiftText> := (next).tags;
+  var updatedTags: set<SwiftText> := tmp1;
   var v: SwiftText := tag;
-  var tmp3: bool := (v in updatedTags);
-  var tmp4: (bool, SwiftText) := ((!tmp3), v);
-  var v0: (bool, SwiftText) := tmp4;
+  var tmp2: bool := (v in updatedTags);
+  var tmp3: (bool, SwiftText) := ((!tmp2), v);
+  var v0: (bool, SwiftText) := tmp3;
   updatedTags := updatedTags + {v};
   next := (next).(tags := updatedTags);
   return next;
@@ -23,23 +23,23 @@ by method {
 // Swift: withoutTag
 function Slot_withoutTag(self: Slot, tag: SwiftText): Slot
 {
-  (var updatedTags2 := (self).tags; (self).(tags := (updatedTags2 - {tag})))
+  (var updatedTags0 := (self).tags; (self).(tags := (updatedTags0 - {tag})))
 }
 by method {
   var next: Slot := self;
-  var tmp2: set<SwiftText> := (next).tags;
-  var updatedTags: set<SwiftText> := tmp2;
+  var tmp1: set<SwiftText> := (next).tags;
+  var updatedTags: set<SwiftText> := tmp1;
   var v: SwiftText := tag;
-  var tmp3: bool := (v in updatedTags);
-  var tmp4: Option<SwiftText>;
-  if tmp3 {
-    var tmp5: Option<SwiftText> := Some(v);
-    tmp4 := tmp5;
+  var tmp2: bool := (v in updatedTags);
+  var tmp3: Option<SwiftText>;
+  if tmp2 {
+    var tmp4: Option<SwiftText> := Some(v);
+    tmp3 := tmp4;
   } else {
-    var tmp6: Option<SwiftText> := None;
-    tmp4 := tmp6;
+    var tmp5: Option<SwiftText> := None;
+    tmp3 := tmp5;
   }
-  var v0: Option<SwiftText> := tmp4;
+  var v0: Option<SwiftText> := tmp3;
   updatedTags := updatedTags - {v};
   next := (next).(tags := updatedTags);
   return next;
@@ -47,10 +47,10 @@ by method {
 }
 
 // Swift: setStatus
-method Slot_setStatus(self_in1: Slot, newStatus: SlotStatus) returns (self: Slot)
+method Slot_setStatus(self_in0: Slot, newStatus: SlotStatus) returns (self: Slot)
   ensures ((self).status == newStatus)
 {
-  self := self_in1;
+  self := self_in0;
   self := (self).(status := newStatus);
 }
 

@@ -184,33 +184,33 @@ function AsUInt8(value: int): SwiftUInt8 requires 0 <= value <= 255 { value }
 type SwiftUInt16 = value: int | 0 <= value <= 65535 witness 0
 function AsSwiftUInt16(value: int): SwiftUInt16 requires 0 <= value <= 65535 { value }
 
-datatype SheetError = divByZero | cycle | overflow | parseError | invalidRef | typeMismatch
-
-datatype CellValue = blank | number(value0: SwiftInt) | text(value00: SwiftText) | error(value01: SheetError)
-
-datatype CmpOp = eq | ne | lt | le | gt | ge
-
-datatype CellRef = MakeCellRef(col: SwiftUInt8, row: SwiftUInt16)
+datatype AggOp = sum | avg | min | max | count
 
 datatype BinaryOp = add | sub | mul | div
 
-datatype AggOp = sum | avg | min | max | count
+datatype CellContent = blank | number(value0: SwiftInt) | text(value00: SwiftText) | formula(value01: SwiftText, value1: FormulaExpr) | invalidFormula(value02: SwiftText, value13: SheetError)
 
 datatype CellRange = MakeCellRange(start: CellRef, end: CellRef)
 
-datatype FormulaExpr = lit(value0: SwiftInt) | ref(value00: CellRef) | neg(value01: FormulaExpr) | binary(value02: BinaryOp, value1: FormulaExpr, value2: FormulaExpr) | aggregate(value03: AggOp, value14: CellRange) | ifExpr(value05: CmpOp, value1: FormulaExpr, value2: FormulaExpr, value3: FormulaExpr, value4: FormulaExpr)
+datatype CellRef = MakeCellRef(col: SwiftUInt8, row: SwiftUInt16)
 
-datatype CellContent = blank0 | number1(value0: SwiftInt) | text2(value00: SwiftText) | formula(value01: SwiftText, value1: FormulaExpr) | invalidFormula(value02: SwiftText, value13: SheetError)
+datatype CellValue = blank0 | number0(value0: SwiftInt) | text0(value00: SwiftText) | error(value01: SheetError)
+
+datatype CmpOp = eq | ne | lt | le | gt | ge
 
 datatype EvaluationPlan = MakeEvaluationPlan(order: SwiftArray<CellRef>, resolved: SwiftSet<CellRef>, ranks: SwiftMap<CellRef, SwiftInt>, deps: SwiftMap<CellRef, SwiftSet<CellRef>>, cycleCells: SwiftSet<CellRef>)
 
-datatype SheetModel = MakeSheetModel(cells: SwiftMap<CellRef, CellContent>, undoStack: SwiftArray<SwiftMap<CellRef, CellContent>>, redoStack: SwiftArray<SwiftMap<CellRef, CellContent>>)
+datatype FormulaExpr = lit(value0: SwiftInt) | ref(value00: CellRef) | neg(value01: FormulaExpr) | binary(value02: BinaryOp, value1: FormulaExpr, value2: FormulaExpr) | aggregate(value03: AggOp, value14: CellRange) | ifExpr(value05: CmpOp, value1: FormulaExpr, value2: FormulaExpr, value3: FormulaExpr, value4: FormulaExpr)
+
+datatype ParsedNode = MakeParsedNode(expr: FormulaExpr, nextPos: SwiftInt)
+
+datatype SheetError = divByZero | cycle | overflow | parseError | invalidRef | typeMismatch
 
 datatype SheetEvaluation = MakeSheetEvaluation(values: SwiftMap<CellRef, CellValue>, order: SwiftArray<CellRef>, ranks: SwiftMap<CellRef, SwiftInt>, deps: SwiftMap<CellRef, SwiftSet<CellRef>>, cycleCells: SwiftSet<CellRef>)
 
-datatype Token = number3(value0: SwiftInt) | ident(value00: SwiftText) | plus | minus | star | slash | lparen | rparen | comma | colon | eq4 | ne5 | lt6 | le7 | gt8 | ge9
+datatype SheetModel = MakeSheetModel(cells: SwiftMap<CellRef, CellContent>, undoStack: SwiftArray<SwiftMap<CellRef, CellContent>>, redoStack: SwiftArray<SwiftMap<CellRef, CellContent>>)
 
-datatype ParsedNode = MakeParsedNode(expr: FormulaExpr, nextPos: SwiftInt)
+datatype Token = number1(value0: SwiftInt) | ident(value00: SwiftText) | plus | minus | star | slash | lparen | rparen | comma | colon | eq0 | ne0 | lt0 | le0 | gt0 | ge0
 
 type SwiftInt = value: int | -9223372036854775808 <= value <= 9223372036854775807 witness 0
 type SwiftArray<T> = value: seq<T> | |value| <= 9223372036854775807 witness []

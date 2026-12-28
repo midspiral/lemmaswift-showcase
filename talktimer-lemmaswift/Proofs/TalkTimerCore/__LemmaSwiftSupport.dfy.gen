@@ -102,29 +102,29 @@ type SwiftUInt8 = value: int | 0 <= value <= 255 witness 0
 type SwiftUUID(==, !new)
 function AsUInt8(value: int): SwiftUInt8 requires 0 <= value <= 255 { value }
 
+datatype CompletedPartRecord = MakeCompletedPartRecord(id: SwiftUUID, title: SwiftText, plannedSeconds: SwiftInt, effectiveTargetSeconds: SwiftInt, actualSeconds: SwiftInt, verdict: PartCompletionVerdict)
+
 datatype EditHistory<State(==)> = MakeEditHistory(past: SwiftArray<State>, current: State, future: SwiftArray<State>, maxDepth: SwiftInt)
 
 datatype PacingMode = fixed | rollover
 
-datatype PartPaceStatus = onTrack | wrapUp | overtime
+datatype PartAccent = indigo | teal | amber | coral | mint | plum
 
 datatype PartCompletionVerdict = underTime | onTarget | overTime
 
-datatype SchedulePaceStatus = ahead(seconds: SwiftInt) | onSchedule | behind(seconds: SwiftInt)
-
-datatype CompletedPartRecord = MakeCompletedPartRecord(id: SwiftUUID, title: SwiftText, plannedSeconds: SwiftInt, effectiveTargetSeconds: SwiftInt, actualSeconds: SwiftInt, verdict: PartCompletionVerdict)
+datatype PartPaceStatus = onTrack | wrapUp | overtime
 
 datatype PlaybackAlert = partWrapUp(partId: SwiftUUID, remainingSeconds: SwiftInt) | partOvertime(partId: SwiftUUID, overtimeSeconds: SwiftInt) | partUnderTime(partId: SwiftUUID, shortBySeconds: SwiftInt) | talkWrapUp(remainingSeconds: SwiftInt) | talkOvertime(overtimeSeconds: SwiftInt)
-
-datatype PartAccent = indigo | teal | amber | coral | mint | plum
-
-datatype TalkPart = MakeTalkPart(id: SwiftUUID, title: SwiftText, notes: SwiftText, plannedSeconds: SwiftInt, minExpectedSeconds: SwiftInt, warnBeforeSeconds: SwiftInt, accent: PartAccent)
-
-datatype TalkPlan = MakeTalkPlan(id: SwiftUUID, title: SwiftText, parts: SwiftArray<TalkPart>, targetSlotSeconds: Option<SwiftInt>, pacingMode: PacingMode, scheduleToleranceSeconds: SwiftInt)
 
 datatype PlaybackPhase = idle | running | paused | finished
 
 datatype PlaybackSession = MakePlaybackSession(plan: TalkPlan, totalPlannedSeconds: SwiftInt, talkWarnBeforeSeconds: SwiftInt, phase: PlaybackPhase, activePartIndex: SwiftInt, completedParts: SwiftArray<CompletedPartRecord>, completedPlannedSeconds: SwiftInt, completedActualSeconds: SwiftInt, currentPartElapsedSeconds: SwiftInt, currentPartBonusSeconds: SwiftInt, totalElapsedSeconds: SwiftInt, lastClockSeconds: SwiftInt, firedPartWrapUp: bool, firedPartOvertime: bool, firedTalkWrapUp: bool, firedTalkOvertime: bool)
+
+datatype SchedulePaceStatus = ahead(seconds: SwiftInt) | onSchedule | behind(seconds: SwiftInt)
+
+datatype TalkPart = MakeTalkPart(id: SwiftUUID, title: SwiftText, notes: SwiftText, plannedSeconds: SwiftInt, minExpectedSeconds: SwiftInt, warnBeforeSeconds: SwiftInt, accent: PartAccent)
+
+datatype TalkPlan = MakeTalkPlan(id: SwiftUUID, title: SwiftText, parts: SwiftArray<TalkPart>, targetSlotSeconds: Option<SwiftInt>, pacingMode: PacingMode, scheduleToleranceSeconds: SwiftInt)
 
 datatype TalkTimerError = invalidDuration | invalidThresholds | emptyPartList | tooManyParts | duplicatePartId | indexOutOfBounds | invalidTargetSlot | invalidTolerance | invalidActualsCount
 

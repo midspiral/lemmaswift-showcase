@@ -25,33 +25,33 @@ by method {
 // Swift: add
 function ORSet_add<Element(==)>(self: ORSet<Element>, element: Element, tag: Timestamp): ORSet<Element>
 {
-  MakeORSet((self).entries[element := ((var tmp2 := (if element in (self).entries then Some((self).entries[element]) else None); if tmp2.Some? then tmp2.value else {}) + {tag})], (self).tombstones)
+  MakeORSet((self).entries[element := ((var tmp1 := (if element in (self).entries then Some((self).entries[element]) else None); if tmp1.Some? then tmp1.value else {}) + {tag})], (self).tombstones)
 }
 by method {
-  var tmp2: map<Element, set<Timestamp>> := (self).entries;
-  var updated: map<Element, set<Timestamp>> := tmp2;
-  var tmp3: set<Timestamp>;
-  var tmp4: map<Element, set<Timestamp>> := (self).entries;
-  var tmp5: Option<set<Timestamp>> := (if element in tmp4 then Some(tmp4[element]) else None);
-  var tmp6: Option<set<Timestamp>> := tmp5;
-  if tmp6.Some? {
-    var tmp: set<Timestamp> := tmp6.value;
-    tmp3 := tmp;
+  var tmp1: map<Element, set<Timestamp>> := (self).entries;
+  var updated: map<Element, set<Timestamp>> := tmp1;
+  var tmp2: set<Timestamp>;
+  var tmp3: map<Element, set<Timestamp>> := (self).entries;
+  var tmp4: Option<set<Timestamp>> := (if element in tmp3 then Some(tmp3[element]) else None);
+  var tmp5: Option<set<Timestamp>> := tmp4;
+  if tmp5.Some? {
+    var tmp: set<Timestamp> := tmp5.value;
+    tmp2 := tmp;
   } else {
-    var tmp7: set<Timestamp> := {};
-    tmp3 := tmp7;
+    var tmp6: set<Timestamp> := {};
+    tmp2 := tmp6;
   }
-  var existing: set<Timestamp> := tmp3;
+  var existing: set<Timestamp> := tmp2;
   var nextTags: set<Timestamp> := existing;
   var v: Timestamp := tag;
-  var tmp8: bool := (v in nextTags);
-  var tmp9: (bool, Timestamp) := ((!tmp8), v);
-  var v0: (bool, Timestamp) := tmp9;
+  var tmp7: bool := (v in nextTags);
+  var tmp8: (bool, Timestamp) := ((!tmp7), v);
+  var v0: (bool, Timestamp) := tmp8;
   nextTags := nextTags + {v};
   updated := updated[element := nextTags];
-  var tmp10: set<Timestamp> := (self).tombstones;
-  var tmp11: ORSet<Element> := MakeORSet(updated, tmp10);
-  return tmp11;
+  var tmp9: set<Timestamp> := (self).tombstones;
+  var tmp10: ORSet<Element> := MakeORSet(updated, tmp9);
+  return tmp10;
   assert false;
 }
 
@@ -80,22 +80,22 @@ by method {
 // Swift: merge
 function ORSet_merge<Element(==)>(self: ORSet<Element>, other: ORSet<Element>): ORSet<Element>
 {
-  MakeORSet((map k1 | k1 in ((self).entries).Keys + ((other).entries).Keys :: if k1 in ((self).entries) && k1 in ((other).entries) then (var x2 := ((self).entries)[k1]; var y3 := ((other).entries)[k1]; (x2 + y3)) else if k1 in ((self).entries) then ((self).entries)[k1] else ((other).entries)[k1]), ((self).tombstones + (other).tombstones))
+  MakeORSet((map k0 | k0 in ((self).entries).Keys + ((other).entries).Keys :: if k0 in ((self).entries) && k0 in ((other).entries) then (var x0 := ((self).entries)[k0]; var y0 := ((other).entries)[k0]; (x0 + y0)) else if k0 in ((self).entries) then ((self).entries)[k0] else ((other).entries)[k0]), ((self).tombstones + (other).tombstones))
 }
 by method {
   var tmp1: map<Element, set<Timestamp>> := (self).entries;
   var tmp2: map<Element, set<Timestamp>> := (other).entries;
-  forall mk3: Element {:nowarn} | mk3 in (tmp1) && mk3 in (tmp2) ensures true {
-    var x4: set<Timestamp> := (tmp1)[mk3];
-    var x5: set<Timestamp> := (tmp2)[mk3];
-    var tmp6: set<Timestamp> := (x4 + x5);
+  forall mk0: Element {:nowarn} | mk0 in (tmp1) && mk0 in (tmp2) ensures true {
+    var x0: set<Timestamp> := (tmp1)[mk0];
+    var x1: set<Timestamp> := (tmp2)[mk0];
+    var tmp3: set<Timestamp> := (x0 + x1);
   }
-  var tmp7: map<Element, set<Timestamp>> := (map k7 | k7 in (tmp1).Keys + (tmp2).Keys :: if k7 in (tmp1) && k7 in (tmp2) then (var x8 := (tmp1)[k7]; var y9 := (tmp2)[k7]; (x8 + y9)) else if k7 in (tmp1) then (tmp1)[k7] else (tmp2)[k7]);
-  var tmp8: set<Timestamp> := (self).tombstones;
-  var tmp9: set<Timestamp> := (other).tombstones;
-  var tmp10: set<Timestamp> := (tmp8 + tmp9);
-  var tmp11: ORSet<Element> := MakeORSet(tmp7, tmp10);
-  return tmp11;
+  var tmp4: map<Element, set<Timestamp>> := (map k0 | k0 in (tmp1).Keys + (tmp2).Keys :: if k0 in (tmp1) && k0 in (tmp2) then (var x2 := (tmp1)[k0]; var y0 := (tmp2)[k0]; (x2 + y0)) else if k0 in (tmp1) then (tmp1)[k0] else (tmp2)[k0]);
+  var tmp5: set<Timestamp> := (self).tombstones;
+  var tmp6: set<Timestamp> := (other).tombstones;
+  var tmp7: set<Timestamp> := (tmp5 + tmp6);
+  var tmp8: ORSet<Element> := MakeORSet(tmp4, tmp7);
+  return tmp8;
   assert false;
 }
 

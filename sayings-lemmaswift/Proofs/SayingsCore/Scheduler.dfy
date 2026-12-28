@@ -4,7 +4,7 @@
 // Swift: nextPrngSeed
 function nextPrngSeed(seed: int): int
 {
-  (var stepped1 := JSRem(((JSRem((JSRem(seed, 2147483646) + 2147483646), 2147483646) + 1) * 48271), 2147483647); (if (stepped1 == 0) then 1 else stepped1))
+  (var stepped0 := JSRem(((JSRem((JSRem(seed, 2147483646) + 2147483646), 2147483646) + 1) * 48271), 2147483647); (if (stepped0 == 0) then 1 else stepped0))
 }
 by method {
   var tmp1: int := 2147483646;
@@ -87,7 +87,7 @@ function projectOutOfQuietHours(candidateMinute: int, quiet: QuietWindow): int
   requires (candidateMinute >= 0)
   requires QuietWindow_isValid(quiet)
 {
-  (var mod1 := minuteOfDay(candidateMinute); (if (!QuietWindow_contains(quiet, mod1)) then candidateMinute else (if ((quiet).startMinute < (quiet).endMinute) then (candidateMinute + ((quiet).endMinute - mod1)) else (if (mod1 >= (quiet).startMinute) then ((candidateMinute + (1440 - mod1)) + (quiet).endMinute) else (candidateMinute + ((quiet).endMinute - mod1))))))
+  (var mod0 := minuteOfDay(candidateMinute); (if (!QuietWindow_contains(quiet, mod0)) then candidateMinute else (if ((quiet).startMinute < (quiet).endMinute) then (candidateMinute + ((quiet).endMinute - mod0)) else (if (mod0 >= (quiet).startMinute) then ((candidateMinute + (1440 - mod0)) + (quiet).endMinute) else (candidateMinute + ((quiet).endMinute - mod0))))))
 }
 by method {
   var tmp1: int := minuteOfDay(candidateMinute);
@@ -138,7 +138,7 @@ function computeWindowFireMinute(anchorMinute: int, windowIndex: int, policy: Sc
   requires (anchorMinute >= 0)
   requires (windowIndex >= 0)
 {
-  (var interval1 := (policy).intervalMinutes; (var windowStart2 := (anchorMinute + (windowIndex * interval1)); (var halfSpan3 := JSTruncDiv((interval1 * (policy).jitterPercent), 100); (var nextSeed4 := nextPrngSeed(seed); (var rawCandidate5 := (((windowStart2 + JSTruncDiv(interval1, 2)) - halfSpan3) + JSRem(nextSeed4, ((2 * halfSpan3) + 1))); (var tmp6 := lastScheduledAt; if tmp6.Some? then (var minAllowed7 := (tmp6.value + (policy).minGapMinutes); (var floored8 := (if (rawCandidate5 < minAllowed7) then minAllowed7 else rawCandidate5); (projectOutOfQuietHours((if (floored8 < windowStart2) then windowStart2 else floored8), (policy).quietWindow), nextSeed4))) else (projectOutOfQuietHours((if (rawCandidate5 < windowStart2) then windowStart2 else rawCandidate5), (policy).quietWindow), nextSeed4)))))))
+  (var interval0 := (policy).intervalMinutes; (var windowStart0 := (anchorMinute + (windowIndex * interval0)); (var halfSpan0 := JSTruncDiv((interval0 * (policy).jitterPercent), 100); (var nextSeed0 := nextPrngSeed(seed); (var rawCandidate0 := (((windowStart0 + JSTruncDiv(interval0, 2)) - halfSpan0) + JSRem(nextSeed0, ((2 * halfSpan0) + 1))); (var tmp1 := lastScheduledAt; if tmp1.Some? then (var minAllowed0 := (tmp1.value + (policy).minGapMinutes); (var floored0 := (if (rawCandidate0 < minAllowed0) then minAllowed0 else rawCandidate0); (projectOutOfQuietHours((if (floored0 < windowStart0) then windowStart0 else floored0), (policy).quietWindow), nextSeed0))) else (projectOutOfQuietHours((if (rawCandidate0 < windowStart0) then windowStart0 else rawCandidate0), (policy).quietWindow), nextSeed0)))))))
 }
 by method {
   var tmp1: int := (policy).intervalMinutes;
@@ -217,7 +217,7 @@ lemma computeWindowFireMinute_ensures(anchorMinute: int, windowIndex: int, polic
 function allIdsDistinct(ids: seq<int>): bool
   decreases |ids|
 {
-  (var tmp1 := (if |ids| > 0 then Some(ids[0]) else None); if tmp1.Some? then (var tail2 := DropFirst(ids, 1); ((!(tmp1.value in tail2)) && allIdsDistinct(tail2))) else true)
+  (var tmp1 := (if |ids| > 0 then Some(ids[0]) else None); if tmp1.Some? then (var tail0 := DropFirst(ids, 1); ((!(tmp1.value in tail0)) && allIdsDistinct(tail0))) else true)
 }
 by method {
   var tmp1: Option<int> := (if |ids| > 0 then Some(ids[0]) else None);
@@ -244,55 +244,55 @@ by method {
 // Swift: eligibleSayingIds
 function eligibleSayingIds(order: seq<int>, sayings: map<int, Saying>, activeTags: set<SwiftText>): seq<int>
 {
-  SeqFilter(order, (x1: int) => (var tmp2 := (if x1 in sayings then Some(sayings[x1]) else None); if tmp2.Some? then Saying_isEligible(tmp2.value, activeTags) else false))
+  SeqFilter(order, (x0: int) => (var tmp1 := (if x0 in sayings then Some(sayings[x0]) else None); if tmp1.Some? then Saying_isEligible(tmp1.value, activeTags) else false))
 }
 by method {
-  forall i1: int {:nowarn} | 0 <= i1 < |order| ensures true {
-    var x2: int := (order)[i1];
-    var tmp3: bool;
-    var tmp4: Option<Saying> := (if x2 in sayings then Some(sayings[x2]) else None);
-    var tmp5: Option<Saying> := tmp4;
-    if tmp5.Some? {
-      var saying: Saying := tmp5.value;
-      var tmp6: bool := Saying_isEligible(saying, activeTags);
-      tmp3 := tmp6;
+  forall i0: int {:nowarn} | 0 <= i0 < |order| ensures true {
+    var x0: int := (order)[i0];
+    var tmp1: bool;
+    var tmp2: Option<Saying> := (if x0 in sayings then Some(sayings[x0]) else None);
+    var tmp3: Option<Saying> := tmp2;
+    if tmp3.Some? {
+      var saying: Saying := tmp3.value;
+      var tmp4: bool := Saying_isEligible(saying, activeTags);
+      tmp1 := tmp4;
     } else {
-      tmp3 := false;
+      tmp1 := false;
     }
   }
-  var tmp7: seq<int> := SeqFilter(order, (x7: int) => (var tmp8 := (if x7 in sayings then Some(sayings[x7]) else None); if tmp8.Some? then Saying_isEligible(tmp8.value, activeTags) else false));
-  return tmp7;
+  var tmp5: seq<int> := SeqFilter(order, (x1: int) => (var tmp5 := (if x1 in sayings then Some(sayings[x1]) else None); if tmp5.Some? then Saying_isEligible(tmp5.value, activeTags) else false));
+  return tmp5;
   assert false;
 }
 
 // Swift: pruneDeck
 function pruneDeck(deck: seq<int>, sayings: map<int, Saying>, activeTags: set<SwiftText>): seq<int>
 {
-  SeqFilter(deck, (x1: int) => (var tmp2 := (if x1 in sayings then Some(sayings[x1]) else None); if tmp2.Some? then Saying_isEligible(tmp2.value, activeTags) else false))
+  SeqFilter(deck, (x0: int) => (var tmp1 := (if x0 in sayings then Some(sayings[x0]) else None); if tmp1.Some? then Saying_isEligible(tmp1.value, activeTags) else false))
 }
 by method {
-  forall i1: int {:nowarn} | 0 <= i1 < |deck| ensures true {
-    var x2: int := (deck)[i1];
-    var tmp3: bool;
-    var tmp4: Option<Saying> := (if x2 in sayings then Some(sayings[x2]) else None);
-    var tmp5: Option<Saying> := tmp4;
-    if tmp5.Some? {
-      var saying: Saying := tmp5.value;
-      var tmp6: bool := Saying_isEligible(saying, activeTags);
-      tmp3 := tmp6;
+  forall i0: int {:nowarn} | 0 <= i0 < |deck| ensures true {
+    var x0: int := (deck)[i0];
+    var tmp1: bool;
+    var tmp2: Option<Saying> := (if x0 in sayings then Some(sayings[x0]) else None);
+    var tmp3: Option<Saying> := tmp2;
+    if tmp3.Some? {
+      var saying: Saying := tmp3.value;
+      var tmp4: bool := Saying_isEligible(saying, activeTags);
+      tmp1 := tmp4;
     } else {
-      tmp3 := false;
+      tmp1 := false;
     }
   }
-  var tmp7: seq<int> := SeqFilter(deck, (x7: int) => (var tmp8 := (if x7 in sayings then Some(sayings[x7]) else None); if tmp8.Some? then Saying_isEligible(tmp8.value, activeTags) else false));
-  return tmp7;
+  var tmp5: seq<int> := SeqFilter(deck, (x1: int) => (var tmp5 := (if x1 in sayings then Some(sayings[x1]) else None); if tmp5.Some? then Saying_isEligible(tmp5.value, activeTags) else false));
+  return tmp5;
   assert false;
 }
 
 // Swift: drawNextSaying
 function drawNextSaying(deck: seq<int>, order: seq<int>, sayings: map<int, Saying>, activeTags: set<SwiftText>, lastShownId: Option<int>, seed: int): (Option<int>, seq<int>, int)
 {
-  (var pruned1 := pruneDeck(deck, sayings, activeTags); (var activeDeck2 := (if (|pruned1| == 0) then eligibleSayingIds(order, sayings, activeTags) else pruned1); (if (|activeDeck2| == 0) then (None, [], seed) else (var nextSeed3 := nextPrngSeed(seed); (var rawIdx4 := JSRem(nextSeed3, |activeDeck2|); (var tmp5 := lastShownId; if tmp5.Some? then (if (|activeDeck2| > 1) then (if (activeDeck2[rawIdx4] == tmp5.value) then (var chosenIdx6 := JSRem((rawIdx4 + 1), |activeDeck2|); (Some(activeDeck2[chosenIdx6]), (PrefixSeq(activeDeck2, chosenIdx6) + DropFirst(activeDeck2, (chosenIdx6 + 1))), nextSeed3)) else (Some(activeDeck2[rawIdx4]), (PrefixSeq(activeDeck2, rawIdx4) + DropFirst(activeDeck2, (rawIdx4 + 1))), nextSeed3)) else (Some(activeDeck2[rawIdx4]), (PrefixSeq(activeDeck2, rawIdx4) + DropFirst(activeDeck2, (rawIdx4 + 1))), nextSeed3)) else (Some(activeDeck2[rawIdx4]), (PrefixSeq(activeDeck2, rawIdx4) + DropFirst(activeDeck2, (rawIdx4 + 1))), nextSeed3)))))))
+  (var pruned0 := pruneDeck(deck, sayings, activeTags); (var activeDeck0 := (if (|pruned0| == 0) then eligibleSayingIds(order, sayings, activeTags) else pruned0); (if (|activeDeck0| == 0) then (None, [], seed) else (var nextSeed0 := nextPrngSeed(seed); (var rawIdx0 := JSRem(nextSeed0, |activeDeck0|); (var tmp1 := lastShownId; if tmp1.Some? then (if (|activeDeck0| > 1) then (if (activeDeck0[rawIdx0] == tmp1.value) then (var chosenIdx0 := JSRem((rawIdx0 + 1), |activeDeck0|); (Some(activeDeck0[chosenIdx0]), (PrefixSeq(activeDeck0, chosenIdx0) + DropFirst(activeDeck0, (chosenIdx0 + 1))), nextSeed0)) else (Some(activeDeck0[rawIdx0]), (PrefixSeq(activeDeck0, rawIdx0) + DropFirst(activeDeck0, (rawIdx0 + 1))), nextSeed0)) else (Some(activeDeck0[rawIdx0]), (PrefixSeq(activeDeck0, rawIdx0) + DropFirst(activeDeck0, (rawIdx0 + 1))), nextSeed0)) else (Some(activeDeck0[rawIdx0]), (PrefixSeq(activeDeck0, rawIdx0) + DropFirst(activeDeck0, (rawIdx0 + 1))), nextSeed0)))))))
 }
 by method {
   var tmp1: seq<int> := pruneDeck(deck, sayings, activeTags);

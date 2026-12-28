@@ -44,7 +44,7 @@ function ClusterState_triggerElection(self: ClusterState, nodeIndex: int): Clust
   requires (((|(self).nodes| > 0) && (0 <= nodeIndex)) && (nodeIndex < |(self).nodes|))
   requires (((((self).nodes[nodeIndex]).clusterSize == |(self).nodes|) && (((self).nodes[nodeIndex]).id == nodeIndex)) && (((self).nodes[nodeIndex]).currentTerm >= 0))
 {
-  (var v1 := NodeState_startElection((self).nodes[nodeIndex]); MakeClusterState((self).nodes[nodeIndex := (v1).0], ((self).network + (v1).1)))
+  (var v0 := NodeState_startElection((self).nodes[nodeIndex]); MakeClusterState((self).nodes[nodeIndex := (v0).0], ((self).network + (v0).1)))
 }
 by method {
   var tmp1: seq<NodeState> := (self).nodes;
@@ -72,7 +72,7 @@ function ClusterState_proposeCommand(self: ClusterState, leaderIndex: int, comma
   requires (((|(self).nodes| > 0) && (0 <= leaderIndex)) && (leaderIndex < |(self).nodes|))
   requires (((((self).nodes[leaderIndex]).clusterSize == |(self).nodes|) && (((self).nodes[leaderIndex]).id == leaderIndex)) && (((self).nodes[leaderIndex]).currentTerm >= 0))
 {
-  (var v1 := NodeState_clientAppend((self).nodes[leaderIndex], command); MakeClusterState((self).nodes[leaderIndex := (v1).0], ((self).network + (v1).1)))
+  (var v0 := NodeState_clientAppend((self).nodes[leaderIndex], command); MakeClusterState((self).nodes[leaderIndex := (v0).0], ((self).network + (v0).1)))
 }
 by method {
   var tmp1: seq<NodeState> := (self).nodes;
@@ -104,7 +104,7 @@ function ClusterState_deliverPacket(self: ClusterState, packetIndex: int): Clust
   requires (((self).nodes[((self).network[packetIndex]).swift_to]).currentTerm >= 0)
   requires ((0 <= ((self).nodes[((self).network[packetIndex]).swift_to]).commitIndex) && (((self).nodes[((self).network[packetIndex]).swift_to]).commitIndex <= |((self).nodes[((self).network[packetIndex]).swift_to]).log|))
 {
-  (var pkt1 := (self).network[packetIndex]; (var v2 := NodeState_step((self).nodes[(pkt1).swift_to], pkt1); MakeClusterState((self).nodes[(pkt1).swift_to := (v2).0], (((self).network[0..packetIndex] + (self).network[(packetIndex + 1)..|(self).network|]) + (v2).1))))
+  (var pkt0 := (self).network[packetIndex]; (var v0 := NodeState_step((self).nodes[(pkt0).swift_to], pkt0); MakeClusterState((self).nodes[(pkt0).swift_to := (v0).0], (((self).network[0..packetIndex] + (self).network[(packetIndex + 1)..|(self).network|]) + (v0).1))))
 }
 by method {
   var tmp1: seq<Packet> := (self).network;

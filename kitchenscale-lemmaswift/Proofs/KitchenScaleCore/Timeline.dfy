@@ -104,7 +104,7 @@ by method {
 
 // Swift: activeOvenCountPrefix
 function {:opaque} TimelineScheduler_activeOvenCountPrefix(entries: SwiftArray<ScheduledStep>, minute: SwiftInt, count0: SwiftInt): SwiftInt
-  requires ((|entries| <= 9223372036854775807) && (forall i2: int :: 0 <= i2 < |entries| ==> (((|((entries[i2]).step).dependencies| <= 9223372036854775807)))))
+  requires ((|entries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |entries| ==> (((|((entries[i0]).step).dependencies| <= 9223372036854775807)))))
   requires (-9223372036854775808 <= minute <= 9223372036854775807)
   requires (-9223372036854775808 <= count0 <= 9223372036854775807)
   requires ((0 <= count0) && (count0 <= |entries|))
@@ -112,50 +112,50 @@ function {:opaque} TimelineScheduler_activeOvenCountPrefix(entries: SwiftArray<S
   ensures (-9223372036854775808 <= TimelineScheduler_activeOvenCountPrefix(entries, minute, count0) <= 9223372036854775807)
   ensures ((TimelineScheduler_activeOvenCountPrefix(entries, minute, count0) >= 0) && (TimelineScheduler_activeOvenCountPrefix(entries, minute, count0) <= count0))
 {
-  (if (count0 == 0) then 0 else (var prev2 := TimelineScheduler_activeOvenCountPrefix(entries, minute, ((count0 as int) - (1 as int))); (var entry3 := entries[((count0 as int) - (1 as int))]; (if ((TimelineScheduler_usesOven(((entry3).step).resource) && ((entry3).startMinute <= minute)) && (minute < (entry3).endMinute)) then ((prev2 as int) + (1 as int)) else prev2))))
+  (if (count0 == 0) then 0 else (var prev0 := TimelineScheduler_activeOvenCountPrefix(entries, minute, ((count0 as int) - (1 as int))); (var entry0 := entries[((count0 as int) - (1 as int))]; (if ((TimelineScheduler_usesOven(((entry0).step).resource) && ((entry0).startMinute <= minute)) && (minute < (entry0).endMinute)) then ((prev0 as int) + (1 as int)) else prev0))))
 }
 by method {
   reveal TimelineScheduler_activeOvenCountPrefix();
-  var tmp2: int := 0;
-  assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
-  if (count0 == tmp2) {
-    var tmp3: int := 0;
-    assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
-    return tmp3;
+  var tmp1: int := 0;
+  assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
+  if (count0 == tmp1) {
+    var tmp2: int := 0;
+    assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
+    return tmp2;
   } else {
   }
-  var tmp4: int := 1;
+  var tmp3: int := 1;
+  assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
+  var tmp4: int := (count0 - tmp3);
   assert -9223372036854775808 <= tmp4 <= 9223372036854775807;
-  var tmp5: int := (count0 - tmp4);
-  assert -9223372036854775808 <= tmp5 <= 9223372036854775807;
-  var tmp6: SwiftInt := TimelineScheduler_activeOvenCountPrefix(entries, minute, tmp5);
-  var prev: SwiftInt := tmp6;
-  var tmp7: int := 1;
+  var tmp5: SwiftInt := TimelineScheduler_activeOvenCountPrefix(entries, minute, tmp4);
+  var prev: SwiftInt := tmp5;
+  var tmp6: int := 1;
+  assert -9223372036854775808 <= tmp6 <= 9223372036854775807;
+  var tmp7: int := (count0 - tmp6);
   assert -9223372036854775808 <= tmp7 <= 9223372036854775807;
-  var tmp8: int := (count0 - tmp7);
-  assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
-  assert 0 <= tmp8 < |entries|;
-  var tmp9: ScheduledStep := entries[tmp8];
-  var entry: ScheduledStep := tmp9;
-  var tmp10: CookingStep := (entry).step;
-  var tmp11: StepResource := (tmp10).resource;
-  var tmp12: bool := TimelineScheduler_usesOven(tmp11);
-  var tmp13: bool := tmp12;
-  if tmp13 {
-    var tmp14: SwiftInt := (entry).startMinute;
-    tmp13 := (tmp14 <= minute);
+  assert 0 <= tmp7 < |entries|;
+  var tmp8: ScheduledStep := entries[tmp7];
+  var entry: ScheduledStep := tmp8;
+  var tmp9: CookingStep := (entry).step;
+  var tmp10: StepResource := (tmp9).resource;
+  var tmp11: bool := TimelineScheduler_usesOven(tmp10);
+  var tmp12: bool := tmp11;
+  if tmp12 {
+    var tmp13: SwiftInt := (entry).startMinute;
+    tmp12 := (tmp13 <= minute);
   }
-  var tmp15: bool := tmp13;
-  if tmp15 {
-    var tmp16: SwiftInt := (entry).endMinute;
-    tmp15 := (minute < tmp16);
+  var tmp14: bool := tmp12;
+  if tmp14 {
+    var tmp15: SwiftInt := (entry).endMinute;
+    tmp14 := (minute < tmp15);
   }
-  if tmp15 {
-    var tmp17: int := 1;
+  if tmp14 {
+    var tmp16: int := 1;
+    assert -9223372036854775808 <= tmp16 <= 9223372036854775807;
+    var tmp17: int := (prev + tmp16);
     assert -9223372036854775808 <= tmp17 <= 9223372036854775807;
-    var tmp18: int := (prev + tmp17);
-    assert -9223372036854775808 <= tmp18 <= 9223372036854775807;
-    return tmp18;
+    return tmp17;
   } else {
   }
   return prev;
@@ -164,7 +164,7 @@ by method {
 
 // Swift: ovenStartBeforeCount
 function {:opaque} TimelineScheduler_ovenStartBeforeCount(entries: SwiftArray<ScheduledStep>, bound: SwiftInt, count0: SwiftInt): SwiftInt
-  requires ((|entries| <= 9223372036854775807) && (forall i2: int :: 0 <= i2 < |entries| ==> (((|((entries[i2]).step).dependencies| <= 9223372036854775807)))))
+  requires ((|entries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |entries| ==> (((|((entries[i0]).step).dependencies| <= 9223372036854775807)))))
   requires (-9223372036854775808 <= bound <= 9223372036854775807)
   requires (-9223372036854775808 <= count0 <= 9223372036854775807)
   requires ((0 <= count0) && (count0 <= |entries|))
@@ -172,45 +172,45 @@ function {:opaque} TimelineScheduler_ovenStartBeforeCount(entries: SwiftArray<Sc
   ensures (-9223372036854775808 <= TimelineScheduler_ovenStartBeforeCount(entries, bound, count0) <= 9223372036854775807)
   ensures ((TimelineScheduler_ovenStartBeforeCount(entries, bound, count0) >= 0) && (TimelineScheduler_ovenStartBeforeCount(entries, bound, count0) <= count0))
 {
-  (if (count0 == 0) then 0 else (var prev2 := TimelineScheduler_ovenStartBeforeCount(entries, bound, ((count0 as int) - (1 as int))); (var entry3 := entries[((count0 as int) - (1 as int))]; (if (TimelineScheduler_usesOven(((entry3).step).resource) && ((entry3).startMinute < bound)) then ((prev2 as int) + (1 as int)) else prev2))))
+  (if (count0 == 0) then 0 else (var prev0 := TimelineScheduler_ovenStartBeforeCount(entries, bound, ((count0 as int) - (1 as int))); (var entry0 := entries[((count0 as int) - (1 as int))]; (if (TimelineScheduler_usesOven(((entry0).step).resource) && ((entry0).startMinute < bound)) then ((prev0 as int) + (1 as int)) else prev0))))
 }
 by method {
   reveal TimelineScheduler_ovenStartBeforeCount();
-  var tmp2: int := 0;
-  assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
-  if (count0 == tmp2) {
-    var tmp3: int := 0;
-    assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
-    return tmp3;
+  var tmp1: int := 0;
+  assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
+  if (count0 == tmp1) {
+    var tmp2: int := 0;
+    assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
+    return tmp2;
   } else {
   }
-  var tmp4: int := 1;
+  var tmp3: int := 1;
+  assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
+  var tmp4: int := (count0 - tmp3);
   assert -9223372036854775808 <= tmp4 <= 9223372036854775807;
-  var tmp5: int := (count0 - tmp4);
-  assert -9223372036854775808 <= tmp5 <= 9223372036854775807;
-  var tmp6: SwiftInt := TimelineScheduler_ovenStartBeforeCount(entries, bound, tmp5);
-  var prev: SwiftInt := tmp6;
-  var tmp7: int := 1;
+  var tmp5: SwiftInt := TimelineScheduler_ovenStartBeforeCount(entries, bound, tmp4);
+  var prev: SwiftInt := tmp5;
+  var tmp6: int := 1;
+  assert -9223372036854775808 <= tmp6 <= 9223372036854775807;
+  var tmp7: int := (count0 - tmp6);
   assert -9223372036854775808 <= tmp7 <= 9223372036854775807;
-  var tmp8: int := (count0 - tmp7);
-  assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
-  assert 0 <= tmp8 < |entries|;
-  var tmp9: ScheduledStep := entries[tmp8];
-  var entry: ScheduledStep := tmp9;
-  var tmp10: CookingStep := (entry).step;
-  var tmp11: StepResource := (tmp10).resource;
-  var tmp12: bool := TimelineScheduler_usesOven(tmp11);
-  var tmp13: bool := tmp12;
-  if tmp13 {
-    var tmp14: SwiftInt := (entry).startMinute;
-    tmp13 := (tmp14 < bound);
+  assert 0 <= tmp7 < |entries|;
+  var tmp8: ScheduledStep := entries[tmp7];
+  var entry: ScheduledStep := tmp8;
+  var tmp9: CookingStep := (entry).step;
+  var tmp10: StepResource := (tmp9).resource;
+  var tmp11: bool := TimelineScheduler_usesOven(tmp10);
+  var tmp12: bool := tmp11;
+  if tmp12 {
+    var tmp13: SwiftInt := (entry).startMinute;
+    tmp12 := (tmp13 < bound);
   }
-  if tmp13 {
-    var tmp15: int := 1;
+  if tmp12 {
+    var tmp14: int := 1;
+    assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
+    var tmp15: int := (prev + tmp14);
     assert -9223372036854775808 <= tmp15 <= 9223372036854775807;
-    var tmp16: int := (prev + tmp15);
-    assert -9223372036854775808 <= tmp16 <= 9223372036854775807;
-    return tmp16;
+    return tmp15;
   } else {
   }
   return prev;
@@ -219,7 +219,7 @@ by method {
 
 // Swift: ovenEndAfterCount
 function {:opaque} TimelineScheduler_ovenEndAfterCount(entries: SwiftArray<ScheduledStep>, bound: SwiftInt, count0: SwiftInt): SwiftInt
-  requires ((|entries| <= 9223372036854775807) && (forall i2: int :: 0 <= i2 < |entries| ==> (((|((entries[i2]).step).dependencies| <= 9223372036854775807)))))
+  requires ((|entries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |entries| ==> (((|((entries[i0]).step).dependencies| <= 9223372036854775807)))))
   requires (-9223372036854775808 <= bound <= 9223372036854775807)
   requires (-9223372036854775808 <= count0 <= 9223372036854775807)
   requires ((0 <= count0) && (count0 <= |entries|))
@@ -227,45 +227,45 @@ function {:opaque} TimelineScheduler_ovenEndAfterCount(entries: SwiftArray<Sched
   ensures (-9223372036854775808 <= TimelineScheduler_ovenEndAfterCount(entries, bound, count0) <= 9223372036854775807)
   ensures ((TimelineScheduler_ovenEndAfterCount(entries, bound, count0) >= 0) && (TimelineScheduler_ovenEndAfterCount(entries, bound, count0) <= count0))
 {
-  (if (count0 == 0) then 0 else (var prev2 := TimelineScheduler_ovenEndAfterCount(entries, bound, ((count0 as int) - (1 as int))); (var entry3 := entries[((count0 as int) - (1 as int))]; (if (TimelineScheduler_usesOven(((entry3).step).resource) && ((entry3).endMinute > bound)) then ((prev2 as int) + (1 as int)) else prev2))))
+  (if (count0 == 0) then 0 else (var prev0 := TimelineScheduler_ovenEndAfterCount(entries, bound, ((count0 as int) - (1 as int))); (var entry0 := entries[((count0 as int) - (1 as int))]; (if (TimelineScheduler_usesOven(((entry0).step).resource) && ((entry0).endMinute > bound)) then ((prev0 as int) + (1 as int)) else prev0))))
 }
 by method {
   reveal TimelineScheduler_ovenEndAfterCount();
-  var tmp2: int := 0;
-  assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
-  if (count0 == tmp2) {
-    var tmp3: int := 0;
-    assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
-    return tmp3;
+  var tmp1: int := 0;
+  assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
+  if (count0 == tmp1) {
+    var tmp2: int := 0;
+    assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
+    return tmp2;
   } else {
   }
-  var tmp4: int := 1;
+  var tmp3: int := 1;
+  assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
+  var tmp4: int := (count0 - tmp3);
   assert -9223372036854775808 <= tmp4 <= 9223372036854775807;
-  var tmp5: int := (count0 - tmp4);
-  assert -9223372036854775808 <= tmp5 <= 9223372036854775807;
-  var tmp6: SwiftInt := TimelineScheduler_ovenEndAfterCount(entries, bound, tmp5);
-  var prev: SwiftInt := tmp6;
-  var tmp7: int := 1;
+  var tmp5: SwiftInt := TimelineScheduler_ovenEndAfterCount(entries, bound, tmp4);
+  var prev: SwiftInt := tmp5;
+  var tmp6: int := 1;
+  assert -9223372036854775808 <= tmp6 <= 9223372036854775807;
+  var tmp7: int := (count0 - tmp6);
   assert -9223372036854775808 <= tmp7 <= 9223372036854775807;
-  var tmp8: int := (count0 - tmp7);
-  assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
-  assert 0 <= tmp8 < |entries|;
-  var tmp9: ScheduledStep := entries[tmp8];
-  var entry: ScheduledStep := tmp9;
-  var tmp10: CookingStep := (entry).step;
-  var tmp11: StepResource := (tmp10).resource;
-  var tmp12: bool := TimelineScheduler_usesOven(tmp11);
-  var tmp13: bool := tmp12;
-  if tmp13 {
-    var tmp14: SwiftInt := (entry).endMinute;
-    tmp13 := (tmp14 > bound);
+  assert 0 <= tmp7 < |entries|;
+  var tmp8: ScheduledStep := entries[tmp7];
+  var entry: ScheduledStep := tmp8;
+  var tmp9: CookingStep := (entry).step;
+  var tmp10: StepResource := (tmp9).resource;
+  var tmp11: bool := TimelineScheduler_usesOven(tmp10);
+  var tmp12: bool := tmp11;
+  if tmp12 {
+    var tmp13: SwiftInt := (entry).endMinute;
+    tmp12 := (tmp13 > bound);
   }
-  if tmp13 {
-    var tmp15: int := 1;
+  if tmp12 {
+    var tmp14: int := 1;
+    assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
+    var tmp15: int := (prev + tmp14);
     assert -9223372036854775808 <= tmp15 <= 9223372036854775807;
-    var tmp16: int := (prev + tmp15);
-    assert -9223372036854775808 <= tmp16 <= 9223372036854775807;
-    return tmp16;
+    return tmp15;
   } else {
   }
   return prev;
@@ -273,170 +273,170 @@ by method {
 }
 
 // Swift: ovenOccupancyWithMaxStart
-method TimelineScheduler_ovenOccupancyWithMaxStart(entries: SwiftArray<ScheduledStep>, minute: SwiftInt) returns (res1: (SwiftInt, bool, SwiftInt))
-  requires ((|entries| <= 9223372036854775807) && (forall i2: int :: 0 <= i2 < |entries| ==> (((|((entries[i2]).step).dependencies| <= 9223372036854775807)))))
+method TimelineScheduler_ovenOccupancyWithMaxStart(entries: SwiftArray<ScheduledStep>, minute: SwiftInt) returns (res0: (SwiftInt, bool, SwiftInt))
+  requires ((|entries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |entries| ==> (((|((entries[i0]).step).dependencies| <= 9223372036854775807)))))
   requires (-9223372036854775808 <= minute <= 9223372036854775807)
-  ensures ((res1).0 == TimelineScheduler_activeOvenCountPrefix(entries, minute, |entries|))
-  ensures ((!((res1).0 > 0)) || (((res1).1 && ((res1).2 <= minute)) && (exists q2: int {:nowarn} :: ((((((0 <= q2) && (q2 < |entries|)) && TimelineScheduler_usesOven(((entries[q2]).step).resource)) && ((entries[q2]).startMinute <= minute)) && (minute < (entries[q2]).endMinute)) && ((entries[q2]).startMinute == (res1).2)))))
+  ensures ((res0).0 == TimelineScheduler_activeOvenCountPrefix(entries, minute, |entries|))
+  ensures ((!((res0).0 > 0)) || (((res0).1 && ((res0).2 <= minute)) && (exists q0: int {:nowarn} :: ((((((0 <= q0) && (q0 < |entries|)) && TimelineScheduler_usesOven(((entries[q0]).step).resource)) && ((entries[q0]).startMinute <= minute)) && (minute < (entries[q0]).endMinute)) && ((entries[q0]).startMinute == (res0).2)))))
 {
+  var tmp1: int := 0;
+  assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
+  var count0: SwiftInt := tmp1;
+  var hasMax: bool := false;
   var tmp2: int := 0;
   assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
-  var count0: SwiftInt := tmp2;
-  var hasMax: bool := false;
+  var maxStart: SwiftInt := tmp2;
   var tmp3: int := 0;
   assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
-  var maxStart: SwiftInt := tmp3;
-  var tmp4: int := 0;
-  assert -9223372036854775808 <= tmp4 <= 9223372036854775807;
-  var i: SwiftInt := tmp4;
+  var i: SwiftInt := tmp3;
   ActiveOvenCountZero(entries, minute);
   while true
     invariant ((0 <= i) && (i <= |entries|))
     invariant (count0 == TimelineScheduler_activeOvenCountPrefix(entries, minute, i))
     invariant ((!(count0 == 0)) || (!hasMax))
-    invariant ((!(count0 > 0)) || ((hasMax && (maxStart <= minute)) && (exists q5: int {:nowarn} :: ((((((0 <= q5) && (q5 < i)) && TimelineScheduler_usesOven(((entries[q5]).step).resource)) && ((entries[q5]).startMinute <= minute)) && (minute < (entries[q5]).endMinute)) && ((entries[q5]).startMinute == maxStart)))))
+    invariant ((!(count0 > 0)) || ((hasMax && (maxStart <= minute)) && (exists q0: int {:nowarn} :: ((((((0 <= q0) && (q0 < i)) && TimelineScheduler_usesOven(((entries[q0]).step).resource)) && ((entries[q0]).startMinute <= minute)) && (minute < (entries[q0]).endMinute)) && ((entries[q0]).startMinute == maxStart)))))
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant (-9223372036854775808 <= minute <= 9223372036854775807)
-    invariant ((|entries| <= 9223372036854775807) && (forall i5: int :: 0 <= i5 < |entries| ==> (((|((entries[i5]).step).dependencies| <= 9223372036854775807)))))
+    invariant ((|entries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |entries| ==> (((|((entries[i0]).step).dependencies| <= 9223372036854775807)))))
     invariant (-9223372036854775808 <= count0 <= 9223372036854775807)
     invariant (-9223372036854775808 <= maxStart <= 9223372036854775807)
     decreases ((|entries| as int) - (i as int))
   {
-    var tmp5: int := |entries|;
-    assert -9223372036854775808 <= tmp5 <= 9223372036854775807;
-    if !((i < tmp5)) { break; }
+    var tmp4: int := |entries|;
+    assert -9223372036854775808 <= tmp4 <= 9223372036854775807;
+    if !((i < tmp4)) { break; }
     assert 0 <= i < |entries|;
-    var tmp6: ScheduledStep := entries[i];
-    var e: ScheduledStep := tmp6;
-    var tmp7: CookingStep := (e).step;
-    var tmp8: StepResource := (tmp7).resource;
-    var tmp9: bool := TimelineScheduler_usesOven(tmp8);
-    var tmp10: bool := tmp9;
-    if tmp10 {
-      var tmp11: SwiftInt := (e).startMinute;
-      tmp10 := (tmp11 <= minute);
+    var tmp5: ScheduledStep := entries[i];
+    var e: ScheduledStep := tmp5;
+    var tmp6: CookingStep := (e).step;
+    var tmp7: StepResource := (tmp6).resource;
+    var tmp8: bool := TimelineScheduler_usesOven(tmp7);
+    var tmp9: bool := tmp8;
+    if tmp9 {
+      var tmp10: SwiftInt := (e).startMinute;
+      tmp9 := (tmp10 <= minute);
     }
-    var tmp12: bool := tmp10;
-    if tmp12 {
-      var tmp13: SwiftInt := (e).endMinute;
-      tmp12 := (minute < tmp13);
+    var tmp11: bool := tmp9;
+    if tmp11 {
+      var tmp12: SwiftInt := (e).endMinute;
+      tmp11 := (minute < tmp12);
     }
-    if tmp12 {
-      var tmp14: int := 1;
+    if tmp11 {
+      var tmp13: int := 1;
+      assert -9223372036854775808 <= tmp13 <= 9223372036854775807;
+      var tmp14: int := (count0 + tmp13);
       assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
-      var tmp15: int := (count0 + tmp14);
-      assert -9223372036854775808 <= tmp15 <= 9223372036854775807;
-      count0 := tmp15;
-      var tmp16: bool := (!hasMax);
-      if !tmp16 {
-        var tmp17: SwiftInt := (e).startMinute;
-        tmp16 := (tmp17 > maxStart);
+      count0 := tmp14;
+      var tmp15: bool := (!hasMax);
+      if !tmp15 {
+        var tmp16: SwiftInt := (e).startMinute;
+        tmp15 := (tmp16 > maxStart);
       }
-      if tmp16 {
-        var tmp18: SwiftInt := (e).startMinute;
-        maxStart := tmp18;
+      if tmp15 {
+        var tmp17: SwiftInt := (e).startMinute;
+        maxStart := tmp17;
         hasMax := true;
       } else {
       }
     } else {
     }
-    var tmp19: int := 1;
+    var tmp18: int := 1;
+    assert -9223372036854775808 <= tmp18 <= 9223372036854775807;
+    var tmp19: int := (i + tmp18);
     assert -9223372036854775808 <= tmp19 <= 9223372036854775807;
-    var tmp20: int := (i + tmp19);
-    assert -9223372036854775808 <= tmp20 <= 9223372036854775807;
-    ActiveOvenCountStep(entries, minute, tmp20);
-    i := tmp20;
+    ActiveOvenCountStep(entries, minute, tmp19);
+    i := tmp19;
   }
-  var tmp21: (SwiftInt, bool, SwiftInt) := (count0, hasMax, maxStart);
-  res1 := tmp21;
+  var tmp20: (SwiftInt, bool, SwiftInt) := (count0, hasMax, maxStart);
+  res0 := tmp20;
   return;
   assert false;
 }
 
 // Swift: ovenOccupancyWithMinEnd
-method TimelineScheduler_ovenOccupancyWithMinEnd(entries: SwiftArray<ScheduledStep>, minute: SwiftInt) returns (res1: (SwiftInt, bool, SwiftInt))
-  requires ((|entries| <= 9223372036854775807) && (forall i2: int :: 0 <= i2 < |entries| ==> (((|((entries[i2]).step).dependencies| <= 9223372036854775807)))))
+method TimelineScheduler_ovenOccupancyWithMinEnd(entries: SwiftArray<ScheduledStep>, minute: SwiftInt) returns (res0: (SwiftInt, bool, SwiftInt))
+  requires ((|entries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |entries| ==> (((|((entries[i0]).step).dependencies| <= 9223372036854775807)))))
   requires (-9223372036854775808 <= minute <= 9223372036854775807)
-  ensures ((res1).0 == TimelineScheduler_activeOvenCountPrefix(entries, minute, |entries|))
-  ensures ((!((res1).0 > 0)) || (((res1).1 && ((res1).2 > minute)) && (exists q2: int {:nowarn} :: ((((((0 <= q2) && (q2 < |entries|)) && TimelineScheduler_usesOven(((entries[q2]).step).resource)) && ((entries[q2]).startMinute <= minute)) && (minute < (entries[q2]).endMinute)) && ((entries[q2]).endMinute == (res1).2)))))
+  ensures ((res0).0 == TimelineScheduler_activeOvenCountPrefix(entries, minute, |entries|))
+  ensures ((!((res0).0 > 0)) || (((res0).1 && ((res0).2 > minute)) && (exists q0: int {:nowarn} :: ((((((0 <= q0) && (q0 < |entries|)) && TimelineScheduler_usesOven(((entries[q0]).step).resource)) && ((entries[q0]).startMinute <= minute)) && (minute < (entries[q0]).endMinute)) && ((entries[q0]).endMinute == (res0).2)))))
 {
+  var tmp1: int := 0;
+  assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
+  var count0: SwiftInt := tmp1;
+  var hasMin: bool := false;
   var tmp2: int := 0;
   assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
-  var count0: SwiftInt := tmp2;
-  var hasMin: bool := false;
+  var minEnd: SwiftInt := tmp2;
   var tmp3: int := 0;
   assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
-  var minEnd: SwiftInt := tmp3;
-  var tmp4: int := 0;
-  assert -9223372036854775808 <= tmp4 <= 9223372036854775807;
-  var i: SwiftInt := tmp4;
+  var i: SwiftInt := tmp3;
   ActiveOvenCountZero(entries, minute);
   while true
     invariant ((0 <= i) && (i <= |entries|))
     invariant (count0 == TimelineScheduler_activeOvenCountPrefix(entries, minute, i))
     invariant ((!(count0 == 0)) || (!hasMin))
-    invariant ((!(count0 > 0)) || ((hasMin && (minEnd > minute)) && (exists q5: int {:nowarn} :: ((((((0 <= q5) && (q5 < i)) && TimelineScheduler_usesOven(((entries[q5]).step).resource)) && ((entries[q5]).startMinute <= minute)) && (minute < (entries[q5]).endMinute)) && ((entries[q5]).endMinute == minEnd)))))
+    invariant ((!(count0 > 0)) || ((hasMin && (minEnd > minute)) && (exists q0: int {:nowarn} :: ((((((0 <= q0) && (q0 < i)) && TimelineScheduler_usesOven(((entries[q0]).step).resource)) && ((entries[q0]).startMinute <= minute)) && (minute < (entries[q0]).endMinute)) && ((entries[q0]).endMinute == minEnd)))))
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant (-9223372036854775808 <= minute <= 9223372036854775807)
-    invariant ((|entries| <= 9223372036854775807) && (forall i5: int :: 0 <= i5 < |entries| ==> (((|((entries[i5]).step).dependencies| <= 9223372036854775807)))))
+    invariant ((|entries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |entries| ==> (((|((entries[i0]).step).dependencies| <= 9223372036854775807)))))
     invariant (-9223372036854775808 <= count0 <= 9223372036854775807)
     invariant (-9223372036854775808 <= minEnd <= 9223372036854775807)
     decreases ((|entries| as int) - (i as int))
   {
-    var tmp5: int := |entries|;
-    assert -9223372036854775808 <= tmp5 <= 9223372036854775807;
-    if !((i < tmp5)) { break; }
+    var tmp4: int := |entries|;
+    assert -9223372036854775808 <= tmp4 <= 9223372036854775807;
+    if !((i < tmp4)) { break; }
     assert 0 <= i < |entries|;
-    var tmp6: ScheduledStep := entries[i];
-    var e: ScheduledStep := tmp6;
-    var tmp7: CookingStep := (e).step;
-    var tmp8: StepResource := (tmp7).resource;
-    var tmp9: bool := TimelineScheduler_usesOven(tmp8);
-    var tmp10: bool := tmp9;
-    if tmp10 {
-      var tmp11: SwiftInt := (e).startMinute;
-      tmp10 := (tmp11 <= minute);
+    var tmp5: ScheduledStep := entries[i];
+    var e: ScheduledStep := tmp5;
+    var tmp6: CookingStep := (e).step;
+    var tmp7: StepResource := (tmp6).resource;
+    var tmp8: bool := TimelineScheduler_usesOven(tmp7);
+    var tmp9: bool := tmp8;
+    if tmp9 {
+      var tmp10: SwiftInt := (e).startMinute;
+      tmp9 := (tmp10 <= minute);
     }
-    var tmp12: bool := tmp10;
-    if tmp12 {
-      var tmp13: SwiftInt := (e).endMinute;
-      tmp12 := (minute < tmp13);
+    var tmp11: bool := tmp9;
+    if tmp11 {
+      var tmp12: SwiftInt := (e).endMinute;
+      tmp11 := (minute < tmp12);
     }
-    if tmp12 {
-      var tmp14: int := 1;
+    if tmp11 {
+      var tmp13: int := 1;
+      assert -9223372036854775808 <= tmp13 <= 9223372036854775807;
+      var tmp14: int := (count0 + tmp13);
       assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
-      var tmp15: int := (count0 + tmp14);
-      assert -9223372036854775808 <= tmp15 <= 9223372036854775807;
-      count0 := tmp15;
-      var tmp16: bool := (!hasMin);
-      if !tmp16 {
-        var tmp17: SwiftInt := (e).endMinute;
-        tmp16 := (tmp17 < minEnd);
+      count0 := tmp14;
+      var tmp15: bool := (!hasMin);
+      if !tmp15 {
+        var tmp16: SwiftInt := (e).endMinute;
+        tmp15 := (tmp16 < minEnd);
       }
-      if tmp16 {
-        var tmp18: SwiftInt := (e).endMinute;
-        minEnd := tmp18;
+      if tmp15 {
+        var tmp17: SwiftInt := (e).endMinute;
+        minEnd := tmp17;
         hasMin := true;
       } else {
       }
     } else {
     }
-    var tmp19: int := 1;
+    var tmp18: int := 1;
+    assert -9223372036854775808 <= tmp18 <= 9223372036854775807;
+    var tmp19: int := (i + tmp18);
     assert -9223372036854775808 <= tmp19 <= 9223372036854775807;
-    var tmp20: int := (i + tmp19);
-    assert -9223372036854775808 <= tmp20 <= 9223372036854775807;
-    ActiveOvenCountStep(entries, minute, tmp20);
-    i := tmp20;
+    ActiveOvenCountStep(entries, minute, tmp19);
+    i := tmp19;
   }
-  var tmp21: (SwiftInt, bool, SwiftInt) := (count0, hasMin, minEnd);
-  res1 := tmp21;
+  var tmp20: (SwiftInt, bool, SwiftInt) := (count0, hasMin, minEnd);
+  res0 := tmp20;
   return;
   assert false;
 }
 
 // Swift: findLatestValidOvenEnd
-method TimelineScheduler_findLatestValidOvenEnd(existing: SwiftArray<ScheduledStep>, duration: SwiftInt, tempF: SwiftInt, latestEnd: SwiftInt, capacity: SwiftInt, minBound: SwiftInt) returns (res1: SwiftInt)
-  requires ((|existing| <= 9223372036854775807) && (forall i2: int :: 0 <= i2 < |existing| ==> (((|((existing[i2]).step).dependencies| <= 9223372036854775807)))))
+method TimelineScheduler_findLatestValidOvenEnd(existing: SwiftArray<ScheduledStep>, duration: SwiftInt, tempF: SwiftInt, latestEnd: SwiftInt, capacity: SwiftInt, minBound: SwiftInt) returns (res0: SwiftInt)
+  requires ((|existing| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |existing| ==> (((|((existing[i0]).step).dependencies| <= 9223372036854775807)))))
   requires (-9223372036854775808 <= duration <= 9223372036854775807)
   requires (-9223372036854775808 <= tempF <= 9223372036854775807)
   requires (-9223372036854775808 <= latestEnd <= 9223372036854775807)
@@ -444,17 +444,17 @@ method TimelineScheduler_findLatestValidOvenEnd(existing: SwiftArray<ScheduledSt
   requires (-9223372036854775808 <= minBound <= 9223372036854775807)
   requires ((((capacity >= 1) && (duration > 0)) && (duration <= 1000000000)) && (tempF > 0))
   requires (((minBound >= (-2000000000)) && (minBound <= latestEnd)) && (latestEnd <= 1000000000))
-  requires (forall q2: int {:nowarn} :: ((!((0 <= q2) && (q2 < |existing|))) || (((existing[q2]).startMinute >= minBound) && ((existing[q2]).startMinute < (existing[q2]).endMinute))))
-  ensures (-9223372036854775808 <= res1 <= 9223372036854775807)
-  ensures ((minBound <= res1) && (res1 <= latestEnd))
-  ensures (forall q2: int {:nowarn} :: ((!((0 <= q2) && (q2 < |existing|))) || (!((TimelineScheduler_usesOven(((existing[q2]).step).resource) && (TimelineScheduler_ovenTemp(((existing[q2]).step).resource) != tempF)) && TimelineScheduler_intervalsOverlap(((res1 as int) - (duration as int)), res1, (existing[q2]).startMinute, (existing[q2]).endMinute)))))
-  ensures (forall q2: int {:nowarn} :: ((!((((res1 as int) - (duration as int)) <= q2) && (q2 < res1))) || (TimelineScheduler_activeOvenCountPrefix(existing, q2, |existing|) < capacity)))
+  requires (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |existing|))) || (((existing[q0]).startMinute >= minBound) && ((existing[q0]).startMinute < (existing[q0]).endMinute))))
+  ensures (-9223372036854775808 <= res0 <= 9223372036854775807)
+  ensures ((minBound <= res0) && (res0 <= latestEnd))
+  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |existing|))) || (!((TimelineScheduler_usesOven(((existing[q0]).step).resource) && (TimelineScheduler_ovenTemp(((existing[q0]).step).resource) != tempF)) && TimelineScheduler_intervalsOverlap(((res0 as int) - (duration as int)), res0, (existing[q0]).startMinute, (existing[q0]).endMinute)))))
+  ensures (forall q0: int {:nowarn} :: ((!((((res0 as int) - (duration as int)) <= q0) && (q0 < res0))) || (TimelineScheduler_activeOvenCountPrefix(existing, q0, |existing|) < capacity)))
 {
   var candidateEnd: SwiftInt := latestEnd;
   while true
     invariant ((minBound <= candidateEnd) && (candidateEnd <= latestEnd))
     invariant (-9223372036854775808 <= candidateEnd <= 9223372036854775807)
-    invariant ((|existing| <= 9223372036854775807) && (forall i2: int :: 0 <= i2 < |existing| ==> (((|((existing[i2]).step).dependencies| <= 9223372036854775807)))))
+    invariant ((|existing| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |existing| ==> (((|((existing[i0]).step).dependencies| <= 9223372036854775807)))))
     invariant (-9223372036854775808 <= duration <= 9223372036854775807)
     invariant (-9223372036854775808 <= tempF <= 9223372036854775807)
     invariant (-9223372036854775808 <= latestEnd <= 9223372036854775807)
@@ -462,20 +462,20 @@ method TimelineScheduler_findLatestValidOvenEnd(existing: SwiftArray<ScheduledSt
     invariant (-9223372036854775808 <= minBound <= 9223372036854775807)
     decreases TimelineScheduler_ovenStartBeforeCount(existing, candidateEnd, |existing|)
   {
-    var tmp2: int := (candidateEnd - duration);
-    assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
-    var candidateStart: SwiftInt := tmp2;
+    var tmp1: int := (candidateEnd - duration);
+    assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
+    var candidateStart: SwiftInt := tmp1;
     var shifted: bool := false;
-    var tmp3: int := 0;
-    assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
-    var i: SwiftInt := tmp3;
+    var tmp2: int := 0;
+    assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
+    var i: SwiftInt := tmp2;
     while true
       invariant ((0 <= i) && (i <= |existing|))
-      invariant (forall q4: int {:nowarn} :: ((!((0 <= q4) && (q4 < i))) || (!((TimelineScheduler_usesOven(((existing[q4]).step).resource) && (TimelineScheduler_ovenTemp(((existing[q4]).step).resource) != tempF)) && TimelineScheduler_intervalsOverlap(candidateStart, candidateEnd, (existing[q4]).startMinute, (existing[q4]).endMinute)))))
+      invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < i))) || (!((TimelineScheduler_usesOven(((existing[q0]).step).resource) && (TimelineScheduler_ovenTemp(((existing[q0]).step).resource) != tempF)) && TimelineScheduler_intervalsOverlap(candidateStart, candidateEnd, (existing[q0]).startMinute, (existing[q0]).endMinute)))))
       invariant (-9223372036854775808 <= candidateEnd <= 9223372036854775807)
       invariant (-9223372036854775808 <= candidateStart <= 9223372036854775807)
       invariant (-9223372036854775808 <= i <= 9223372036854775807)
-      invariant ((|existing| <= 9223372036854775807) && (forall i4: int :: 0 <= i4 < |existing| ==> (((|((existing[i4]).step).dependencies| <= 9223372036854775807)))))
+      invariant ((|existing| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |existing| ==> (((|((existing[i0]).step).dependencies| <= 9223372036854775807)))))
       invariant (-9223372036854775808 <= duration <= 9223372036854775807)
       invariant (-9223372036854775808 <= tempF <= 9223372036854775807)
       invariant (-9223372036854775808 <= latestEnd <= 9223372036854775807)
@@ -483,69 +483,69 @@ method TimelineScheduler_findLatestValidOvenEnd(existing: SwiftArray<ScheduledSt
       invariant (-9223372036854775808 <= minBound <= 9223372036854775807)
       decreases ((|existing| as int) - (i as int))
     {
-      var tmp4: int := |existing|;
-      assert -9223372036854775808 <= tmp4 <= 9223372036854775807;
-      if !((i < tmp4)) { break; }
+      var tmp3: int := |existing|;
+      assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
+      if !((i < tmp3)) { break; }
       assert 0 <= i < |existing|;
-      var tmp5: ScheduledStep := existing[i];
-      var e: ScheduledStep := tmp5;
-      var tmp6: CookingStep := (e).step;
-      var tmp7: StepResource := (tmp6).resource;
-      var tmp8: bool := TimelineScheduler_usesOven(tmp7);
-      var tmp9: bool := tmp8;
-      if tmp9 {
-        var tmp10: CookingStep := (e).step;
-        var tmp11: StepResource := (tmp10).resource;
-        var tmp12: SwiftInt := TimelineScheduler_ovenTemp(tmp11);
-        tmp9 := (tmp12 != tempF);
+      var tmp4: ScheduledStep := existing[i];
+      var e: ScheduledStep := tmp4;
+      var tmp5: CookingStep := (e).step;
+      var tmp6: StepResource := (tmp5).resource;
+      var tmp7: bool := TimelineScheduler_usesOven(tmp6);
+      var tmp8: bool := tmp7;
+      if tmp8 {
+        var tmp9: CookingStep := (e).step;
+        var tmp10: StepResource := (tmp9).resource;
+        var tmp11: SwiftInt := TimelineScheduler_ovenTemp(tmp10);
+        tmp8 := (tmp11 != tempF);
       }
-      var tmp13: bool := tmp9;
-      if tmp13 {
-        var tmp14: SwiftInt := (e).startMinute;
-        var tmp15: SwiftInt := (e).endMinute;
-        var tmp16: bool := TimelineScheduler_intervalsOverlap(candidateStart, candidateEnd, tmp14, tmp15);
-        tmp13 := tmp16;
+      var tmp12: bool := tmp8;
+      if tmp12 {
+        var tmp13: SwiftInt := (e).startMinute;
+        var tmp14: SwiftInt := (e).endMinute;
+        var tmp15: bool := TimelineScheduler_intervalsOverlap(candidateStart, candidateEnd, tmp13, tmp14);
+        tmp12 := tmp15;
       }
-      if tmp13 {
-        var tmp17: SwiftInt := (e).startMinute;
-        OvenStartBeforeStrictlyDecreases(existing, candidateEnd, tmp17, i, |existing|);
-        candidateEnd := tmp17;
+      if tmp12 {
+        var tmp16: SwiftInt := (e).startMinute;
+        OvenStartBeforeStrictlyDecreases(existing, candidateEnd, tmp16, i, |existing|);
+        candidateEnd := tmp16;
         shifted := true;
         break;
       } else {
       }
-      var tmp18: int := 1;
+      var tmp17: int := 1;
+      assert -9223372036854775808 <= tmp17 <= 9223372036854775807;
+      var tmp18: int := (i + tmp17);
       assert -9223372036854775808 <= tmp18 <= 9223372036854775807;
-      var tmp19: int := (i + tmp18);
-      assert -9223372036854775808 <= tmp19 <= 9223372036854775807;
-      i := tmp19;
+      i := tmp18;
     }
     if shifted {
       continue;
     } else {
     }
-    var tmp20: (SwiftInt, bool, SwiftInt) := TimelineScheduler_ovenOccupancyWithMaxStart(existing, candidateStart);
-    var startOcc: (SwiftInt, bool, SwiftInt) := tmp20;
-    var tmp21: SwiftInt := (startOcc).0;
-    if (tmp21 >= capacity) {
-      var tmp22: SwiftInt := (startOcc).2;
-      ghost var pf_w1 :| 0 <= pf_w1 < |existing| && TimelineScheduler_usesOven(((existing[pf_w1]).step).resource) && (existing[pf_w1]).startMinute <= candidateStart && candidateStart < (existing[pf_w1]).endMinute && (existing[pf_w1]).startMinute == tmp22;
-      OvenStartBeforeStrictlyDecreases(existing, candidateEnd, tmp22, pf_w1, |existing|);
-      candidateEnd := tmp22;
+    var tmp19: (SwiftInt, bool, SwiftInt) := TimelineScheduler_ovenOccupancyWithMaxStart(existing, candidateStart);
+    var startOcc: (SwiftInt, bool, SwiftInt) := tmp19;
+    var tmp20: SwiftInt := (startOcc).0;
+    if (tmp20 >= capacity) {
+      var tmp21: SwiftInt := (startOcc).2;
+      ghost var pf_w1 :| 0 <= pf_w1 < |existing| && TimelineScheduler_usesOven(((existing[pf_w1]).step).resource) && (existing[pf_w1]).startMinute <= candidateStart && candidateStart < (existing[pf_w1]).endMinute && (existing[pf_w1]).startMinute == tmp21;
+      OvenStartBeforeStrictlyDecreases(existing, candidateEnd, tmp21, pf_w1, |existing|);
+      candidateEnd := tmp21;
       continue;
     } else {
     }
-    var tmp23: int := 0;
-    assert -9223372036854775808 <= tmp23 <= 9223372036854775807;
-    var j: SwiftInt := tmp23;
+    var tmp22: int := 0;
+    assert -9223372036854775808 <= tmp22 <= 9223372036854775807;
+    var j: SwiftInt := tmp22;
     while true
       invariant ((0 <= j) && (j <= |existing|))
-      invariant (forall q24: int {:nowarn} :: ((!((0 <= q24) && (q24 < j))) || (!(((TimelineScheduler_usesOven(((existing[q24]).step).resource) && (candidateStart <= (existing[q24]).startMinute)) && ((existing[q24]).startMinute < candidateEnd)) && (TimelineScheduler_activeOvenCountPrefix(existing, (existing[q24]).startMinute, |existing|) >= capacity)))))
+      invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < j))) || (!(((TimelineScheduler_usesOven(((existing[q0]).step).resource) && (candidateStart <= (existing[q0]).startMinute)) && ((existing[q0]).startMinute < candidateEnd)) && (TimelineScheduler_activeOvenCountPrefix(existing, (existing[q0]).startMinute, |existing|) >= capacity)))))
       invariant (-9223372036854775808 <= candidateEnd <= 9223372036854775807)
       invariant (-9223372036854775808 <= candidateStart <= 9223372036854775807)
       invariant (-9223372036854775808 <= i <= 9223372036854775807)
       invariant (-9223372036854775808 <= j <= 9223372036854775807)
-      invariant ((|existing| <= 9223372036854775807) && (forall i24: int :: 0 <= i24 < |existing| ==> (((|((existing[i24]).step).dependencies| <= 9223372036854775807)))))
+      invariant ((|existing| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |existing| ==> (((|((existing[i0]).step).dependencies| <= 9223372036854775807)))))
       invariant (-9223372036854775808 <= duration <= 9223372036854775807)
       invariant (-9223372036854775808 <= tempF <= 9223372036854775807)
       invariant (-9223372036854775808 <= latestEnd <= 9223372036854775807)
@@ -553,50 +553,50 @@ method TimelineScheduler_findLatestValidOvenEnd(existing: SwiftArray<ScheduledSt
       invariant (-9223372036854775808 <= minBound <= 9223372036854775807)
       decreases ((|existing| as int) - (j as int))
     {
-      var tmp24: int := |existing|;
-      assert -9223372036854775808 <= tmp24 <= 9223372036854775807;
-      if !((j < tmp24)) { break; }
+      var tmp23: int := |existing|;
+      assert -9223372036854775808 <= tmp23 <= 9223372036854775807;
+      if !((j < tmp23)) { break; }
       assert 0 <= j < |existing|;
-      var tmp25: ScheduledStep := existing[j];
-      var e0: ScheduledStep := tmp25;
-      var tmp26: CookingStep := (e0).step;
-      var tmp27: StepResource := (tmp26).resource;
-      var tmp28: bool := TimelineScheduler_usesOven(tmp27);
-      var tmp29: bool := tmp28;
-      if tmp29 {
-        var tmp30: SwiftInt := (e0).startMinute;
-        tmp29 := (candidateStart <= tmp30);
+      var tmp24: ScheduledStep := existing[j];
+      var e0: ScheduledStep := tmp24;
+      var tmp25: CookingStep := (e0).step;
+      var tmp26: StepResource := (tmp25).resource;
+      var tmp27: bool := TimelineScheduler_usesOven(tmp26);
+      var tmp28: bool := tmp27;
+      if tmp28 {
+        var tmp29: SwiftInt := (e0).startMinute;
+        tmp28 := (candidateStart <= tmp29);
       }
-      var tmp31: bool := tmp29;
-      if tmp31 {
+      var tmp30: bool := tmp28;
+      if tmp30 {
+        var tmp31: SwiftInt := (e0).startMinute;
+        tmp30 := (tmp31 < candidateEnd);
+      }
+      if tmp30 {
         var tmp32: SwiftInt := (e0).startMinute;
-        tmp31 := (tmp32 < candidateEnd);
-      }
-      if tmp31 {
-        var tmp33: SwiftInt := (e0).startMinute;
-        var tmp34: (SwiftInt, bool, SwiftInt) := TimelineScheduler_ovenOccupancyWithMaxStart(existing, tmp33);
-        var occ: (SwiftInt, bool, SwiftInt) := tmp34;
-        var tmp35: SwiftInt := (occ).0;
-        if (tmp35 >= capacity) {
-          var tmp36: SwiftInt := (occ).2;
-          ghost var pf_w2 :| 0 <= pf_w2 < |existing| && TimelineScheduler_usesOven(((existing[pf_w2]).step).resource) && (existing[pf_w2]).startMinute <= tmp33 && tmp33 < (existing[pf_w2]).endMinute && (existing[pf_w2]).startMinute == tmp36;
-          OvenStartBeforeStrictlyDecreases(existing, candidateEnd, tmp36, pf_w2, |existing|);
-          candidateEnd := tmp36;
+        var tmp33: (SwiftInt, bool, SwiftInt) := TimelineScheduler_ovenOccupancyWithMaxStart(existing, tmp32);
+        var occ: (SwiftInt, bool, SwiftInt) := tmp33;
+        var tmp34: SwiftInt := (occ).0;
+        if (tmp34 >= capacity) {
+          var tmp35: SwiftInt := (occ).2;
+          ghost var pf_w2 :| 0 <= pf_w2 < |existing| && TimelineScheduler_usesOven(((existing[pf_w2]).step).resource) && (existing[pf_w2]).startMinute <= tmp32 && tmp32 < (existing[pf_w2]).endMinute && (existing[pf_w2]).startMinute == tmp35;
+          OvenStartBeforeStrictlyDecreases(existing, candidateEnd, tmp35, pf_w2, |existing|);
+          candidateEnd := tmp35;
           shifted := true;
           break;
         } else {
         }
       } else {
       }
-      var tmp37: int := 1;
+      var tmp36: int := 1;
+      assert -9223372036854775808 <= tmp36 <= 9223372036854775807;
+      var tmp37: int := (j + tmp36);
       assert -9223372036854775808 <= tmp37 <= 9223372036854775807;
-      var tmp38: int := (j + tmp37);
-      assert -9223372036854775808 <= tmp38 <= 9223372036854775807;
-      j := tmp38;
+      j := tmp37;
     }
     if (!shifted) {
       CriticalPointRackCapacityLemma(existing, candidateStart, candidateEnd, capacity);
-      res1 := candidateEnd;
+      res0 := candidateEnd;
       return;
     } else {
     }
@@ -605,8 +605,8 @@ method TimelineScheduler_findLatestValidOvenEnd(existing: SwiftArray<ScheduledSt
 }
 
 // Swift: findEarliestValidOvenStart
-method TimelineScheduler_findEarliestValidOvenStart(existing: SwiftArray<ScheduledStep>, duration: SwiftInt, tempF: SwiftInt, earliestStart: SwiftInt, capacity: SwiftInt, maxBound: SwiftInt) returns (res1: SwiftInt)
-  requires ((|existing| <= 9223372036854775807) && (forall i2: int :: 0 <= i2 < |existing| ==> (((|((existing[i2]).step).dependencies| <= 9223372036854775807)))))
+method TimelineScheduler_findEarliestValidOvenStart(existing: SwiftArray<ScheduledStep>, duration: SwiftInt, tempF: SwiftInt, earliestStart: SwiftInt, capacity: SwiftInt, maxBound: SwiftInt) returns (res0: SwiftInt)
+  requires ((|existing| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |existing| ==> (((|((existing[i0]).step).dependencies| <= 9223372036854775807)))))
   requires (-9223372036854775808 <= duration <= 9223372036854775807)
   requires (-9223372036854775808 <= tempF <= 9223372036854775807)
   requires (-9223372036854775808 <= earliestStart <= 9223372036854775807)
@@ -614,17 +614,17 @@ method TimelineScheduler_findEarliestValidOvenStart(existing: SwiftArray<Schedul
   requires (-9223372036854775808 <= maxBound <= 9223372036854775807)
   requires ((((capacity >= 1) && (duration > 0)) && (duration <= 1000000000)) && (tempF > 0))
   requires (((earliestStart >= (-3000000000)) && (earliestStart <= maxBound)) && (maxBound <= 3000000000))
-  requires (forall q2: int {:nowarn} :: ((!((0 <= q2) && (q2 < |existing|))) || (((existing[q2]).startMinute < (existing[q2]).endMinute) && ((existing[q2]).endMinute <= maxBound))))
-  ensures (-9223372036854775808 <= res1 <= 9223372036854775807)
-  ensures ((earliestStart <= res1) && (res1 <= maxBound))
-  ensures (forall q2: int {:nowarn} :: ((!((0 <= q2) && (q2 < |existing|))) || (!((TimelineScheduler_usesOven(((existing[q2]).step).resource) && (TimelineScheduler_ovenTemp(((existing[q2]).step).resource) != tempF)) && TimelineScheduler_intervalsOverlap(res1, ((res1 as int) + (duration as int)), (existing[q2]).startMinute, (existing[q2]).endMinute)))))
-  ensures (forall q2: int {:nowarn} :: ((!((res1 <= q2) && (q2 < ((res1 as int) + (duration as int))))) || (TimelineScheduler_activeOvenCountPrefix(existing, q2, |existing|) < capacity)))
+  requires (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |existing|))) || (((existing[q0]).startMinute < (existing[q0]).endMinute) && ((existing[q0]).endMinute <= maxBound))))
+  ensures (-9223372036854775808 <= res0 <= 9223372036854775807)
+  ensures ((earliestStart <= res0) && (res0 <= maxBound))
+  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |existing|))) || (!((TimelineScheduler_usesOven(((existing[q0]).step).resource) && (TimelineScheduler_ovenTemp(((existing[q0]).step).resource) != tempF)) && TimelineScheduler_intervalsOverlap(res0, ((res0 as int) + (duration as int)), (existing[q0]).startMinute, (existing[q0]).endMinute)))))
+  ensures (forall q0: int {:nowarn} :: ((!((res0 <= q0) && (q0 < ((res0 as int) + (duration as int))))) || (TimelineScheduler_activeOvenCountPrefix(existing, q0, |existing|) < capacity)))
 {
   var candidateStart: SwiftInt := earliestStart;
   while true
     invariant ((earliestStart <= candidateStart) && (candidateStart <= maxBound))
     invariant (-9223372036854775808 <= candidateStart <= 9223372036854775807)
-    invariant ((|existing| <= 9223372036854775807) && (forall i2: int :: 0 <= i2 < |existing| ==> (((|((existing[i2]).step).dependencies| <= 9223372036854775807)))))
+    invariant ((|existing| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |existing| ==> (((|((existing[i0]).step).dependencies| <= 9223372036854775807)))))
     invariant (-9223372036854775808 <= duration <= 9223372036854775807)
     invariant (-9223372036854775808 <= tempF <= 9223372036854775807)
     invariant (-9223372036854775808 <= earliestStart <= 9223372036854775807)
@@ -632,20 +632,20 @@ method TimelineScheduler_findEarliestValidOvenStart(existing: SwiftArray<Schedul
     invariant (-9223372036854775808 <= maxBound <= 9223372036854775807)
     decreases TimelineScheduler_ovenEndAfterCount(existing, candidateStart, |existing|)
   {
-    var tmp2: int := (candidateStart + duration);
-    assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
-    var candidateEnd: SwiftInt := tmp2;
+    var tmp1: int := (candidateStart + duration);
+    assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
+    var candidateEnd: SwiftInt := tmp1;
     var shifted: bool := false;
-    var tmp3: int := 0;
-    assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
-    var i: SwiftInt := tmp3;
+    var tmp2: int := 0;
+    assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
+    var i: SwiftInt := tmp2;
     while true
       invariant ((0 <= i) && (i <= |existing|))
-      invariant (forall q4: int {:nowarn} :: ((!((0 <= q4) && (q4 < i))) || (!((TimelineScheduler_usesOven(((existing[q4]).step).resource) && (TimelineScheduler_ovenTemp(((existing[q4]).step).resource) != tempF)) && TimelineScheduler_intervalsOverlap(candidateStart, candidateEnd, (existing[q4]).startMinute, (existing[q4]).endMinute)))))
+      invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < i))) || (!((TimelineScheduler_usesOven(((existing[q0]).step).resource) && (TimelineScheduler_ovenTemp(((existing[q0]).step).resource) != tempF)) && TimelineScheduler_intervalsOverlap(candidateStart, candidateEnd, (existing[q0]).startMinute, (existing[q0]).endMinute)))))
       invariant (-9223372036854775808 <= candidateStart <= 9223372036854775807)
       invariant (-9223372036854775808 <= candidateEnd <= 9223372036854775807)
       invariant (-9223372036854775808 <= i <= 9223372036854775807)
-      invariant ((|existing| <= 9223372036854775807) && (forall i4: int :: 0 <= i4 < |existing| ==> (((|((existing[i4]).step).dependencies| <= 9223372036854775807)))))
+      invariant ((|existing| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |existing| ==> (((|((existing[i0]).step).dependencies| <= 9223372036854775807)))))
       invariant (-9223372036854775808 <= duration <= 9223372036854775807)
       invariant (-9223372036854775808 <= tempF <= 9223372036854775807)
       invariant (-9223372036854775808 <= earliestStart <= 9223372036854775807)
@@ -653,69 +653,69 @@ method TimelineScheduler_findEarliestValidOvenStart(existing: SwiftArray<Schedul
       invariant (-9223372036854775808 <= maxBound <= 9223372036854775807)
       decreases ((|existing| as int) - (i as int))
     {
-      var tmp4: int := |existing|;
-      assert -9223372036854775808 <= tmp4 <= 9223372036854775807;
-      if !((i < tmp4)) { break; }
+      var tmp3: int := |existing|;
+      assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
+      if !((i < tmp3)) { break; }
       assert 0 <= i < |existing|;
-      var tmp5: ScheduledStep := existing[i];
-      var e: ScheduledStep := tmp5;
-      var tmp6: CookingStep := (e).step;
-      var tmp7: StepResource := (tmp6).resource;
-      var tmp8: bool := TimelineScheduler_usesOven(tmp7);
-      var tmp9: bool := tmp8;
-      if tmp9 {
-        var tmp10: CookingStep := (e).step;
-        var tmp11: StepResource := (tmp10).resource;
-        var tmp12: SwiftInt := TimelineScheduler_ovenTemp(tmp11);
-        tmp9 := (tmp12 != tempF);
+      var tmp4: ScheduledStep := existing[i];
+      var e: ScheduledStep := tmp4;
+      var tmp5: CookingStep := (e).step;
+      var tmp6: StepResource := (tmp5).resource;
+      var tmp7: bool := TimelineScheduler_usesOven(tmp6);
+      var tmp8: bool := tmp7;
+      if tmp8 {
+        var tmp9: CookingStep := (e).step;
+        var tmp10: StepResource := (tmp9).resource;
+        var tmp11: SwiftInt := TimelineScheduler_ovenTemp(tmp10);
+        tmp8 := (tmp11 != tempF);
       }
-      var tmp13: bool := tmp9;
-      if tmp13 {
-        var tmp14: SwiftInt := (e).startMinute;
-        var tmp15: SwiftInt := (e).endMinute;
-        var tmp16: bool := TimelineScheduler_intervalsOverlap(candidateStart, candidateEnd, tmp14, tmp15);
-        tmp13 := tmp16;
+      var tmp12: bool := tmp8;
+      if tmp12 {
+        var tmp13: SwiftInt := (e).startMinute;
+        var tmp14: SwiftInt := (e).endMinute;
+        var tmp15: bool := TimelineScheduler_intervalsOverlap(candidateStart, candidateEnd, tmp13, tmp14);
+        tmp12 := tmp15;
       }
-      if tmp13 {
-        var tmp17: SwiftInt := (e).endMinute;
-        OvenEndAfterStrictlyDecreases(existing, candidateStart, tmp17, i, |existing|);
-        candidateStart := tmp17;
+      if tmp12 {
+        var tmp16: SwiftInt := (e).endMinute;
+        OvenEndAfterStrictlyDecreases(existing, candidateStart, tmp16, i, |existing|);
+        candidateStart := tmp16;
         shifted := true;
         break;
       } else {
       }
-      var tmp18: int := 1;
+      var tmp17: int := 1;
+      assert -9223372036854775808 <= tmp17 <= 9223372036854775807;
+      var tmp18: int := (i + tmp17);
       assert -9223372036854775808 <= tmp18 <= 9223372036854775807;
-      var tmp19: int := (i + tmp18);
-      assert -9223372036854775808 <= tmp19 <= 9223372036854775807;
-      i := tmp19;
+      i := tmp18;
     }
     if shifted {
       continue;
     } else {
     }
-    var tmp20: (SwiftInt, bool, SwiftInt) := TimelineScheduler_ovenOccupancyWithMinEnd(existing, candidateStart);
-    var startOcc: (SwiftInt, bool, SwiftInt) := tmp20;
-    var tmp21: SwiftInt := (startOcc).0;
-    if (tmp21 >= capacity) {
-      var tmp22: SwiftInt := (startOcc).2;
-      ghost var pf_w3 :| 0 <= pf_w3 < |existing| && TimelineScheduler_usesOven(((existing[pf_w3]).step).resource) && (existing[pf_w3]).startMinute <= candidateStart && candidateStart < (existing[pf_w3]).endMinute && (existing[pf_w3]).endMinute == tmp22;
-      OvenEndAfterStrictlyDecreases(existing, candidateStart, tmp22, pf_w3, |existing|);
-      candidateStart := tmp22;
+    var tmp19: (SwiftInt, bool, SwiftInt) := TimelineScheduler_ovenOccupancyWithMinEnd(existing, candidateStart);
+    var startOcc: (SwiftInt, bool, SwiftInt) := tmp19;
+    var tmp20: SwiftInt := (startOcc).0;
+    if (tmp20 >= capacity) {
+      var tmp21: SwiftInt := (startOcc).2;
+      ghost var pf_w3 :| 0 <= pf_w3 < |existing| && TimelineScheduler_usesOven(((existing[pf_w3]).step).resource) && (existing[pf_w3]).startMinute <= candidateStart && candidateStart < (existing[pf_w3]).endMinute && (existing[pf_w3]).endMinute == tmp21;
+      OvenEndAfterStrictlyDecreases(existing, candidateStart, tmp21, pf_w3, |existing|);
+      candidateStart := tmp21;
       continue;
     } else {
     }
-    var tmp23: int := 0;
-    assert -9223372036854775808 <= tmp23 <= 9223372036854775807;
-    var j: SwiftInt := tmp23;
+    var tmp22: int := 0;
+    assert -9223372036854775808 <= tmp22 <= 9223372036854775807;
+    var j: SwiftInt := tmp22;
     while true
       invariant ((0 <= j) && (j <= |existing|))
-      invariant (forall q24: int {:nowarn} :: ((!((0 <= q24) && (q24 < j))) || (!(((TimelineScheduler_usesOven(((existing[q24]).step).resource) && (candidateStart <= (existing[q24]).startMinute)) && ((existing[q24]).startMinute < candidateEnd)) && (TimelineScheduler_activeOvenCountPrefix(existing, (existing[q24]).startMinute, |existing|) >= capacity)))))
+      invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < j))) || (!(((TimelineScheduler_usesOven(((existing[q0]).step).resource) && (candidateStart <= (existing[q0]).startMinute)) && ((existing[q0]).startMinute < candidateEnd)) && (TimelineScheduler_activeOvenCountPrefix(existing, (existing[q0]).startMinute, |existing|) >= capacity)))))
       invariant (-9223372036854775808 <= candidateStart <= 9223372036854775807)
       invariant (-9223372036854775808 <= candidateEnd <= 9223372036854775807)
       invariant (-9223372036854775808 <= i <= 9223372036854775807)
       invariant (-9223372036854775808 <= j <= 9223372036854775807)
-      invariant ((|existing| <= 9223372036854775807) && (forall i24: int :: 0 <= i24 < |existing| ==> (((|((existing[i24]).step).dependencies| <= 9223372036854775807)))))
+      invariant ((|existing| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |existing| ==> (((|((existing[i0]).step).dependencies| <= 9223372036854775807)))))
       invariant (-9223372036854775808 <= duration <= 9223372036854775807)
       invariant (-9223372036854775808 <= tempF <= 9223372036854775807)
       invariant (-9223372036854775808 <= earliestStart <= 9223372036854775807)
@@ -723,50 +723,50 @@ method TimelineScheduler_findEarliestValidOvenStart(existing: SwiftArray<Schedul
       invariant (-9223372036854775808 <= maxBound <= 9223372036854775807)
       decreases ((|existing| as int) - (j as int))
     {
-      var tmp24: int := |existing|;
-      assert -9223372036854775808 <= tmp24 <= 9223372036854775807;
-      if !((j < tmp24)) { break; }
+      var tmp23: int := |existing|;
+      assert -9223372036854775808 <= tmp23 <= 9223372036854775807;
+      if !((j < tmp23)) { break; }
       assert 0 <= j < |existing|;
-      var tmp25: ScheduledStep := existing[j];
-      var e0: ScheduledStep := tmp25;
-      var tmp26: CookingStep := (e0).step;
-      var tmp27: StepResource := (tmp26).resource;
-      var tmp28: bool := TimelineScheduler_usesOven(tmp27);
-      var tmp29: bool := tmp28;
-      if tmp29 {
-        var tmp30: SwiftInt := (e0).startMinute;
-        tmp29 := (candidateStart <= tmp30);
+      var tmp24: ScheduledStep := existing[j];
+      var e0: ScheduledStep := tmp24;
+      var tmp25: CookingStep := (e0).step;
+      var tmp26: StepResource := (tmp25).resource;
+      var tmp27: bool := TimelineScheduler_usesOven(tmp26);
+      var tmp28: bool := tmp27;
+      if tmp28 {
+        var tmp29: SwiftInt := (e0).startMinute;
+        tmp28 := (candidateStart <= tmp29);
       }
-      var tmp31: bool := tmp29;
-      if tmp31 {
+      var tmp30: bool := tmp28;
+      if tmp30 {
+        var tmp31: SwiftInt := (e0).startMinute;
+        tmp30 := (tmp31 < candidateEnd);
+      }
+      if tmp30 {
         var tmp32: SwiftInt := (e0).startMinute;
-        tmp31 := (tmp32 < candidateEnd);
-      }
-      if tmp31 {
-        var tmp33: SwiftInt := (e0).startMinute;
-        var tmp34: (SwiftInt, bool, SwiftInt) := TimelineScheduler_ovenOccupancyWithMinEnd(existing, tmp33);
-        var occ: (SwiftInt, bool, SwiftInt) := tmp34;
-        var tmp35: SwiftInt := (occ).0;
-        if (tmp35 >= capacity) {
-          var tmp36: SwiftInt := (occ).2;
-          ghost var pf_w4 :| 0 <= pf_w4 < |existing| && TimelineScheduler_usesOven(((existing[pf_w4]).step).resource) && (existing[pf_w4]).startMinute <= tmp33 && tmp33 < (existing[pf_w4]).endMinute && (existing[pf_w4]).endMinute == tmp36;
-          OvenEndAfterStrictlyDecreases(existing, candidateStart, tmp36, pf_w4, |existing|);
-          candidateStart := tmp36;
+        var tmp33: (SwiftInt, bool, SwiftInt) := TimelineScheduler_ovenOccupancyWithMinEnd(existing, tmp32);
+        var occ: (SwiftInt, bool, SwiftInt) := tmp33;
+        var tmp34: SwiftInt := (occ).0;
+        if (tmp34 >= capacity) {
+          var tmp35: SwiftInt := (occ).2;
+          ghost var pf_w4 :| 0 <= pf_w4 < |existing| && TimelineScheduler_usesOven(((existing[pf_w4]).step).resource) && (existing[pf_w4]).startMinute <= tmp32 && tmp32 < (existing[pf_w4]).endMinute && (existing[pf_w4]).endMinute == tmp35;
+          OvenEndAfterStrictlyDecreases(existing, candidateStart, tmp35, pf_w4, |existing|);
+          candidateStart := tmp35;
           shifted := true;
           break;
         } else {
         }
       } else {
       }
-      var tmp37: int := 1;
+      var tmp36: int := 1;
+      assert -9223372036854775808 <= tmp36 <= 9223372036854775807;
+      var tmp37: int := (j + tmp36);
       assert -9223372036854775808 <= tmp37 <= 9223372036854775807;
-      var tmp38: int := (j + tmp37);
-      assert -9223372036854775808 <= tmp38 <= 9223372036854775807;
-      j := tmp38;
+      j := tmp37;
     }
     if (!shifted) {
       CriticalPointRackCapacityLemma(existing, candidateStart, candidateEnd, capacity);
-      res1 := candidateStart;
+      res0 := candidateStart;
       return;
     } else {
     }
@@ -776,13 +776,13 @@ method TimelineScheduler_findEarliestValidOvenStart(existing: SwiftArray<Schedul
 
 // Swift: sortChronologically
 method TimelineScheduler_sortChronologically(entries: SwiftArray<ScheduledStep>) returns (res0: SwiftArray<ScheduledStep>)
-  requires ((|entries| <= 9223372036854775807) && (forall i1: int :: 0 <= i1 < |entries| ==> (((|((entries[i1]).step).dependencies| <= 9223372036854775807)))))
-  ensures ((|res0| <= 9223372036854775807) && (forall i1: int :: 0 <= i1 < |res0| ==> (((|((res0[i1]).step).dependencies| <= 9223372036854775807)))))
+  requires ((|entries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |entries| ==> (((|((entries[i0]).step).dependencies| <= 9223372036854775807)))))
+  ensures ((|res0| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |res0| ==> (((|((res0[i0]).step).dependencies| <= 9223372036854775807)))))
   ensures (|res0| == |entries|)
   ensures Perm(res0, entries)
-  ensures (forall q1: int {:nowarn} :: ((!((0 <= q1) && (q1 < |res0|))) || (exists q2: int {:nowarn} :: (((0 <= q2) && (q2 < |entries|)) && (res0[q1] == entries[q2])))))
-  ensures (forall q1: int {:nowarn} :: ((!((0 <= q1) && (q1 < |entries|))) || (exists q2: int {:nowarn} :: (((0 <= q2) && (q2 < |res0|)) && (res0[q2] == entries[q1])))))
-  ensures (forall q1: int {:nowarn} :: ((!((0 <= q1) && (((q1 as int) + (1 as int)) < |res0|))) || ((res0[q1]).startMinute <= (res0[((q1 as int) + (1 as int))]).startMinute)))
+  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |res0|))) || (exists q1: int {:nowarn} :: (((0 <= q1) && (q1 < |entries|)) && (res0[q0] == entries[q1])))))
+  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |entries|))) || (exists q1: int {:nowarn} :: (((0 <= q1) && (q1 < |res0|)) && (res0[q1] == entries[q0])))))
+  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (((q0 as int) + (1 as int)) < |res0|))) || ((res0[q0]).startMinute <= (res0[((q0 as int) + (1 as int))]).startMinute)))
 {
   var tmp1: SwiftArray<ScheduledStep> := [];
   var result: SwiftArray<ScheduledStep> := tmp1;
@@ -793,10 +793,10 @@ method TimelineScheduler_sortChronologically(entries: SwiftArray<ScheduledStep>)
     invariant ((0 <= i) && (i <= |entries|))
     invariant (|result| == i)
     invariant Perm(result, entries[..i])
-    invariant (forall q3: int {:nowarn} :: ((!((0 <= q3) && (((q3 as int) + (1 as int)) < |result|))) || ((result[q3]).startMinute <= (result[((q3 as int) + (1 as int))]).startMinute)))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (((q0 as int) + (1 as int)) < |result|))) || ((result[q0]).startMinute <= (result[((q0 as int) + (1 as int))]).startMinute)))
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
-    invariant ((|result| <= 9223372036854775807) && (forall i3: int :: 0 <= i3 < |result| ==> (((|((result[i3]).step).dependencies| <= 9223372036854775807)))))
-    invariant ((|entries| <= 9223372036854775807) && (forall i3: int :: 0 <= i3 < |entries| ==> (((|((entries[i3]).step).dependencies| <= 9223372036854775807)))))
+    invariant ((|result| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |result| ==> (((|((result[i0]).step).dependencies| <= 9223372036854775807)))))
+    invariant ((|entries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |entries| ==> (((|((entries[i0]).step).dependencies| <= 9223372036854775807)))))
     decreases ((|entries| as int) - (i as int))
   {
     var tmp3: int := |entries|;
@@ -810,12 +810,12 @@ method TimelineScheduler_sortChronologically(entries: SwiftArray<ScheduledStep>)
     var pos: SwiftInt := tmp5;
     while true
       invariant ((0 <= pos) && (pos <= |result|))
-      invariant (forall q6: int {:nowarn} :: ((!((0 <= q6) && (q6 < pos))) || ((result[q6]).startMinute <= (next).startMinute)))
+      invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < pos))) || ((result[q0]).startMinute <= (next).startMinute)))
       invariant (-9223372036854775808 <= i <= 9223372036854775807)
       invariant (-9223372036854775808 <= pos <= 9223372036854775807)
       invariant (((|((next).step).dependencies| <= 9223372036854775807)))
-      invariant ((|result| <= 9223372036854775807) && (forall i6: int :: 0 <= i6 < |result| ==> (((|((result[i6]).step).dependencies| <= 9223372036854775807)))))
-      invariant ((|entries| <= 9223372036854775807) && (forall i6: int :: 0 <= i6 < |entries| ==> (((|((entries[i6]).step).dependencies| <= 9223372036854775807)))))
+      invariant ((|result| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |result| ==> (((|((result[i0]).step).dependencies| <= 9223372036854775807)))))
+      invariant ((|entries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |entries| ==> (((|((entries[i0]).step).dependencies| <= 9223372036854775807)))))
       decreases ((|result| as int) - (pos as int))
     {
       var tmp6: int := |result|;
@@ -856,227 +856,227 @@ method TimelineScheduler_sortChronologically(entries: SwiftArray<ScheduledStep>)
 }
 
 // Swift: buildSchedule
-method TimelineScheduler_buildSchedule(plan: MealPlan) returns (res2: SwiftResult<CookingSchedule, TimelineError>)
-  requires (((|(plan).steps| <= 9223372036854775807) && (forall i3: int :: 0 <= i3 < |(plan).steps| ==> ((|((plan).steps[i3]).dependencies| <= 9223372036854775807)))))
-  ensures (((res2).Ok? ==> (((|((res2).value).entries| <= 9223372036854775807) && (forall i3: int :: 0 <= i3 < |((res2).value).entries| ==> (((|((((res2).value).entries[i3]).step).dependencies| <= 9223372036854775807))))))))
-  ensures (match res2 { case Ok(tmp3) => ((((((((plan).ovenRackCapacity >= 1) && ((tmp3).planID == (plan).id)) && ((tmp3).title == (plan).title)) && ((tmp3).targetServeMinute == (plan).targetServeMinute)) && ((tmp3).projectedServeMinute == (plan).targetServeMinute)) && ((tmp3).ovenRackCapacity == (plan).ovenRackCapacity)) && (|(tmp3).entries| == |(plan).steps|)) case Err(tmp3) => true })
-  ensures (match res2 { case Ok(tmp3) => (forall q4: int {:nowarn} :: ((!((0 <= q4) && (q4 < |(tmp3).entries|))) || (((((((tmp3).entries[q4]).id == (((tmp3).entries[q4]).step).id) && (((((tmp3).entries[q4]).endMinute as int) - (((tmp3).entries[q4]).startMinute as int)) == (((tmp3).entries[q4]).step).durationMinutes)) && ((((tmp3).entries[q4]).step).durationMinutes > 0)) && (((tmp3).entries[q4]).endMinute <= (plan).targetServeMinute)) && (((tmp3).entries[q4]).status == pending())))) case Err(tmp3) => true })
-  ensures (match res2 { case Ok(tmp3) => (forall q4: int {:nowarn} :: (forall q5: int {:nowarn} :: ((!(((((0 <= q4) && (q4 < |(tmp3).entries|)) && (0 <= q5)) && (q5 < |(tmp3).entries|)) && (q4 != q5))) || (((tmp3).entries[q4]).id != ((tmp3).entries[q5]).id)))) case Err(tmp3) => true })
-  ensures (match res2 { case Ok(tmp3) => (forall q4: int {:nowarn} :: (forall q5: int {:nowarn} :: ((!(((((0 <= q4) && (q4 < |(tmp3).entries|)) && (0 <= q5)) && (q5 < |(tmp3).entries|)) && (((tmp3).entries[q5]).id in (((tmp3).entries[q4]).step).dependencies))) || (((tmp3).entries[q5]).endMinute <= ((tmp3).entries[q4]).startMinute)))) case Err(tmp3) => true })
-  ensures (match res2 { case Ok(tmp3) => (forall q4: int {:nowarn} :: (forall q5: int {:nowarn} :: ((!(((((0 <= q4) && (q4 < |(tmp3).entries|)) && (0 <= q5)) && (q5 < |(tmp3).entries|)) && (q4 != q5))) || (!TimelineScheduler_hasTemperatureConflict((tmp3).entries[q4], (tmp3).entries[q5]))))) case Err(tmp3) => true })
-  ensures (match res2 { case Ok(tmp3) => (forall q4: int {:nowarn} :: ((!(((-9223372036854775808) <= q4) && (q4 <= 9223372036854775807))) || (TimelineScheduler_activeOvenCountPrefix((tmp3).entries, q4, |(tmp3).entries|) <= (plan).ovenRackCapacity))) case Err(tmp3) => true })
+method TimelineScheduler_buildSchedule(plan: MealPlan) returns (res0: SwiftResult<CookingSchedule, TimelineError>)
+  requires (((|(plan).steps| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(plan).steps| ==> ((|((plan).steps[i0]).dependencies| <= 9223372036854775807)))))
+  ensures (((res0).Ok? ==> (((|((res0).value).entries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |((res0).value).entries| ==> (((|((((res0).value).entries[i0]).step).dependencies| <= 9223372036854775807))))))))
+  ensures (match res0 { case Ok(tmp1) => ((((((((plan).ovenRackCapacity >= 1) && ((tmp1).planID == (plan).id)) && ((tmp1).title == (plan).title)) && ((tmp1).targetServeMinute == (plan).targetServeMinute)) && ((tmp1).projectedServeMinute == (plan).targetServeMinute)) && ((tmp1).ovenRackCapacity == (plan).ovenRackCapacity)) && (|(tmp1).entries| == |(plan).steps|)) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(tmp1).entries|))) || (((((((tmp1).entries[q0]).id == (((tmp1).entries[q0]).step).id) && (((((tmp1).entries[q0]).endMinute as int) - (((tmp1).entries[q0]).startMinute as int)) == (((tmp1).entries[q0]).step).durationMinutes)) && ((((tmp1).entries[q0]).step).durationMinutes > 0)) && (((tmp1).entries[q0]).endMinute <= (plan).targetServeMinute)) && (((tmp1).entries[q0]).status == pending())))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((((0 <= q0) && (q0 < |(tmp1).entries|)) && (0 <= q1)) && (q1 < |(tmp1).entries|)) && (q0 != q1))) || (((tmp1).entries[q0]).id != ((tmp1).entries[q1]).id)))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((((0 <= q0) && (q0 < |(tmp1).entries|)) && (0 <= q1)) && (q1 < |(tmp1).entries|)) && (((tmp1).entries[q1]).id in (((tmp1).entries[q0]).step).dependencies))) || (((tmp1).entries[q1]).endMinute <= ((tmp1).entries[q0]).startMinute)))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((((0 <= q0) && (q0 < |(tmp1).entries|)) && (0 <= q1)) && (q1 < |(tmp1).entries|)) && (q0 != q1))) || (!TimelineScheduler_hasTemperatureConflict((tmp1).entries[q0], (tmp1).entries[q1]))))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (forall q0: int {:nowarn} :: ((!(((-9223372036854775808) <= q0) && (q0 <= 9223372036854775807))) || (TimelineScheduler_activeOvenCountPrefix((tmp1).entries, q0, |(tmp1).entries|) <= (plan).ovenRackCapacity))) case Err(tmp1) => true })
 {
-  var tmp3: SwiftInt := (plan).ovenRackCapacity;
-  var tmp4: int := 1;
-  assert -9223372036854775808 <= tmp4 <= 9223372036854775807;
-  if (tmp3 < tmp4) {
-    var tmp5: TimelineError := invalidOvenRackCapacity();
-    res2 := Err(tmp5);
+  var tmp1: SwiftInt := (plan).ovenRackCapacity;
+  var tmp2: int := 1;
+  assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
+  if (tmp1 < tmp2) {
+    var tmp3: TimelineError := invalidOvenRackCapacity();
+    res0 := Err(tmp3);
     return;
   } else {
   }
-  var tmp6: SwiftInt := (plan).targetServeMinute;
-  var tmp7: int := (-1000000000);
-  assert -9223372036854775808 <= tmp7 <= 9223372036854775807;
-  var tmp8: bool := (tmp6 < tmp7);
-  if !tmp8 {
-    var tmp9: SwiftInt := (plan).targetServeMinute;
-    var tmp10: int := 1000000000;
-    assert -9223372036854775808 <= tmp10 <= 9223372036854775807;
-    tmp8 := (tmp9 > tmp10);
+  var tmp4: SwiftInt := (plan).targetServeMinute;
+  var tmp5: int := (-1000000000);
+  assert -9223372036854775808 <= tmp5 <= 9223372036854775807;
+  var tmp6: bool := (tmp4 < tmp5);
+  if !tmp6 {
+    var tmp7: SwiftInt := (plan).targetServeMinute;
+    var tmp8: int := 1000000000;
+    assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
+    tmp6 := (tmp7 > tmp8);
   }
-  if tmp8 {
-    var tmp11: TimelineError := scheduleOverflow();
-    res2 := Err(tmp11);
+  if tmp6 {
+    var tmp9: TimelineError := scheduleOverflow();
+    res0 := Err(tmp9);
     return;
   } else {
   }
-  var tmp12: SwiftArray<CookingStep> := (plan).steps;
-  var tmp13: int := |tmp12|;
-  assert -9223372036854775808 <= tmp13 <= 9223372036854775807;
-  var tmp14: int := 10000;
-  assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
-  if (tmp13 > tmp14) {
-    var tmp15: TimelineError := scheduleOverflow();
-    res2 := Err(tmp15);
+  var tmp10: SwiftArray<CookingStep> := (plan).steps;
+  var tmp11: int := |tmp10|;
+  assert -9223372036854775808 <= tmp11 <= 9223372036854775807;
+  var tmp12: int := 10000;
+  assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
+  if (tmp11 > tmp12) {
+    var tmp13: TimelineError := scheduleOverflow();
+    res0 := Err(tmp13);
     return;
   } else {
   }
-  var tmp16: SwiftArray<CookingStep> := (plan).steps;
-  var tmp17: int := |tmp16|;
+  var tmp14: SwiftArray<CookingStep> := (plan).steps;
+  var tmp15: int := |tmp14|;
+  assert -9223372036854775808 <= tmp15 <= 9223372036854775807;
+  var n: SwiftInt := tmp15;
+  var tmp16: SwiftMap<SwiftUUID, SwiftInt> := map[];
+  var idToIndex: SwiftMap<SwiftUUID, SwiftInt> := tmp16;
+  var tmp17: int := 0;
   assert -9223372036854775808 <= tmp17 <= 9223372036854775807;
-  var n: SwiftInt := tmp17;
-  var tmp18: SwiftMap<SwiftUUID, SwiftInt> := map[];
-  var idToIndex: SwiftMap<SwiftUUID, SwiftInt> := tmp18;
-  var tmp19: int := 0;
-  assert -9223372036854775808 <= tmp19 <= 9223372036854775807;
-  var totalDuration: SwiftInt := tmp19;
-  var tmp20: int := 0;
-  assert -9223372036854775808 <= tmp20 <= 9223372036854775807;
-  var i: SwiftInt := tmp20;
+  var totalDuration: SwiftInt := tmp17;
+  var tmp18: int := 0;
+  assert -9223372036854775808 <= tmp18 <= 9223372036854775807;
+  var i: SwiftInt := tmp18;
   while true
     invariant ((0 <= i) && (i <= n))
     invariant ((0 <= totalDuration) && (totalDuration <= 1000000000))
-    invariant (forall q21: int {:nowarn} :: ((!((0 <= q21) && (q21 < i))) || ((((plan).steps[q21]).durationMinutes > 0) && (((plan).steps[q21]).durationMinutes <= totalDuration))))
-    invariant (forall q21: int {:nowarn} :: ((!((0 <= q21) && (q21 < i))) || ((!TimelineScheduler_usesOven(((plan).steps[q21]).resource)) || (TimelineScheduler_ovenTemp(((plan).steps[q21]).resource) > 0))))
-    invariant (forall q21: int {:nowarn} :: (forall q22: int {:nowarn} :: ((!(((((0 <= q21) && (q21 < i)) && (0 <= q22)) && (q22 < i)) && (q21 != q22))) || (((plan).steps[q21]).id != ((plan).steps[q22]).id))))
-    invariant (forall q21: int {:nowarn} :: ((!((0 <= q21) && (q21 < i))) || ((if ((plan).steps[q21]).id in idToIndex then Some(idToIndex[((plan).steps[q21]).id]) else None) == Some(q21))))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < i))) || ((((plan).steps[q0]).durationMinutes > 0) && (((plan).steps[q0]).durationMinutes <= totalDuration))))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < i))) || ((!TimelineScheduler_usesOven(((plan).steps[q0]).resource)) || (TimelineScheduler_ovenTemp(((plan).steps[q0]).resource) > 0))))
+    invariant (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((((0 <= q0) && (q0 < i)) && (0 <= q1)) && (q1 < i)) && (q0 != q1))) || (((plan).steps[q0]).id != ((plan).steps[q1]).id))))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < i))) || ((if ((plan).steps[q0]).id in idToIndex then Some(idToIndex[((plan).steps[q0]).id]) else None) == Some(q0))))
     invariant (|idToIndex| <= i)
     invariant (-9223372036854775808 <= totalDuration <= 9223372036854775807)
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant (-9223372036854775808 <= n <= 9223372036854775807)
-    invariant (((|(plan).steps| <= 9223372036854775807) && (forall i21: int :: 0 <= i21 < |(plan).steps| ==> ((|((plan).steps[i21]).dependencies| <= 9223372036854775807)))))
+    invariant (((|(plan).steps| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(plan).steps| ==> ((|((plan).steps[i0]).dependencies| <= 9223372036854775807)))))
     invariant (|idToIndex| <= 9223372036854775807)
     decreases ((n as int) - (i as int))
   {
     if !((i < n)) { break; }
-    var tmp21: SwiftArray<CookingStep> := (plan).steps;
-    assert 0 <= i < |tmp21|;
-    var tmp22: CookingStep := tmp21[i];
-    var step: CookingStep := tmp22;
-    var tmp23: SwiftInt := (step).durationMinutes;
-    var tmp24: int := 0;
-    assert -9223372036854775808 <= tmp24 <= 9223372036854775807;
-    if (tmp23 <= tmp24) {
-      var tmp25: TimelineError := nonPositiveDuration();
-      res2 := Err(tmp25);
+    var tmp19: SwiftArray<CookingStep> := (plan).steps;
+    assert 0 <= i < |tmp19|;
+    var tmp20: CookingStep := tmp19[i];
+    var step: CookingStep := tmp20;
+    var tmp21: SwiftInt := (step).durationMinutes;
+    var tmp22: int := 0;
+    assert -9223372036854775808 <= tmp22 <= 9223372036854775807;
+    if (tmp21 <= tmp22) {
+      var tmp23: TimelineError := nonPositiveDuration();
+      res0 := Err(tmp23);
       return;
     } else {
     }
-    var tmp26: SwiftInt := (step).durationMinutes;
-    var tmp27: int := 1000000000;
-    assert -9223372036854775808 <= tmp27 <= 9223372036854775807;
-    var tmp28: int := (tmp27 - totalDuration);
-    assert -9223372036854775808 <= tmp28 <= 9223372036854775807;
-    if (tmp26 > tmp28) {
-      var tmp29: TimelineError := scheduleOverflow();
-      res2 := Err(tmp29);
+    var tmp24: SwiftInt := (step).durationMinutes;
+    var tmp25: int := 1000000000;
+    assert -9223372036854775808 <= tmp25 <= 9223372036854775807;
+    var tmp26: int := (tmp25 - totalDuration);
+    assert -9223372036854775808 <= tmp26 <= 9223372036854775807;
+    if (tmp24 > tmp26) {
+      var tmp27: TimelineError := scheduleOverflow();
+      res0 := Err(tmp27);
       return;
     } else {
     }
-    var tmp30: StepResource := (step).resource;
-    var tmp31: bool := TimelineScheduler_usesOven(tmp30);
-    var tmp32: bool := tmp31;
-    if tmp32 {
-      var tmp33: StepResource := (step).resource;
-      var tmp34: SwiftInt := TimelineScheduler_ovenTemp(tmp33);
-      var tmp35: int := 0;
-      assert -9223372036854775808 <= tmp35 <= 9223372036854775807;
-      tmp32 := (tmp34 <= tmp35);
+    var tmp28: StepResource := (step).resource;
+    var tmp29: bool := TimelineScheduler_usesOven(tmp28);
+    var tmp30: bool := tmp29;
+    if tmp30 {
+      var tmp31: StepResource := (step).resource;
+      var tmp32: SwiftInt := TimelineScheduler_ovenTemp(tmp31);
+      var tmp33: int := 0;
+      assert -9223372036854775808 <= tmp33 <= 9223372036854775807;
+      tmp30 := (tmp32 <= tmp33);
     }
-    if tmp32 {
-      var tmp36: TimelineError := nonPositiveOvenTemperature();
-      res2 := Err(tmp36);
+    if tmp30 {
+      var tmp34: TimelineError := nonPositiveOvenTemperature();
+      res0 := Err(tmp34);
       return;
     } else {
     }
-    var tmp37: SwiftUUID := (step).id;
-    var tmp38: Option<SwiftInt> := (if tmp37 in idToIndex then Some(idToIndex[tmp37]) else None);
-    var tmp39: bool := (tmp38).Some?;
-    if tmp39 {
-      var tmp40: TimelineError := duplicateStepID();
-      res2 := Err(tmp40);
+    var tmp35: SwiftUUID := (step).id;
+    var tmp36: Option<SwiftInt> := (if tmp35 in idToIndex then Some(idToIndex[tmp35]) else None);
+    var tmp37: bool := (tmp36).Some?;
+    if tmp37 {
+      var tmp38: TimelineError := duplicateStepID();
+      res0 := Err(tmp38);
       return;
     } else {
     }
-    var tmp41: SwiftUUID := (step).id;
-    MapInsertCardBound(idToIndex, tmp41, i);
-    idToIndex := idToIndex[tmp41 := i];
-    var tmp42: SwiftInt := (step).durationMinutes;
-    var tmp43: int := (totalDuration + tmp42);
+    var tmp39: SwiftUUID := (step).id;
+    MapInsertCardBound(idToIndex, tmp39, i);
+    idToIndex := idToIndex[tmp39 := i];
+    var tmp40: SwiftInt := (step).durationMinutes;
+    var tmp41: int := (totalDuration + tmp40);
+    assert -9223372036854775808 <= tmp41 <= 9223372036854775807;
+    totalDuration := tmp41;
+    var tmp42: int := 1;
+    assert -9223372036854775808 <= tmp42 <= 9223372036854775807;
+    var tmp43: int := (i + tmp42);
     assert -9223372036854775808 <= tmp43 <= 9223372036854775807;
-    totalDuration := tmp43;
-    var tmp44: int := 1;
-    assert -9223372036854775808 <= tmp44 <= 9223372036854775807;
-    var tmp45: int := (i + tmp44);
-    assert -9223372036854775808 <= tmp45 <= 9223372036854775807;
-    i := tmp45;
+    i := tmp43;
   }
   assert {:split_here} true;
-  var tmp46: int := 0;
-  assert -9223372036854775808 <= tmp46 <= 9223372036854775807;
-  var vi: SwiftInt := tmp46;
+  var tmp44: int := 0;
+  assert -9223372036854775808 <= tmp44 <= 9223372036854775807;
+  var vi: SwiftInt := tmp44;
   while true
     invariant ((0 <= vi) && (vi <= n))
-    invariant (forall q47: int {:nowarn} :: ((!((0 <= q47) && (q47 < vi))) || (forall q48: int {:nowarn} :: ((!((0 <= q48) && (q48 < |((plan).steps[q47]).dependencies|))) || ((((plan).steps[q47]).dependencies[q48] != ((plan).steps[q47]).id) && ((if ((plan).steps[q47]).dependencies[q48] in idToIndex then Some(idToIndex[((plan).steps[q47]).dependencies[q48]]) else None)).Some?)))))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < vi))) || (forall q1: int {:nowarn} :: ((!((0 <= q1) && (q1 < |((plan).steps[q0]).dependencies|))) || ((((plan).steps[q0]).dependencies[q1] != ((plan).steps[q0]).id) && ((if ((plan).steps[q0]).dependencies[q1] in idToIndex then Some(idToIndex[((plan).steps[q0]).dependencies[q1]]) else None)).Some?)))))
     invariant (-9223372036854775808 <= totalDuration <= 9223372036854775807)
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant (-9223372036854775808 <= n <= 9223372036854775807)
     invariant (-9223372036854775808 <= vi <= 9223372036854775807)
-    invariant (((|(plan).steps| <= 9223372036854775807) && (forall i47: int :: 0 <= i47 < |(plan).steps| ==> ((|((plan).steps[i47]).dependencies| <= 9223372036854775807)))))
+    invariant (((|(plan).steps| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(plan).steps| ==> ((|((plan).steps[i0]).dependencies| <= 9223372036854775807)))))
     invariant (|idToIndex| <= 9223372036854775807)
     decreases ((n as int) - (vi as int))
   {
     if !((vi < n)) { break; }
-    var tmp47: SwiftArray<CookingStep> := (plan).steps;
-    assert 0 <= vi < |tmp47|;
-    var tmp48: CookingStep := tmp47[vi];
-    var step0: CookingStep := tmp48;
-    var tmp49: int := 0;
-    assert -9223372036854775808 <= tmp49 <= 9223372036854775807;
-    var di: SwiftInt := tmp49;
+    var tmp45: SwiftArray<CookingStep> := (plan).steps;
+    assert 0 <= vi < |tmp45|;
+    var tmp46: CookingStep := tmp45[vi];
+    var step0: CookingStep := tmp46;
+    var tmp47: int := 0;
+    assert -9223372036854775808 <= tmp47 <= 9223372036854775807;
+    var di: SwiftInt := tmp47;
     while true
       invariant ((0 <= di) && (di <= |(step0).dependencies|))
-      invariant (forall q50: int {:nowarn} :: ((!((0 <= q50) && (q50 < di))) || (((step0).dependencies[q50] != (step0).id) && ((if (step0).dependencies[q50] in idToIndex then Some(idToIndex[(step0).dependencies[q50]]) else None)).Some?)))
+      invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < di))) || (((step0).dependencies[q0] != (step0).id) && ((if (step0).dependencies[q0] in idToIndex then Some(idToIndex[(step0).dependencies[q0]]) else None)).Some?)))
       invariant (-9223372036854775808 <= totalDuration <= 9223372036854775807)
       invariant (-9223372036854775808 <= i <= 9223372036854775807)
       invariant (-9223372036854775808 <= n <= 9223372036854775807)
       invariant (-9223372036854775808 <= di <= 9223372036854775807)
       invariant (-9223372036854775808 <= vi <= 9223372036854775807)
-      invariant (((|(plan).steps| <= 9223372036854775807) && (forall i50: int :: 0 <= i50 < |(plan).steps| ==> ((|((plan).steps[i50]).dependencies| <= 9223372036854775807)))))
+      invariant (((|(plan).steps| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(plan).steps| ==> ((|((plan).steps[i0]).dependencies| <= 9223372036854775807)))))
       invariant ((|(step0).dependencies| <= 9223372036854775807))
       invariant (|idToIndex| <= 9223372036854775807)
       decreases ((|(step0).dependencies| as int) - (di as int))
     {
+      var tmp48: SwiftArray<SwiftUUID> := (step0).dependencies;
+      var tmp49: int := |tmp48|;
+      assert -9223372036854775808 <= tmp49 <= 9223372036854775807;
+      if !((di < tmp49)) { break; }
       var tmp50: SwiftArray<SwiftUUID> := (step0).dependencies;
-      var tmp51: int := |tmp50|;
-      assert -9223372036854775808 <= tmp51 <= 9223372036854775807;
-      if !((di < tmp51)) { break; }
-      var tmp52: SwiftArray<SwiftUUID> := (step0).dependencies;
-      assert 0 <= di < |tmp52|;
-      var tmp53: SwiftUUID := tmp52[di];
-      var depID: SwiftUUID := tmp53;
-      var tmp54: SwiftUUID := (step0).id;
-      if (depID == tmp54) {
-        var tmp55: TimelineError := selfDependency();
-        res2 := Err(tmp55);
+      assert 0 <= di < |tmp50|;
+      var tmp51: SwiftUUID := tmp50[di];
+      var depID: SwiftUUID := tmp51;
+      var tmp52: SwiftUUID := (step0).id;
+      if (depID == tmp52) {
+        var tmp53: TimelineError := selfDependency();
+        res0 := Err(tmp53);
         return;
       } else {
       }
-      var tmp56: Option<SwiftInt> := (if depID in idToIndex then Some(idToIndex[depID]) else None);
-      var tmp57: bool := (tmp56).Some?;
-      if (!tmp57) {
-        var tmp58: TimelineError := unknownDependency();
-        res2 := Err(tmp58);
+      var tmp54: Option<SwiftInt> := (if depID in idToIndex then Some(idToIndex[depID]) else None);
+      var tmp55: bool := (tmp54).Some?;
+      if (!tmp55) {
+        var tmp56: TimelineError := unknownDependency();
+        res0 := Err(tmp56);
         return;
       } else {
       }
-      var tmp59: int := 1;
-      assert -9223372036854775808 <= tmp59 <= 9223372036854775807;
-      var tmp60: int := (di + tmp59);
-      assert -9223372036854775808 <= tmp60 <= 9223372036854775807;
-      di := tmp60;
+      var tmp57: int := 1;
+      assert -9223372036854775808 <= tmp57 <= 9223372036854775807;
+      var tmp58: int := (di + tmp57);
+      assert -9223372036854775808 <= tmp58 <= 9223372036854775807;
+      di := tmp58;
     }
-    var tmp61: int := 1;
-    assert -9223372036854775808 <= tmp61 <= 9223372036854775807;
-    var tmp62: int := (vi + tmp61);
-    assert -9223372036854775808 <= tmp62 <= 9223372036854775807;
-    vi := tmp62;
+    var tmp59: int := 1;
+    assert -9223372036854775808 <= tmp59 <= 9223372036854775807;
+    var tmp60: int := (vi + tmp59);
+    assert -9223372036854775808 <= tmp60 <= 9223372036854775807;
+    vi := tmp60;
   }
-  var tmp63: SwiftArray<bool> := [];
-  var placed: SwiftArray<bool> := tmp63;
-  var tmp64: int := 0;
-  assert -9223372036854775808 <= tmp64 <= 9223372036854775807;
-  var pi: SwiftInt := tmp64;
+  var tmp61: SwiftArray<bool> := [];
+  var placed: SwiftArray<bool> := tmp61;
+  var tmp62: int := 0;
+  assert -9223372036854775808 <= tmp62 <= 9223372036854775807;
+  var pi: SwiftInt := tmp62;
   while true
     invariant (((0 <= pi) && (pi <= n)) && (|placed| == pi))
-    invariant (forall q65: int {:nowarn} :: ((!((0 <= q65) && (q65 < pi))) || (!placed[q65])))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < pi))) || (!placed[q0])))
     invariant (-9223372036854775808 <= totalDuration <= 9223372036854775807)
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant (-9223372036854775808 <= n <= 9223372036854775807)
     invariant (-9223372036854775808 <= pi <= 9223372036854775807)
     invariant (-9223372036854775808 <= vi <= 9223372036854775807)
-    invariant (((|(plan).steps| <= 9223372036854775807) && (forall i65: int :: 0 <= i65 < |(plan).steps| ==> ((|((plan).steps[i65]).dependencies| <= 9223372036854775807)))))
+    invariant (((|(plan).steps| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(plan).steps| ==> ((|((plan).steps[i0]).dependencies| <= 9223372036854775807)))))
     invariant (|placed| <= 9223372036854775807)
     invariant (|idToIndex| <= 9223372036854775807)
     decreases ((n as int) - (pi as int))
@@ -1084,109 +1084,109 @@ method TimelineScheduler_buildSchedule(plan: MealPlan) returns (res2: SwiftResul
     if !((pi < n)) { break; }
     assert |placed| < 9223372036854775807;
     placed := placed + [false];
-    var tmp65: int := 1;
-    assert -9223372036854775808 <= tmp65 <= 9223372036854775807;
-    var tmp66: int := (pi + tmp65);
-    assert -9223372036854775808 <= tmp66 <= 9223372036854775807;
-    pi := tmp66;
+    var tmp63: int := 1;
+    assert -9223372036854775808 <= tmp63 <= 9223372036854775807;
+    var tmp64: int := (pi + tmp63);
+    assert -9223372036854775808 <= tmp64 <= 9223372036854775807;
+    pi := tmp64;
   }
-  var tmp67: SwiftArray<SwiftInt> := [];
-  var revTopo: SwiftArray<SwiftInt> := tmp67;
+  var tmp65: SwiftArray<SwiftInt> := [];
+  var revTopo: SwiftArray<SwiftInt> := tmp65;
   while true
     invariant ((0 <= |revTopo|) && (|revTopo| <= n))
     invariant (|placed| == n)
-    invariant (forall q68: int {:nowarn} :: ((!((0 <= q68) && (q68 < |revTopo|))) || (((0 <= revTopo[q68]) && (revTopo[q68] < n)) && placed[revTopo[q68]])))
-    invariant (forall q68: int {:nowarn} :: ((!((0 <= q68) && (q68 < n))) || ((!(!placed[q68])) == (!(!(exists q69: int {:nowarn} :: (((0 <= q69) && (q69 < |revTopo|)) && (revTopo[q69] == q68))))))))
-    invariant (forall q68: int {:nowarn} :: (forall q69: int {:nowarn} :: ((!(((((0 <= q68) && (q68 < |revTopo|)) && (0 <= q69)) && (q69 < |revTopo|)) && (q68 != q69))) || (revTopo[q68] != revTopo[q69]))))
-    invariant (forall q68: int {:nowarn} :: (forall q69: int {:nowarn} :: ((!(((((0 <= q68) && (q68 < |revTopo|)) && (0 <= q69)) && (q69 < |revTopo|)) && (((plan).steps[revTopo[q68]]).id in ((plan).steps[revTopo[q69]]).dependencies))) || (q69 < q68))))
-    invariant (forall q68: int {:nowarn} :: (forall q69: int {:nowarn} :: ((!((((((0 <= q68) && (q68 < n)) && (0 <= q69)) && (q69 < n)) && (!placed[q69])) && placed[q68])) || (!(((plan).steps[q68]).id in ((plan).steps[q69]).dependencies)))))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |revTopo|))) || (((0 <= revTopo[q0]) && (revTopo[q0] < n)) && placed[revTopo[q0]])))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < n))) || ((!(!placed[q0])) == (!(!(exists q1: int {:nowarn} :: (((0 <= q1) && (q1 < |revTopo|)) && (revTopo[q1] == q0))))))))
+    invariant (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((((0 <= q0) && (q0 < |revTopo|)) && (0 <= q1)) && (q1 < |revTopo|)) && (q0 != q1))) || (revTopo[q0] != revTopo[q1]))))
+    invariant (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((((0 <= q0) && (q0 < |revTopo|)) && (0 <= q1)) && (q1 < |revTopo|)) && (((plan).steps[revTopo[q0]]).id in ((plan).steps[revTopo[q1]]).dependencies))) || (q1 < q0))))
+    invariant (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!((((((0 <= q0) && (q0 < n)) && (0 <= q1)) && (q1 < n)) && (!placed[q1])) && placed[q0])) || (!(((plan).steps[q0]).id in ((plan).steps[q1]).dependencies)))))
     invariant (-9223372036854775808 <= totalDuration <= 9223372036854775807)
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant (-9223372036854775808 <= n <= 9223372036854775807)
     invariant (-9223372036854775808 <= pi <= 9223372036854775807)
     invariant (-9223372036854775808 <= vi <= 9223372036854775807)
-    invariant (((|(plan).steps| <= 9223372036854775807) && (forall i68: int :: 0 <= i68 < |(plan).steps| ==> ((|((plan).steps[i68]).dependencies| <= 9223372036854775807)))))
+    invariant (((|(plan).steps| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(plan).steps| ==> ((|((plan).steps[i0]).dependencies| <= 9223372036854775807)))))
     invariant (|placed| <= 9223372036854775807)
-    invariant ((|revTopo| <= 9223372036854775807) && (forall i68: int :: 0 <= i68 < |revTopo| ==> (-9223372036854775808 <= revTopo[i68] <= 9223372036854775807)))
+    invariant ((|revTopo| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |revTopo| ==> (-9223372036854775808 <= revTopo[i0] <= 9223372036854775807)))
     invariant (|idToIndex| <= 9223372036854775807)
     decreases ((n as int) - (|revTopo| as int))
   {
-    var tmp68: int := |revTopo|;
+    var tmp66: int := |revTopo|;
+    assert -9223372036854775808 <= tmp66 <= 9223372036854775807;
+    if !((tmp66 < n)) { break; }
+    var tmp67: int := (-1);
+    assert -9223372036854775808 <= tmp67 <= 9223372036854775807;
+    var chosen: SwiftInt := tmp67;
+    var tmp68: int := 0;
     assert -9223372036854775808 <= tmp68 <= 9223372036854775807;
-    if !((tmp68 < n)) { break; }
-    var tmp69: int := (-1);
-    assert -9223372036854775808 <= tmp69 <= 9223372036854775807;
-    var chosen: SwiftInt := tmp69;
-    var tmp70: int := 0;
-    assert -9223372036854775808 <= tmp70 <= 9223372036854775807;
-    var cand: SwiftInt := tmp70;
+    var cand: SwiftInt := tmp68;
     while true
       invariant ((0 <= cand) && (cand <= n))
-      invariant ((chosen == (-1)) || ((((0 <= chosen) && (chosen < cand)) && (!placed[chosen])) && (forall q71: int {:nowarn} :: ((!(((0 <= q71) && (q71 < n)) && (!placed[q71]))) || (!(((plan).steps[chosen]).id in ((plan).steps[q71]).dependencies))))))
+      invariant ((chosen == (-1)) || ((((0 <= chosen) && (chosen < cand)) && (!placed[chosen])) && (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < n)) && (!placed[q0]))) || (!(((plan).steps[chosen]).id in ((plan).steps[q0]).dependencies))))))
       invariant (-9223372036854775808 <= totalDuration <= 9223372036854775807)
       invariant (-9223372036854775808 <= i <= 9223372036854775807)
       invariant (-9223372036854775808 <= n <= 9223372036854775807)
       invariant (-9223372036854775808 <= pi <= 9223372036854775807)
       invariant (-9223372036854775808 <= vi <= 9223372036854775807)
       invariant (-9223372036854775808 <= cand <= 9223372036854775807)
-      invariant (((|(plan).steps| <= 9223372036854775807) && (forall i71: int :: 0 <= i71 < |(plan).steps| ==> ((|((plan).steps[i71]).dependencies| <= 9223372036854775807)))))
+      invariant (((|(plan).steps| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(plan).steps| ==> ((|((plan).steps[i0]).dependencies| <= 9223372036854775807)))))
       invariant (-9223372036854775808 <= chosen <= 9223372036854775807)
       invariant (|placed| <= 9223372036854775807)
-      invariant ((|revTopo| <= 9223372036854775807) && (forall i71: int :: 0 <= i71 < |revTopo| ==> (-9223372036854775808 <= revTopo[i71] <= 9223372036854775807)))
+      invariant ((|revTopo| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |revTopo| ==> (-9223372036854775808 <= revTopo[i0] <= 9223372036854775807)))
       invariant (|idToIndex| <= 9223372036854775807)
       decreases ((n as int) - (cand as int))
     {
       if !((cand < n)) { break; }
       assert 0 <= cand < |placed|;
-      var tmp71: bool := placed[cand];
-      if (!tmp71) {
+      var tmp69: bool := placed[cand];
+      if (!tmp69) {
         var hasUnplacedDependent: bool := false;
-        var tmp72: int := 0;
-        assert -9223372036854775808 <= tmp72 <= 9223372036854775807;
-        var depCheck: SwiftInt := tmp72;
+        var tmp70: int := 0;
+        assert -9223372036854775808 <= tmp70 <= 9223372036854775807;
+        var depCheck: SwiftInt := tmp70;
         while true
           invariant ((0 <= depCheck) && (depCheck <= n))
-          invariant ((!(!hasUnplacedDependent)) || (forall q73: int {:nowarn} :: ((!(((0 <= q73) && (q73 < depCheck)) && (!placed[q73]))) || (!(((plan).steps[cand]).id in ((plan).steps[q73]).dependencies)))))
+          invariant ((!(!hasUnplacedDependent)) || (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < depCheck)) && (!placed[q0]))) || (!(((plan).steps[cand]).id in ((plan).steps[q0]).dependencies)))))
           invariant (-9223372036854775808 <= totalDuration <= 9223372036854775807)
           invariant (-9223372036854775808 <= i <= 9223372036854775807)
           invariant (-9223372036854775808 <= n <= 9223372036854775807)
           invariant (-9223372036854775808 <= pi <= 9223372036854775807)
           invariant (-9223372036854775808 <= vi <= 9223372036854775807)
           invariant (-9223372036854775808 <= cand <= 9223372036854775807)
-          invariant (((|(plan).steps| <= 9223372036854775807) && (forall i73: int :: 0 <= i73 < |(plan).steps| ==> ((|((plan).steps[i73]).dependencies| <= 9223372036854775807)))))
+          invariant (((|(plan).steps| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(plan).steps| ==> ((|((plan).steps[i0]).dependencies| <= 9223372036854775807)))))
           invariant (-9223372036854775808 <= chosen <= 9223372036854775807)
           invariant (|placed| <= 9223372036854775807)
-          invariant ((|revTopo| <= 9223372036854775807) && (forall i73: int :: 0 <= i73 < |revTopo| ==> (-9223372036854775808 <= revTopo[i73] <= 9223372036854775807)))
+          invariant ((|revTopo| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |revTopo| ==> (-9223372036854775808 <= revTopo[i0] <= 9223372036854775807)))
           invariant (-9223372036854775808 <= depCheck <= 9223372036854775807)
           invariant (|idToIndex| <= 9223372036854775807)
           decreases ((n as int) - (depCheck as int))
         {
           if !((depCheck < n)) { break; }
           assert 0 <= depCheck < |placed|;
-          var tmp73: bool := placed[depCheck];
-          var tmp74: bool := (!tmp73);
-          if tmp74 {
-            var tmp75: SwiftArray<CookingStep> := (plan).steps;
-            assert 0 <= depCheck < |tmp75|;
-            var tmp76: CookingStep := tmp75[depCheck];
-            var tmp77: SwiftArray<SwiftUUID> := (tmp76).dependencies;
-            var tmp78: SwiftArray<CookingStep> := (plan).steps;
-            assert 0 <= cand < |tmp78|;
-            var tmp79: CookingStep := tmp78[cand];
-            var tmp80: SwiftUUID := (tmp79).id;
-            var tmp81: bool := (tmp80 in tmp77);
-            tmp74 := tmp81;
+          var tmp71: bool := placed[depCheck];
+          var tmp72: bool := (!tmp71);
+          if tmp72 {
+            var tmp73: SwiftArray<CookingStep> := (plan).steps;
+            assert 0 <= depCheck < |tmp73|;
+            var tmp74: CookingStep := tmp73[depCheck];
+            var tmp75: SwiftArray<SwiftUUID> := (tmp74).dependencies;
+            var tmp76: SwiftArray<CookingStep> := (plan).steps;
+            assert 0 <= cand < |tmp76|;
+            var tmp77: CookingStep := tmp76[cand];
+            var tmp78: SwiftUUID := (tmp77).id;
+            var tmp79: bool := (tmp78 in tmp75);
+            tmp72 := tmp79;
           }
-          if tmp74 {
+          if tmp72 {
             hasUnplacedDependent := true;
             break;
           } else {
           }
-          var tmp82: int := 1;
-          assert -9223372036854775808 <= tmp82 <= 9223372036854775807;
-          var tmp83: int := (depCheck + tmp82);
-          assert -9223372036854775808 <= tmp83 <= 9223372036854775807;
-          depCheck := tmp83;
+          var tmp80: int := 1;
+          assert -9223372036854775808 <= tmp80 <= 9223372036854775807;
+          var tmp81: int := (depCheck + tmp80);
+          assert -9223372036854775808 <= tmp81 <= 9223372036854775807;
+          depCheck := tmp81;
         }
         if (!hasUnplacedDependent) {
           chosen := cand;
@@ -1195,17 +1195,17 @@ method TimelineScheduler_buildSchedule(plan: MealPlan) returns (res2: SwiftResul
         }
       } else {
       }
-      var tmp84: int := 1;
-      assert -9223372036854775808 <= tmp84 <= 9223372036854775807;
-      var tmp85: int := (cand + tmp84);
-      assert -9223372036854775808 <= tmp85 <= 9223372036854775807;
-      cand := tmp85;
+      var tmp82: int := 1;
+      assert -9223372036854775808 <= tmp82 <= 9223372036854775807;
+      var tmp83: int := (cand + tmp82);
+      assert -9223372036854775808 <= tmp83 <= 9223372036854775807;
+      cand := tmp83;
     }
-    var tmp86: int := 0;
-    assert -9223372036854775808 <= tmp86 <= 9223372036854775807;
-    if (chosen < tmp86) {
-      var tmp87: TimelineError := dependencyCycle();
-      res2 := Err(tmp87);
+    var tmp84: int := 0;
+    assert -9223372036854775808 <= tmp84 <= 9223372036854775807;
+    if (chosen < tmp84) {
+      var tmp85: TimelineError := dependencyCycle();
+      res0 := Err(tmp85);
       return;
     } else {
     }
@@ -1228,23 +1228,23 @@ method TimelineScheduler_buildSchedule(plan: MealPlan) returns (res2: SwiftResul
     }
   }
   assert {:split_here} true;
-  var tmp88: SwiftArray<ScheduledStep> := [];
-  var scheduled: SwiftArray<ScheduledStep> := tmp88;
-  var tmp89: SwiftInt := (plan).targetServeMinute;
-  var minStartSoFar: SwiftInt := tmp89;
-  var tmp90: int := 0;
-  assert -9223372036854775808 <= tmp90 <= 9223372036854775807;
-  var k: SwiftInt := tmp90;
+  var tmp86: SwiftArray<ScheduledStep> := [];
+  var scheduled: SwiftArray<ScheduledStep> := tmp86;
+  var tmp87: SwiftInt := (plan).targetServeMinute;
+  var minStartSoFar: SwiftInt := tmp87;
+  var tmp88: int := 0;
+  assert -9223372036854775808 <= tmp88 <= 9223372036854775807;
+  var k: SwiftInt := tmp88;
   ActiveOvenCountZeroAll(scheduled, (plan).ovenRackCapacity);
   while true
     invariant (((0 <= k) && (k <= n)) && (|scheduled| == k))
     invariant (minStartSoFar >= (((plan).targetServeMinute as int) - (totalDuration as int)))
     invariant (minStartSoFar <= (plan).targetServeMinute)
-    invariant (forall q91: int {:nowarn} :: ((!((0 <= q91) && (q91 < k))) || ((((((((scheduled[q91]).step == (plan).steps[revTopo[q91]]) && ((scheduled[q91]).id == ((scheduled[q91]).step).id)) && ((((scheduled[q91]).endMinute as int) - ((scheduled[q91]).startMinute as int)) == ((scheduled[q91]).step).durationMinutes)) && (((scheduled[q91]).step).durationMinutes > 0)) && ((scheduled[q91]).endMinute <= (plan).targetServeMinute)) && ((scheduled[q91]).startMinute >= minStartSoFar)) && ((scheduled[q91]).status == pending()))))
-    invariant (forall q91: int {:nowarn} :: (forall q92: int {:nowarn} :: ((!(((((0 <= q91) && (q91 < k)) && (0 <= q92)) && (q92 < k)) && (q91 != q92))) || ((scheduled[q91]).id != (scheduled[q92]).id))))
-    invariant (forall q91: int {:nowarn} :: (forall q92: int {:nowarn} :: ((!(((((0 <= q91) && (q91 < k)) && (0 <= q92)) && (q92 < k)) && ((scheduled[q92]).id in ((scheduled[q91]).step).dependencies))) || ((scheduled[q92]).endMinute <= (scheduled[q91]).startMinute))))
-    invariant (forall q91: int {:nowarn} :: (forall q92: int {:nowarn} :: ((!(((((0 <= q91) && (q91 < k)) && (0 <= q92)) && (q92 < k)) && (q91 != q92))) || (!TimelineScheduler_hasTemperatureConflict(scheduled[q91], scheduled[q92])))))
-    invariant (forall q91: int {:nowarn} :: ((!(((-9223372036854775808) <= q91) && (q91 <= 9223372036854775807))) || (TimelineScheduler_activeOvenCountPrefix(scheduled, q91, |scheduled|) <= (plan).ovenRackCapacity)))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < k))) || ((((((((scheduled[q0]).step == (plan).steps[revTopo[q0]]) && ((scheduled[q0]).id == ((scheduled[q0]).step).id)) && ((((scheduled[q0]).endMinute as int) - ((scheduled[q0]).startMinute as int)) == ((scheduled[q0]).step).durationMinutes)) && (((scheduled[q0]).step).durationMinutes > 0)) && ((scheduled[q0]).endMinute <= (plan).targetServeMinute)) && ((scheduled[q0]).startMinute >= minStartSoFar)) && ((scheduled[q0]).status == pending()))))
+    invariant (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((((0 <= q0) && (q0 < k)) && (0 <= q1)) && (q1 < k)) && (q0 != q1))) || ((scheduled[q0]).id != (scheduled[q1]).id))))
+    invariant (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((((0 <= q0) && (q0 < k)) && (0 <= q1)) && (q1 < k)) && ((scheduled[q1]).id in ((scheduled[q0]).step).dependencies))) || ((scheduled[q1]).endMinute <= (scheduled[q0]).startMinute))))
+    invariant (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((((0 <= q0) && (q0 < k)) && (0 <= q1)) && (q1 < k)) && (q0 != q1))) || (!TimelineScheduler_hasTemperatureConflict(scheduled[q0], scheduled[q1])))))
+    invariant (forall q0: int {:nowarn} :: ((!(((-9223372036854775808) <= q0) && (q0 <= 9223372036854775807))) || (TimelineScheduler_activeOvenCountPrefix(scheduled, q0, |scheduled|) <= (plan).ovenRackCapacity)))
     invariant (-9223372036854775808 <= minStartSoFar <= 9223372036854775807)
     invariant (-9223372036854775808 <= totalDuration <= 9223372036854775807)
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
@@ -1252,30 +1252,30 @@ method TimelineScheduler_buildSchedule(plan: MealPlan) returns (res2: SwiftResul
     invariant (-9223372036854775808 <= n <= 9223372036854775807)
     invariant (-9223372036854775808 <= pi <= 9223372036854775807)
     invariant (-9223372036854775808 <= vi <= 9223372036854775807)
-    invariant (((|(plan).steps| <= 9223372036854775807) && (forall i91: int :: 0 <= i91 < |(plan).steps| ==> ((|((plan).steps[i91]).dependencies| <= 9223372036854775807)))))
+    invariant (((|(plan).steps| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(plan).steps| ==> ((|((plan).steps[i0]).dependencies| <= 9223372036854775807)))))
     invariant (|placed| <= 9223372036854775807)
-    invariant ((|revTopo| <= 9223372036854775807) && (forall i91: int :: 0 <= i91 < |revTopo| ==> (-9223372036854775808 <= revTopo[i91] <= 9223372036854775807)))
+    invariant ((|revTopo| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |revTopo| ==> (-9223372036854775808 <= revTopo[i0] <= 9223372036854775807)))
     invariant (|idToIndex| <= 9223372036854775807)
-    invariant ((|scheduled| <= 9223372036854775807) && (forall i91: int :: 0 <= i91 < |scheduled| ==> (((|((scheduled[i91]).step).dependencies| <= 9223372036854775807)))))
+    invariant ((|scheduled| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |scheduled| ==> (((|((scheduled[i0]).step).dependencies| <= 9223372036854775807)))))
     decreases ((n as int) - (k as int))
   {
     if !((k < n)) { break; }
     assert 0 <= k < |revTopo|;
-    var tmp91: SwiftInt := revTopo[k];
-    var stepIdx: SwiftInt := tmp91;
-    var tmp92: SwiftArray<CookingStep> := (plan).steps;
-    assert 0 <= stepIdx < |tmp92|;
-    var tmp93: CookingStep := tmp92[stepIdx];
-    var step1: CookingStep := tmp93;
-    var tmp94: SwiftInt := (plan).targetServeMinute;
-    var latestEnd: SwiftInt := tmp94;
-    var tmp95: int := 0;
-    assert -9223372036854775808 <= tmp95 <= 9223372036854775807;
-    var j: SwiftInt := tmp95;
+    var tmp89: SwiftInt := revTopo[k];
+    var stepIdx: SwiftInt := tmp89;
+    var tmp90: SwiftArray<CookingStep> := (plan).steps;
+    assert 0 <= stepIdx < |tmp90|;
+    var tmp91: CookingStep := tmp90[stepIdx];
+    var step1: CookingStep := tmp91;
+    var tmp92: SwiftInt := (plan).targetServeMinute;
+    var latestEnd: SwiftInt := tmp92;
+    var tmp93: int := 0;
+    assert -9223372036854775808 <= tmp93 <= 9223372036854775807;
+    var j: SwiftInt := tmp93;
     while true
       invariant ((0 <= j) && (j <= k))
       invariant ((minStartSoFar <= latestEnd) && (latestEnd <= (plan).targetServeMinute))
-      invariant (forall q96: int {:nowarn} :: ((!(((0 <= q96) && (q96 < j)) && ((step1).id in ((scheduled[q96]).step).dependencies))) || (latestEnd <= (scheduled[q96]).startMinute)))
+      invariant (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < j)) && ((step1).id in ((scheduled[q0]).step).dependencies))) || (latestEnd <= (scheduled[q0]).startMinute)))
       invariant (-9223372036854775808 <= minStartSoFar <= 9223372036854775807)
       invariant (-9223372036854775808 <= totalDuration <= 9223372036854775807)
       invariant (-9223372036854775808 <= i <= 9223372036854775807)
@@ -1284,65 +1284,65 @@ method TimelineScheduler_buildSchedule(plan: MealPlan) returns (res2: SwiftResul
       invariant (-9223372036854775808 <= n <= 9223372036854775807)
       invariant (-9223372036854775808 <= pi <= 9223372036854775807)
       invariant (-9223372036854775808 <= vi <= 9223372036854775807)
-      invariant (((|(plan).steps| <= 9223372036854775807) && (forall i96: int :: 0 <= i96 < |(plan).steps| ==> ((|((plan).steps[i96]).dependencies| <= 9223372036854775807)))))
+      invariant (((|(plan).steps| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(plan).steps| ==> ((|((plan).steps[i0]).dependencies| <= 9223372036854775807)))))
       invariant ((|(step1).dependencies| <= 9223372036854775807))
       invariant (|placed| <= 9223372036854775807)
-      invariant ((|revTopo| <= 9223372036854775807) && (forall i96: int :: 0 <= i96 < |revTopo| ==> (-9223372036854775808 <= revTopo[i96] <= 9223372036854775807)))
+      invariant ((|revTopo| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |revTopo| ==> (-9223372036854775808 <= revTopo[i0] <= 9223372036854775807)))
       invariant (-9223372036854775808 <= stepIdx <= 9223372036854775807)
       invariant (|idToIndex| <= 9223372036854775807)
       invariant (-9223372036854775808 <= latestEnd <= 9223372036854775807)
-      invariant ((|scheduled| <= 9223372036854775807) && (forall i96: int :: 0 <= i96 < |scheduled| ==> (((|((scheduled[i96]).step).dependencies| <= 9223372036854775807)))))
+      invariant ((|scheduled| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |scheduled| ==> (((|((scheduled[i0]).step).dependencies| <= 9223372036854775807)))))
       decreases ((k as int) - (j as int))
     {
       if !((j < k)) { break; }
       assert 0 <= j < |scheduled|;
-      var tmp96: ScheduledStep := scheduled[j];
-      var tmp97: CookingStep := (tmp96).step;
-      var tmp98: SwiftArray<SwiftUUID> := (tmp97).dependencies;
-      var tmp99: SwiftUUID := (step1).id;
-      var tmp100: bool := (tmp99 in tmp98);
-      if tmp100 {
+      var tmp94: ScheduledStep := scheduled[j];
+      var tmp95: CookingStep := (tmp94).step;
+      var tmp96: SwiftArray<SwiftUUID> := (tmp95).dependencies;
+      var tmp97: SwiftUUID := (step1).id;
+      var tmp98: bool := (tmp97 in tmp96);
+      if tmp98 {
         assert 0 <= j < |scheduled|;
-        var tmp101: ScheduledStep := scheduled[j];
-        var tmp102: SwiftInt := (tmp101).startMinute;
-        if (tmp102 < latestEnd) {
+        var tmp99: ScheduledStep := scheduled[j];
+        var tmp100: SwiftInt := (tmp99).startMinute;
+        if (tmp100 < latestEnd) {
           assert 0 <= j < |scheduled|;
-          var tmp103: ScheduledStep := scheduled[j];
-          var tmp104: SwiftInt := (tmp103).startMinute;
-          latestEnd := tmp104;
+          var tmp101: ScheduledStep := scheduled[j];
+          var tmp102: SwiftInt := (tmp101).startMinute;
+          latestEnd := tmp102;
         } else {
         }
       } else {
       }
-      var tmp105: int := 1;
-      assert -9223372036854775808 <= tmp105 <= 9223372036854775807;
-      var tmp106: int := (j + tmp105);
-      assert -9223372036854775808 <= tmp106 <= 9223372036854775807;
-      j := tmp106;
+      var tmp103: int := 1;
+      assert -9223372036854775808 <= tmp103 <= 9223372036854775807;
+      var tmp104: int := (j + tmp103);
+      assert -9223372036854775808 <= tmp104 <= 9223372036854775807;
+      j := tmp104;
     }
     var chosenEnd: SwiftInt;
-    var tmp107: StepResource := (step1).resource;
-    var tmp108: bool := TimelineScheduler_usesOven(tmp107);
-    if tmp108 {
-      var tmp109: SwiftInt := (step1).durationMinutes;
-      var tmp110: StepResource := (step1).resource;
-      var tmp111: SwiftInt := TimelineScheduler_ovenTemp(tmp110);
-      var tmp112: SwiftInt := (plan).ovenRackCapacity;
-      var tmp113: SwiftInt := TimelineScheduler_findLatestValidOvenEnd(scheduled, tmp109, tmp111, latestEnd, tmp112, minStartSoFar);
-      chosenEnd := tmp113;
+    var tmp105: StepResource := (step1).resource;
+    var tmp106: bool := TimelineScheduler_usesOven(tmp105);
+    if tmp106 {
+      var tmp107: SwiftInt := (step1).durationMinutes;
+      var tmp108: StepResource := (step1).resource;
+      var tmp109: SwiftInt := TimelineScheduler_ovenTemp(tmp108);
+      var tmp110: SwiftInt := (plan).ovenRackCapacity;
+      var tmp111: SwiftInt := TimelineScheduler_findLatestValidOvenEnd(scheduled, tmp107, tmp109, latestEnd, tmp110, minStartSoFar);
+      chosenEnd := tmp111;
     } else {
       chosenEnd := latestEnd;
     }
-    var tmp114: SwiftInt := (step1).durationMinutes;
-    var tmp115: int := (chosenEnd - tmp114);
+    var tmp112: SwiftInt := (step1).durationMinutes;
+    var tmp113: int := (chosenEnd - tmp112);
+    assert -9223372036854775808 <= tmp113 <= 9223372036854775807;
+    var chosenStart: SwiftInt := tmp113;
+    var tmp114: SwiftInt := (plan).targetServeMinute;
+    var tmp115: int := (tmp114 - totalDuration);
     assert -9223372036854775808 <= tmp115 <= 9223372036854775807;
-    var chosenStart: SwiftInt := tmp115;
-    var tmp116: SwiftInt := (plan).targetServeMinute;
-    var tmp117: int := (tmp116 - totalDuration);
-    assert -9223372036854775808 <= tmp117 <= 9223372036854775807;
-    if (chosenStart < tmp117) {
-      var tmp118: TimelineError := scheduleOverflow();
-      res2 := Err(tmp118);
+    if (chosenStart < tmp115) {
+      var tmp116: TimelineError := scheduleOverflow();
+      res0 := Err(tmp116);
       return;
     } else {
     }
@@ -1350,41 +1350,41 @@ method TimelineScheduler_buildSchedule(plan: MealPlan) returns (res2: SwiftResul
       minStartSoFar := chosenStart;
     } else {
     }
-    var tmp119: SwiftUUID := (step1).id;
-    var tmp120: StepStatus := pending();
-    var tmp121: ScheduledStep := MakeScheduledStep(tmp119, step1, chosenStart, chosenEnd, tmp120);
+    var tmp117: SwiftUUID := (step1).id;
+    var tmp118: StepStatus := pending();
+    var tmp119: ScheduledStep := MakeScheduledStep(tmp117, step1, chosenStart, chosenEnd, tmp118);
     assert |scheduled| < 9223372036854775807;
-    if TimelineScheduler_usesOven((tmp121).step.resource) {
-      assert (tmp121).startMinute == chosenEnd - (step1).durationMinutes && (tmp121).endMinute == chosenEnd;
+    if TimelineScheduler_usesOven((tmp119).step.resource) {
+      assert (tmp119).startMinute == chosenEnd - (step1).durationMinutes && (tmp119).endMinute == chosenEnd;
     }
-    ActiveOvenCountAppendAll(scheduled, tmp121, (plan).ovenRackCapacity);
-    scheduled := scheduled + [tmp121];
-    var tmp122: int := 1;
-    assert -9223372036854775808 <= tmp122 <= 9223372036854775807;
-    var tmp123: int := (k + tmp122);
-    assert -9223372036854775808 <= tmp123 <= 9223372036854775807;
-    k := tmp123;
+    ActiveOvenCountAppendAll(scheduled, tmp119, (plan).ovenRackCapacity);
+    scheduled := scheduled + [tmp119];
+    var tmp120: int := 1;
+    assert -9223372036854775808 <= tmp120 <= 9223372036854775807;
+    var tmp121: int := (k + tmp120);
+    assert -9223372036854775808 <= tmp121 <= 9223372036854775807;
+    k := tmp121;
   }
   assert {:split_here} true;
-  var tmp124: SwiftArray<ScheduledStep> := TimelineScheduler_sortChronologically(scheduled);
-  var sorted: SwiftArray<ScheduledStep> := tmp124;
+  var tmp122: SwiftArray<ScheduledStep> := TimelineScheduler_sortChronologically(scheduled);
+  var sorted: SwiftArray<ScheduledStep> := tmp122;
   BuildSchedulePermTransfer(scheduled, sorted, plan);
-  var tmp125: SwiftUUID := (plan).id;
-  var tmp126: SwiftText := (plan).title;
-  var tmp127: SwiftInt := (plan).targetServeMinute;
-  var tmp128: SwiftInt := (plan).targetServeMinute;
-  var tmp129: SwiftInt := (plan).ovenRackCapacity;
-  var tmp130: CookingSchedule := MakeCookingSchedule(tmp125, tmp126, tmp127, tmp128, tmp129, sorted);
-  res2 := Ok(tmp130);
+  var tmp123: SwiftUUID := (plan).id;
+  var tmp124: SwiftText := (plan).title;
+  var tmp125: SwiftInt := (plan).targetServeMinute;
+  var tmp126: SwiftInt := (plan).targetServeMinute;
+  var tmp127: SwiftInt := (plan).ovenRackCapacity;
+  var tmp128: CookingSchedule := MakeCookingSchedule(tmp123, tmp124, tmp125, tmp126, tmp127, sorted);
+  res0 := Ok(tmp128);
   return;
   assert false;
 }
 
 // Swift: setStepStatus
 method TimelineScheduler_setStepStatus(schedule: CookingSchedule, stepID: SwiftUUID, newStatus: StepStatus) returns (res0: SwiftResult<CookingSchedule, TimelineError>)
-  requires (((|(schedule).entries| <= 9223372036854775807) && (forall i1: int :: 0 <= i1 < |(schedule).entries| ==> (((|(((schedule).entries[i1]).step).dependencies| <= 9223372036854775807))))))
-  ensures (((res0).Ok? ==> (((|((res0).value).entries| <= 9223372036854775807) && (forall i1: int :: 0 <= i1 < |((res0).value).entries| ==> (((|((((res0).value).entries[i1]).step).dependencies| <= 9223372036854775807))))))))
-  ensures (match res0 { case Ok(tmp1) => (((((|(tmp1).entries| == |(schedule).entries|) && ((tmp1).projectedServeMinute == (schedule).projectedServeMinute)) && ((tmp1).targetServeMinute == (schedule).targetServeMinute)) && ((tmp1).ovenRackCapacity == (schedule).ovenRackCapacity)) && (forall q2: int {:nowarn} :: ((!((0 <= q2) && (q2 < |(schedule).entries|))) || ((((((((tmp1).entries[q2]).id == ((schedule).entries[q2]).id) && (((tmp1).entries[q2]).step == ((schedule).entries[q2]).step)) && (((tmp1).entries[q2]).startMinute == ((schedule).entries[q2]).startMinute)) && (((tmp1).entries[q2]).endMinute == ((schedule).entries[q2]).endMinute)) && ((!(((tmp1).entries[q2]).id == stepID)) || (((tmp1).entries[q2]).status == newStatus))) && ((!(((tmp1).entries[q2]).id != stepID)) || (((tmp1).entries[q2]).status == ((schedule).entries[q2]).status)))))) case Err(tmp1) => true })
+  requires (((|(schedule).entries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(schedule).entries| ==> (((|(((schedule).entries[i0]).step).dependencies| <= 9223372036854775807))))))
+  ensures (((res0).Ok? ==> (((|((res0).value).entries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |((res0).value).entries| ==> (((|((((res0).value).entries[i0]).step).dependencies| <= 9223372036854775807))))))))
+  ensures (match res0 { case Ok(tmp1) => (((((|(tmp1).entries| == |(schedule).entries|) && ((tmp1).projectedServeMinute == (schedule).projectedServeMinute)) && ((tmp1).targetServeMinute == (schedule).targetServeMinute)) && ((tmp1).ovenRackCapacity == (schedule).ovenRackCapacity)) && (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(schedule).entries|))) || ((((((((tmp1).entries[q0]).id == ((schedule).entries[q0]).id) && (((tmp1).entries[q0]).step == ((schedule).entries[q0]).step)) && (((tmp1).entries[q0]).startMinute == ((schedule).entries[q0]).startMinute)) && (((tmp1).entries[q0]).endMinute == ((schedule).entries[q0]).endMinute)) && ((!(((tmp1).entries[q0]).id == stepID)) || (((tmp1).entries[q0]).status == newStatus))) && ((!(((tmp1).entries[q0]).id != stepID)) || (((tmp1).entries[q0]).status == ((schedule).entries[q0]).status)))))) case Err(tmp1) => true })
 {
   var found: bool := false;
   var tmp1: SwiftArray<ScheduledStep> := [];
@@ -1395,10 +1395,10 @@ method TimelineScheduler_setStepStatus(schedule: CookingSchedule, stepID: SwiftU
   while true
     invariant ((0 <= i) && (i <= |(schedule).entries|))
     invariant (|updated| == i)
-    invariant (forall q3: int {:nowarn} :: ((!((0 <= q3) && (q3 < i))) || (((((((updated[q3]).id == ((schedule).entries[q3]).id) && ((updated[q3]).step == ((schedule).entries[q3]).step)) && ((updated[q3]).startMinute == ((schedule).entries[q3]).startMinute)) && ((updated[q3]).endMinute == ((schedule).entries[q3]).endMinute)) && ((!((updated[q3]).id == stepID)) || ((updated[q3]).status == newStatus))) && ((!((updated[q3]).id != stepID)) || ((updated[q3]).status == ((schedule).entries[q3]).status)))))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < i))) || (((((((updated[q0]).id == ((schedule).entries[q0]).id) && ((updated[q0]).step == ((schedule).entries[q0]).step)) && ((updated[q0]).startMinute == ((schedule).entries[q0]).startMinute)) && ((updated[q0]).endMinute == ((schedule).entries[q0]).endMinute)) && ((!((updated[q0]).id == stepID)) || ((updated[q0]).status == newStatus))) && ((!((updated[q0]).id != stepID)) || ((updated[q0]).status == ((schedule).entries[q0]).status)))))
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
-    invariant ((|updated| <= 9223372036854775807) && (forall i3: int :: 0 <= i3 < |updated| ==> (((|((updated[i3]).step).dependencies| <= 9223372036854775807)))))
-    invariant (((|(schedule).entries| <= 9223372036854775807) && (forall i3: int :: 0 <= i3 < |(schedule).entries| ==> (((|(((schedule).entries[i3]).step).dependencies| <= 9223372036854775807))))))
+    invariant ((|updated| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |updated| ==> (((|((updated[i0]).step).dependencies| <= 9223372036854775807)))))
+    invariant (((|(schedule).entries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(schedule).entries| ==> (((|(((schedule).entries[i0]).step).dependencies| <= 9223372036854775807))))))
     decreases ((|(schedule).entries| as int) - (i as int))
   {
     var tmp3: SwiftArray<ScheduledStep> := (schedule).entries;
@@ -1447,347 +1447,347 @@ method TimelineScheduler_setStepStatus(schedule: CookingSchedule, stepID: SwiftU
 }
 
 // Swift: delayValidateAndBuildBase
-method TimelineScheduler_delayValidateAndBuildBase(schedule: CookingSchedule, stepID: SwiftUUID, extraMinutes: SwiftInt) returns (res1: SwiftResult<SwiftArray<ScheduledStep>, TimelineError>)
-  requires (((|(schedule).entries| <= 9223372036854775807) && (forall i2: int :: 0 <= i2 < |(schedule).entries| ==> (((|(((schedule).entries[i2]).step).dependencies| <= 9223372036854775807))))))
+method TimelineScheduler_delayValidateAndBuildBase(schedule: CookingSchedule, stepID: SwiftUUID, extraMinutes: SwiftInt) returns (res0: SwiftResult<SwiftArray<ScheduledStep>, TimelineError>)
+  requires (((|(schedule).entries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(schedule).entries| ==> (((|(((schedule).entries[i0]).step).dependencies| <= 9223372036854775807))))))
   requires (-9223372036854775808 <= extraMinutes <= 9223372036854775807)
-  ensures (((res1).Ok? ==> ((|(res1).value| <= 9223372036854775807) && (forall i2: int :: 0 <= i2 < |(res1).value| ==> (((|(((res1).value[i2]).step).dependencies| <= 9223372036854775807)))))))
-  ensures (match res1 { case Ok(tmp2) => (((((((((extraMinutes > 0) && (extraMinutes <= 1000000000)) && ((schedule).ovenRackCapacity >= 1)) && ((schedule).targetServeMinute >= (-1000000000))) && ((schedule).targetServeMinute <= 1000000000)) && ((schedule).projectedServeMinute >= (-1000000000))) && ((schedule).projectedServeMinute <= 1000000000)) && (|tmp2| == |(schedule).entries|)) && (|tmp2| <= 10000)) case Err(tmp2) => true })
-  ensures (match res1 { case Ok(tmp2) => (forall q3: int {:nowarn} :: ((!((0 <= q3) && (q3 < |(schedule).entries|))) || (((((((((((((((((schedule).entries[q3]).id == (((schedule).entries[q3]).step).id) && ((tmp2[q3]).id == ((schedule).entries[q3]).id)) && ((tmp2[q3]).id == ((tmp2[q3]).step).id)) && ((tmp2[q3]).status == ((schedule).entries[q3]).status)) && (((tmp2[q3]).step).dependencies == (((schedule).entries[q3]).step).dependencies)) && (((tmp2[q3]).step).resource == (((schedule).entries[q3]).step).resource)) && ((tmp2[q3]).startMinute == ((schedule).entries[q3]).startMinute)) && ((tmp2[q3]).startMinute >= (-2000000000))) && ((tmp2[q3]).startMinute <= (schedule).projectedServeMinute)) && (((tmp2[q3]).step).durationMinutes > 0)) && (((tmp2[q3]).step).durationMinutes <= 1000000000)) && ((((tmp2[q3]).endMinute as int) - ((tmp2[q3]).startMinute as int)) == ((tmp2[q3]).step).durationMinutes)) && ((tmp2[q3]).endMinute >= ((schedule).entries[q3]).endMinute)) && ((tmp2[q3]).endMinute <= 2000000000)) && ((!TimelineScheduler_usesOven(((tmp2[q3]).step).resource)) || (TimelineScheduler_ovenTemp(((tmp2[q3]).step).resource) > 0))))) case Err(tmp2) => true })
-  ensures (match res1 { case Ok(tmp2) => (forall q3: int {:nowarn} :: (forall q4: int {:nowarn} :: ((!(((((0 <= q3) && (q3 < |(schedule).entries|)) && (0 <= q4)) && (q4 < |(schedule).entries|)) && (q3 != q4))) || ((((schedule).entries[q3]).id != ((schedule).entries[q4]).id) && ((tmp2[q3]).id != (tmp2[q4]).id))))) case Err(tmp2) => true })
-  ensures (match res1 { case Ok(tmp2) => (forall q3: int {:nowarn} :: ((!((0 <= q3) && (q3 < |(schedule).entries|))) || (((!(((schedule).entries[q3]).id == stepID)) || (((((schedule).entries[q3]).status != completed()) && ((tmp2[q3]).endMinute == ((((schedule).entries[q3]).endMinute as int) + (extraMinutes as int)))) && (((tmp2[q3]).step).durationMinutes == (((((schedule).entries[q3]).step).durationMinutes as int) + (extraMinutes as int))))) && ((!(((schedule).entries[q3]).id != stepID)) || (tmp2[q3] == (schedule).entries[q3]))))) case Err(tmp2) => true })
+  ensures (((res0).Ok? ==> ((|(res0).value| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(res0).value| ==> (((|(((res0).value[i0]).step).dependencies| <= 9223372036854775807)))))))
+  ensures (match res0 { case Ok(tmp1) => (((((((((extraMinutes > 0) && (extraMinutes <= 1000000000)) && ((schedule).ovenRackCapacity >= 1)) && ((schedule).targetServeMinute >= (-1000000000))) && ((schedule).targetServeMinute <= 1000000000)) && ((schedule).projectedServeMinute >= (-1000000000))) && ((schedule).projectedServeMinute <= 1000000000)) && (|tmp1| == |(schedule).entries|)) && (|tmp1| <= 10000)) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(schedule).entries|))) || (((((((((((((((((schedule).entries[q0]).id == (((schedule).entries[q0]).step).id) && ((tmp1[q0]).id == ((schedule).entries[q0]).id)) && ((tmp1[q0]).id == ((tmp1[q0]).step).id)) && ((tmp1[q0]).status == ((schedule).entries[q0]).status)) && (((tmp1[q0]).step).dependencies == (((schedule).entries[q0]).step).dependencies)) && (((tmp1[q0]).step).resource == (((schedule).entries[q0]).step).resource)) && ((tmp1[q0]).startMinute == ((schedule).entries[q0]).startMinute)) && ((tmp1[q0]).startMinute >= (-2000000000))) && ((tmp1[q0]).startMinute <= (schedule).projectedServeMinute)) && (((tmp1[q0]).step).durationMinutes > 0)) && (((tmp1[q0]).step).durationMinutes <= 1000000000)) && ((((tmp1[q0]).endMinute as int) - ((tmp1[q0]).startMinute as int)) == ((tmp1[q0]).step).durationMinutes)) && ((tmp1[q0]).endMinute >= ((schedule).entries[q0]).endMinute)) && ((tmp1[q0]).endMinute <= 2000000000)) && ((!TimelineScheduler_usesOven(((tmp1[q0]).step).resource)) || (TimelineScheduler_ovenTemp(((tmp1[q0]).step).resource) > 0))))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((((0 <= q0) && (q0 < |(schedule).entries|)) && (0 <= q1)) && (q1 < |(schedule).entries|)) && (q0 != q1))) || ((((schedule).entries[q0]).id != ((schedule).entries[q1]).id) && ((tmp1[q0]).id != (tmp1[q1]).id))))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(schedule).entries|))) || (((!(((schedule).entries[q0]).id == stepID)) || (((((schedule).entries[q0]).status != completed()) && ((tmp1[q0]).endMinute == ((((schedule).entries[q0]).endMinute as int) + (extraMinutes as int)))) && (((tmp1[q0]).step).durationMinutes == (((((schedule).entries[q0]).step).durationMinutes as int) + (extraMinutes as int))))) && ((!(((schedule).entries[q0]).id != stepID)) || (tmp1[q0] == (schedule).entries[q0]))))) case Err(tmp1) => true })
 {
-  var tmp2: int := 0;
-  assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
-  if (extraMinutes <= tmp2) {
-    var tmp3: TimelineError := nonPositiveDelay();
-    res1 := Err(tmp3);
+  var tmp1: int := 0;
+  assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
+  if (extraMinutes <= tmp1) {
+    var tmp2: TimelineError := nonPositiveDelay();
+    res0 := Err(tmp2);
     return;
   } else {
   }
-  var tmp4: int := 1000000000;
-  assert -9223372036854775808 <= tmp4 <= 9223372036854775807;
-  if (extraMinutes > tmp4) {
-    var tmp5: TimelineError := scheduleOverflow();
-    res1 := Err(tmp5);
+  var tmp3: int := 1000000000;
+  assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
+  if (extraMinutes > tmp3) {
+    var tmp4: TimelineError := scheduleOverflow();
+    res0 := Err(tmp4);
     return;
   } else {
   }
-  var tmp6: SwiftInt := (schedule).ovenRackCapacity;
-  var tmp7: int := 1;
-  assert -9223372036854775808 <= tmp7 <= 9223372036854775807;
-  if (tmp6 < tmp7) {
-    var tmp8: TimelineError := invalidOvenRackCapacity();
-    res1 := Err(tmp8);
+  var tmp5: SwiftInt := (schedule).ovenRackCapacity;
+  var tmp6: int := 1;
+  assert -9223372036854775808 <= tmp6 <= 9223372036854775807;
+  if (tmp5 < tmp6) {
+    var tmp7: TimelineError := invalidOvenRackCapacity();
+    res0 := Err(tmp7);
     return;
   } else {
   }
-  var tmp9: SwiftInt := (schedule).targetServeMinute;
-  var tmp10: int := (-1000000000);
-  assert -9223372036854775808 <= tmp10 <= 9223372036854775807;
-  var tmp11: bool := (tmp9 < tmp10);
-  if !tmp11 {
-    var tmp12: SwiftInt := (schedule).targetServeMinute;
-    var tmp13: int := 1000000000;
-    assert -9223372036854775808 <= tmp13 <= 9223372036854775807;
-    tmp11 := (tmp12 > tmp13);
+  var tmp8: SwiftInt := (schedule).targetServeMinute;
+  var tmp9: int := (-1000000000);
+  assert -9223372036854775808 <= tmp9 <= 9223372036854775807;
+  var tmp10: bool := (tmp8 < tmp9);
+  if !tmp10 {
+    var tmp11: SwiftInt := (schedule).targetServeMinute;
+    var tmp12: int := 1000000000;
+    assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
+    tmp10 := (tmp11 > tmp12);
   }
-  if tmp11 {
-    var tmp14: TimelineError := scheduleOverflow();
-    res1 := Err(tmp14);
+  if tmp10 {
+    var tmp13: TimelineError := scheduleOverflow();
+    res0 := Err(tmp13);
     return;
   } else {
   }
-  var tmp15: SwiftInt := (schedule).projectedServeMinute;
-  var tmp16: int := (-1000000000);
-  assert -9223372036854775808 <= tmp16 <= 9223372036854775807;
-  var tmp17: bool := (tmp15 < tmp16);
-  if !tmp17 {
-    var tmp18: SwiftInt := (schedule).projectedServeMinute;
-    var tmp19: int := 1000000000;
-    assert -9223372036854775808 <= tmp19 <= 9223372036854775807;
-    tmp17 := (tmp18 > tmp19);
+  var tmp14: SwiftInt := (schedule).projectedServeMinute;
+  var tmp15: int := (-1000000000);
+  assert -9223372036854775808 <= tmp15 <= 9223372036854775807;
+  var tmp16: bool := (tmp14 < tmp15);
+  if !tmp16 {
+    var tmp17: SwiftInt := (schedule).projectedServeMinute;
+    var tmp18: int := 1000000000;
+    assert -9223372036854775808 <= tmp18 <= 9223372036854775807;
+    tmp16 := (tmp17 > tmp18);
   }
-  if tmp17 {
-    var tmp20: TimelineError := scheduleOverflow();
-    res1 := Err(tmp20);
+  if tmp16 {
+    var tmp19: TimelineError := scheduleOverflow();
+    res0 := Err(tmp19);
     return;
   } else {
   }
-  var tmp21: SwiftArray<ScheduledStep> := (schedule).entries;
-  var tmp22: int := |tmp21|;
+  var tmp20: SwiftArray<ScheduledStep> := (schedule).entries;
+  var tmp21: int := |tmp20|;
+  assert -9223372036854775808 <= tmp21 <= 9223372036854775807;
+  var n: SwiftInt := tmp21;
+  var tmp22: int := 10000;
   assert -9223372036854775808 <= tmp22 <= 9223372036854775807;
-  var n: SwiftInt := tmp22;
-  var tmp23: int := 10000;
-  assert -9223372036854775808 <= tmp23 <= 9223372036854775807;
-  if (n > tmp23) {
-    var tmp24: TimelineError := scheduleOverflow();
-    res1 := Err(tmp24);
+  if (n > tmp22) {
+    var tmp23: TimelineError := scheduleOverflow();
+    res0 := Err(tmp23);
     return;
   } else {
   }
-  var tmp25: SwiftMap<SwiftUUID, SwiftInt> := map[];
-  var idToIndex: SwiftMap<SwiftUUID, SwiftInt> := tmp25;
-  var tmp26: int := (-1);
-  assert -9223372036854775808 <= tmp26 <= 9223372036854775807;
-  var targetIndex: SwiftInt := tmp26;
+  var tmp24: SwiftMap<SwiftUUID, SwiftInt> := map[];
+  var idToIndex: SwiftMap<SwiftUUID, SwiftInt> := tmp24;
+  var tmp25: int := (-1);
+  assert -9223372036854775808 <= tmp25 <= 9223372036854775807;
+  var targetIndex: SwiftInt := tmp25;
   var totalDuration: SwiftInt := extraMinutes;
-  var tmp27: int := 0;
-  assert -9223372036854775808 <= tmp27 <= 9223372036854775807;
-  var i: SwiftInt := tmp27;
+  var tmp26: int := 0;
+  assert -9223372036854775808 <= tmp26 <= 9223372036854775807;
+  var i: SwiftInt := tmp26;
   while true
     invariant ((0 <= i) && (i <= n))
     invariant ((extraMinutes <= totalDuration) && (totalDuration <= 2000000000))
     invariant ((targetIndex == (-1)) || (((0 <= targetIndex) && (targetIndex < i)) && (((schedule).entries[targetIndex]).id == stepID)))
-    invariant (forall q28: int {:nowarn} :: ((!((0 <= q28) && (q28 < i))) || ((((((((((schedule).entries[q28]).id == (((schedule).entries[q28]).step).id) && ((((schedule).entries[q28]).step).durationMinutes > 0)) && ((((schedule).entries[q28]).step).durationMinutes <= 1000000000)) && (((((schedule).entries[q28]).endMinute as int) - (((schedule).entries[q28]).startMinute as int)) == (((schedule).entries[q28]).step).durationMinutes)) && (((schedule).entries[q28]).startMinute >= (-2000000000))) && (((schedule).entries[q28]).endMinute <= 1000000000)) && (((schedule).entries[q28]).endMinute <= (schedule).projectedServeMinute)) && ((!TimelineScheduler_usesOven((((schedule).entries[q28]).step).resource)) || (TimelineScheduler_ovenTemp((((schedule).entries[q28]).step).resource) > 0)))))
-    invariant (forall q28: int {:nowarn} :: (forall q29: int {:nowarn} :: ((!(((((0 <= q28) && (q28 < i)) && (0 <= q29)) && (q29 < i)) && (q28 != q29))) || (((schedule).entries[q28]).id != ((schedule).entries[q29]).id))))
-    invariant (forall q28: int {:nowarn} :: ((!((0 <= q28) && (q28 < i))) || ((if ((schedule).entries[q28]).id in idToIndex then Some(idToIndex[((schedule).entries[q28]).id]) else None) == Some(q28))))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < i))) || ((((((((((schedule).entries[q0]).id == (((schedule).entries[q0]).step).id) && ((((schedule).entries[q0]).step).durationMinutes > 0)) && ((((schedule).entries[q0]).step).durationMinutes <= 1000000000)) && (((((schedule).entries[q0]).endMinute as int) - (((schedule).entries[q0]).startMinute as int)) == (((schedule).entries[q0]).step).durationMinutes)) && (((schedule).entries[q0]).startMinute >= (-2000000000))) && (((schedule).entries[q0]).endMinute <= 1000000000)) && (((schedule).entries[q0]).endMinute <= (schedule).projectedServeMinute)) && ((!TimelineScheduler_usesOven((((schedule).entries[q0]).step).resource)) || (TimelineScheduler_ovenTemp((((schedule).entries[q0]).step).resource) > 0)))))
+    invariant (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((((0 <= q0) && (q0 < i)) && (0 <= q1)) && (q1 < i)) && (q0 != q1))) || (((schedule).entries[q0]).id != ((schedule).entries[q1]).id))))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < i))) || ((if ((schedule).entries[q0]).id in idToIndex then Some(idToIndex[((schedule).entries[q0]).id]) else None) == Some(q0))))
     invariant (|idToIndex| <= i)
     invariant (-9223372036854775808 <= targetIndex <= 9223372036854775807)
     invariant (-9223372036854775808 <= totalDuration <= 9223372036854775807)
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant (-9223372036854775808 <= n <= 9223372036854775807)
-    invariant (((|(schedule).entries| <= 9223372036854775807) && (forall i28: int :: 0 <= i28 < |(schedule).entries| ==> (((|(((schedule).entries[i28]).step).dependencies| <= 9223372036854775807))))))
+    invariant (((|(schedule).entries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(schedule).entries| ==> (((|(((schedule).entries[i0]).step).dependencies| <= 9223372036854775807))))))
     invariant (|idToIndex| <= 9223372036854775807)
     invariant (-9223372036854775808 <= extraMinutes <= 9223372036854775807)
     decreases ((n as int) - (i as int))
   {
     if !((i < n)) { break; }
-    var tmp28: SwiftArray<ScheduledStep> := (schedule).entries;
-    assert 0 <= i < |tmp28|;
-    var tmp29: ScheduledStep := tmp28[i];
-    var e: ScheduledStep := tmp29;
-    var tmp30: SwiftInt := (e).startMinute;
-    var tmp31: int := (-2000000000);
-    assert -9223372036854775808 <= tmp31 <= 9223372036854775807;
-    var tmp32: bool := (tmp30 < tmp31);
-    if !tmp32 {
-      var tmp33: SwiftInt := (e).startMinute;
-      var tmp34: int := 1000000000;
-      assert -9223372036854775808 <= tmp34 <= 9223372036854775807;
-      tmp32 := (tmp33 > tmp34);
+    var tmp27: SwiftArray<ScheduledStep> := (schedule).entries;
+    assert 0 <= i < |tmp27|;
+    var tmp28: ScheduledStep := tmp27[i];
+    var e: ScheduledStep := tmp28;
+    var tmp29: SwiftInt := (e).startMinute;
+    var tmp30: int := (-2000000000);
+    assert -9223372036854775808 <= tmp30 <= 9223372036854775807;
+    var tmp31: bool := (tmp29 < tmp30);
+    if !tmp31 {
+      var tmp32: SwiftInt := (e).startMinute;
+      var tmp33: int := 1000000000;
+      assert -9223372036854775808 <= tmp33 <= 9223372036854775807;
+      tmp31 := (tmp32 > tmp33);
     }
-    var tmp35: bool := tmp32;
-    if !tmp35 {
-      var tmp36: SwiftInt := (e).endMinute;
-      var tmp37: int := (-2000000000);
-      assert -9223372036854775808 <= tmp37 <= 9223372036854775807;
-      tmp35 := (tmp36 < tmp37);
+    var tmp34: bool := tmp31;
+    if !tmp34 {
+      var tmp35: SwiftInt := (e).endMinute;
+      var tmp36: int := (-2000000000);
+      assert -9223372036854775808 <= tmp36 <= 9223372036854775807;
+      tmp34 := (tmp35 < tmp36);
     }
-    var tmp38: bool := tmp35;
-    if !tmp38 {
-      var tmp39: SwiftInt := (e).endMinute;
-      var tmp40: int := 1000000000;
-      assert -9223372036854775808 <= tmp40 <= 9223372036854775807;
-      tmp38 := (tmp39 > tmp40);
+    var tmp37: bool := tmp34;
+    if !tmp37 {
+      var tmp38: SwiftInt := (e).endMinute;
+      var tmp39: int := 1000000000;
+      assert -9223372036854775808 <= tmp39 <= 9223372036854775807;
+      tmp37 := (tmp38 > tmp39);
     }
-    if tmp38 {
-      var tmp41: TimelineError := scheduleOverflow();
-      res1 := Err(tmp41);
+    if tmp37 {
+      var tmp40: TimelineError := scheduleOverflow();
+      res0 := Err(tmp40);
       return;
     } else {
     }
-    var tmp42: SwiftUUID := (e).id;
-    var tmp43: CookingStep := (e).step;
-    var tmp44: SwiftUUID := (tmp43).id;
-    var tmp45: bool := (tmp42 != tmp44);
-    if !tmp45 {
-      var tmp46: CookingStep := (e).step;
-      var tmp47: SwiftInt := (tmp46).durationMinutes;
-      var tmp48: int := 0;
-      assert -9223372036854775808 <= tmp48 <= 9223372036854775807;
-      tmp45 := (tmp47 <= tmp48);
+    var tmp41: SwiftUUID := (e).id;
+    var tmp42: CookingStep := (e).step;
+    var tmp43: SwiftUUID := (tmp42).id;
+    var tmp44: bool := (tmp41 != tmp43);
+    if !tmp44 {
+      var tmp45: CookingStep := (e).step;
+      var tmp46: SwiftInt := (tmp45).durationMinutes;
+      var tmp47: int := 0;
+      assert -9223372036854775808 <= tmp47 <= 9223372036854775807;
+      tmp44 := (tmp46 <= tmp47);
     }
-    var tmp49: bool := tmp45;
-    if !tmp49 {
-      var tmp50: SwiftInt := (e).endMinute;
-      var tmp51: SwiftInt := (e).startMinute;
-      var tmp52: int := (tmp50 - tmp51);
-      assert -9223372036854775808 <= tmp52 <= 9223372036854775807;
-      var tmp53: CookingStep := (e).step;
-      var tmp54: SwiftInt := (tmp53).durationMinutes;
-      tmp49 := (tmp52 != tmp54);
+    var tmp48: bool := tmp44;
+    if !tmp48 {
+      var tmp49: SwiftInt := (e).endMinute;
+      var tmp50: SwiftInt := (e).startMinute;
+      var tmp51: int := (tmp49 - tmp50);
+      assert -9223372036854775808 <= tmp51 <= 9223372036854775807;
+      var tmp52: CookingStep := (e).step;
+      var tmp53: SwiftInt := (tmp52).durationMinutes;
+      tmp48 := (tmp51 != tmp53);
     }
-    var tmp55: bool := tmp49;
-    if !tmp55 {
-      var tmp56: SwiftInt := (e).endMinute;
-      var tmp57: SwiftInt := (schedule).projectedServeMinute;
-      tmp55 := (tmp56 > tmp57);
+    var tmp54: bool := tmp48;
+    if !tmp54 {
+      var tmp55: SwiftInt := (e).endMinute;
+      var tmp56: SwiftInt := (schedule).projectedServeMinute;
+      tmp54 := (tmp55 > tmp56);
     }
-    if tmp55 {
-      var tmp58: TimelineError := invalidScheduleState();
-      res1 := Err(tmp58);
+    if tmp54 {
+      var tmp57: TimelineError := invalidScheduleState();
+      res0 := Err(tmp57);
       return;
     } else {
     }
-    var tmp59: CookingStep := (e).step;
-    var tmp60: SwiftInt := (tmp59).durationMinutes;
-    var tmp61: int := 1000000000;
-    assert -9223372036854775808 <= tmp61 <= 9223372036854775807;
-    var tmp62: bool := (tmp60 > tmp61);
-    if !tmp62 {
-      var tmp63: CookingStep := (e).step;
-      var tmp64: SwiftInt := (tmp63).durationMinutes;
-      var tmp65: int := 2000000000;
+    var tmp58: CookingStep := (e).step;
+    var tmp59: SwiftInt := (tmp58).durationMinutes;
+    var tmp60: int := 1000000000;
+    assert -9223372036854775808 <= tmp60 <= 9223372036854775807;
+    var tmp61: bool := (tmp59 > tmp60);
+    if !tmp61 {
+      var tmp62: CookingStep := (e).step;
+      var tmp63: SwiftInt := (tmp62).durationMinutes;
+      var tmp64: int := 2000000000;
+      assert -9223372036854775808 <= tmp64 <= 9223372036854775807;
+      var tmp65: int := (tmp64 - totalDuration);
       assert -9223372036854775808 <= tmp65 <= 9223372036854775807;
-      var tmp66: int := (tmp65 - totalDuration);
-      assert -9223372036854775808 <= tmp66 <= 9223372036854775807;
-      tmp62 := (tmp64 > tmp66);
+      tmp61 := (tmp63 > tmp65);
     }
-    if tmp62 {
-      var tmp67: TimelineError := scheduleOverflow();
-      res1 := Err(tmp67);
+    if tmp61 {
+      var tmp66: TimelineError := scheduleOverflow();
+      res0 := Err(tmp66);
       return;
     } else {
     }
-    var tmp68: CookingStep := (e).step;
-    var tmp69: StepResource := (tmp68).resource;
-    var tmp70: bool := TimelineScheduler_usesOven(tmp69);
-    var tmp71: bool := tmp70;
-    if tmp71 {
-      var tmp72: CookingStep := (e).step;
-      var tmp73: StepResource := (tmp72).resource;
-      var tmp74: SwiftInt := TimelineScheduler_ovenTemp(tmp73);
-      var tmp75: int := 0;
-      assert -9223372036854775808 <= tmp75 <= 9223372036854775807;
-      tmp71 := (tmp74 <= tmp75);
+    var tmp67: CookingStep := (e).step;
+    var tmp68: StepResource := (tmp67).resource;
+    var tmp69: bool := TimelineScheduler_usesOven(tmp68);
+    var tmp70: bool := tmp69;
+    if tmp70 {
+      var tmp71: CookingStep := (e).step;
+      var tmp72: StepResource := (tmp71).resource;
+      var tmp73: SwiftInt := TimelineScheduler_ovenTemp(tmp72);
+      var tmp74: int := 0;
+      assert -9223372036854775808 <= tmp74 <= 9223372036854775807;
+      tmp70 := (tmp73 <= tmp74);
     }
-    if tmp71 {
-      var tmp76: TimelineError := nonPositiveOvenTemperature();
-      res1 := Err(tmp76);
+    if tmp70 {
+      var tmp75: TimelineError := nonPositiveOvenTemperature();
+      res0 := Err(tmp75);
       return;
     } else {
     }
-    var tmp77: SwiftUUID := (e).id;
-    var tmp78: Option<SwiftInt> := (if tmp77 in idToIndex then Some(idToIndex[tmp77]) else None);
-    var tmp79: bool := (tmp78).Some?;
-    if tmp79 {
-      var tmp80: TimelineError := duplicateStepID();
-      res1 := Err(tmp80);
+    var tmp76: SwiftUUID := (e).id;
+    var tmp77: Option<SwiftInt> := (if tmp76 in idToIndex then Some(idToIndex[tmp76]) else None);
+    var tmp78: bool := (tmp77).Some?;
+    if tmp78 {
+      var tmp79: TimelineError := duplicateStepID();
+      res0 := Err(tmp79);
       return;
     } else {
     }
-    var tmp81: SwiftUUID := (e).id;
-    MapInsertCardBound(idToIndex, tmp81, i);
-    idToIndex := idToIndex[tmp81 := i];
-    var tmp82: CookingStep := (e).step;
-    var tmp83: SwiftInt := (tmp82).durationMinutes;
-    var tmp84: int := (totalDuration + tmp83);
-    assert -9223372036854775808 <= tmp84 <= 9223372036854775807;
-    totalDuration := tmp84;
-    var tmp85: SwiftUUID := (e).id;
-    if (tmp85 == stepID) {
+    var tmp80: SwiftUUID := (e).id;
+    MapInsertCardBound(idToIndex, tmp80, i);
+    idToIndex := idToIndex[tmp80 := i];
+    var tmp81: CookingStep := (e).step;
+    var tmp82: SwiftInt := (tmp81).durationMinutes;
+    var tmp83: int := (totalDuration + tmp82);
+    assert -9223372036854775808 <= tmp83 <= 9223372036854775807;
+    totalDuration := tmp83;
+    var tmp84: SwiftUUID := (e).id;
+    if (tmp84 == stepID) {
       targetIndex := i;
     } else {
     }
-    var tmp86: int := 1;
+    var tmp85: int := 1;
+    assert -9223372036854775808 <= tmp85 <= 9223372036854775807;
+    var tmp86: int := (i + tmp85);
     assert -9223372036854775808 <= tmp86 <= 9223372036854775807;
-    var tmp87: int := (i + tmp86);
-    assert -9223372036854775808 <= tmp87 <= 9223372036854775807;
-    i := tmp87;
+    i := tmp86;
   }
-  var tmp88: int := 0;
-  assert -9223372036854775808 <= tmp88 <= 9223372036854775807;
-  if (targetIndex < tmp88) {
-    var tmp89: TimelineError := unknownStep();
-    res1 := Err(tmp89);
+  var tmp87: int := 0;
+  assert -9223372036854775808 <= tmp87 <= 9223372036854775807;
+  if (targetIndex < tmp87) {
+    var tmp88: TimelineError := unknownStep();
+    res0 := Err(tmp88);
     return;
   } else {
   }
-  var tmp90: SwiftArray<ScheduledStep> := (schedule).entries;
-  assert 0 <= targetIndex < |tmp90|;
-  var tmp91: ScheduledStep := tmp90[targetIndex];
-  var tmp92: StepStatus := (tmp91).status;
-  var tmp93: StepStatus := completed();
-  if (tmp92 == tmp93) {
-    var tmp94: TimelineError := cannotDelayCompletedStep();
-    res1 := Err(tmp94);
+  var tmp89: SwiftArray<ScheduledStep> := (schedule).entries;
+  assert 0 <= targetIndex < |tmp89|;
+  var tmp90: ScheduledStep := tmp89[targetIndex];
+  var tmp91: StepStatus := (tmp90).status;
+  var tmp92: StepStatus := completed();
+  if (tmp91 == tmp92) {
+    var tmp93: TimelineError := cannotDelayCompletedStep();
+    res0 := Err(tmp93);
     return;
   } else {
   }
-  var tmp95: SwiftArray<ScheduledStep> := [];
-  var baseEntries: SwiftArray<ScheduledStep> := tmp95;
-  var tmp96: int := 0;
-  assert -9223372036854775808 <= tmp96 <= 9223372036854775807;
-  var bi: SwiftInt := tmp96;
+  var tmp94: SwiftArray<ScheduledStep> := [];
+  var baseEntries: SwiftArray<ScheduledStep> := tmp94;
+  var tmp95: int := 0;
+  assert -9223372036854775808 <= tmp95 <= 9223372036854775807;
+  var bi: SwiftInt := tmp95;
   while true
     invariant (((0 <= bi) && (bi <= n)) && (|baseEntries| == bi))
-    invariant (forall q97: int {:nowarn} :: ((!((0 <= q97) && (q97 < bi))) || (((((((((((((((baseEntries[q97]).id == ((schedule).entries[q97]).id) && ((baseEntries[q97]).id == ((baseEntries[q97]).step).id)) && ((baseEntries[q97]).status == ((schedule).entries[q97]).status)) && (((baseEntries[q97]).step).dependencies == (((schedule).entries[q97]).step).dependencies)) && (((baseEntries[q97]).step).resource == (((schedule).entries[q97]).step).resource)) && ((baseEntries[q97]).startMinute == ((schedule).entries[q97]).startMinute)) && ((baseEntries[q97]).startMinute >= (-2000000000))) && ((baseEntries[q97]).startMinute <= (schedule).projectedServeMinute)) && (((baseEntries[q97]).step).durationMinutes > 0)) && (((baseEntries[q97]).step).durationMinutes <= 1000000000)) && ((((baseEntries[q97]).endMinute as int) - ((baseEntries[q97]).startMinute as int)) == ((baseEntries[q97]).step).durationMinutes)) && ((baseEntries[q97]).endMinute >= ((schedule).entries[q97]).endMinute)) && ((baseEntries[q97]).endMinute <= 2000000000)) && ((!TimelineScheduler_usesOven(((baseEntries[q97]).step).resource)) || (TimelineScheduler_ovenTemp(((baseEntries[q97]).step).resource) > 0)))))
-    invariant (forall q97: int {:nowarn} :: ((!((0 <= q97) && (q97 < bi))) || (((!(((schedule).entries[q97]).id == stepID)) || (((baseEntries[q97]).endMinute == ((((schedule).entries[q97]).endMinute as int) + (extraMinutes as int))) && (((baseEntries[q97]).step).durationMinutes == (((((schedule).entries[q97]).step).durationMinutes as int) + (extraMinutes as int))))) && ((!(((schedule).entries[q97]).id != stepID)) || (baseEntries[q97] == (schedule).entries[q97])))))
-    invariant ((|baseEntries| <= 9223372036854775807) && (forall i97: int :: 0 <= i97 < |baseEntries| ==> (((|((baseEntries[i97]).step).dependencies| <= 9223372036854775807)))))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < bi))) || (((((((((((((((baseEntries[q0]).id == ((schedule).entries[q0]).id) && ((baseEntries[q0]).id == ((baseEntries[q0]).step).id)) && ((baseEntries[q0]).status == ((schedule).entries[q0]).status)) && (((baseEntries[q0]).step).dependencies == (((schedule).entries[q0]).step).dependencies)) && (((baseEntries[q0]).step).resource == (((schedule).entries[q0]).step).resource)) && ((baseEntries[q0]).startMinute == ((schedule).entries[q0]).startMinute)) && ((baseEntries[q0]).startMinute >= (-2000000000))) && ((baseEntries[q0]).startMinute <= (schedule).projectedServeMinute)) && (((baseEntries[q0]).step).durationMinutes > 0)) && (((baseEntries[q0]).step).durationMinutes <= 1000000000)) && ((((baseEntries[q0]).endMinute as int) - ((baseEntries[q0]).startMinute as int)) == ((baseEntries[q0]).step).durationMinutes)) && ((baseEntries[q0]).endMinute >= ((schedule).entries[q0]).endMinute)) && ((baseEntries[q0]).endMinute <= 2000000000)) && ((!TimelineScheduler_usesOven(((baseEntries[q0]).step).resource)) || (TimelineScheduler_ovenTemp(((baseEntries[q0]).step).resource) > 0)))))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < bi))) || (((!(((schedule).entries[q0]).id == stepID)) || (((baseEntries[q0]).endMinute == ((((schedule).entries[q0]).endMinute as int) + (extraMinutes as int))) && (((baseEntries[q0]).step).durationMinutes == (((((schedule).entries[q0]).step).durationMinutes as int) + (extraMinutes as int))))) && ((!(((schedule).entries[q0]).id != stepID)) || (baseEntries[q0] == (schedule).entries[q0])))))
+    invariant ((|baseEntries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |baseEntries| ==> (((|((baseEntries[i0]).step).dependencies| <= 9223372036854775807)))))
     invariant (-9223372036854775808 <= targetIndex <= 9223372036854775807)
     invariant (-9223372036854775808 <= totalDuration <= 9223372036854775807)
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant (-9223372036854775808 <= n <= 9223372036854775807)
     invariant (-9223372036854775808 <= bi <= 9223372036854775807)
-    invariant (((|(schedule).entries| <= 9223372036854775807) && (forall i97: int :: 0 <= i97 < |(schedule).entries| ==> (((|(((schedule).entries[i97]).step).dependencies| <= 9223372036854775807))))))
+    invariant (((|(schedule).entries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(schedule).entries| ==> (((|(((schedule).entries[i0]).step).dependencies| <= 9223372036854775807))))))
     invariant (|idToIndex| <= 9223372036854775807)
     invariant (-9223372036854775808 <= extraMinutes <= 9223372036854775807)
     decreases ((n as int) - (bi as int))
   {
     if !((bi < n)) { break; }
-    var tmp97: SwiftArray<ScheduledStep> := (schedule).entries;
-    assert 0 <= bi < |tmp97|;
-    var tmp98: ScheduledStep := tmp97[bi];
-    var e0: ScheduledStep := tmp98;
+    var tmp96: SwiftArray<ScheduledStep> := (schedule).entries;
+    assert 0 <= bi < |tmp96|;
+    var tmp97: ScheduledStep := tmp96[bi];
+    var e0: ScheduledStep := tmp97;
     if (bi == targetIndex) {
-      var tmp99: CookingStep := (e0).step;
-      var tmp100: SwiftInt := (tmp99).durationMinutes;
-      var tmp101: int := 1000000000;
+      var tmp98: CookingStep := (e0).step;
+      var tmp99: SwiftInt := (tmp98).durationMinutes;
+      var tmp100: int := 1000000000;
+      assert -9223372036854775808 <= tmp100 <= 9223372036854775807;
+      var tmp101: int := (tmp100 - extraMinutes);
       assert -9223372036854775808 <= tmp101 <= 9223372036854775807;
-      var tmp102: int := (tmp101 - extraMinutes);
-      assert -9223372036854775808 <= tmp102 <= 9223372036854775807;
-      if (tmp100 > tmp102) {
-        var tmp103: TimelineError := scheduleOverflow();
-        res1 := Err(tmp103);
+      if (tmp99 > tmp101) {
+        var tmp102: TimelineError := scheduleOverflow();
+        res0 := Err(tmp102);
         return;
       } else {
       }
-      var tmp104: CookingStep := (e0).step;
-      var tmp105: SwiftInt := (tmp104).durationMinutes;
-      var tmp106: int := (tmp105 + extraMinutes);
-      assert -9223372036854775808 <= tmp106 <= 9223372036854775807;
-      var newDur: SwiftInt := tmp106;
-      var tmp107: CookingStep := (e0).step;
-      var tmp108: SwiftUUID := (tmp107).id;
-      var tmp109: CookingStep := (e0).step;
-      var tmp110: SwiftText := (tmp109).dishName;
-      var tmp111: CookingStep := (e0).step;
-      var tmp112: SwiftText := (tmp111).title;
-      var tmp113: CookingStep := (e0).step;
-      var tmp114: SwiftArray<SwiftUUID> := (tmp113).dependencies;
-      var tmp115: CookingStep := (e0).step;
-      var tmp116: StepResource := (tmp115).resource;
-      var tmp117: CookingStep := MakeCookingStep(tmp108, tmp110, tmp112, newDur, tmp114, tmp116);
-      var updatedStep: CookingStep := tmp117;
-      var tmp118: SwiftUUID := (e0).id;
+      var tmp103: CookingStep := (e0).step;
+      var tmp104: SwiftInt := (tmp103).durationMinutes;
+      var tmp105: int := (tmp104 + extraMinutes);
+      assert -9223372036854775808 <= tmp105 <= 9223372036854775807;
+      var newDur: SwiftInt := tmp105;
+      var tmp106: CookingStep := (e0).step;
+      var tmp107: SwiftUUID := (tmp106).id;
+      var tmp108: CookingStep := (e0).step;
+      var tmp109: SwiftText := (tmp108).dishName;
+      var tmp110: CookingStep := (e0).step;
+      var tmp111: SwiftText := (tmp110).title;
+      var tmp112: CookingStep := (e0).step;
+      var tmp113: SwiftArray<SwiftUUID> := (tmp112).dependencies;
+      var tmp114: CookingStep := (e0).step;
+      var tmp115: StepResource := (tmp114).resource;
+      var tmp116: CookingStep := MakeCookingStep(tmp107, tmp109, tmp111, newDur, tmp113, tmp115);
+      var updatedStep: CookingStep := tmp116;
+      var tmp117: SwiftUUID := (e0).id;
+      var tmp118: SwiftInt := (e0).startMinute;
       var tmp119: SwiftInt := (e0).startMinute;
-      var tmp120: SwiftInt := (e0).startMinute;
-      var tmp121: int := (tmp120 + newDur);
-      assert -9223372036854775808 <= tmp121 <= 9223372036854775807;
-      var tmp122: StepStatus := (e0).status;
-      var tmp123: ScheduledStep := MakeScheduledStep(tmp118, updatedStep, tmp119, tmp121, tmp122);
+      var tmp120: int := (tmp119 + newDur);
+      assert -9223372036854775808 <= tmp120 <= 9223372036854775807;
+      var tmp121: StepStatus := (e0).status;
+      var tmp122: ScheduledStep := MakeScheduledStep(tmp117, updatedStep, tmp118, tmp120, tmp121);
       assert |baseEntries| < 9223372036854775807;
-      baseEntries := baseEntries + [tmp123];
+      baseEntries := baseEntries + [tmp122];
     } else {
       assert |baseEntries| < 9223372036854775807;
       baseEntries := baseEntries + [e0];
     }
-    var tmp124: int := 1;
+    var tmp123: int := 1;
+    assert -9223372036854775808 <= tmp123 <= 9223372036854775807;
+    var tmp124: int := (bi + tmp123);
     assert -9223372036854775808 <= tmp124 <= 9223372036854775807;
-    var tmp125: int := (bi + tmp124);
-    assert -9223372036854775808 <= tmp125 <= 9223372036854775807;
-    bi := tmp125;
+    bi := tmp124;
   }
-  res1 := Ok(baseEntries);
+  res0 := Ok(baseEntries);
   return;
   assert false;
 }
 
 // Swift: delayComputeForwardTopo
 method TimelineScheduler_delayComputeForwardTopo(baseEntries: SwiftArray<ScheduledStep>) returns (res0: SwiftResult<SwiftArray<SwiftInt>, TimelineError>)
-  requires ((|baseEntries| <= 9223372036854775807) && (forall i1: int :: 0 <= i1 < |baseEntries| ==> (((|((baseEntries[i1]).step).dependencies| <= 9223372036854775807)))))
+  requires ((|baseEntries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |baseEntries| ==> (((|((baseEntries[i0]).step).dependencies| <= 9223372036854775807)))))
   ensures (((res0).Ok? ==> (|(res0).value| <= 9223372036854775807)))
-  ensures (match res0 { case Ok(tmp1) => (((|tmp1| == |baseEntries|) && (forall q2: int {:nowarn} :: ((!((0 <= q2) && (q2 < |tmp1|))) || ((0 <= tmp1[q2]) && (tmp1[q2] < |baseEntries|))))) && (forall q2: int {:nowarn} :: (forall q3: int {:nowarn} :: ((!(((((0 <= q2) && (q2 < |tmp1|)) && (0 <= q3)) && (q3 < |tmp1|)) && (q2 != q3))) || (tmp1[q2] != tmp1[q3]))))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (((|tmp1| == |baseEntries|) && (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |tmp1|))) || ((0 <= tmp1[q0]) && (tmp1[q0] < |baseEntries|))))) && (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((((0 <= q0) && (q0 < |tmp1|)) && (0 <= q1)) && (q1 < |tmp1|)) && (q0 != q1))) || (tmp1[q0] != tmp1[q1]))))) case Err(tmp1) => true })
 {
   var tmp1: int := |baseEntries|;
   assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
@@ -1799,9 +1799,9 @@ method TimelineScheduler_delayComputeForwardTopo(baseEntries: SwiftArray<Schedul
   var ti: SwiftInt := tmp3;
   while true
     invariant (((0 <= ti) && (ti <= n)) && (|isPlacedTopo| == ti))
-    invariant (forall q4: int {:nowarn} :: ((!((0 <= q4) && (q4 < ti))) || (!isPlacedTopo[q4])))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < ti))) || (!isPlacedTopo[q0])))
     invariant (|isPlacedTopo| <= 9223372036854775807)
-    invariant ((|baseEntries| <= 9223372036854775807) && (forall i4: int :: 0 <= i4 < |baseEntries| ==> (((|((baseEntries[i4]).step).dependencies| <= 9223372036854775807)))))
+    invariant ((|baseEntries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |baseEntries| ==> (((|((baseEntries[i0]).step).dependencies| <= 9223372036854775807)))))
     invariant (-9223372036854775808 <= n <= 9223372036854775807)
     invariant (-9223372036854775808 <= ti <= 9223372036854775807)
     decreases ((n as int) - (ti as int))
@@ -1819,12 +1819,12 @@ method TimelineScheduler_delayComputeForwardTopo(baseEntries: SwiftArray<Schedul
   var fwdTopo: SwiftArray<SwiftInt> := tmp6;
   while true
     invariant (((0 <= |fwdTopo|) && (|fwdTopo| <= n)) && (|isPlacedTopo| == n))
-    invariant (forall q7: int {:nowarn} :: ((!((0 <= q7) && (q7 < |fwdTopo|))) || (((0 <= fwdTopo[q7]) && (fwdTopo[q7] < n)) && isPlacedTopo[fwdTopo[q7]])))
-    invariant (forall q7: int {:nowarn} :: ((!((0 <= q7) && (q7 < n))) || ((!(!isPlacedTopo[q7])) == (!(!(exists q8: int {:nowarn} :: (((0 <= q8) && (q8 < |fwdTopo|)) && (fwdTopo[q8] == q7))))))))
-    invariant (forall q7: int {:nowarn} :: (forall q8: int {:nowarn} :: ((!(((((0 <= q7) && (q7 < |fwdTopo|)) && (0 <= q8)) && (q8 < |fwdTopo|)) && (q7 != q8))) || (fwdTopo[q7] != fwdTopo[q8]))))
-    invariant ((|fwdTopo| <= 9223372036854775807) && (forall i7: int :: 0 <= i7 < |fwdTopo| ==> (-9223372036854775808 <= fwdTopo[i7] <= 9223372036854775807)))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |fwdTopo|))) || (((0 <= fwdTopo[q0]) && (fwdTopo[q0] < n)) && isPlacedTopo[fwdTopo[q0]])))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < n))) || ((!(!isPlacedTopo[q0])) == (!(!(exists q1: int {:nowarn} :: (((0 <= q1) && (q1 < |fwdTopo|)) && (fwdTopo[q1] == q0))))))))
+    invariant (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((((0 <= q0) && (q0 < |fwdTopo|)) && (0 <= q1)) && (q1 < |fwdTopo|)) && (q0 != q1))) || (fwdTopo[q0] != fwdTopo[q1]))))
+    invariant ((|fwdTopo| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |fwdTopo| ==> (-9223372036854775808 <= fwdTopo[i0] <= 9223372036854775807)))
     invariant (|isPlacedTopo| <= 9223372036854775807)
-    invariant ((|baseEntries| <= 9223372036854775807) && (forall i7: int :: 0 <= i7 < |baseEntries| ==> (((|((baseEntries[i7]).step).dependencies| <= 9223372036854775807)))))
+    invariant ((|baseEntries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |baseEntries| ==> (((|((baseEntries[i0]).step).dependencies| <= 9223372036854775807)))))
     invariant (-9223372036854775808 <= n <= 9223372036854775807)
     invariant (-9223372036854775808 <= ti <= 9223372036854775807)
     decreases ((n as int) - (|fwdTopo| as int))
@@ -1841,9 +1841,9 @@ method TimelineScheduler_delayComputeForwardTopo(baseEntries: SwiftArray<Schedul
     while true
       invariant ((0 <= cand) && (cand <= n))
       invariant ((chosen == (-1)) || (((0 <= chosen) && (chosen < cand)) && (!isPlacedTopo[chosen])))
-      invariant ((|fwdTopo| <= 9223372036854775807) && (forall i10: int :: 0 <= i10 < |fwdTopo| ==> (-9223372036854775808 <= fwdTopo[i10] <= 9223372036854775807)))
+      invariant ((|fwdTopo| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |fwdTopo| ==> (-9223372036854775808 <= fwdTopo[i0] <= 9223372036854775807)))
       invariant (|isPlacedTopo| <= 9223372036854775807)
-      invariant ((|baseEntries| <= 9223372036854775807) && (forall i10: int :: 0 <= i10 < |baseEntries| ==> (((|((baseEntries[i10]).step).dependencies| <= 9223372036854775807)))))
+      invariant ((|baseEntries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |baseEntries| ==> (((|((baseEntries[i0]).step).dependencies| <= 9223372036854775807)))))
       invariant (-9223372036854775808 <= n <= 9223372036854775807)
       invariant (-9223372036854775808 <= ti <= 9223372036854775807)
       invariant (-9223372036854775808 <= cand <= 9223372036854775807)
@@ -1860,9 +1860,9 @@ method TimelineScheduler_delayComputeForwardTopo(baseEntries: SwiftArray<Schedul
         var depIdx: SwiftInt := tmp11;
         while true
           invariant ((0 <= depIdx) && (depIdx <= n))
-          invariant ((|fwdTopo| <= 9223372036854775807) && (forall i12: int :: 0 <= i12 < |fwdTopo| ==> (-9223372036854775808 <= fwdTopo[i12] <= 9223372036854775807)))
+          invariant ((|fwdTopo| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |fwdTopo| ==> (-9223372036854775808 <= fwdTopo[i0] <= 9223372036854775807)))
           invariant (|isPlacedTopo| <= 9223372036854775807)
-          invariant ((|baseEntries| <= 9223372036854775807) && (forall i12: int :: 0 <= i12 < |baseEntries| ==> (((|((baseEntries[i12]).step).dependencies| <= 9223372036854775807)))))
+          invariant ((|baseEntries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |baseEntries| ==> (((|((baseEntries[i0]).step).dependencies| <= 9223372036854775807)))))
           invariant (-9223372036854775808 <= n <= 9223372036854775807)
           invariant (-9223372036854775808 <= ti <= 9223372036854775807)
           invariant (-9223372036854775808 <= cand <= 9223372036854775807)
@@ -1942,57 +1942,57 @@ method TimelineScheduler_delayComputeForwardTopo(baseEntries: SwiftArray<Schedul
 
 // Swift: containsStepIDPrefix
 function {:opaque} TimelineScheduler_containsStepIDPrefix(entries: SwiftArray<ScheduledStep>, id: SwiftUUID, count0: SwiftInt): bool
-  requires ((|entries| <= 9223372036854775807) && (forall i2: int :: 0 <= i2 < |entries| ==> (((|((entries[i2]).step).dependencies| <= 9223372036854775807)))))
+  requires ((|entries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |entries| ==> (((|((entries[i0]).step).dependencies| <= 9223372036854775807)))))
   requires (-9223372036854775808 <= count0 <= 9223372036854775807)
   requires ((0 <= count0) && (count0 <= |entries|))
   decreases count0
-  ensures ((!(!TimelineScheduler_containsStepIDPrefix(entries, id, count0))) == (!(!(exists q2: int {:nowarn} :: (((0 <= q2) && (q2 < count0)) && ((entries[q2]).id == id))))))
+  ensures ((!(!TimelineScheduler_containsStepIDPrefix(entries, id, count0))) == (!(!(exists q0: int {:nowarn} :: (((0 <= q0) && (q0 < count0)) && ((entries[q0]).id == id))))))
 {
   (if (count0 == 0) then false else (if ((entries[((count0 as int) - (1 as int))]).id == id) then true else TimelineScheduler_containsStepIDPrefix(entries, id, ((count0 as int) - (1 as int)))))
 }
 by method {
   reveal TimelineScheduler_containsStepIDPrefix();
-  var tmp2: int := 0;
-  assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
-  if (count0 == tmp2) {
+  var tmp1: int := 0;
+  assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
+  if (count0 == tmp1) {
     return false;
   } else {
   }
-  var tmp3: int := 1;
+  var tmp2: int := 1;
+  assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
+  var tmp3: int := (count0 - tmp2);
   assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
-  var tmp4: int := (count0 - tmp3);
-  assert -9223372036854775808 <= tmp4 <= 9223372036854775807;
-  assert 0 <= tmp4 < |entries|;
-  var tmp5: ScheduledStep := entries[tmp4];
-  var tmp6: SwiftUUID := (tmp5).id;
-  if (tmp6 == id) {
+  assert 0 <= tmp3 < |entries|;
+  var tmp4: ScheduledStep := entries[tmp3];
+  var tmp5: SwiftUUID := (tmp4).id;
+  if (tmp5 == id) {
     return true;
   } else {
   }
-  var tmp7: int := 1;
+  var tmp6: int := 1;
+  assert -9223372036854775808 <= tmp6 <= 9223372036854775807;
+  var tmp7: int := (count0 - tmp6);
   assert -9223372036854775808 <= tmp7 <= 9223372036854775807;
-  var tmp8: int := (count0 - tmp7);
-  assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
-  var tmp9: bool := TimelineScheduler_containsStepIDPrefix(entries, id, tmp8);
-  return tmp9;
+  var tmp8: bool := TimelineScheduler_containsStepIDPrefix(entries, id, tmp7);
+  return tmp8;
   assert false;
 }
 
 // Swift: delayPlaceFixedSteps
 method TimelineScheduler_delayPlaceFixedSteps(baseEntries: SwiftArray<ScheduledStep>, capacity: SwiftInt, initialMaxEnd: SwiftInt) returns (res0: SwiftResult<(SwiftArray<ScheduledStep>, SwiftArray<SwiftInt>, SwiftInt), TimelineError>)
-  requires ((|baseEntries| <= 9223372036854775807) && (forall i1: int :: 0 <= i1 < |baseEntries| ==> (((|((baseEntries[i1]).step).dependencies| <= 9223372036854775807)))))
+  requires ((|baseEntries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |baseEntries| ==> (((|((baseEntries[i0]).step).dependencies| <= 9223372036854775807)))))
   requires (-9223372036854775808 <= capacity <= 9223372036854775807)
   requires (-9223372036854775808 <= initialMaxEnd <= 9223372036854775807)
   requires (capacity >= 1)
   requires ((initialMaxEnd >= (-1000000000)) && (initialMaxEnd <= 1000000000))
-  requires (forall q1: int {:nowarn} :: ((!((0 <= q1) && (q1 < |baseEntries|))) || ((((((baseEntries[q1]).id == ((baseEntries[q1]).step).id) && (((baseEntries[q1]).step).durationMinutes > 0)) && ((((baseEntries[q1]).endMinute as int) - ((baseEntries[q1]).startMinute as int)) == ((baseEntries[q1]).step).durationMinutes)) && ((baseEntries[q1]).endMinute <= 2000000000)) && ((!TimelineScheduler_usesOven(((baseEntries[q1]).step).resource)) || (TimelineScheduler_ovenTemp(((baseEntries[q1]).step).resource) > 0)))))
-  requires (forall q1: int {:nowarn} :: (forall q2: int {:nowarn} :: ((!(((((0 <= q1) && (q1 < |baseEntries|)) && (0 <= q2)) && (q2 < |baseEntries|)) && (q1 != q2))) || ((baseEntries[q1]).id != (baseEntries[q2]).id))))
-  ensures (((res0).Ok? ==> (((|((res0).value).0| <= 9223372036854775807) && (forall i1: int :: 0 <= i1 < |((res0).value).0| ==> (((|((((res0).value).0[i1]).step).dependencies| <= 9223372036854775807))))) && (|((res0).value).1| <= 9223372036854775807))))
+  requires (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |baseEntries|))) || ((((((baseEntries[q0]).id == ((baseEntries[q0]).step).id) && (((baseEntries[q0]).step).durationMinutes > 0)) && ((((baseEntries[q0]).endMinute as int) - ((baseEntries[q0]).startMinute as int)) == ((baseEntries[q0]).step).durationMinutes)) && ((baseEntries[q0]).endMinute <= 2000000000)) && ((!TimelineScheduler_usesOven(((baseEntries[q0]).step).resource)) || (TimelineScheduler_ovenTemp(((baseEntries[q0]).step).resource) > 0)))))
+  requires (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((((0 <= q0) && (q0 < |baseEntries|)) && (0 <= q1)) && (q1 < |baseEntries|)) && (q0 != q1))) || ((baseEntries[q0]).id != (baseEntries[q1]).id))))
+  ensures (((res0).Ok? ==> (((|((res0).value).0| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |((res0).value).0| ==> (((|((((res0).value).0[i0]).step).dependencies| <= 9223372036854775807))))) && (|((res0).value).1| <= 9223372036854775807))))
   ensures (match res0 { case Ok(tmp1) => ((((|(tmp1).0| <= |baseEntries|) && (|(tmp1).1| == |(tmp1).0|)) && ((tmp1).2 >= initialMaxEnd)) && ((tmp1).2 <= 2000000000)) case Err(tmp1) => true })
-  ensures (match res0 { case Ok(tmp1) => (forall q2: int {:nowarn} :: ((!((0 <= q2) && (q2 < |(tmp1).0|))) || (((((((tmp1).0[q2]).id == (((tmp1).0[q2]).step).id) && ((((tmp1).0[q2]).step).durationMinutes > 0)) && (((((tmp1).0[q2]).endMinute as int) - (((tmp1).0[q2]).startMinute as int)) == (((tmp1).0[q2]).step).durationMinutes)) && (((tmp1).0[q2]).endMinute <= (tmp1).2)) && (((tmp1).0[q2]).status != pending())))) case Err(tmp1) => true })
-  ensures (match res0 { case Ok(tmp1) => (forall q2: int {:nowarn} :: (forall q3: int {:nowarn} :: ((!(((((0 <= q2) && (q2 < |(tmp1).0|)) && (0 <= q3)) && (q3 < |(tmp1).0|)) && (q2 != q3))) || ((((tmp1).0[q2]).id != ((tmp1).0[q3]).id) && (!TimelineScheduler_hasTemperatureConflict((tmp1).0[q2], (tmp1).0[q3])))))) case Err(tmp1) => true })
-  ensures (match res0 { case Ok(tmp1) => (forall q2: int {:nowarn} :: ((!((0 <= q2) && (q2 < |(tmp1).0|))) || ((((0 <= (tmp1).1[q2]) && ((tmp1).1[q2] < |baseEntries|)) && ((baseEntries[(tmp1).1[q2]]).status != pending())) && ((tmp1).0[q2] == baseEntries[(tmp1).1[q2]])))) case Err(tmp1) => true })
-  ensures (match res0 { case Ok(tmp1) => (forall q2: int {:nowarn} :: ((!(((-9223372036854775808) <= q2) && (q2 <= 9223372036854775807))) || (TimelineScheduler_activeOvenCountPrefix((tmp1).0, q2, |(tmp1).0|) <= capacity))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(tmp1).0|))) || (((((((tmp1).0[q0]).id == (((tmp1).0[q0]).step).id) && ((((tmp1).0[q0]).step).durationMinutes > 0)) && (((((tmp1).0[q0]).endMinute as int) - (((tmp1).0[q0]).startMinute as int)) == (((tmp1).0[q0]).step).durationMinutes)) && (((tmp1).0[q0]).endMinute <= (tmp1).2)) && (((tmp1).0[q0]).status != pending())))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((((0 <= q0) && (q0 < |(tmp1).0|)) && (0 <= q1)) && (q1 < |(tmp1).0|)) && (q0 != q1))) || ((((tmp1).0[q0]).id != ((tmp1).0[q1]).id) && (!TimelineScheduler_hasTemperatureConflict((tmp1).0[q0], (tmp1).0[q1])))))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(tmp1).0|))) || ((((0 <= (tmp1).1[q0]) && ((tmp1).1[q0] < |baseEntries|)) && ((baseEntries[(tmp1).1[q0]]).status != pending())) && ((tmp1).0[q0] == baseEntries[(tmp1).1[q0]])))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (forall q0: int {:nowarn} :: ((!(((-9223372036854775808) <= q0) && (q0 <= 9223372036854775807))) || (TimelineScheduler_activeOvenCountPrefix((tmp1).0, q0, |(tmp1).0|) <= capacity))) case Err(tmp1) => true })
 {
   var tmp1: int := |baseEntries|;
   assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
@@ -2009,18 +2009,18 @@ method TimelineScheduler_delayPlaceFixedSteps(baseEntries: SwiftArray<ScheduledS
   while true
     invariant ((((0 <= fi) && (fi <= n)) && (|placed| <= fi)) && (|sourceIndices| == |placed|))
     invariant ((maxEndSoFar >= initialMaxEnd) && (maxEndSoFar <= 2000000000))
-    invariant (forall q5: int {:nowarn} :: ((!((0 <= q5) && (q5 < |placed|))) || ((((((placed[q5]).id == ((placed[q5]).step).id) && (((placed[q5]).step).durationMinutes > 0)) && ((((placed[q5]).endMinute as int) - ((placed[q5]).startMinute as int)) == ((placed[q5]).step).durationMinutes)) && ((placed[q5]).endMinute <= maxEndSoFar)) && ((placed[q5]).status != pending()))))
-    invariant (forall q5: int {:nowarn} :: (forall q6: int {:nowarn} :: ((!(((((0 <= q5) && (q5 < |placed|)) && (0 <= q6)) && (q6 < |placed|)) && (q5 != q6))) || (((placed[q5]).id != (placed[q6]).id) && (!TimelineScheduler_hasTemperatureConflict(placed[q5], placed[q6]))))))
-    invariant (forall q5: int {:nowarn} :: ((!((0 <= q5) && (q5 < |placed|))) || ((((0 <= sourceIndices[q5]) && (sourceIndices[q5] < fi)) && ((baseEntries[sourceIndices[q5]]).status != pending())) && (placed[q5] == baseEntries[sourceIndices[q5]]))))
-    invariant (forall q5: int {:nowarn} :: ((!(((-9223372036854775808) <= q5) && (q5 <= 9223372036854775807))) || (TimelineScheduler_activeOvenCountPrefix(placed, q5, |placed|) <= capacity)))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |placed|))) || ((((((placed[q0]).id == ((placed[q0]).step).id) && (((placed[q0]).step).durationMinutes > 0)) && ((((placed[q0]).endMinute as int) - ((placed[q0]).startMinute as int)) == ((placed[q0]).step).durationMinutes)) && ((placed[q0]).endMinute <= maxEndSoFar)) && ((placed[q0]).status != pending()))))
+    invariant (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((((0 <= q0) && (q0 < |placed|)) && (0 <= q1)) && (q1 < |placed|)) && (q0 != q1))) || (((placed[q0]).id != (placed[q1]).id) && (!TimelineScheduler_hasTemperatureConflict(placed[q0], placed[q1]))))))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |placed|))) || ((((0 <= sourceIndices[q0]) && (sourceIndices[q0] < fi)) && ((baseEntries[sourceIndices[q0]]).status != pending())) && (placed[q0] == baseEntries[sourceIndices[q0]]))))
+    invariant (forall q0: int {:nowarn} :: ((!(((-9223372036854775808) <= q0) && (q0 <= 9223372036854775807))) || (TimelineScheduler_activeOvenCountPrefix(placed, q0, |placed|) <= capacity)))
     invariant (-9223372036854775808 <= maxEndSoFar <= 9223372036854775807)
-    invariant ((|baseEntries| <= 9223372036854775807) && (forall i5: int :: 0 <= i5 < |baseEntries| ==> (((|((baseEntries[i5]).step).dependencies| <= 9223372036854775807)))))
+    invariant ((|baseEntries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |baseEntries| ==> (((|((baseEntries[i0]).step).dependencies| <= 9223372036854775807)))))
     invariant (-9223372036854775808 <= n <= 9223372036854775807)
     invariant (-9223372036854775808 <= fi <= 9223372036854775807)
     invariant (-9223372036854775808 <= capacity <= 9223372036854775807)
     invariant (-9223372036854775808 <= initialMaxEnd <= 9223372036854775807)
-    invariant ((|placed| <= 9223372036854775807) && (forall i5: int :: 0 <= i5 < |placed| ==> (((|((placed[i5]).step).dependencies| <= 9223372036854775807)))))
-    invariant ((|sourceIndices| <= 9223372036854775807) && (forall i5: int :: 0 <= i5 < |sourceIndices| ==> (-9223372036854775808 <= sourceIndices[i5] <= 9223372036854775807)))
+    invariant ((|placed| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |placed| ==> (((|((placed[i0]).step).dependencies| <= 9223372036854775807)))))
+    invariant ((|sourceIndices| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |sourceIndices| ==> (-9223372036854775808 <= sourceIndices[i0] <= 9223372036854775807)))
     decreases ((n as int) - (fi as int))
   {
     if !((fi < n)) { break; }
@@ -2035,17 +2035,17 @@ method TimelineScheduler_delayPlaceFixedSteps(baseEntries: SwiftArray<ScheduledS
       var ci: SwiftInt := tmp8;
       while true
         invariant ((0 <= ci) && (ci <= |placed|))
-        invariant (forall q9: int {:nowarn} :: ((!((0 <= q9) && (q9 < ci))) || (!TimelineScheduler_hasTemperatureConflict(placed[q9], entry))))
+        invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < ci))) || (!TimelineScheduler_hasTemperatureConflict(placed[q0], entry))))
         invariant (-9223372036854775808 <= maxEndSoFar <= 9223372036854775807)
-        invariant ((|baseEntries| <= 9223372036854775807) && (forall i9: int :: 0 <= i9 < |baseEntries| ==> (((|((baseEntries[i9]).step).dependencies| <= 9223372036854775807)))))
+        invariant ((|baseEntries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |baseEntries| ==> (((|((baseEntries[i0]).step).dependencies| <= 9223372036854775807)))))
         invariant (-9223372036854775808 <= n <= 9223372036854775807)
         invariant (-9223372036854775808 <= ci <= 9223372036854775807)
         invariant (-9223372036854775808 <= fi <= 9223372036854775807)
         invariant (((|((entry).step).dependencies| <= 9223372036854775807)))
         invariant (-9223372036854775808 <= capacity <= 9223372036854775807)
         invariant (-9223372036854775808 <= initialMaxEnd <= 9223372036854775807)
-        invariant ((|placed| <= 9223372036854775807) && (forall i9: int :: 0 <= i9 < |placed| ==> (((|((placed[i9]).step).dependencies| <= 9223372036854775807)))))
-        invariant ((|sourceIndices| <= 9223372036854775807) && (forall i9: int :: 0 <= i9 < |sourceIndices| ==> (-9223372036854775808 <= sourceIndices[i9] <= 9223372036854775807)))
+        invariant ((|placed| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |placed| ==> (((|((placed[i0]).step).dependencies| <= 9223372036854775807)))))
+        invariant ((|sourceIndices| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |sourceIndices| ==> (-9223372036854775808 <= sourceIndices[i0] <= 9223372036854775807)))
         decreases ((|placed| as int) - (ci as int))
       {
         var tmp9: int := |placed|;
@@ -2085,9 +2085,9 @@ method TimelineScheduler_delayPlaceFixedSteps(baseEntries: SwiftArray<ScheduledS
         var oi: SwiftInt := tmp22;
         while true
           invariant ((0 <= oi) && (oi <= |placed|))
-          invariant (forall q23: int {:nowarn} :: ((!((0 <= q23) && (q23 < oi))) || (!(((TimelineScheduler_usesOven(((placed[q23]).step).resource) && ((entry).startMinute <= (placed[q23]).startMinute)) && ((placed[q23]).startMinute < (entry).endMinute)) && (TimelineScheduler_activeOvenCountPrefix(placed, (placed[q23]).startMinute, |placed|) >= capacity)))))
+          invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < oi))) || (!(((TimelineScheduler_usesOven(((placed[q0]).step).resource) && ((entry).startMinute <= (placed[q0]).startMinute)) && ((placed[q0]).startMinute < (entry).endMinute)) && (TimelineScheduler_activeOvenCountPrefix(placed, (placed[q0]).startMinute, |placed|) >= capacity)))))
           invariant (-9223372036854775808 <= maxEndSoFar <= 9223372036854775807)
-          invariant ((|baseEntries| <= 9223372036854775807) && (forall i23: int :: 0 <= i23 < |baseEntries| ==> (((|((baseEntries[i23]).step).dependencies| <= 9223372036854775807)))))
+          invariant ((|baseEntries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |baseEntries| ==> (((|((baseEntries[i0]).step).dependencies| <= 9223372036854775807)))))
           invariant (-9223372036854775808 <= n <= 9223372036854775807)
           invariant (-9223372036854775808 <= ci <= 9223372036854775807)
           invariant (-9223372036854775808 <= fi <= 9223372036854775807)
@@ -2095,8 +2095,8 @@ method TimelineScheduler_delayPlaceFixedSteps(baseEntries: SwiftArray<ScheduledS
           invariant (((|((entry).step).dependencies| <= 9223372036854775807)))
           invariant (-9223372036854775808 <= capacity <= 9223372036854775807)
           invariant (-9223372036854775808 <= initialMaxEnd <= 9223372036854775807)
-          invariant ((|placed| <= 9223372036854775807) && (forall i23: int :: 0 <= i23 < |placed| ==> (((|((placed[i23]).step).dependencies| <= 9223372036854775807)))))
-          invariant ((|sourceIndices| <= 9223372036854775807) && (forall i23: int :: 0 <= i23 < |sourceIndices| ==> (-9223372036854775808 <= sourceIndices[i23] <= 9223372036854775807)))
+          invariant ((|placed| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |placed| ==> (((|((placed[i0]).step).dependencies| <= 9223372036854775807)))))
+          invariant ((|sourceIndices| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |sourceIndices| ==> (-9223372036854775808 <= sourceIndices[i0] <= 9223372036854775807)))
           decreases ((|placed| as int) - (oi as int))
         {
           var tmp23: int := |placed|;
@@ -2178,17 +2178,17 @@ method TimelineScheduler_delayPlaceFixedSteps(baseEntries: SwiftArray<ScheduledS
 
 // Swift: delayStep
 method TimelineScheduler_delayStep(schedule: CookingSchedule, stepID: SwiftUUID, extraMinutes: SwiftInt) returns (res0: SwiftResult<CookingSchedule, TimelineError>)
-  requires (((|(schedule).entries| <= 9223372036854775807) && (forall i1: int :: 0 <= i1 < |(schedule).entries| ==> (((|(((schedule).entries[i1]).step).dependencies| <= 9223372036854775807))))))
+  requires (((|(schedule).entries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(schedule).entries| ==> (((|(((schedule).entries[i0]).step).dependencies| <= 9223372036854775807))))))
   requires (-9223372036854775808 <= extraMinutes <= 9223372036854775807)
-  ensures (((res0).Ok? ==> (((|((res0).value).entries| <= 9223372036854775807) && (forall i1: int :: 0 <= i1 < |((res0).value).entries| ==> (((|((((res0).value).entries[i1]).step).dependencies| <= 9223372036854775807))))))))
+  ensures (((res0).Ok? ==> (((|((res0).value).entries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |((res0).value).entries| ==> (((|((((res0).value).entries[i0]).step).dependencies| <= 9223372036854775807))))))))
   ensures (match res0 { case Ok(tmp1) => ((((((extraMinutes > 0) && (|(tmp1).entries| == |(schedule).entries|)) && ((tmp1).ovenRackCapacity == (schedule).ovenRackCapacity)) && ((tmp1).targetServeMinute == (schedule).targetServeMinute)) && ((tmp1).projectedServeMinute >= (schedule).projectedServeMinute)) && ((tmp1).projectedServeMinute >= (tmp1).targetServeMinute)) case Err(tmp1) => true })
-  ensures (match res0 { case Ok(tmp1) => (forall q2: int {:nowarn} :: ((!((0 <= q2) && (q2 < |(tmp1).entries|))) || ((((((tmp1).entries[q2]).id == (((tmp1).entries[q2]).step).id) && (((((tmp1).entries[q2]).endMinute as int) - (((tmp1).entries[q2]).startMinute as int)) == (((tmp1).entries[q2]).step).durationMinutes)) && ((((tmp1).entries[q2]).step).durationMinutes > 0)) && (((tmp1).entries[q2]).endMinute <= (tmp1).projectedServeMinute)))) case Err(tmp1) => true })
-  ensures (match res0 { case Ok(tmp1) => (forall q2: int {:nowarn} :: (forall q3: int {:nowarn} :: ((!(((((0 <= q2) && (q2 < |(tmp1).entries|)) && (0 <= q3)) && (q3 < |(tmp1).entries|)) && (q2 != q3))) || (((tmp1).entries[q2]).id != ((tmp1).entries[q3]).id)))) case Err(tmp1) => true })
-  ensures (match res0 { case Ok(tmp1) => (forall q2: int {:nowarn} :: (forall q3: int {:nowarn} :: ((!(((((0 <= q2) && (q2 < |(tmp1).entries|)) && (0 <= q3)) && (q3 < |(tmp1).entries|)) && (((tmp1).entries[q3]).id in (((tmp1).entries[q2]).step).dependencies))) || (((tmp1).entries[q3]).endMinute <= ((tmp1).entries[q2]).startMinute)))) case Err(tmp1) => true })
-  ensures (match res0 { case Ok(tmp1) => (forall q2: int {:nowarn} :: (forall q3: int {:nowarn} :: ((!(((((0 <= q2) && (q2 < |(tmp1).entries|)) && (0 <= q3)) && (q3 < |(tmp1).entries|)) && (q2 != q3))) || (!TimelineScheduler_hasTemperatureConflict((tmp1).entries[q2], (tmp1).entries[q3]))))) case Err(tmp1) => true })
-  ensures (match res0 { case Ok(tmp1) => (forall q2: int {:nowarn} :: ((!(((-9223372036854775808) <= q2) && (q2 <= 9223372036854775807))) || (TimelineScheduler_activeOvenCountPrefix((tmp1).entries, q2, |(tmp1).entries|) <= (schedule).ovenRackCapacity))) case Err(tmp1) => true })
-  ensures (match res0 { case Ok(tmp1) => (forall q2: int {:nowarn} :: ((!((0 <= q2) && (q2 < |(schedule).entries|))) || TimelineScheduler_containsStepIDPrefix((tmp1).entries, ((schedule).entries[q2]).id, |(tmp1).entries|))) case Err(tmp1) => true })
-  ensures (match res0 { case Ok(tmp1) => (forall q2: int {:nowarn} :: (forall q3: int {:nowarn} :: ((!(((((0 <= q2) && (q2 < |(schedule).entries|)) && (0 <= q3)) && (q3 < |(tmp1).entries|)) && (((tmp1).entries[q3]).id == ((schedule).entries[q2]).id))) || ((((((((tmp1).entries[q3]).status == ((schedule).entries[q2]).status) && (((tmp1).entries[q3]).startMinute >= ((schedule).entries[q2]).startMinute)) && (((tmp1).entries[q3]).endMinute >= ((schedule).entries[q2]).endMinute)) && ((!(((schedule).entries[q2]).status == completed())) || ((((tmp1).entries[q3]).startMinute == ((schedule).entries[q2]).startMinute) && (((tmp1).entries[q3]).endMinute == ((schedule).entries[q2]).endMinute)))) && ((!((((schedule).entries[q2]).status == inProgress()) && (((schedule).entries[q2]).id != stepID))) || ((((tmp1).entries[q3]).startMinute == ((schedule).entries[q2]).startMinute) && (((tmp1).entries[q3]).endMinute == ((schedule).entries[q2]).endMinute)))) && ((!((((schedule).entries[q2]).status == inProgress()) && (((schedule).entries[q2]).id == stepID))) || ((((tmp1).entries[q3]).startMinute == ((schedule).entries[q2]).startMinute) && (((tmp1).entries[q3]).endMinute == ((((schedule).entries[q2]).endMinute as int) + (extraMinutes as int))))))))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(tmp1).entries|))) || ((((((tmp1).entries[q0]).id == (((tmp1).entries[q0]).step).id) && (((((tmp1).entries[q0]).endMinute as int) - (((tmp1).entries[q0]).startMinute as int)) == (((tmp1).entries[q0]).step).durationMinutes)) && ((((tmp1).entries[q0]).step).durationMinutes > 0)) && (((tmp1).entries[q0]).endMinute <= (tmp1).projectedServeMinute)))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((((0 <= q0) && (q0 < |(tmp1).entries|)) && (0 <= q1)) && (q1 < |(tmp1).entries|)) && (q0 != q1))) || (((tmp1).entries[q0]).id != ((tmp1).entries[q1]).id)))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((((0 <= q0) && (q0 < |(tmp1).entries|)) && (0 <= q1)) && (q1 < |(tmp1).entries|)) && (((tmp1).entries[q1]).id in (((tmp1).entries[q0]).step).dependencies))) || (((tmp1).entries[q1]).endMinute <= ((tmp1).entries[q0]).startMinute)))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((((0 <= q0) && (q0 < |(tmp1).entries|)) && (0 <= q1)) && (q1 < |(tmp1).entries|)) && (q0 != q1))) || (!TimelineScheduler_hasTemperatureConflict((tmp1).entries[q0], (tmp1).entries[q1]))))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (forall q0: int {:nowarn} :: ((!(((-9223372036854775808) <= q0) && (q0 <= 9223372036854775807))) || (TimelineScheduler_activeOvenCountPrefix((tmp1).entries, q0, |(tmp1).entries|) <= (schedule).ovenRackCapacity))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(schedule).entries|))) || TimelineScheduler_containsStepIDPrefix((tmp1).entries, ((schedule).entries[q0]).id, |(tmp1).entries|))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((((0 <= q0) && (q0 < |(schedule).entries|)) && (0 <= q1)) && (q1 < |(tmp1).entries|)) && (((tmp1).entries[q1]).id == ((schedule).entries[q0]).id))) || ((((((((tmp1).entries[q1]).status == ((schedule).entries[q0]).status) && (((tmp1).entries[q1]).startMinute >= ((schedule).entries[q0]).startMinute)) && (((tmp1).entries[q1]).endMinute >= ((schedule).entries[q0]).endMinute)) && ((!(((schedule).entries[q0]).status == completed())) || ((((tmp1).entries[q1]).startMinute == ((schedule).entries[q0]).startMinute) && (((tmp1).entries[q1]).endMinute == ((schedule).entries[q0]).endMinute)))) && ((!((((schedule).entries[q0]).status == inProgress()) && (((schedule).entries[q0]).id != stepID))) || ((((tmp1).entries[q1]).startMinute == ((schedule).entries[q0]).startMinute) && (((tmp1).entries[q1]).endMinute == ((schedule).entries[q0]).endMinute)))) && ((!((((schedule).entries[q0]).status == inProgress()) && (((schedule).entries[q0]).id == stepID))) || ((((tmp1).entries[q1]).startMinute == ((schedule).entries[q0]).startMinute) && (((tmp1).entries[q1]).endMinute == ((((schedule).entries[q0]).endMinute as int) + (extraMinutes as int))))))))) case Err(tmp1) => true })
 {
   var tmp1: SwiftResult<SwiftArray<ScheduledStep>, TimelineError> := TimelineScheduler_delayValidateAndBuildBase(schedule, stepID, extraMinutes);
   if (tmp1).Err? {
@@ -2236,16 +2236,16 @@ method TimelineScheduler_delayStep(schedule: CookingSchedule, stepID: SwiftUUID,
   assert {:split_here} true;
   while true
     invariant (((0 <= piInit) && (piInit <= |placed|)) && (|placedTopoPos| == piInit))
-    invariant ((|baseEntries| <= 9223372036854775807) && (forall i16: int :: 0 <= i16 < |baseEntries| ==> (((|((baseEntries[i16]).step).dependencies| <= 9223372036854775807)))))
+    invariant ((|baseEntries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |baseEntries| ==> (((|((baseEntries[i0]).step).dependencies| <= 9223372036854775807)))))
     invariant (-9223372036854775808 <= initialMaxEnd <= 9223372036854775807)
-    invariant ((|placedIndices| <= 9223372036854775807) && (forall i16: int :: 0 <= i16 < |placedIndices| ==> (-9223372036854775808 <= placedIndices[i16] <= 9223372036854775807)))
-    invariant ((|placedTopoPos| <= 9223372036854775807) && (forall i16: int :: 0 <= i16 < |placedTopoPos| ==> (-9223372036854775808 <= placedTopoPos[i16] <= 9223372036854775807)))
+    invariant ((|placedIndices| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |placedIndices| ==> (-9223372036854775808 <= placedIndices[i0] <= 9223372036854775807)))
+    invariant ((|placedTopoPos| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |placedTopoPos| ==> (-9223372036854775808 <= placedTopoPos[i0] <= 9223372036854775807)))
     invariant (-9223372036854775808 <= n <= 9223372036854775807)
     invariant (-9223372036854775808 <= piInit <= 9223372036854775807)
-    invariant ((|placed| <= 9223372036854775807) && (forall i16: int :: 0 <= i16 < |placed| ==> (((|((placed[i16]).step).dependencies| <= 9223372036854775807)))))
-    invariant ((|fwdTopo| <= 9223372036854775807) && (forall i16: int :: 0 <= i16 < |fwdTopo| ==> (-9223372036854775808 <= fwdTopo[i16] <= 9223372036854775807)))
-    invariant (((|(fixedOut).0| <= 9223372036854775807) && (forall i16: int :: 0 <= i16 < |(fixedOut).0| ==> (((|(((fixedOut).0[i16]).step).dependencies| <= 9223372036854775807))))) && (|(fixedOut).1| <= 9223372036854775807))
-    invariant (((|(schedule).entries| <= 9223372036854775807) && (forall i16: int :: 0 <= i16 < |(schedule).entries| ==> (((|(((schedule).entries[i16]).step).dependencies| <= 9223372036854775807))))))
+    invariant ((|placed| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |placed| ==> (((|((placed[i0]).step).dependencies| <= 9223372036854775807)))))
+    invariant ((|fwdTopo| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |fwdTopo| ==> (-9223372036854775808 <= fwdTopo[i0] <= 9223372036854775807)))
+    invariant (((|(fixedOut).0| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(fixedOut).0| ==> (((|(((fixedOut).0[i0]).step).dependencies| <= 9223372036854775807))))) && (|(fixedOut).1| <= 9223372036854775807))
+    invariant (((|(schedule).entries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(schedule).entries| ==> (((|(((schedule).entries[i0]).step).dependencies| <= 9223372036854775807))))))
     invariant (-9223372036854775808 <= extraMinutes <= 9223372036854775807)
     decreases ((|placed| as int) - (piInit as int))
   {
@@ -2271,22 +2271,22 @@ method TimelineScheduler_delayStep(schedule: CookingSchedule, stepID: SwiftUUID,
   while true
     invariant (((((0 <= mi) && (mi <= n)) && (|placed| <= n)) && (|placedIndices| == |placed|)) && (|placedTopoPos| == |placed|))
     invariant (((maxEndSoFar >= (schedule).targetServeMinute) && (maxEndSoFar >= (schedule).projectedServeMinute)) && (maxEndSoFar <= 3000000000))
-    invariant (forall q22: int {:nowarn} :: ((!((0 <= q22) && (q22 < |placed|))) || (((((placed[q22]).id == ((placed[q22]).step).id) && (((placed[q22]).step).durationMinutes > 0)) && ((((placed[q22]).endMinute as int) - ((placed[q22]).startMinute as int)) == ((placed[q22]).step).durationMinutes)) && ((placed[q22]).endMinute <= maxEndSoFar))))
-    invariant (forall q22: int {:nowarn} :: (forall q23: int {:nowarn} :: ((!(((((0 <= q22) && (q22 < |placed|)) && (0 <= q23)) && (q23 < |placed|)) && (q22 != q23))) || (((placed[q22]).id != (placed[q23]).id) && (!TimelineScheduler_hasTemperatureConflict(placed[q22], placed[q23]))))))
-    invariant (forall q22: int {:nowarn} :: ((!((0 <= q22) && (q22 < |placed|))) || ((((((((0 <= placedIndices[q22]) && (placedIndices[q22] < n)) && ((placed[q22]).id == (baseEntries[placedIndices[q22]]).id)) && ((placed[q22]).status == (baseEntries[placedIndices[q22]]).status)) && ((placed[q22]).startMinute >= (baseEntries[placedIndices[q22]]).startMinute)) && ((placed[q22]).endMinute >= (baseEntries[placedIndices[q22]]).endMinute)) && ((!((baseEntries[placedIndices[q22]]).status != pending())) || (placed[q22] == baseEntries[placedIndices[q22]]))) && ((!((baseEntries[placedIndices[q22]]).status == pending())) || (((0 <= placedTopoPos[q22]) && (placedTopoPos[q22] < mi)) && (fwdTopo[placedTopoPos[q22]] == placedIndices[q22]))))))
-    invariant (forall q22: int {:nowarn} :: ((!(((-9223372036854775808) <= q22) && (q22 <= 9223372036854775807))) || (TimelineScheduler_activeOvenCountPrefix(placed, q22, |placed|) <= (schedule).ovenRackCapacity)))
-    invariant ((|baseEntries| <= 9223372036854775807) && (forall i22: int :: 0 <= i22 < |baseEntries| ==> (((|((baseEntries[i22]).step).dependencies| <= 9223372036854775807)))))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |placed|))) || (((((placed[q0]).id == ((placed[q0]).step).id) && (((placed[q0]).step).durationMinutes > 0)) && ((((placed[q0]).endMinute as int) - ((placed[q0]).startMinute as int)) == ((placed[q0]).step).durationMinutes)) && ((placed[q0]).endMinute <= maxEndSoFar))))
+    invariant (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((((0 <= q0) && (q0 < |placed|)) && (0 <= q1)) && (q1 < |placed|)) && (q0 != q1))) || (((placed[q0]).id != (placed[q1]).id) && (!TimelineScheduler_hasTemperatureConflict(placed[q0], placed[q1]))))))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |placed|))) || ((((((((0 <= placedIndices[q0]) && (placedIndices[q0] < n)) && ((placed[q0]).id == (baseEntries[placedIndices[q0]]).id)) && ((placed[q0]).status == (baseEntries[placedIndices[q0]]).status)) && ((placed[q0]).startMinute >= (baseEntries[placedIndices[q0]]).startMinute)) && ((placed[q0]).endMinute >= (baseEntries[placedIndices[q0]]).endMinute)) && ((!((baseEntries[placedIndices[q0]]).status != pending())) || (placed[q0] == baseEntries[placedIndices[q0]]))) && ((!((baseEntries[placedIndices[q0]]).status == pending())) || (((0 <= placedTopoPos[q0]) && (placedTopoPos[q0] < mi)) && (fwdTopo[placedTopoPos[q0]] == placedIndices[q0]))))))
+    invariant (forall q0: int {:nowarn} :: ((!(((-9223372036854775808) <= q0) && (q0 <= 9223372036854775807))) || (TimelineScheduler_activeOvenCountPrefix(placed, q0, |placed|) <= (schedule).ovenRackCapacity)))
+    invariant ((|baseEntries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |baseEntries| ==> (((|((baseEntries[i0]).step).dependencies| <= 9223372036854775807)))))
     invariant (-9223372036854775808 <= maxEndSoFar <= 9223372036854775807)
     invariant (-9223372036854775808 <= initialMaxEnd <= 9223372036854775807)
-    invariant ((|placedIndices| <= 9223372036854775807) && (forall i22: int :: 0 <= i22 < |placedIndices| ==> (-9223372036854775808 <= placedIndices[i22] <= 9223372036854775807)))
-    invariant ((|placedTopoPos| <= 9223372036854775807) && (forall i22: int :: 0 <= i22 < |placedTopoPos| ==> (-9223372036854775808 <= placedTopoPos[i22] <= 9223372036854775807)))
+    invariant ((|placedIndices| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |placedIndices| ==> (-9223372036854775808 <= placedIndices[i0] <= 9223372036854775807)))
+    invariant ((|placedTopoPos| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |placedTopoPos| ==> (-9223372036854775808 <= placedTopoPos[i0] <= 9223372036854775807)))
     invariant (-9223372036854775808 <= n <= 9223372036854775807)
     invariant (-9223372036854775808 <= mi <= 9223372036854775807)
     invariant (-9223372036854775808 <= piInit <= 9223372036854775807)
-    invariant ((|placed| <= 9223372036854775807) && (forall i22: int :: 0 <= i22 < |placed| ==> (((|((placed[i22]).step).dependencies| <= 9223372036854775807)))))
-    invariant ((|fwdTopo| <= 9223372036854775807) && (forall i22: int :: 0 <= i22 < |fwdTopo| ==> (-9223372036854775808 <= fwdTopo[i22] <= 9223372036854775807)))
-    invariant (((|(fixedOut).0| <= 9223372036854775807) && (forall i22: int :: 0 <= i22 < |(fixedOut).0| ==> (((|(((fixedOut).0[i22]).step).dependencies| <= 9223372036854775807))))) && (|(fixedOut).1| <= 9223372036854775807))
-    invariant (((|(schedule).entries| <= 9223372036854775807) && (forall i22: int :: 0 <= i22 < |(schedule).entries| ==> (((|(((schedule).entries[i22]).step).dependencies| <= 9223372036854775807))))))
+    invariant ((|placed| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |placed| ==> (((|((placed[i0]).step).dependencies| <= 9223372036854775807)))))
+    invariant ((|fwdTopo| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |fwdTopo| ==> (-9223372036854775808 <= fwdTopo[i0] <= 9223372036854775807)))
+    invariant (((|(fixedOut).0| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(fixedOut).0| ==> (((|(((fixedOut).0[i0]).step).dependencies| <= 9223372036854775807))))) && (|(fixedOut).1| <= 9223372036854775807))
+    invariant (((|(schedule).entries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(schedule).entries| ==> (((|(((schedule).entries[i0]).step).dependencies| <= 9223372036854775807))))))
     invariant (-9223372036854775808 <= extraMinutes <= 9223372036854775807)
     decreases ((n as int) - (mi as int))
   {
@@ -2310,23 +2310,23 @@ method TimelineScheduler_delayStep(schedule: CookingSchedule, stepID: SwiftUUID,
       while true
         invariant ((0 <= dj) && (dj <= |placed|))
         invariant (((entry).startMinute <= earliestStart) && (earliestStart <= maxEndSoFar))
-        invariant (forall q28: int {:nowarn} :: ((!(((0 <= q28) && (q28 < dj)) && ((placed[q28]).id in ((entry).step).dependencies))) || ((placed[q28]).endMinute <= earliestStart)))
-        invariant ((|baseEntries| <= 9223372036854775807) && (forall i28: int :: 0 <= i28 < |baseEntries| ==> (((|((baseEntries[i28]).step).dependencies| <= 9223372036854775807)))))
+        invariant (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < dj)) && ((placed[q0]).id in ((entry).step).dependencies))) || ((placed[q0]).endMinute <= earliestStart)))
+        invariant ((|baseEntries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |baseEntries| ==> (((|((baseEntries[i0]).step).dependencies| <= 9223372036854775807)))))
         invariant (-9223372036854775808 <= maxEndSoFar <= 9223372036854775807)
         invariant (-9223372036854775808 <= earliestStart <= 9223372036854775807)
         invariant (-9223372036854775808 <= initialMaxEnd <= 9223372036854775807)
-        invariant ((|placedIndices| <= 9223372036854775807) && (forall i28: int :: 0 <= i28 < |placedIndices| ==> (-9223372036854775808 <= placedIndices[i28] <= 9223372036854775807)))
-        invariant ((|placedTopoPos| <= 9223372036854775807) && (forall i28: int :: 0 <= i28 < |placedTopoPos| ==> (-9223372036854775808 <= placedTopoPos[i28] <= 9223372036854775807)))
+        invariant ((|placedIndices| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |placedIndices| ==> (-9223372036854775808 <= placedIndices[i0] <= 9223372036854775807)))
+        invariant ((|placedTopoPos| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |placedTopoPos| ==> (-9223372036854775808 <= placedTopoPos[i0] <= 9223372036854775807)))
         invariant (-9223372036854775808 <= n <= 9223372036854775807)
         invariant (-9223372036854775808 <= dj <= 9223372036854775807)
         invariant (-9223372036854775808 <= mi <= 9223372036854775807)
         invariant (-9223372036854775808 <= idx <= 9223372036854775807)
         invariant (((|((entry).step).dependencies| <= 9223372036854775807)))
         invariant (-9223372036854775808 <= piInit <= 9223372036854775807)
-        invariant ((|placed| <= 9223372036854775807) && (forall i28: int :: 0 <= i28 < |placed| ==> (((|((placed[i28]).step).dependencies| <= 9223372036854775807)))))
-        invariant ((|fwdTopo| <= 9223372036854775807) && (forall i28: int :: 0 <= i28 < |fwdTopo| ==> (-9223372036854775808 <= fwdTopo[i28] <= 9223372036854775807)))
-        invariant (((|(fixedOut).0| <= 9223372036854775807) && (forall i28: int :: 0 <= i28 < |(fixedOut).0| ==> (((|(((fixedOut).0[i28]).step).dependencies| <= 9223372036854775807))))) && (|(fixedOut).1| <= 9223372036854775807))
-        invariant (((|(schedule).entries| <= 9223372036854775807) && (forall i28: int :: 0 <= i28 < |(schedule).entries| ==> (((|(((schedule).entries[i28]).step).dependencies| <= 9223372036854775807))))))
+        invariant ((|placed| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |placed| ==> (((|((placed[i0]).step).dependencies| <= 9223372036854775807)))))
+        invariant ((|fwdTopo| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |fwdTopo| ==> (-9223372036854775808 <= fwdTopo[i0] <= 9223372036854775807)))
+        invariant (((|(fixedOut).0| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(fixedOut).0| ==> (((|(((fixedOut).0[i0]).step).dependencies| <= 9223372036854775807))))) && (|(fixedOut).1| <= 9223372036854775807))
+        invariant (((|(schedule).entries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(schedule).entries| ==> (((|(((schedule).entries[i0]).step).dependencies| <= 9223372036854775807))))))
         invariant (-9223372036854775808 <= extraMinutes <= 9223372036854775807)
         decreases ((|placed| as int) - (dj as int))
       {
@@ -2432,20 +2432,20 @@ method TimelineScheduler_delayStep(schedule: CookingSchedule, stepID: SwiftUUID,
   var a: SwiftInt := tmp66;
   while true
     invariant ((0 <= a) && (a <= |placed|))
-    invariant (forall q67: int {:nowarn} :: (forall q68: int {:nowarn} :: ((!(((((0 <= q67) && (q67 < a)) && (0 <= q68)) && (q68 < |placed|)) && ((placed[q68]).id in ((placed[q67]).step).dependencies))) || ((placed[q68]).endMinute <= (placed[q67]).startMinute))))
-    invariant ((|baseEntries| <= 9223372036854775807) && (forall i67: int :: 0 <= i67 < |baseEntries| ==> (((|((baseEntries[i67]).step).dependencies| <= 9223372036854775807)))))
+    invariant (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((((0 <= q0) && (q0 < a)) && (0 <= q1)) && (q1 < |placed|)) && ((placed[q1]).id in ((placed[q0]).step).dependencies))) || ((placed[q1]).endMinute <= (placed[q0]).startMinute))))
+    invariant ((|baseEntries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |baseEntries| ==> (((|((baseEntries[i0]).step).dependencies| <= 9223372036854775807)))))
     invariant (-9223372036854775808 <= maxEndSoFar <= 9223372036854775807)
     invariant (-9223372036854775808 <= initialMaxEnd <= 9223372036854775807)
-    invariant ((|placedIndices| <= 9223372036854775807) && (forall i67: int :: 0 <= i67 < |placedIndices| ==> (-9223372036854775808 <= placedIndices[i67] <= 9223372036854775807)))
-    invariant ((|placedTopoPos| <= 9223372036854775807) && (forall i67: int :: 0 <= i67 < |placedTopoPos| ==> (-9223372036854775808 <= placedTopoPos[i67] <= 9223372036854775807)))
+    invariant ((|placedIndices| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |placedIndices| ==> (-9223372036854775808 <= placedIndices[i0] <= 9223372036854775807)))
+    invariant ((|placedTopoPos| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |placedTopoPos| ==> (-9223372036854775808 <= placedTopoPos[i0] <= 9223372036854775807)))
     invariant (-9223372036854775808 <= a <= 9223372036854775807)
     invariant (-9223372036854775808 <= n <= 9223372036854775807)
     invariant (-9223372036854775808 <= mi <= 9223372036854775807)
     invariant (-9223372036854775808 <= piInit <= 9223372036854775807)
-    invariant ((|placed| <= 9223372036854775807) && (forall i67: int :: 0 <= i67 < |placed| ==> (((|((placed[i67]).step).dependencies| <= 9223372036854775807)))))
-    invariant ((|fwdTopo| <= 9223372036854775807) && (forall i67: int :: 0 <= i67 < |fwdTopo| ==> (-9223372036854775808 <= fwdTopo[i67] <= 9223372036854775807)))
-    invariant (((|(fixedOut).0| <= 9223372036854775807) && (forall i67: int :: 0 <= i67 < |(fixedOut).0| ==> (((|(((fixedOut).0[i67]).step).dependencies| <= 9223372036854775807))))) && (|(fixedOut).1| <= 9223372036854775807))
-    invariant (((|(schedule).entries| <= 9223372036854775807) && (forall i67: int :: 0 <= i67 < |(schedule).entries| ==> (((|(((schedule).entries[i67]).step).dependencies| <= 9223372036854775807))))))
+    invariant ((|placed| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |placed| ==> (((|((placed[i0]).step).dependencies| <= 9223372036854775807)))))
+    invariant ((|fwdTopo| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |fwdTopo| ==> (-9223372036854775808 <= fwdTopo[i0] <= 9223372036854775807)))
+    invariant (((|(fixedOut).0| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(fixedOut).0| ==> (((|(((fixedOut).0[i0]).step).dependencies| <= 9223372036854775807))))) && (|(fixedOut).1| <= 9223372036854775807))
+    invariant (((|(schedule).entries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(schedule).entries| ==> (((|(((schedule).entries[i0]).step).dependencies| <= 9223372036854775807))))))
     invariant (-9223372036854775808 <= extraMinutes <= 9223372036854775807)
     decreases ((|placed| as int) - (a as int))
   {
@@ -2457,21 +2457,21 @@ method TimelineScheduler_delayStep(schedule: CookingSchedule, stepID: SwiftUUID,
     var b: SwiftInt := tmp68;
     while true
       invariant ((0 <= b) && (b <= |placed|))
-      invariant (forall q69: int {:nowarn} :: ((!(((0 <= q69) && (q69 < b)) && ((placed[q69]).id in ((placed[a]).step).dependencies))) || ((placed[q69]).endMinute <= (placed[a]).startMinute)))
-      invariant ((|baseEntries| <= 9223372036854775807) && (forall i69: int :: 0 <= i69 < |baseEntries| ==> (((|((baseEntries[i69]).step).dependencies| <= 9223372036854775807)))))
+      invariant (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < b)) && ((placed[q0]).id in ((placed[a]).step).dependencies))) || ((placed[q0]).endMinute <= (placed[a]).startMinute)))
+      invariant ((|baseEntries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |baseEntries| ==> (((|((baseEntries[i0]).step).dependencies| <= 9223372036854775807)))))
       invariant (-9223372036854775808 <= maxEndSoFar <= 9223372036854775807)
       invariant (-9223372036854775808 <= initialMaxEnd <= 9223372036854775807)
-      invariant ((|placedIndices| <= 9223372036854775807) && (forall i69: int :: 0 <= i69 < |placedIndices| ==> (-9223372036854775808 <= placedIndices[i69] <= 9223372036854775807)))
-      invariant ((|placedTopoPos| <= 9223372036854775807) && (forall i69: int :: 0 <= i69 < |placedTopoPos| ==> (-9223372036854775808 <= placedTopoPos[i69] <= 9223372036854775807)))
+      invariant ((|placedIndices| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |placedIndices| ==> (-9223372036854775808 <= placedIndices[i0] <= 9223372036854775807)))
+      invariant ((|placedTopoPos| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |placedTopoPos| ==> (-9223372036854775808 <= placedTopoPos[i0] <= 9223372036854775807)))
       invariant (-9223372036854775808 <= a <= 9223372036854775807)
       invariant (-9223372036854775808 <= b <= 9223372036854775807)
       invariant (-9223372036854775808 <= n <= 9223372036854775807)
       invariant (-9223372036854775808 <= mi <= 9223372036854775807)
       invariant (-9223372036854775808 <= piInit <= 9223372036854775807)
-      invariant ((|placed| <= 9223372036854775807) && (forall i69: int :: 0 <= i69 < |placed| ==> (((|((placed[i69]).step).dependencies| <= 9223372036854775807)))))
-      invariant ((|fwdTopo| <= 9223372036854775807) && (forall i69: int :: 0 <= i69 < |fwdTopo| ==> (-9223372036854775808 <= fwdTopo[i69] <= 9223372036854775807)))
-      invariant (((|(fixedOut).0| <= 9223372036854775807) && (forall i69: int :: 0 <= i69 < |(fixedOut).0| ==> (((|(((fixedOut).0[i69]).step).dependencies| <= 9223372036854775807))))) && (|(fixedOut).1| <= 9223372036854775807))
-      invariant (((|(schedule).entries| <= 9223372036854775807) && (forall i69: int :: 0 <= i69 < |(schedule).entries| ==> (((|(((schedule).entries[i69]).step).dependencies| <= 9223372036854775807))))))
+      invariant ((|placed| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |placed| ==> (((|((placed[i0]).step).dependencies| <= 9223372036854775807)))))
+      invariant ((|fwdTopo| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |fwdTopo| ==> (-9223372036854775808 <= fwdTopo[i0] <= 9223372036854775807)))
+      invariant (((|(fixedOut).0| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(fixedOut).0| ==> (((|(((fixedOut).0[i0]).step).dependencies| <= 9223372036854775807))))) && (|(fixedOut).1| <= 9223372036854775807))
+      invariant (((|(schedule).entries| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(schedule).entries| ==> (((|(((schedule).entries[i0]).step).dependencies| <= 9223372036854775807))))))
       invariant (-9223372036854775808 <= extraMinutes <= 9223372036854775807)
       decreases ((|placed| as int) - (b as int))
     {
@@ -2532,7 +2532,7 @@ function TimelineScheduler_decomposeMinute(minute: SwiftInt): (SwiftInt, SwiftIn
   requires (-9223372036854775808 <= minute <= 9223372036854775807)
   requires ((minute >= (-2000000000)) && (minute <= 2000000000))
 {
-  (var rem1 := JSRem(minute, 1440); (if (rem1 < 0) then (var minuteInDay2 := ((rem1 as int) + (1440 as int)); (((JSTruncDiv(minute, 1440) as int) - (1 as int)), JSTruncDiv(minuteInDay2, 60), JSRem(minuteInDay2, 60))) else (JSTruncDiv(minute, 1440), JSTruncDiv(rem1, 60), JSRem(rem1, 60))))
+  (var rem0 := JSRem(minute, 1440); (if (rem0 < 0) then (var minuteInDay0 := ((rem0 as int) + (1440 as int)); (((JSTruncDiv(minute, 1440) as int) - (1 as int)), JSTruncDiv(minuteInDay0, 60), JSRem(minuteInDay0, 60))) else (JSTruncDiv(minute, 1440), JSTruncDiv(rem0, 60), JSRem(rem0, 60))))
 }
 by method {
   var tmp1: int := 1440;

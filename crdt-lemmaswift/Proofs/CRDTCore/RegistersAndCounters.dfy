@@ -125,24 +125,24 @@ lemma GCounter_increment_ensures(self: GCounter, replicaId: int, delta: int)
 // Swift: merge
 function GCounter_merge(self: GCounter, other: GCounter): GCounter
 {
-  MakeGCounter((map k1 | k1 in ((self).counts).Keys + ((other).counts).Keys :: if k1 in ((self).counts) && k1 in ((other).counts) then (var x2 := ((self).counts)[k1]; var y3 := ((other).counts)[k1]; (if (x2 >= y3) then x2 else y3)) else if k1 in ((self).counts) then ((self).counts)[k1] else ((other).counts)[k1]))
+  MakeGCounter((map k0 | k0 in ((self).counts).Keys + ((other).counts).Keys :: if k0 in ((self).counts) && k0 in ((other).counts) then (var x0 := ((self).counts)[k0]; var y0 := ((other).counts)[k0]; (if (x0 >= y0) then x0 else y0)) else if k0 in ((self).counts) then ((self).counts)[k0] else ((other).counts)[k0]))
 }
 by method {
   var tmp1: map<int, int> := (self).counts;
   var tmp2: map<int, int> := (other).counts;
-  forall mk3: int {:nowarn} | mk3 in (tmp1) && mk3 in (tmp2) ensures true {
-    var x4: int := (tmp1)[mk3];
-    var x5: int := (tmp2)[mk3];
-    var tmp6: int;
-    if (x4 >= x5) {
-      tmp6 := x4;
+  forall mk0: int {:nowarn} | mk0 in (tmp1) && mk0 in (tmp2) ensures true {
+    var x0: int := (tmp1)[mk0];
+    var x1: int := (tmp2)[mk0];
+    var tmp3: int;
+    if (x0 >= x1) {
+      tmp3 := x0;
     } else {
-      tmp6 := x5;
+      tmp3 := x1;
     }
   }
-  var tmp7: map<int, int> := (map k7 | k7 in (tmp1).Keys + (tmp2).Keys :: if k7 in (tmp1) && k7 in (tmp2) then (var x8 := (tmp1)[k7]; var y9 := (tmp2)[k7]; (if (x8 >= y9) then x8 else y9)) else if k7 in (tmp1) then (tmp1)[k7] else (tmp2)[k7]);
-  var tmp8: GCounter := MakeGCounter(tmp7);
-  return tmp8;
+  var tmp4: map<int, int> := (map k0 | k0 in (tmp1).Keys + (tmp2).Keys :: if k0 in (tmp1) && k0 in (tmp2) then (var x2 := (tmp1)[k0]; var y0 := (tmp2)[k0]; (if (x2 >= y0) then x2 else y0)) else if k0 in (tmp1) then (tmp1)[k0] else (tmp2)[k0]);
+  var tmp5: GCounter := MakeGCounter(tmp4);
+  return tmp5;
   assert false;
 }
 

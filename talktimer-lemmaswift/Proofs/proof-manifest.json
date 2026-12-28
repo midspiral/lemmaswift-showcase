@@ -30,13 +30,13 @@
         "textProfile" : "asciiNoCR"
       },
       "generatedHashes" : {
-        "OutlineCodec.dfy" : "624489369b8f063b13bbc96aa65ff3c0b2fc6e33883592dc4226818d458c8f23",
+        "OutlineCodec.dfy" : "7afe1c6fa21e175c51970d9de845a0b0ec693491de0699e9892cd890c1422af4",
         "__LemmaSwiftSupport.dfy" : "1717e4aa24705f68849ab63efe8c4e543b4df1ba31b3f6d91e51ff1695ef80f0"
       },
       "projectHash" : "793e2f2cdfd2462bd4a0e186fadab8612c1dd17b8488d33bf38ec88fbfd291cc",
       "proofHashes" : {
         "CodecProofs.dfy" : "ef6f023070c45735ca60512c52d7eca5e8a7a93d841bf83ce24d7df13b439221",
-        "OutlineCodec.dfy" : "624489369b8f063b13bbc96aa65ff3c0b2fc6e33883592dc4226818d458c8f23",
+        "OutlineCodec.dfy" : "7afe1c6fa21e175c51970d9de845a0b0ec693491de0699e9892cd890c1422af4",
         "__LemmaSwiftSupport.dfy" : "1717e4aa24705f68849ab63efe8c4e543b4df1ba31b3f6d91e51ff1695ef80f0"
       },
       "sourceHashes" : {
@@ -85,22 +85,22 @@
         "textProfile" : "opaque"
       },
       "generatedHashes" : {
-        "EditorHistory.dfy" : "00bf68e67494bbf270d4695c23ed55b8205f8fee28d5b4c3b71b7c3badc84495",
-        "PacingEngine.dfy" : "6c9d26896cf9f044667f193ebf13b64e38463e025333e4c7901a5780320b5aef",
-        "PlaybackSession.dfy" : "61c6b07538f5f6e8e961bca9abdc074d8ac874e9f19504fd2e9b033784e61cbd",
-        "TalkEditor.dfy" : "e548abef07f1acd0c7d85c8f9a1578db87c338343fdeaa4dde17625b31cda008",
-        "TalkModels.dfy" : "872cc92afbe0a5ad7270af70a15d512a3dd26a4684d353cf059cf83abb9be7f2",
-        "__LemmaSwiftSupport.dfy" : "d5613645ca7896ddba5cc78b8b09cab20caad34efdf940cbe7c48058a92984a7"
+        "EditorHistory.dfy" : "fe54b615f83f755b925e9e3a019efd521c4a5e127f7d355e3f4dd38c6449106b",
+        "PacingEngine.dfy" : "5cc1a47ef4608c511cbfbe9553143ce328c2e610645e963ecd782a90bfb2d7b9",
+        "PlaybackSession.dfy" : "c622513f5fcf3e7e7eb11641361d6359e984042366708a9120be7ea04b0b647a",
+        "TalkEditor.dfy" : "165766faff89a4b16f67673a5af36b409bae68aa142f7d62419f0b191524f1a5",
+        "TalkModels.dfy" : "8d57306032796898bfc4f31d88658067c67781e701fad6304cd4b55743b651f0",
+        "__LemmaSwiftSupport.dfy" : "07818868713ffeea2d6ddfc9fb9aa99852f4ebd8f260b218485afb92667b7481"
       },
       "projectHash" : "0d0c5a38e854996bb35f34b9cf1171ee5ef067d50cc4e344d7453d0b18e86576",
       "proofHashes" : {
-        "EditorHistory.dfy" : "00bf68e67494bbf270d4695c23ed55b8205f8fee28d5b4c3b71b7c3badc84495",
-        "PacingEngine.dfy" : "6c9d26896cf9f044667f193ebf13b64e38463e025333e4c7901a5780320b5aef",
-        "PlaybackSession.dfy" : "61c6b07538f5f6e8e961bca9abdc074d8ac874e9f19504fd2e9b033784e61cbd",
-        "TalkEditor.dfy" : "e548abef07f1acd0c7d85c8f9a1578db87c338343fdeaa4dde17625b31cda008",
-        "TalkModels.dfy" : "872cc92afbe0a5ad7270af70a15d512a3dd26a4684d353cf059cf83abb9be7f2",
+        "EditorHistory.dfy" : "fe54b615f83f755b925e9e3a019efd521c4a5e127f7d355e3f4dd38c6449106b",
+        "PacingEngine.dfy" : "5cc1a47ef4608c511cbfbe9553143ce328c2e610645e963ecd782a90bfb2d7b9",
+        "PlaybackSession.dfy" : "c622513f5fcf3e7e7eb11641361d6359e984042366708a9120be7ea04b0b647a",
+        "TalkEditor.dfy" : "165766faff89a4b16f67673a5af36b409bae68aa142f7d62419f0b191524f1a5",
+        "TalkModels.dfy" : "8d57306032796898bfc4f31d88658067c67781e701fad6304cd4b55743b651f0",
         "TalkTimerProofs.dfy" : "96aff2cccbdb7cc9456e423d0e61fecd53e448aa86aa7132676ddfd92f1ff95a",
-        "__LemmaSwiftSupport.dfy" : "d5613645ca7896ddba5cc78b8b09cab20caad34efdf940cbe7c48058a92984a7"
+        "__LemmaSwiftSupport.dfy" : "07818868713ffeea2d6ddfc9fb9aa99852f4ebd8f260b218485afb92667b7481"
       },
       "sourceHashes" : {
         "CodableConformances.swift" : "cb29c2f6b33b878c9ab49aaef0180bdd49c8994b1ee66435e4724ab236afdae1",

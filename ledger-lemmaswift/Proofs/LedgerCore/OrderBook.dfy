@@ -55,7 +55,7 @@ function insertBidSorted(orders: SwiftArray<LimitOrder>, incoming: LimitOrder): 
   requires (|orders| < 100000)
   decreases |orders|
 {
-  (if (|orders| == 0) then [incoming] else (var head1 := orders[0]; (if bidPrecedes(incoming, head1) then ([incoming] + orders) else (var rest2 := insertBidSorted(DropFirst(orders, 1), incoming); (if (|rest2| >= 100000) then rest2 else ([head1] + rest2))))))
+  (if (|orders| == 0) then [incoming] else (var head0 := orders[0]; (if bidPrecedes(incoming, head0) then ([incoming] + orders) else (var rest0 := insertBidSorted(DropFirst(orders, 1), incoming); (if (|rest0| >= 100000) then rest0 else ([head0] + rest0))))))
 }
 by method {
   var tmp1: bool := (|orders| == 0);
@@ -112,7 +112,7 @@ function insertAskSorted(orders: SwiftArray<LimitOrder>, incoming: LimitOrder): 
   requires (|orders| < 100000)
   decreases |orders|
 {
-  (if (|orders| == 0) then [incoming] else (var head1 := orders[0]; (if askPrecedes(incoming, head1) then ([incoming] + orders) else (var rest2 := insertAskSorted(DropFirst(orders, 1), incoming); (if (|rest2| >= 100000) then rest2 else ([head1] + rest2))))))
+  (if (|orders| == 0) then [incoming] else (var head0 := orders[0]; (if askPrecedes(incoming, head0) then ([incoming] + orders) else (var rest0 := insertAskSorted(DropFirst(orders, 1), incoming); (if (|rest0| >= 100000) then rest0 else ([head0] + rest0))))))
 }
 by method {
   var tmp1: bool := (|orders| == 0);
@@ -166,134 +166,134 @@ lemma insertAskSorted_ensures(orders: SwiftArray<LimitOrder>, incoming: LimitOrd
 // Swift: matchBuyAgainstAsks
 function matchBuyAgainstAsks(incoming: LimitOrder, asks: SwiftArray<LimitOrder>): (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>)
   requires (|asks| <= 9223372036854775807)
-  requires ((LimitOrder_isValid(incoming) && (|asks| < 100000)) && (forall i3: int {:nowarn} :: 0 <= i3 < |asks| ==> LimitOrder_isValid((asks)[i3])))
+  requires ((LimitOrder_isValid(incoming) && (|asks| < 100000)) && (forall i0: int {:nowarn} :: 0 <= i0 < |asks| ==> LimitOrder_isValid((asks)[i0])))
   decreases |asks|
 {
-  (if (|asks| == 0) then ([], [], Some(incoming)) else (var bestAsk3 := asks[0]; (if (((bestAsk3).price > (incoming).price) || ((bestAsk3).quantity <= 0)) then (asks, [], Some(incoming)) else (var restAsks4 := DropFirst(asks, 1); (if ((incoming).quantity < (bestAsk3).quantity) then (([MakeLimitOrder((bestAsk3).orderId, (bestAsk3).accountIndex, (bestAsk3).side, (bestAsk3).price, (((bestAsk3).quantity as int) - ((incoming).quantity as int)), (bestAsk3).timestamp)] + restAsks4), [MakeTradeFill((incoming).orderId, (bestAsk3).orderId, (incoming).accountIndex, (bestAsk3).accountIndex, (bestAsk3).price, (incoming).quantity)], None) else (if ((incoming).quantity == (bestAsk3).quantity) then (restAsks4, [MakeTradeFill((incoming).orderId, (bestAsk3).orderId, (incoming).accountIndex, (bestAsk3).accountIndex, (bestAsk3).price, (incoming).quantity)], None) else (var v5 := matchBuyAgainstAsks(MakeLimitOrder((incoming).orderId, (incoming).accountIndex, (incoming).side, (incoming).price, (((incoming).quantity as int) - ((bestAsk3).quantity as int)), (incoming).timestamp), restAsks4); (var finalAsks6 := (v5).0; (var moreFills7 := (v5).1; (var finalRemainder8 := (v5).2; (if (|moreFills7| >= 100000) then (finalAsks6, moreFills7, finalRemainder8) else (finalAsks6, ([MakeTradeFill((incoming).orderId, (bestAsk3).orderId, (incoming).accountIndex, (bestAsk3).accountIndex, (bestAsk3).price, (bestAsk3).quantity)] + moreFills7), finalRemainder8))))))))))))
+  (if (|asks| == 0) then ([], [], Some(incoming)) else (var bestAsk0 := asks[0]; (if (((bestAsk0).price > (incoming).price) || ((bestAsk0).quantity <= 0)) then (asks, [], Some(incoming)) else (var restAsks0 := DropFirst(asks, 1); (if ((incoming).quantity < (bestAsk0).quantity) then (([MakeLimitOrder((bestAsk0).orderId, (bestAsk0).accountIndex, (bestAsk0).side, (bestAsk0).price, (((bestAsk0).quantity as int) - ((incoming).quantity as int)), (bestAsk0).timestamp)] + restAsks0), [MakeTradeFill((incoming).orderId, (bestAsk0).orderId, (incoming).accountIndex, (bestAsk0).accountIndex, (bestAsk0).price, (incoming).quantity)], None) else (if ((incoming).quantity == (bestAsk0).quantity) then (restAsks0, [MakeTradeFill((incoming).orderId, (bestAsk0).orderId, (incoming).accountIndex, (bestAsk0).accountIndex, (bestAsk0).price, (incoming).quantity)], None) else (var v0 := matchBuyAgainstAsks(MakeLimitOrder((incoming).orderId, (incoming).accountIndex, (incoming).side, (incoming).price, (((incoming).quantity as int) - ((bestAsk0).quantity as int)), (incoming).timestamp), restAsks0); (var finalAsks0 := (v0).0; (var moreFills0 := (v0).1; (var finalRemainder0 := (v0).2; (if (|moreFills0| >= 100000) then (finalAsks0, moreFills0, finalRemainder0) else (finalAsks0, ([MakeTradeFill((incoming).orderId, (bestAsk0).orderId, (incoming).accountIndex, (bestAsk0).accountIndex, (bestAsk0).price, (bestAsk0).quantity)] + moreFills0), finalRemainder0))))))))))))
 }
 by method {
-  var tmp3: bool := (|asks| == 0);
-  if tmp3 {
-    var tmp4: SwiftArray<LimitOrder> := [];
-    var tmp5: SwiftArray<TradeFill> := [];
-    var tmp6: Option<LimitOrder> := Some(incoming);
-    var tmp7: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := (tmp4, tmp5, tmp6);
-    return tmp7;
+  var tmp1: bool := (|asks| == 0);
+  if tmp1 {
+    var tmp2: SwiftArray<LimitOrder> := [];
+    var tmp3: SwiftArray<TradeFill> := [];
+    var tmp4: Option<LimitOrder> := Some(incoming);
+    var tmp5: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := (tmp2, tmp3, tmp4);
+    return tmp5;
   } else {
   }
-  var tmp8: int := 0;
-  assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
-  assert 0 <= tmp8 < |asks|;
-  var tmp9: LimitOrder := asks[tmp8];
-  var bestAsk: LimitOrder := tmp9;
-  var tmp10: SwiftInt := (bestAsk).price;
-  var tmp11: SwiftInt := (incoming).price;
-  var tmp12: bool := (tmp10 > tmp11);
-  if !tmp12 {
-    var tmp13: SwiftInt := (bestAsk).quantity;
-    var tmp14: int := 0;
-    assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
-    tmp12 := (tmp13 <= tmp14);
+  var tmp6: int := 0;
+  assert -9223372036854775808 <= tmp6 <= 9223372036854775807;
+  assert 0 <= tmp6 < |asks|;
+  var tmp7: LimitOrder := asks[tmp6];
+  var bestAsk: LimitOrder := tmp7;
+  var tmp8: SwiftInt := (bestAsk).price;
+  var tmp9: SwiftInt := (incoming).price;
+  var tmp10: bool := (tmp8 > tmp9);
+  if !tmp10 {
+    var tmp11: SwiftInt := (bestAsk).quantity;
+    var tmp12: int := 0;
+    assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
+    tmp10 := (tmp11 <= tmp12);
   }
-  if tmp12 {
-    var tmp15: SwiftArray<TradeFill> := [];
-    var tmp16: Option<LimitOrder> := Some(incoming);
-    var tmp17: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := (asks, tmp15, tmp16);
-    return tmp17;
+  if tmp10 {
+    var tmp13: SwiftArray<TradeFill> := [];
+    var tmp14: Option<LimitOrder> := Some(incoming);
+    var tmp15: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := (asks, tmp13, tmp14);
+    return tmp15;
   } else {
   }
-  var tmp18: int := 1;
-  assert -9223372036854775808 <= tmp18 <= 9223372036854775807;
-  assert tmp18 >= 0;
-  var tmp19: SwiftArray<LimitOrder> := DropFirst(asks, tmp18);
-  var restAsks: SwiftArray<LimitOrder> := tmp19;
-  var tmp20: SwiftInt := (incoming).quantity;
-  var tmp21: SwiftInt := (bestAsk).quantity;
-  if (tmp20 < tmp21) {
-    var tmp22: SwiftInt := (incoming).orderId;
-    var tmp23: SwiftInt := (bestAsk).orderId;
-    var tmp24: SwiftInt := (incoming).accountIndex;
-    var tmp25: SwiftInt := (bestAsk).accountIndex;
-    var tmp26: SwiftInt := (bestAsk).price;
-    var tmp27: SwiftInt := (incoming).quantity;
-    var tmp28: TradeFill := MakeTradeFill(tmp22, tmp23, tmp24, tmp25, tmp26, tmp27);
-    var fill: TradeFill := tmp28;
-    var tmp29: SwiftInt := (bestAsk).orderId;
-    var tmp30: SwiftInt := (bestAsk).accountIndex;
-    var tmp31: Side := (bestAsk).side;
-    var tmp32: SwiftInt := (bestAsk).price;
-    var tmp33: SwiftInt := (bestAsk).quantity;
-    var tmp34: SwiftInt := (incoming).quantity;
-    var tmp35: int := (tmp33 - tmp34);
-    assert -9223372036854775808 <= tmp35 <= 9223372036854775807;
-    var tmp36: SwiftInt := (bestAsk).timestamp;
-    var tmp37: LimitOrder := MakeLimitOrder(tmp29, tmp30, tmp31, tmp32, tmp35, tmp36);
-    var reducedAsk: LimitOrder := tmp37;
-    var tmp38: SwiftArray<LimitOrder> := [reducedAsk];
-    assert |tmp38| + |restAsks| <= 9223372036854775807;
-    var tmp39: SwiftArray<LimitOrder> := (tmp38 + restAsks);
-    var tmp40: SwiftArray<TradeFill> := [fill];
-    var tmp41: Option<LimitOrder> := None;
-    var tmp42: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := (tmp39, tmp40, tmp41);
-    return tmp42;
+  var tmp16: int := 1;
+  assert -9223372036854775808 <= tmp16 <= 9223372036854775807;
+  assert tmp16 >= 0;
+  var tmp17: SwiftArray<LimitOrder> := DropFirst(asks, tmp16);
+  var restAsks: SwiftArray<LimitOrder> := tmp17;
+  var tmp18: SwiftInt := (incoming).quantity;
+  var tmp19: SwiftInt := (bestAsk).quantity;
+  if (tmp18 < tmp19) {
+    var tmp20: SwiftInt := (incoming).orderId;
+    var tmp21: SwiftInt := (bestAsk).orderId;
+    var tmp22: SwiftInt := (incoming).accountIndex;
+    var tmp23: SwiftInt := (bestAsk).accountIndex;
+    var tmp24: SwiftInt := (bestAsk).price;
+    var tmp25: SwiftInt := (incoming).quantity;
+    var tmp26: TradeFill := MakeTradeFill(tmp20, tmp21, tmp22, tmp23, tmp24, tmp25);
+    var fill: TradeFill := tmp26;
+    var tmp27: SwiftInt := (bestAsk).orderId;
+    var tmp28: SwiftInt := (bestAsk).accountIndex;
+    var tmp29: Side := (bestAsk).side;
+    var tmp30: SwiftInt := (bestAsk).price;
+    var tmp31: SwiftInt := (bestAsk).quantity;
+    var tmp32: SwiftInt := (incoming).quantity;
+    var tmp33: int := (tmp31 - tmp32);
+    assert -9223372036854775808 <= tmp33 <= 9223372036854775807;
+    var tmp34: SwiftInt := (bestAsk).timestamp;
+    var tmp35: LimitOrder := MakeLimitOrder(tmp27, tmp28, tmp29, tmp30, tmp33, tmp34);
+    var reducedAsk: LimitOrder := tmp35;
+    var tmp36: SwiftArray<LimitOrder> := [reducedAsk];
+    assert |tmp36| + |restAsks| <= 9223372036854775807;
+    var tmp37: SwiftArray<LimitOrder> := (tmp36 + restAsks);
+    var tmp38: SwiftArray<TradeFill> := [fill];
+    var tmp39: Option<LimitOrder> := None;
+    var tmp40: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := (tmp37, tmp38, tmp39);
+    return tmp40;
   } else {
-    var tmp43: SwiftInt := (incoming).quantity;
-    var tmp44: SwiftInt := (bestAsk).quantity;
-    if (tmp43 == tmp44) {
-      var tmp45: SwiftInt := (incoming).orderId;
-      var tmp46: SwiftInt := (bestAsk).orderId;
-      var tmp47: SwiftInt := (incoming).accountIndex;
-      var tmp48: SwiftInt := (bestAsk).accountIndex;
-      var tmp49: SwiftInt := (bestAsk).price;
-      var tmp50: SwiftInt := (incoming).quantity;
-      var tmp51: TradeFill := MakeTradeFill(tmp45, tmp46, tmp47, tmp48, tmp49, tmp50);
-      var fill0: TradeFill := tmp51;
-      var tmp52: SwiftArray<TradeFill> := [fill0];
-      var tmp53: Option<LimitOrder> := None;
-      var tmp54: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := (restAsks, tmp52, tmp53);
-      return tmp54;
+    var tmp41: SwiftInt := (incoming).quantity;
+    var tmp42: SwiftInt := (bestAsk).quantity;
+    if (tmp41 == tmp42) {
+      var tmp43: SwiftInt := (incoming).orderId;
+      var tmp44: SwiftInt := (bestAsk).orderId;
+      var tmp45: SwiftInt := (incoming).accountIndex;
+      var tmp46: SwiftInt := (bestAsk).accountIndex;
+      var tmp47: SwiftInt := (bestAsk).price;
+      var tmp48: SwiftInt := (incoming).quantity;
+      var tmp49: TradeFill := MakeTradeFill(tmp43, tmp44, tmp45, tmp46, tmp47, tmp48);
+      var fill0: TradeFill := tmp49;
+      var tmp50: SwiftArray<TradeFill> := [fill0];
+      var tmp51: Option<LimitOrder> := None;
+      var tmp52: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := (restAsks, tmp50, tmp51);
+      return tmp52;
     } else {
-      var tmp55: SwiftInt := (incoming).orderId;
-      var tmp56: SwiftInt := (bestAsk).orderId;
-      var tmp57: SwiftInt := (incoming).accountIndex;
-      var tmp58: SwiftInt := (bestAsk).accountIndex;
-      var tmp59: SwiftInt := (bestAsk).price;
-      var tmp60: SwiftInt := (bestAsk).quantity;
-      var tmp61: TradeFill := MakeTradeFill(tmp55, tmp56, tmp57, tmp58, tmp59, tmp60);
-      var fill1: TradeFill := tmp61;
-      var tmp62: SwiftInt := (incoming).orderId;
-      var tmp63: SwiftInt := (incoming).accountIndex;
-      var tmp64: Side := (incoming).side;
-      var tmp65: SwiftInt := (incoming).price;
-      var tmp66: SwiftInt := (incoming).quantity;
-      var tmp67: SwiftInt := (bestAsk).quantity;
-      var tmp68: int := (tmp66 - tmp67);
-      assert -9223372036854775808 <= tmp68 <= 9223372036854775807;
-      var tmp69: SwiftInt := (incoming).timestamp;
-      var tmp70: LimitOrder := MakeLimitOrder(tmp62, tmp63, tmp64, tmp65, tmp68, tmp69);
-      var remainingBuy: LimitOrder := tmp70;
-      var tmp71: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := matchBuyAgainstAsks(remainingBuy, restAsks);
-      var v: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := tmp71;
-      var tmp72: SwiftArray<LimitOrder> := (v).0;
-      var finalAsks: SwiftArray<LimitOrder> := tmp72;
-      var tmp73: SwiftArray<TradeFill> := (v).1;
-      var moreFills: SwiftArray<TradeFill> := tmp73;
-      var tmp74: Option<LimitOrder> := (v).2;
-      var finalRemainder: Option<LimitOrder> := tmp74;
-      var tmp75: int := |moreFills|;
-      assert -9223372036854775808 <= tmp75 <= 9223372036854775807;
-      var tmp76: int := 100000;
-      assert -9223372036854775808 <= tmp76 <= 9223372036854775807;
-      if (tmp75 >= tmp76) {
-        var tmp77: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := (finalAsks, moreFills, finalRemainder);
-        return tmp77;
+      var tmp53: SwiftInt := (incoming).orderId;
+      var tmp54: SwiftInt := (bestAsk).orderId;
+      var tmp55: SwiftInt := (incoming).accountIndex;
+      var tmp56: SwiftInt := (bestAsk).accountIndex;
+      var tmp57: SwiftInt := (bestAsk).price;
+      var tmp58: SwiftInt := (bestAsk).quantity;
+      var tmp59: TradeFill := MakeTradeFill(tmp53, tmp54, tmp55, tmp56, tmp57, tmp58);
+      var fill1: TradeFill := tmp59;
+      var tmp60: SwiftInt := (incoming).orderId;
+      var tmp61: SwiftInt := (incoming).accountIndex;
+      var tmp62: Side := (incoming).side;
+      var tmp63: SwiftInt := (incoming).price;
+      var tmp64: SwiftInt := (incoming).quantity;
+      var tmp65: SwiftInt := (bestAsk).quantity;
+      var tmp66: int := (tmp64 - tmp65);
+      assert -9223372036854775808 <= tmp66 <= 9223372036854775807;
+      var tmp67: SwiftInt := (incoming).timestamp;
+      var tmp68: LimitOrder := MakeLimitOrder(tmp60, tmp61, tmp62, tmp63, tmp66, tmp67);
+      var remainingBuy: LimitOrder := tmp68;
+      var tmp69: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := matchBuyAgainstAsks(remainingBuy, restAsks);
+      var v: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := tmp69;
+      var tmp70: SwiftArray<LimitOrder> := (v).0;
+      var finalAsks: SwiftArray<LimitOrder> := tmp70;
+      var tmp71: SwiftArray<TradeFill> := (v).1;
+      var moreFills: SwiftArray<TradeFill> := tmp71;
+      var tmp72: Option<LimitOrder> := (v).2;
+      var finalRemainder: Option<LimitOrder> := tmp72;
+      var tmp73: int := |moreFills|;
+      assert -9223372036854775808 <= tmp73 <= 9223372036854775807;
+      var tmp74: int := 100000;
+      assert -9223372036854775808 <= tmp74 <= 9223372036854775807;
+      if (tmp73 >= tmp74) {
+        var tmp75: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := (finalAsks, moreFills, finalRemainder);
+        return tmp75;
       } else {
       }
-      var tmp78: SwiftArray<TradeFill> := [fill1];
-      assert |tmp78| + |moreFills| <= 9223372036854775807;
-      var tmp79: SwiftArray<TradeFill> := (tmp78 + moreFills);
-      var tmp80: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := (finalAsks, tmp79, finalRemainder);
-      return tmp80;
+      var tmp76: SwiftArray<TradeFill> := [fill1];
+      assert |tmp76| + |moreFills| <= 9223372036854775807;
+      var tmp77: SwiftArray<TradeFill> := (tmp76 + moreFills);
+      var tmp78: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := (finalAsks, tmp77, finalRemainder);
+      return tmp78;
     }
   }
   assert false;
@@ -301,7 +301,7 @@ by method {
 
 lemma matchBuyAgainstAsks_ensures(incoming: LimitOrder, asks: SwiftArray<LimitOrder>)
   requires (|asks| <= 9223372036854775807)
-  requires ((LimitOrder_isValid(incoming) && (|asks| < 100000)) && (forall i3: int {:nowarn} :: 0 <= i3 < |asks| ==> LimitOrder_isValid((asks)[i3])))
+  requires ((LimitOrder_isValid(incoming) && (|asks| < 100000)) && (forall i0: int {:nowarn} :: 0 <= i0 < |asks| ==> LimitOrder_isValid((asks)[i0])))
   ensures ((|(matchBuyAgainstAsks(incoming, asks)).0| <= 9223372036854775807) && (|(matchBuyAgainstAsks(incoming, asks)).1| <= 9223372036854775807))
 {
 }
@@ -309,134 +309,134 @@ lemma matchBuyAgainstAsks_ensures(incoming: LimitOrder, asks: SwiftArray<LimitOr
 // Swift: matchSellAgainstBids
 function matchSellAgainstBids(incoming: LimitOrder, bids: SwiftArray<LimitOrder>): (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>)
   requires (|bids| <= 9223372036854775807)
-  requires ((LimitOrder_isValid(incoming) && (|bids| < 100000)) && (forall i3: int {:nowarn} :: 0 <= i3 < |bids| ==> LimitOrder_isValid((bids)[i3])))
+  requires ((LimitOrder_isValid(incoming) && (|bids| < 100000)) && (forall i0: int {:nowarn} :: 0 <= i0 < |bids| ==> LimitOrder_isValid((bids)[i0])))
   decreases |bids|
 {
-  (if (|bids| == 0) then ([], [], Some(incoming)) else (var bestBid3 := bids[0]; (if (((bestBid3).price < (incoming).price) || ((bestBid3).quantity <= 0)) then (bids, [], Some(incoming)) else (var restBids4 := DropFirst(bids, 1); (if ((incoming).quantity < (bestBid3).quantity) then (([MakeLimitOrder((bestBid3).orderId, (bestBid3).accountIndex, (bestBid3).side, (bestBid3).price, (((bestBid3).quantity as int) - ((incoming).quantity as int)), (bestBid3).timestamp)] + restBids4), [MakeTradeFill((bestBid3).orderId, (incoming).orderId, (bestBid3).accountIndex, (incoming).accountIndex, (bestBid3).price, (incoming).quantity)], None) else (if ((incoming).quantity == (bestBid3).quantity) then (restBids4, [MakeTradeFill((bestBid3).orderId, (incoming).orderId, (bestBid3).accountIndex, (incoming).accountIndex, (bestBid3).price, (incoming).quantity)], None) else (var v5 := matchSellAgainstBids(MakeLimitOrder((incoming).orderId, (incoming).accountIndex, (incoming).side, (incoming).price, (((incoming).quantity as int) - ((bestBid3).quantity as int)), (incoming).timestamp), restBids4); (var finalBids6 := (v5).0; (var moreFills7 := (v5).1; (var finalRemainder8 := (v5).2; (if (|moreFills7| >= 100000) then (finalBids6, moreFills7, finalRemainder8) else (finalBids6, ([MakeTradeFill((bestBid3).orderId, (incoming).orderId, (bestBid3).accountIndex, (incoming).accountIndex, (bestBid3).price, (bestBid3).quantity)] + moreFills7), finalRemainder8))))))))))))
+  (if (|bids| == 0) then ([], [], Some(incoming)) else (var bestBid0 := bids[0]; (if (((bestBid0).price < (incoming).price) || ((bestBid0).quantity <= 0)) then (bids, [], Some(incoming)) else (var restBids0 := DropFirst(bids, 1); (if ((incoming).quantity < (bestBid0).quantity) then (([MakeLimitOrder((bestBid0).orderId, (bestBid0).accountIndex, (bestBid0).side, (bestBid0).price, (((bestBid0).quantity as int) - ((incoming).quantity as int)), (bestBid0).timestamp)] + restBids0), [MakeTradeFill((bestBid0).orderId, (incoming).orderId, (bestBid0).accountIndex, (incoming).accountIndex, (bestBid0).price, (incoming).quantity)], None) else (if ((incoming).quantity == (bestBid0).quantity) then (restBids0, [MakeTradeFill((bestBid0).orderId, (incoming).orderId, (bestBid0).accountIndex, (incoming).accountIndex, (bestBid0).price, (incoming).quantity)], None) else (var v0 := matchSellAgainstBids(MakeLimitOrder((incoming).orderId, (incoming).accountIndex, (incoming).side, (incoming).price, (((incoming).quantity as int) - ((bestBid0).quantity as int)), (incoming).timestamp), restBids0); (var finalBids0 := (v0).0; (var moreFills0 := (v0).1; (var finalRemainder0 := (v0).2; (if (|moreFills0| >= 100000) then (finalBids0, moreFills0, finalRemainder0) else (finalBids0, ([MakeTradeFill((bestBid0).orderId, (incoming).orderId, (bestBid0).accountIndex, (incoming).accountIndex, (bestBid0).price, (bestBid0).quantity)] + moreFills0), finalRemainder0))))))))))))
 }
 by method {
-  var tmp3: bool := (|bids| == 0);
-  if tmp3 {
-    var tmp4: SwiftArray<LimitOrder> := [];
-    var tmp5: SwiftArray<TradeFill> := [];
-    var tmp6: Option<LimitOrder> := Some(incoming);
-    var tmp7: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := (tmp4, tmp5, tmp6);
-    return tmp7;
+  var tmp1: bool := (|bids| == 0);
+  if tmp1 {
+    var tmp2: SwiftArray<LimitOrder> := [];
+    var tmp3: SwiftArray<TradeFill> := [];
+    var tmp4: Option<LimitOrder> := Some(incoming);
+    var tmp5: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := (tmp2, tmp3, tmp4);
+    return tmp5;
   } else {
   }
-  var tmp8: int := 0;
-  assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
-  assert 0 <= tmp8 < |bids|;
-  var tmp9: LimitOrder := bids[tmp8];
-  var bestBid: LimitOrder := tmp9;
-  var tmp10: SwiftInt := (bestBid).price;
-  var tmp11: SwiftInt := (incoming).price;
-  var tmp12: bool := (tmp10 < tmp11);
-  if !tmp12 {
-    var tmp13: SwiftInt := (bestBid).quantity;
-    var tmp14: int := 0;
-    assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
-    tmp12 := (tmp13 <= tmp14);
+  var tmp6: int := 0;
+  assert -9223372036854775808 <= tmp6 <= 9223372036854775807;
+  assert 0 <= tmp6 < |bids|;
+  var tmp7: LimitOrder := bids[tmp6];
+  var bestBid: LimitOrder := tmp7;
+  var tmp8: SwiftInt := (bestBid).price;
+  var tmp9: SwiftInt := (incoming).price;
+  var tmp10: bool := (tmp8 < tmp9);
+  if !tmp10 {
+    var tmp11: SwiftInt := (bestBid).quantity;
+    var tmp12: int := 0;
+    assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
+    tmp10 := (tmp11 <= tmp12);
   }
-  if tmp12 {
-    var tmp15: SwiftArray<TradeFill> := [];
-    var tmp16: Option<LimitOrder> := Some(incoming);
-    var tmp17: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := (bids, tmp15, tmp16);
-    return tmp17;
+  if tmp10 {
+    var tmp13: SwiftArray<TradeFill> := [];
+    var tmp14: Option<LimitOrder> := Some(incoming);
+    var tmp15: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := (bids, tmp13, tmp14);
+    return tmp15;
   } else {
   }
-  var tmp18: int := 1;
-  assert -9223372036854775808 <= tmp18 <= 9223372036854775807;
-  assert tmp18 >= 0;
-  var tmp19: SwiftArray<LimitOrder> := DropFirst(bids, tmp18);
-  var restBids: SwiftArray<LimitOrder> := tmp19;
-  var tmp20: SwiftInt := (incoming).quantity;
-  var tmp21: SwiftInt := (bestBid).quantity;
-  if (tmp20 < tmp21) {
-    var tmp22: SwiftInt := (bestBid).orderId;
-    var tmp23: SwiftInt := (incoming).orderId;
-    var tmp24: SwiftInt := (bestBid).accountIndex;
-    var tmp25: SwiftInt := (incoming).accountIndex;
-    var tmp26: SwiftInt := (bestBid).price;
-    var tmp27: SwiftInt := (incoming).quantity;
-    var tmp28: TradeFill := MakeTradeFill(tmp22, tmp23, tmp24, tmp25, tmp26, tmp27);
-    var fill: TradeFill := tmp28;
-    var tmp29: SwiftInt := (bestBid).orderId;
-    var tmp30: SwiftInt := (bestBid).accountIndex;
-    var tmp31: Side := (bestBid).side;
-    var tmp32: SwiftInt := (bestBid).price;
-    var tmp33: SwiftInt := (bestBid).quantity;
-    var tmp34: SwiftInt := (incoming).quantity;
-    var tmp35: int := (tmp33 - tmp34);
-    assert -9223372036854775808 <= tmp35 <= 9223372036854775807;
-    var tmp36: SwiftInt := (bestBid).timestamp;
-    var tmp37: LimitOrder := MakeLimitOrder(tmp29, tmp30, tmp31, tmp32, tmp35, tmp36);
-    var reducedBid: LimitOrder := tmp37;
-    var tmp38: SwiftArray<LimitOrder> := [reducedBid];
-    assert |tmp38| + |restBids| <= 9223372036854775807;
-    var tmp39: SwiftArray<LimitOrder> := (tmp38 + restBids);
-    var tmp40: SwiftArray<TradeFill> := [fill];
-    var tmp41: Option<LimitOrder> := None;
-    var tmp42: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := (tmp39, tmp40, tmp41);
-    return tmp42;
+  var tmp16: int := 1;
+  assert -9223372036854775808 <= tmp16 <= 9223372036854775807;
+  assert tmp16 >= 0;
+  var tmp17: SwiftArray<LimitOrder> := DropFirst(bids, tmp16);
+  var restBids: SwiftArray<LimitOrder> := tmp17;
+  var tmp18: SwiftInt := (incoming).quantity;
+  var tmp19: SwiftInt := (bestBid).quantity;
+  if (tmp18 < tmp19) {
+    var tmp20: SwiftInt := (bestBid).orderId;
+    var tmp21: SwiftInt := (incoming).orderId;
+    var tmp22: SwiftInt := (bestBid).accountIndex;
+    var tmp23: SwiftInt := (incoming).accountIndex;
+    var tmp24: SwiftInt := (bestBid).price;
+    var tmp25: SwiftInt := (incoming).quantity;
+    var tmp26: TradeFill := MakeTradeFill(tmp20, tmp21, tmp22, tmp23, tmp24, tmp25);
+    var fill: TradeFill := tmp26;
+    var tmp27: SwiftInt := (bestBid).orderId;
+    var tmp28: SwiftInt := (bestBid).accountIndex;
+    var tmp29: Side := (bestBid).side;
+    var tmp30: SwiftInt := (bestBid).price;
+    var tmp31: SwiftInt := (bestBid).quantity;
+    var tmp32: SwiftInt := (incoming).quantity;
+    var tmp33: int := (tmp31 - tmp32);
+    assert -9223372036854775808 <= tmp33 <= 9223372036854775807;
+    var tmp34: SwiftInt := (bestBid).timestamp;
+    var tmp35: LimitOrder := MakeLimitOrder(tmp27, tmp28, tmp29, tmp30, tmp33, tmp34);
+    var reducedBid: LimitOrder := tmp35;
+    var tmp36: SwiftArray<LimitOrder> := [reducedBid];
+    assert |tmp36| + |restBids| <= 9223372036854775807;
+    var tmp37: SwiftArray<LimitOrder> := (tmp36 + restBids);
+    var tmp38: SwiftArray<TradeFill> := [fill];
+    var tmp39: Option<LimitOrder> := None;
+    var tmp40: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := (tmp37, tmp38, tmp39);
+    return tmp40;
   } else {
-    var tmp43: SwiftInt := (incoming).quantity;
-    var tmp44: SwiftInt := (bestBid).quantity;
-    if (tmp43 == tmp44) {
-      var tmp45: SwiftInt := (bestBid).orderId;
-      var tmp46: SwiftInt := (incoming).orderId;
-      var tmp47: SwiftInt := (bestBid).accountIndex;
-      var tmp48: SwiftInt := (incoming).accountIndex;
-      var tmp49: SwiftInt := (bestBid).price;
-      var tmp50: SwiftInt := (incoming).quantity;
-      var tmp51: TradeFill := MakeTradeFill(tmp45, tmp46, tmp47, tmp48, tmp49, tmp50);
-      var fill0: TradeFill := tmp51;
-      var tmp52: SwiftArray<TradeFill> := [fill0];
-      var tmp53: Option<LimitOrder> := None;
-      var tmp54: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := (restBids, tmp52, tmp53);
-      return tmp54;
+    var tmp41: SwiftInt := (incoming).quantity;
+    var tmp42: SwiftInt := (bestBid).quantity;
+    if (tmp41 == tmp42) {
+      var tmp43: SwiftInt := (bestBid).orderId;
+      var tmp44: SwiftInt := (incoming).orderId;
+      var tmp45: SwiftInt := (bestBid).accountIndex;
+      var tmp46: SwiftInt := (incoming).accountIndex;
+      var tmp47: SwiftInt := (bestBid).price;
+      var tmp48: SwiftInt := (incoming).quantity;
+      var tmp49: TradeFill := MakeTradeFill(tmp43, tmp44, tmp45, tmp46, tmp47, tmp48);
+      var fill0: TradeFill := tmp49;
+      var tmp50: SwiftArray<TradeFill> := [fill0];
+      var tmp51: Option<LimitOrder> := None;
+      var tmp52: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := (restBids, tmp50, tmp51);
+      return tmp52;
     } else {
-      var tmp55: SwiftInt := (bestBid).orderId;
-      var tmp56: SwiftInt := (incoming).orderId;
-      var tmp57: SwiftInt := (bestBid).accountIndex;
-      var tmp58: SwiftInt := (incoming).accountIndex;
-      var tmp59: SwiftInt := (bestBid).price;
-      var tmp60: SwiftInt := (bestBid).quantity;
-      var tmp61: TradeFill := MakeTradeFill(tmp55, tmp56, tmp57, tmp58, tmp59, tmp60);
-      var fill1: TradeFill := tmp61;
-      var tmp62: SwiftInt := (incoming).orderId;
-      var tmp63: SwiftInt := (incoming).accountIndex;
-      var tmp64: Side := (incoming).side;
-      var tmp65: SwiftInt := (incoming).price;
-      var tmp66: SwiftInt := (incoming).quantity;
-      var tmp67: SwiftInt := (bestBid).quantity;
-      var tmp68: int := (tmp66 - tmp67);
-      assert -9223372036854775808 <= tmp68 <= 9223372036854775807;
-      var tmp69: SwiftInt := (incoming).timestamp;
-      var tmp70: LimitOrder := MakeLimitOrder(tmp62, tmp63, tmp64, tmp65, tmp68, tmp69);
-      var remainingSell: LimitOrder := tmp70;
-      var tmp71: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := matchSellAgainstBids(remainingSell, restBids);
-      var v: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := tmp71;
-      var tmp72: SwiftArray<LimitOrder> := (v).0;
-      var finalBids: SwiftArray<LimitOrder> := tmp72;
-      var tmp73: SwiftArray<TradeFill> := (v).1;
-      var moreFills: SwiftArray<TradeFill> := tmp73;
-      var tmp74: Option<LimitOrder> := (v).2;
-      var finalRemainder: Option<LimitOrder> := tmp74;
-      var tmp75: int := |moreFills|;
-      assert -9223372036854775808 <= tmp75 <= 9223372036854775807;
-      var tmp76: int := 100000;
-      assert -9223372036854775808 <= tmp76 <= 9223372036854775807;
-      if (tmp75 >= tmp76) {
-        var tmp77: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := (finalBids, moreFills, finalRemainder);
-        return tmp77;
+      var tmp53: SwiftInt := (bestBid).orderId;
+      var tmp54: SwiftInt := (incoming).orderId;
+      var tmp55: SwiftInt := (bestBid).accountIndex;
+      var tmp56: SwiftInt := (incoming).accountIndex;
+      var tmp57: SwiftInt := (bestBid).price;
+      var tmp58: SwiftInt := (bestBid).quantity;
+      var tmp59: TradeFill := MakeTradeFill(tmp53, tmp54, tmp55, tmp56, tmp57, tmp58);
+      var fill1: TradeFill := tmp59;
+      var tmp60: SwiftInt := (incoming).orderId;
+      var tmp61: SwiftInt := (incoming).accountIndex;
+      var tmp62: Side := (incoming).side;
+      var tmp63: SwiftInt := (incoming).price;
+      var tmp64: SwiftInt := (incoming).quantity;
+      var tmp65: SwiftInt := (bestBid).quantity;
+      var tmp66: int := (tmp64 - tmp65);
+      assert -9223372036854775808 <= tmp66 <= 9223372036854775807;
+      var tmp67: SwiftInt := (incoming).timestamp;
+      var tmp68: LimitOrder := MakeLimitOrder(tmp60, tmp61, tmp62, tmp63, tmp66, tmp67);
+      var remainingSell: LimitOrder := tmp68;
+      var tmp69: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := matchSellAgainstBids(remainingSell, restBids);
+      var v: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := tmp69;
+      var tmp70: SwiftArray<LimitOrder> := (v).0;
+      var finalBids: SwiftArray<LimitOrder> := tmp70;
+      var tmp71: SwiftArray<TradeFill> := (v).1;
+      var moreFills: SwiftArray<TradeFill> := tmp71;
+      var tmp72: Option<LimitOrder> := (v).2;
+      var finalRemainder: Option<LimitOrder> := tmp72;
+      var tmp73: int := |moreFills|;
+      assert -9223372036854775808 <= tmp73 <= 9223372036854775807;
+      var tmp74: int := 100000;
+      assert -9223372036854775808 <= tmp74 <= 9223372036854775807;
+      if (tmp73 >= tmp74) {
+        var tmp75: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := (finalBids, moreFills, finalRemainder);
+        return tmp75;
       } else {
       }
-      var tmp78: SwiftArray<TradeFill> := [fill1];
-      assert |tmp78| + |moreFills| <= 9223372036854775807;
-      var tmp79: SwiftArray<TradeFill> := (tmp78 + moreFills);
-      var tmp80: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := (finalBids, tmp79, finalRemainder);
-      return tmp80;
+      var tmp76: SwiftArray<TradeFill> := [fill1];
+      assert |tmp76| + |moreFills| <= 9223372036854775807;
+      var tmp77: SwiftArray<TradeFill> := (tmp76 + moreFills);
+      var tmp78: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := (finalBids, tmp77, finalRemainder);
+      return tmp78;
     }
   }
   assert false;
@@ -444,7 +444,7 @@ by method {
 
 lemma matchSellAgainstBids_ensures(incoming: LimitOrder, bids: SwiftArray<LimitOrder>)
   requires (|bids| <= 9223372036854775807)
-  requires ((LimitOrder_isValid(incoming) && (|bids| < 100000)) && (forall i3: int {:nowarn} :: 0 <= i3 < |bids| ==> LimitOrder_isValid((bids)[i3])))
+  requires ((LimitOrder_isValid(incoming) && (|bids| < 100000)) && (forall i0: int {:nowarn} :: 0 <= i0 < |bids| ==> LimitOrder_isValid((bids)[i0])))
   ensures ((|(matchSellAgainstBids(incoming, bids)).0| <= 9223372036854775807) && (|(matchSellAgainstBids(incoming, bids)).1| <= 9223372036854775807))
 {
 }
@@ -454,82 +454,82 @@ function OrderBook_submitOrder(self: OrderBook, order: LimitOrder): OrderBook
   requires ((|(self).bids| <= 9223372036854775807) && (|(self).asks| <= 9223372036854775807) && (|(self).trades| <= 9223372036854775807))
   requires LimitOrder_isValid(order)
   requires (((|(self).bids| < 50000) && (|(self).asks| < 50000)) && (|(self).trades| < 50000))
-  requires ((forall i7: int {:nowarn} :: 0 <= i7 < |(self).bids| ==> LimitOrder_isValid(((self).bids)[i7])) && (forall i7: int {:nowarn} :: 0 <= i7 < |(self).asks| ==> LimitOrder_isValid(((self).asks)[i7])))
+  requires ((forall i0: int {:nowarn} :: 0 <= i0 < |(self).bids| ==> LimitOrder_isValid(((self).bids)[i0])) && (forall i0: int {:nowarn} :: 0 <= i0 < |(self).asks| ==> LimitOrder_isValid(((self).asks)[i0])))
 {
-  (match (order).side { case buy() => (var v7 := matchBuyAgainstAsks(order, (self).asks); (var nextAsks8 := (v7).0; (var fills9 := (v7).1; (if (|fills9| >= 100000) then self else (var tmp10 := (v7).2; if tmp10.Some? then MakeOrderBook(insertBidSorted((self).bids, tmp10.value), nextAsks8, ((self).trades + fills9)) else MakeOrderBook((self).bids, nextAsks8, ((self).trades + fills9))))))) case sell() => (var v7 := matchSellAgainstBids(order, (self).bids); (var nextBids8 := (v7).0; (var fills9 := (v7).1; (if (|fills9| >= 100000) then self else (var tmp10 := (v7).2; if tmp10.Some? then MakeOrderBook(nextBids8, insertAskSorted((self).asks, tmp10.value), ((self).trades + fills9)) else MakeOrderBook(nextBids8, (self).asks, ((self).trades + fills9))))))) })
+  (match (order).side { case buy() => (var v1 := matchBuyAgainstAsks(order, (self).asks); (var nextAsks1 := (v1).0; (var fills1 := (v1).1; (if (|fills1| >= 100000) then self else (var tmp1 := (v1).2; if tmp1.Some? then MakeOrderBook(insertBidSorted((self).bids, tmp1.value), nextAsks1, ((self).trades + fills1)) else MakeOrderBook((self).bids, nextAsks1, ((self).trades + fills1))))))) case sell() => (var v1 := matchSellAgainstBids(order, (self).bids); (var nextBids1 := (v1).0; (var fills1 := (v1).1; (if (|fills1| >= 100000) then self else (var tmp1 := (v1).2; if tmp1.Some? then MakeOrderBook(nextBids1, insertAskSorted((self).asks, tmp1.value), ((self).trades + fills1)) else MakeOrderBook(nextBids1, (self).asks, ((self).trades + fills1))))))) })
 }
 by method {
-  var tmp7: Side := (order).side;
-  match tmp7 {
+  var tmp1: Side := (order).side;
+  match tmp1 {
     case buy() => {
-      var tmp8: SwiftArray<LimitOrder> := (self).asks;
-      var tmp9: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := matchBuyAgainstAsks(order, tmp8);
-      var v: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := tmp9;
-      var tmp10: SwiftArray<LimitOrder> := (v).0;
-      var nextAsks: SwiftArray<LimitOrder> := tmp10;
-      var tmp11: SwiftArray<TradeFill> := (v).1;
-      var fills: SwiftArray<TradeFill> := tmp11;
-      var tmp12: Option<LimitOrder> := (v).2;
-      var remainder: Option<LimitOrder> := tmp12;
-      var tmp13: int := |fills|;
-      assert -9223372036854775808 <= tmp13 <= 9223372036854775807;
-      var tmp14: int := 100000;
-      assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
-      if (tmp13 >= tmp14) {
+      var tmp2: SwiftArray<LimitOrder> := (self).asks;
+      var tmp3: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := matchBuyAgainstAsks(order, tmp2);
+      var v: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := tmp3;
+      var tmp4: SwiftArray<LimitOrder> := (v).0;
+      var nextAsks: SwiftArray<LimitOrder> := tmp4;
+      var tmp5: SwiftArray<TradeFill> := (v).1;
+      var fills: SwiftArray<TradeFill> := tmp5;
+      var tmp6: Option<LimitOrder> := (v).2;
+      var remainder: Option<LimitOrder> := tmp6;
+      var tmp7: int := |fills|;
+      assert -9223372036854775808 <= tmp7 <= 9223372036854775807;
+      var tmp8: int := 100000;
+      assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
+      if (tmp7 >= tmp8) {
         return self;
       } else {
       }
       var nextBids: SwiftArray<LimitOrder>;
-      var tmp15: Option<LimitOrder> := remainder;
-      if tmp15.Some? {
-        var rem: LimitOrder := tmp15.value;
-        var tmp16: SwiftArray<LimitOrder> := (self).bids;
-        var tmp17: SwiftArray<LimitOrder> := insertBidSorted(tmp16, rem);
-        nextBids := tmp17;
+      var tmp9: Option<LimitOrder> := remainder;
+      if tmp9.Some? {
+        var rem: LimitOrder := tmp9.value;
+        var tmp10: SwiftArray<LimitOrder> := (self).bids;
+        var tmp11: SwiftArray<LimitOrder> := insertBidSorted(tmp10, rem);
+        nextBids := tmp11;
       } else {
-        var tmp18: SwiftArray<LimitOrder> := (self).bids;
-        nextBids := tmp18;
+        var tmp12: SwiftArray<LimitOrder> := (self).bids;
+        nextBids := tmp12;
       }
-      var tmp19: SwiftArray<TradeFill> := (self).trades;
-      assert |tmp19| + |fills| <= 9223372036854775807;
-      var tmp20: SwiftArray<TradeFill> := (tmp19 + fills);
-      var tmp21: OrderBook := MakeOrderBook(nextBids, nextAsks, tmp20);
-      return tmp21;
+      var tmp13: SwiftArray<TradeFill> := (self).trades;
+      assert |tmp13| + |fills| <= 9223372036854775807;
+      var tmp14: SwiftArray<TradeFill> := (tmp13 + fills);
+      var tmp15: OrderBook := MakeOrderBook(nextBids, nextAsks, tmp14);
+      return tmp15;
     }
     case sell() => {
-      var tmp22: SwiftArray<LimitOrder> := (self).bids;
-      var tmp23: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := matchSellAgainstBids(order, tmp22);
-      var v0: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := tmp23;
-      var tmp24: SwiftArray<LimitOrder> := (v0).0;
-      var nextBids1: SwiftArray<LimitOrder> := tmp24;
-      var tmp25: SwiftArray<TradeFill> := (v0).1;
-      var fills2: SwiftArray<TradeFill> := tmp25;
-      var tmp26: Option<LimitOrder> := (v0).2;
-      var remainder3: Option<LimitOrder> := tmp26;
-      var tmp27: int := |fills2|;
-      assert -9223372036854775808 <= tmp27 <= 9223372036854775807;
-      var tmp28: int := 100000;
-      assert -9223372036854775808 <= tmp28 <= 9223372036854775807;
-      if (tmp27 >= tmp28) {
+      var tmp16: SwiftArray<LimitOrder> := (self).bids;
+      var tmp17: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := matchSellAgainstBids(order, tmp16);
+      var v0: (SwiftArray<LimitOrder>, SwiftArray<TradeFill>, Option<LimitOrder>) := tmp17;
+      var tmp18: SwiftArray<LimitOrder> := (v0).0;
+      var nextBids0: SwiftArray<LimitOrder> := tmp18;
+      var tmp19: SwiftArray<TradeFill> := (v0).1;
+      var fills0: SwiftArray<TradeFill> := tmp19;
+      var tmp20: Option<LimitOrder> := (v0).2;
+      var remainder0: Option<LimitOrder> := tmp20;
+      var tmp21: int := |fills0|;
+      assert -9223372036854775808 <= tmp21 <= 9223372036854775807;
+      var tmp22: int := 100000;
+      assert -9223372036854775808 <= tmp22 <= 9223372036854775807;
+      if (tmp21 >= tmp22) {
         return self;
       } else {
       }
-      var nextAsks4: SwiftArray<LimitOrder>;
-      var tmp29: Option<LimitOrder> := remainder3;
-      if tmp29.Some? {
-        var rem5: LimitOrder := tmp29.value;
-        var tmp30: SwiftArray<LimitOrder> := (self).asks;
-        var tmp31: SwiftArray<LimitOrder> := insertAskSorted(tmp30, rem5);
-        nextAsks4 := tmp31;
+      var nextAsks0: SwiftArray<LimitOrder>;
+      var tmp23: Option<LimitOrder> := remainder0;
+      if tmp23.Some? {
+        var rem0: LimitOrder := tmp23.value;
+        var tmp24: SwiftArray<LimitOrder> := (self).asks;
+        var tmp25: SwiftArray<LimitOrder> := insertAskSorted(tmp24, rem0);
+        nextAsks0 := tmp25;
       } else {
-        var tmp32: SwiftArray<LimitOrder> := (self).asks;
-        nextAsks4 := tmp32;
+        var tmp26: SwiftArray<LimitOrder> := (self).asks;
+        nextAsks0 := tmp26;
       }
-      var tmp33: SwiftArray<TradeFill> := (self).trades;
-      assert |tmp33| + |fills2| <= 9223372036854775807;
-      var tmp34: SwiftArray<TradeFill> := (tmp33 + fills2);
-      var tmp35: OrderBook := MakeOrderBook(nextBids1, nextAsks4, tmp34);
-      return tmp35;
+      var tmp27: SwiftArray<TradeFill> := (self).trades;
+      assert |tmp27| + |fills0| <= 9223372036854775807;
+      var tmp28: SwiftArray<TradeFill> := (tmp27 + fills0);
+      var tmp29: OrderBook := MakeOrderBook(nextBids0, nextAsks0, tmp28);
+      return tmp29;
     }
   }
   assert false;
@@ -539,7 +539,7 @@ lemma OrderBook_submitOrder_ensures(self: OrderBook, order: LimitOrder)
   requires ((|(self).bids| <= 9223372036854775807) && (|(self).asks| <= 9223372036854775807) && (|(self).trades| <= 9223372036854775807))
   requires LimitOrder_isValid(order)
   requires (((|(self).bids| < 50000) && (|(self).asks| < 50000)) && (|(self).trades| < 50000))
-  requires ((forall i7: int {:nowarn} :: 0 <= i7 < |(self).bids| ==> LimitOrder_isValid(((self).bids)[i7])) && (forall i7: int {:nowarn} :: 0 <= i7 < |(self).asks| ==> LimitOrder_isValid(((self).asks)[i7])))
+  requires ((forall i0: int {:nowarn} :: 0 <= i0 < |(self).bids| ==> LimitOrder_isValid(((self).bids)[i0])) && (forall i0: int {:nowarn} :: 0 <= i0 < |(self).asks| ==> LimitOrder_isValid(((self).asks)[i0])))
   ensures ((|(OrderBook_submitOrder(self, order)).bids| <= 9223372036854775807) && (|(OrderBook_submitOrder(self, order)).asks| <= 9223372036854775807) && (|(OrderBook_submitOrder(self, order)).trades| <= 9223372036854775807))
 {
 }

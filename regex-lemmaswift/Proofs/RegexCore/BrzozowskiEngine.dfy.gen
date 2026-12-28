@@ -4,14 +4,14 @@
 // Swift: nullable
 function nullable(r: Regex): bool
 {
-  (match r { case empty() => false case atom(tmp3) => false case anyAtom() => false case epsilon() => true case star(tmp3) => true case concat(tmp3, tmp4) => (nullable(tmp3) && nullable(tmp4)) case alt(tmp3, tmp4) => (nullable(tmp3) || nullable(tmp4)) })
+  (match r { case empty() => false case atom(tmp1) => false case anyAtom() => false case epsilon() => true case star(tmp1) => true case concat(tmp1, tmp2) => (nullable(tmp1) && nullable(tmp2)) case alt(tmp1, tmp2) => (nullable(tmp1) || nullable(tmp2)) })
 }
 by method {
   match r {
     case empty() => {
       return false;
     }
-    case atom(tmp3) => {
+    case atom(tmp1) => {
       return false;
     }
     case anyAtom() => {
@@ -20,30 +20,30 @@ by method {
     case epsilon() => {
       return true;
     }
-    case star(tmp4) => {
+    case star(tmp2) => {
       return true;
     }
-    case concat(tmp5, tmp6) => {
-      var a: Regex := tmp5;
-      var b: Regex := tmp6;
-      var tmp7: bool := nullable(a);
-      var tmp8: bool := tmp7;
-      if tmp8 {
-        var tmp9: bool := nullable(b);
-        tmp8 := tmp9;
+    case concat(tmp3, tmp4) => {
+      var a: Regex := tmp3;
+      var b: Regex := tmp4;
+      var tmp5: bool := nullable(a);
+      var tmp6: bool := tmp5;
+      if tmp6 {
+        var tmp7: bool := nullable(b);
+        tmp6 := tmp7;
       }
-      return tmp8;
+      return tmp6;
     }
-    case alt(tmp10, tmp11) => {
-      var a0: Regex := tmp10;
-      var b1: Regex := tmp11;
-      var tmp12: bool := nullable(a0);
-      var tmp13: bool := tmp12;
-      if !tmp13 {
-        var tmp14: bool := nullable(b1);
-        tmp13 := tmp14;
+    case alt(tmp8, tmp9) => {
+      var a0: Regex := tmp8;
+      var b0: Regex := tmp9;
+      var tmp10: bool := nullable(a0);
+      var tmp11: bool := tmp10;
+      if !tmp11 {
+        var tmp12: bool := nullable(b0);
+        tmp11 := tmp12;
       }
-      return tmp13;
+      return tmp11;
     }
   }
   assert false;
@@ -681,65 +681,65 @@ by method {
 // Swift: derivative
 function derivative(r: Regex, c: int): Regex
 {
-  (match r { case empty() => empty() case epsilon() => empty() case atom(tmp4) => (if (tmp4 == c) then epsilon() else empty()) case anyAtom() => epsilon() case alt(tmp4, tmp5) => mkAlt(derivative(tmp4, c), derivative(tmp5, c)) case concat(tmp4, tmp5) => (var da6 := mkConcat(derivative(tmp4, c), tmp5); (if nullable(tmp4) then mkAlt(da6, derivative(tmp5, c)) else da6)) case star(tmp4) => mkConcat(derivative(tmp4, c), mkStar(tmp4)) })
+  (match r { case empty() => empty() case epsilon() => empty() case atom(tmp1) => (if (tmp1 == c) then epsilon() else empty()) case anyAtom() => epsilon() case alt(tmp1, tmp2) => mkAlt(derivative(tmp1, c), derivative(tmp2, c)) case concat(tmp1, tmp2) => (var da0 := mkConcat(derivative(tmp1, c), tmp2); (if nullable(tmp1) then mkAlt(da0, derivative(tmp2, c)) else da0)) case star(tmp1) => mkConcat(derivative(tmp1, c), mkStar(tmp1)) })
 }
 by method {
   match r {
     case empty() => {
-      var tmp4: Regex := empty();
-      return tmp4;
+      var tmp1: Regex := empty();
+      return tmp1;
     }
     case epsilon() => {
-      var tmp5: Regex := empty();
-      return tmp5;
+      var tmp2: Regex := empty();
+      return tmp2;
     }
-    case atom(tmp6) => {
-      var x: int := tmp6;
-      var tmp7: Regex;
+    case atom(tmp3) => {
+      var x: int := tmp3;
+      var tmp4: Regex;
       if (x == c) {
-        var tmp8: Regex := epsilon();
-        tmp7 := tmp8;
+        var tmp5: Regex := epsilon();
+        tmp4 := tmp5;
       } else {
-        var tmp9: Regex := empty();
-        tmp7 := tmp9;
+        var tmp6: Regex := empty();
+        tmp4 := tmp6;
       }
-      return tmp7;
+      return tmp4;
     }
     case anyAtom() => {
-      var tmp10: Regex := epsilon();
-      return tmp10;
+      var tmp7: Regex := epsilon();
+      return tmp7;
     }
-    case alt(tmp11, tmp12) => {
-      var a: Regex := tmp11;
-      var b: Regex := tmp12;
-      var tmp13: Regex := derivative(a, c);
-      var tmp14: Regex := derivative(b, c);
-      var tmp15: Regex := mkAlt(tmp13, tmp14);
-      return tmp15;
+    case alt(tmp8, tmp9) => {
+      var a: Regex := tmp8;
+      var b: Regex := tmp9;
+      var tmp10: Regex := derivative(a, c);
+      var tmp11: Regex := derivative(b, c);
+      var tmp12: Regex := mkAlt(tmp10, tmp11);
+      return tmp12;
     }
-    case concat(tmp16, tmp17) => {
-      var a0: Regex := tmp16;
-      var b1: Regex := tmp17;
-      var tmp18: Regex := derivative(a0, c);
-      var tmp19: Regex := mkConcat(tmp18, b1);
-      var da: Regex := tmp19;
-      var tmp20: bool := nullable(a0);
-      var tmp21: Regex;
-      if tmp20 {
-        var tmp22: Regex := derivative(b1, c);
-        var tmp23: Regex := mkAlt(da, tmp22);
-        tmp21 := tmp23;
+    case concat(tmp13, tmp14) => {
+      var a0: Regex := tmp13;
+      var b0: Regex := tmp14;
+      var tmp15: Regex := derivative(a0, c);
+      var tmp16: Regex := mkConcat(tmp15, b0);
+      var da: Regex := tmp16;
+      var tmp17: bool := nullable(a0);
+      var tmp18: Regex;
+      if tmp17 {
+        var tmp19: Regex := derivative(b0, c);
+        var tmp20: Regex := mkAlt(da, tmp19);
+        tmp18 := tmp20;
       } else {
-        tmp21 := da;
+        tmp18 := da;
       }
-      return tmp21;
+      return tmp18;
     }
-    case star(tmp24) => {
-      var a2: Regex := tmp24;
-      var tmp25: Regex := derivative(a2, c);
-      var tmp26: Regex := mkStar(a2);
-      var tmp27: Regex := mkConcat(tmp25, tmp26);
-      return tmp27;
+    case star(tmp21) => {
+      var a1: Regex := tmp21;
+      var tmp22: Regex := derivative(a1, c);
+      var tmp23: Regex := mkStar(a1);
+      var tmp24: Regex := mkConcat(tmp22, tmp23);
+      return tmp24;
     }
   }
   assert false;

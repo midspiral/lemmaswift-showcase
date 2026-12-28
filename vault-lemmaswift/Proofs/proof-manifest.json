@@ -27,18 +27,18 @@
         "textProfile" : "asciiNoCR"
       },
       "generatedHashes" : {
-        "ByteCodec.dfy" : "8483a2351794c4a4c80ca614c151b74942c2f44b2f92d8335ec1dc9865190de3",
-        "Keyring.dfy" : "bb89dac3353a20986e564c32b1560ad34cf2a1b682392f8a4044d380ace997d9",
-        "VaultTypes.dfy" : "0a9e05a697264afd6a7be012b682bfdb68ccc7497d895874270de97f9dcf8df2",
-        "__LemmaSwiftSupport.dfy" : "2fd44433e0bb24b0ea9ee5e80a80552b5e5154c0962ef04ce45d9ce0a1d51d6e"
+        "ByteCodec.dfy" : "85f157295e48dd780959689910e90131b4c8b9ae55b00f08c019b89cca95caf7",
+        "Keyring.dfy" : "a1dab65435683f4f76e726fefbb5b64da0b726d66ac260f75b8c7fcf8b89fd7e",
+        "VaultTypes.dfy" : "d59629403db0fd348337522a3eacb829e0ec51b16e2f73dfc88e8fa251cec305",
+        "__LemmaSwiftSupport.dfy" : "412025af09dc1d9c2601f4e6283e5815e5f83d751b3a67f60cb4cad97ed5ba2d"
       },
       "projectHash" : "c2453deee75c068808b1d06946e8fd1aa8f67d060d09f1f0ef22861610b745c5",
       "proofHashes" : {
-        "ByteCodec.dfy" : "8483a2351794c4a4c80ca614c151b74942c2f44b2f92d8335ec1dc9865190de3",
-        "Keyring.dfy" : "bb89dac3353a20986e564c32b1560ad34cf2a1b682392f8a4044d380ace997d9",
+        "ByteCodec.dfy" : "85f157295e48dd780959689910e90131b4c8b9ae55b00f08c019b89cca95caf7",
+        "Keyring.dfy" : "a1dab65435683f4f76e726fefbb5b64da0b726d66ac260f75b8c7fcf8b89fd7e",
         "VaultProofs.dfy" : "90ff20952f2ee2c176d3ca18755005315fc023348f880c62383242f03bc5fe99",
-        "VaultTypes.dfy" : "0a9e05a697264afd6a7be012b682bfdb68ccc7497d895874270de97f9dcf8df2",
-        "__LemmaSwiftSupport.dfy" : "2fd44433e0bb24b0ea9ee5e80a80552b5e5154c0962ef04ce45d9ce0a1d51d6e"
+        "VaultTypes.dfy" : "d59629403db0fd348337522a3eacb829e0ec51b16e2f73dfc88e8fa251cec305",
+        "__LemmaSwiftSupport.dfy" : "412025af09dc1d9c2601f4e6283e5815e5f83d751b3a67f60cb4cad97ed5ba2d"
       },
       "sourceHashes" : {
         "ByteCodec.swift" : "9fd59c028f2fc05ca1b51f676a145b13a0d79ebd92d902da70df4c9ab86d3218",

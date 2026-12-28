@@ -10,7 +10,7 @@ function Ledger_transfer(self: Ledger, from: SwiftInt, swift_to: SwiftInt, amoun
   requires Ledger_isValid(self)
   requires ((((0 <= from) && (from < |(self).accounts|)) && (0 <= swift_to)) && (swift_to < |(self).accounts|))
 {
-  (if ((from == swift_to) || (amount <= 0)) then self else (var src1 := (self).accounts[from]; (var dst2 := (self).accounts[swift_to]; (if (amount > (src1).available) then self else (if (amount > ((1000000000000 as int) - ((dst2).available as int))) then self else MakeLedger((self).accounts[from := MakeAccount((src1).id, (src1).owner, (((src1).available as int) - (amount as int)), (src1).held)][swift_to := MakeAccount((dst2).id, (dst2).owner, (((dst2).available as int) + (amount as int)), (dst2).held)]))))))
+  (if ((from == swift_to) || (amount <= 0)) then self else (var src0 := (self).accounts[from]; (var dst0 := (self).accounts[swift_to]; (if (amount > (src0).available) then self else (if (amount > ((1000000000000 as int) - ((dst0).available as int))) then self else MakeLedger((self).accounts[from := MakeAccount((src0).id, (src0).owner, (((src0).available as int) - (amount as int)), (src0).held)][swift_to := MakeAccount((dst0).id, (dst0).owner, (((dst0).available as int) + (amount as int)), (dst0).held)]))))))
 }
 by method {
   var tmp1: bool := (from == swift_to);
@@ -88,7 +88,7 @@ function Ledger_placeHold(self: Ledger, accountIndex: SwiftInt, amount: SwiftInt
   requires (-9223372036854775808 <= amount <= 9223372036854775807)
   requires ((Ledger_isValid(self) && (0 <= accountIndex)) && (accountIndex < |(self).accounts|))
 {
-  (var acc1 := (self).accounts[accountIndex]; (if (((amount <= 0) || (amount > (acc1).available)) || (amount > ((1000000000000 as int) - ((acc1).held as int)))) then self else MakeLedger((self).accounts[accountIndex := MakeAccount((acc1).id, (acc1).owner, (((acc1).available as int) - (amount as int)), (((acc1).held as int) + (amount as int)))])))
+  (var acc0 := (self).accounts[accountIndex]; (if (((amount <= 0) || (amount > (acc0).available)) || (amount > ((1000000000000 as int) - ((acc0).held as int)))) then self else MakeLedger((self).accounts[accountIndex := MakeAccount((acc0).id, (acc0).owner, (((acc0).available as int) - (amount as int)), (((acc0).held as int) + (amount as int)))])))
 }
 by method {
   var tmp1: SwiftArray<Account> := (self).accounts;
@@ -149,7 +149,7 @@ function Ledger_releaseHold(self: Ledger, accountIndex: SwiftInt, amount: SwiftI
   requires (-9223372036854775808 <= amount <= 9223372036854775807)
   requires ((Ledger_isValid(self) && (0 <= accountIndex)) && (accountIndex < |(self).accounts|))
 {
-  (var acc1 := (self).accounts[accountIndex]; (if (((amount <= 0) || (amount > (acc1).held)) || (amount > ((1000000000000 as int) - ((acc1).available as int)))) then self else MakeLedger((self).accounts[accountIndex := MakeAccount((acc1).id, (acc1).owner, (((acc1).available as int) + (amount as int)), (((acc1).held as int) - (amount as int)))])))
+  (var acc0 := (self).accounts[accountIndex]; (if (((amount <= 0) || (amount > (acc0).held)) || (amount > ((1000000000000 as int) - ((acc0).available as int)))) then self else MakeLedger((self).accounts[accountIndex := MakeAccount((acc0).id, (acc0).owner, (((acc0).available as int) + (amount as int)), (((acc0).held as int) - (amount as int)))])))
 }
 by method {
   var tmp1: SwiftArray<Account> := (self).accounts;
@@ -212,7 +212,7 @@ function Ledger_settleHeld(self: Ledger, from: SwiftInt, swift_to: SwiftInt, amo
   requires Ledger_isValid(self)
   requires ((((0 <= from) && (from < |(self).accounts|)) && (0 <= swift_to)) && (swift_to < |(self).accounts|))
 {
-  (if ((from == swift_to) || (amount <= 0)) then self else (var src1 := (self).accounts[from]; (var dst2 := (self).accounts[swift_to]; (if ((amount > (src1).held) || (amount > ((1000000000000 as int) - ((dst2).available as int)))) then self else MakeLedger((self).accounts[from := MakeAccount((src1).id, (src1).owner, (src1).available, (((src1).held as int) - (amount as int)))][swift_to := MakeAccount((dst2).id, (dst2).owner, (((dst2).available as int) + (amount as int)), (dst2).held)])))))
+  (if ((from == swift_to) || (amount <= 0)) then self else (var src0 := (self).accounts[from]; (var dst0 := (self).accounts[swift_to]; (if ((amount > (src0).held) || (amount > ((1000000000000 as int) - ((dst0).available as int)))) then self else MakeLedger((self).accounts[from := MakeAccount((src0).id, (src0).owner, (src0).available, (((src0).held as int) - (amount as int)))][swift_to := MakeAccount((dst0).id, (dst0).owner, (((dst0).available as int) + (amount as int)), (dst0).held)])))))
 }
 by method {
   var tmp1: bool := (from == swift_to);
@@ -295,7 +295,7 @@ function Ledger_splitPayment(self: Ledger, from: SwiftInt, toA: SwiftInt, amount
   requires ((0 <= from) && (from < |(self).accounts|))
   requires ((((0 <= toA) && (toA < |(self).accounts|)) && (0 <= toB)) && (toB < |(self).accounts|))
 {
-  (if (((((from == toA) || (from == toB)) || (toA == toB)) || (amountA <= 0)) || (amountB <= 0)) then self else (var src1 := (self).accounts[from]; (var dstA2 := (self).accounts[toA]; (var dstB3 := (self).accounts[toB]; (if ((amountA > (src1).available) || (amountB > (((src1).available as int) - (amountA as int)))) then self else (if ((amountA > ((1000000000000 as int) - ((dstA2).available as int))) || (amountB > ((1000000000000 as int) - ((dstB3).available as int)))) then self else MakeLedger((self).accounts[from := MakeAccount((src1).id, (src1).owner, (((((src1).available as int) - (amountA as int)) as int) - (amountB as int)), (src1).held)][toA := MakeAccount((dstA2).id, (dstA2).owner, (((dstA2).available as int) + (amountA as int)), (dstA2).held)][toB := MakeAccount((dstB3).id, (dstB3).owner, (((dstB3).available as int) + (amountB as int)), (dstB3).held)])))))))
+  (if (((((from == toA) || (from == toB)) || (toA == toB)) || (amountA <= 0)) || (amountB <= 0)) then self else (var src0 := (self).accounts[from]; (var dstA0 := (self).accounts[toA]; (var dstB0 := (self).accounts[toB]; (if ((amountA > (src0).available) || (amountB > (((src0).available as int) - (amountA as int)))) then self else (if ((amountA > ((1000000000000 as int) - ((dstA0).available as int))) || (amountB > ((1000000000000 as int) - ((dstB0).available as int)))) then self else MakeLedger((self).accounts[from := MakeAccount((src0).id, (src0).owner, (((((src0).available as int) - (amountA as int)) as int) - (amountB as int)), (src0).held)][toA := MakeAccount((dstA0).id, (dstA0).owner, (((dstA0).available as int) + (amountA as int)), (dstA0).held)][toB := MakeAccount((dstB0).id, (dstB0).owner, (((dstB0).available as int) + (amountB as int)), (dstB0).held)])))))))
 }
 by method {
   var tmp1: bool := (from == toA);
@@ -473,7 +473,7 @@ lemma Account_totalBalance_ensures(self: Account)
 function Ledger_isValid(self: Ledger): bool
   requires ((|(self).accounts| <= 9223372036854775807))
 {
-  ((|(self).accounts| <= 10000) && (forall i1: int {:nowarn} :: 0 <= i1 < |(self).accounts| ==> Account_isValid(((self).accounts)[i1])))
+  ((|(self).accounts| <= 10000) && (forall i0: int {:nowarn} :: 0 <= i0 < |(self).accounts| ==> Account_isValid(((self).accounts)[i0])))
 }
 by method {
   var tmp1: SwiftArray<Account> := (self).accounts;
@@ -484,12 +484,12 @@ by method {
   var tmp4: bool := (tmp2 <= tmp3);
   if tmp4 {
     var tmp5: SwiftArray<Account> := (self).accounts;
-    forall i6: int {:nowarn} | 0 <= i6 < |tmp5| ensures true {
-      var x7: Account := (tmp5)[i6];
-      var tmp8: bool := Account_isValid(x7);
+    forall i0: int {:nowarn} | 0 <= i0 < |tmp5| ensures true {
+      var x0: Account := (tmp5)[i0];
+      var tmp6: bool := Account_isValid(x0);
     }
-    var tmp9: bool := (forall i9: int {:nowarn} :: 0 <= i9 < |tmp5| ==> Account_isValid((tmp5)[i9]));
-    tmp4 := tmp9;
+    var tmp7: bool := (forall i1: int {:nowarn} :: 0 <= i1 < |tmp5| ==> Account_isValid((tmp5)[i1]));
+    tmp4 := tmp7;
   }
   return tmp4;
   assert false;

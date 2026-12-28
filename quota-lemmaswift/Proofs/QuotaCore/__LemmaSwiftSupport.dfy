@@ -109,17 +109,17 @@ predicate TextSequenceContains(values: seq<SwiftText>, target: SwiftText)
 type SwiftUInt8 = value: int | 0 <= value <= 255 witness 0
 function AsUInt8(value: int): SwiftUInt8 requires 0 <= value <= 255 { value }
 
-datatype SlotStatus = open | paused | closed
-
-datatype Slot = MakeSlot(id: SwiftText, title: SwiftText, capacity: int, status: SlotStatus, tags: set<SwiftText>)
-
 datatype Booking = MakeBooking(slotId: SwiftText, userId: SwiftText)
-
-datatype BookingState = MakeBookingState(slots: map<SwiftText, Slot>, bookings: seq<Booking>)
 
 datatype BookingAction = createSlot(id: SwiftText, title: SwiftText, capacity: int) | book(slotId: SwiftText, userId: SwiftText) | cancel(slotId: SwiftText, userId: SwiftText) | setStatus(slotId: SwiftText, status: SlotStatus) | addTag(slotId: SwiftText, tag: SwiftText) | removeTag(slotId: SwiftText, tag: SwiftText)
 
 datatype BookingEffect = confirmed(slotId: SwiftText, userId: SwiftText) | alreadyBooked(slotId: SwiftText, userId: SwiftText) | rejectedFull(slotId: SwiftText, userId: SwiftText) | rejectedClosed(slotId: SwiftText, userId: SwiftText) | cancelled(slotId: SwiftText, userId: SwiftText)
 
+datatype BookingState = MakeBookingState(slots: map<SwiftText, Slot>, bookings: seq<Booking>)
+
 datatype History<State(==)> = MakeHistory(past: seq<State>, present: State, future: seq<State>)
+
+datatype Slot = MakeSlot(id: SwiftText, title: SwiftText, capacity: int, status: SlotStatus, tags: set<SwiftText>)
+
+datatype SlotStatus = open | paused | closed
 

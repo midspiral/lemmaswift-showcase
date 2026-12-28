@@ -157,16 +157,16 @@ lemma {:isolate_assertions} CompileCorrectAt(
     }
     case sub(l, r) => {
       var cl, cr := compile(l), compile(r);
-      assert program == prefix + cl + (cr + [sub1()] + suffix);
-      CompileCorrectAt(l, prefix, cr + [sub1()] + suffix, stack, env, envStack, fuel);
+      assert program == prefix + cl + (cr + [sub0()] + suffix);
+      CompileCorrectAt(l, prefix, cr + [sub0()] + suffix, stack, env, envStack, fuel);
       var vl := Expr_eval(l, env);
       var f1 := fuel - ExecSteps(l, env);
-      assert program == (prefix + cl) + cr + ([sub1()] + suffix);
-      CompileCorrectAt(r, prefix + cl, [sub1()] + suffix, stack + [vl], env, envStack, f1);
+      assert program == (prefix + cl) + cr + ([sub0()] + suffix);
+      CompileCorrectAt(r, prefix + cl, [sub0()] + suffix, stack + [vl], env, envStack, f1);
       var vr := Expr_eval(r, env);
       var f2 := f1 - ExecSteps(r, env);
       var s2 := MakeVMState(|prefix| + |cl| + |cr|, stack + [vl] + [vr], env, envStack);
-      assert program[s2.pc] == sub1();
+      assert program[s2.pc] == sub0();
       assert s2.stack[0..|s2.stack| - 2] == stack;
       var s3 := MakeVMState(|prefix| + |compile(e)|, stack + [vl - vr], env, envStack);
       ExecSingleStep(program, s2, s3, f2);
@@ -174,16 +174,16 @@ lemma {:isolate_assertions} CompileCorrectAt(
     }
     case mul(l, r) => {
       var cl, cr := compile(l), compile(r);
-      assert program == prefix + cl + (cr + [mul2()] + suffix);
-      CompileCorrectAt(l, prefix, cr + [mul2()] + suffix, stack, env, envStack, fuel);
+      assert program == prefix + cl + (cr + [mul0()] + suffix);
+      CompileCorrectAt(l, prefix, cr + [mul0()] + suffix, stack, env, envStack, fuel);
       var vl := Expr_eval(l, env);
       var f1 := fuel - ExecSteps(l, env);
-      assert program == (prefix + cl) + cr + ([mul2()] + suffix);
-      CompileCorrectAt(r, prefix + cl, [mul2()] + suffix, stack + [vl], env, envStack, f1);
+      assert program == (prefix + cl) + cr + ([mul0()] + suffix);
+      CompileCorrectAt(r, prefix + cl, [mul0()] + suffix, stack + [vl], env, envStack, f1);
       var vr := Expr_eval(r, env);
       var f2 := f1 - ExecSteps(r, env);
       var s2 := MakeVMState(|prefix| + |cl| + |cr|, stack + [vl] + [vr], env, envStack);
-      assert program[s2.pc] == mul2();
+      assert program[s2.pc] == mul0();
       assert s2.stack[0..|s2.stack| - 2] == stack;
       var s3 := MakeVMState(|prefix| + |compile(e)|, stack + [vl * vr], env, envStack);
       ExecSingleStep(program, s2, s3, f2);
@@ -191,12 +191,12 @@ lemma {:isolate_assertions} CompileCorrectAt(
     }
     case neg(inner) => {
       var ci := compile(inner);
-      assert program == prefix + ci + ([neg3()] + suffix);
-      CompileCorrectAt(inner, prefix, [neg3()] + suffix, stack, env, envStack, fuel);
+      assert program == prefix + ci + ([neg0()] + suffix);
+      CompileCorrectAt(inner, prefix, [neg0()] + suffix, stack, env, envStack, fuel);
       var vi := Expr_eval(inner, env);
       var f1 := fuel - ExecSteps(inner, env);
       var s1 := MakeVMState(|prefix| + |ci|, stack + [vi], env, envStack);
-      assert program[s1.pc] == neg3();
+      assert program[s1.pc] == neg0();
       assert s1.stack[0..|s1.stack| - 1] == stack;
       var s2 := MakeVMState(|prefix| + |compile(e)|, stack + [-vi], env, envStack);
       ExecSingleStep(program, s1, s2, f1);
@@ -204,16 +204,16 @@ lemma {:isolate_assertions} CompileCorrectAt(
     }
     case eq(l, r) => {
       var cl, cr := compile(l), compile(r);
-      assert program == prefix + cl + (cr + [eq4()] + suffix);
-      CompileCorrectAt(l, prefix, cr + [eq4()] + suffix, stack, env, envStack, fuel);
+      assert program == prefix + cl + (cr + [eq0()] + suffix);
+      CompileCorrectAt(l, prefix, cr + [eq0()] + suffix, stack, env, envStack, fuel);
       var vl := Expr_eval(l, env);
       var f1 := fuel - ExecSteps(l, env);
-      assert program == (prefix + cl) + cr + ([eq4()] + suffix);
-      CompileCorrectAt(r, prefix + cl, [eq4()] + suffix, stack + [vl], env, envStack, f1);
+      assert program == (prefix + cl) + cr + ([eq0()] + suffix);
+      CompileCorrectAt(r, prefix + cl, [eq0()] + suffix, stack + [vl], env, envStack, f1);
       var vr := Expr_eval(r, env);
       var f2 := f1 - ExecSteps(r, env);
       var s2 := MakeVMState(|prefix| + |cl| + |cr|, stack + [vl] + [vr], env, envStack);
-      assert program[s2.pc] == eq4();
+      assert program[s2.pc] == eq0();
       assert s2.stack[0..|s2.stack| - 2] == stack;
       var res := if vl == vr then 1 else 0;
       var s3 := MakeVMState(|prefix| + |compile(e)|, stack + [res], env, envStack);
@@ -222,16 +222,16 @@ lemma {:isolate_assertions} CompileCorrectAt(
     }
     case lt(l, r) => {
       var cl, cr := compile(l), compile(r);
-      assert program == prefix + cl + (cr + [lt5()] + suffix);
-      CompileCorrectAt(l, prefix, cr + [lt5()] + suffix, stack, env, envStack, fuel);
+      assert program == prefix + cl + (cr + [lt0()] + suffix);
+      CompileCorrectAt(l, prefix, cr + [lt0()] + suffix, stack, env, envStack, fuel);
       var vl := Expr_eval(l, env);
       var f1 := fuel - ExecSteps(l, env);
-      assert program == (prefix + cl) + cr + ([lt5()] + suffix);
-      CompileCorrectAt(r, prefix + cl, [lt5()] + suffix, stack + [vl], env, envStack, f1);
+      assert program == (prefix + cl) + cr + ([lt0()] + suffix);
+      CompileCorrectAt(r, prefix + cl, [lt0()] + suffix, stack + [vl], env, envStack, f1);
       var vr := Expr_eval(r, env);
       var f2 := f1 - ExecSteps(r, env);
       var s2 := MakeVMState(|prefix| + |cl| + |cr|, stack + [vl] + [vr], env, envStack);
-      assert program[s2.pc] == lt5();
+      assert program[s2.pc] == lt0();
       assert s2.stack[0..|s2.stack| - 2] == stack;
       var res := if vl < vr then 1 else 0;
       var s3 := MakeVMState(|prefix| + |compile(e)|, stack + [res], env, envStack);

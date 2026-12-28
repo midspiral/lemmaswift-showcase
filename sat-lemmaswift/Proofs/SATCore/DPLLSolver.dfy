@@ -31,31 +31,31 @@ by method {
 // Swift: evalClause
 function evalClause(clause: seq<Literal>, assignment: map<int, bool>): bool
 {
-  (exists i1: int {:nowarn} :: 0 <= i1 < |clause| && (evalLiteral((clause)[i1], assignment) == Some(true)))
+  (exists i0: int {:nowarn} :: 0 <= i0 < |clause| && (evalLiteral((clause)[i0], assignment) == Some(true)))
 }
 by method {
-  forall i1: int {:nowarn} | 0 <= i1 < |clause| ensures true {
-    var x2: Literal := (clause)[i1];
-    var tmp3: Option<bool> := evalLiteral(x2, assignment);
-    var tmp4: Option<bool> := Some(true);
+  forall i0: int {:nowarn} | 0 <= i0 < |clause| ensures true {
+    var x0: Literal := (clause)[i0];
+    var tmp1: Option<bool> := evalLiteral(x0, assignment);
+    var tmp2: Option<bool> := Some(true);
   }
-  var tmp5: bool := (exists i5: int {:nowarn} :: 0 <= i5 < |clause| && (evalLiteral((clause)[i5], assignment) == Some(true)));
-  return tmp5;
+  var tmp3: bool := (exists i1: int {:nowarn} :: 0 <= i1 < |clause| && (evalLiteral((clause)[i1], assignment) == Some(true)));
+  return tmp3;
   assert false;
 }
 
 // Swift: evalCNF
 function evalCNF(cnf: seq<seq<Literal>>, assignment: map<int, bool>): bool
 {
-  (forall i1: int {:nowarn} :: 0 <= i1 < |cnf| ==> evalClause((cnf)[i1], assignment))
+  (forall i0: int {:nowarn} :: 0 <= i0 < |cnf| ==> evalClause((cnf)[i0], assignment))
 }
 by method {
-  forall i1: int {:nowarn} | 0 <= i1 < |cnf| ensures true {
-    var x2: seq<Literal> := (cnf)[i1];
-    var tmp3: bool := evalClause(x2, assignment);
+  forall i0: int {:nowarn} | 0 <= i0 < |cnf| ensures true {
+    var x0: seq<Literal> := (cnf)[i0];
+    var tmp1: bool := evalClause(x0, assignment);
   }
-  var tmp4: bool := (forall i4: int {:nowarn} :: 0 <= i4 < |cnf| ==> evalClause((cnf)[i4], assignment));
-  return tmp4;
+  var tmp2: bool := (forall i1: int {:nowarn} :: 0 <= i1 < |cnf| ==> evalClause((cnf)[i1], assignment));
+  return tmp2;
   assert false;
 }
 
@@ -140,16 +140,16 @@ by method {
 // Swift: hasConflict
 function hasConflict(cnf: seq<seq<Literal>>, assignment: map<int, bool>): bool
 {
-  (exists i1: int {:nowarn} :: 0 <= i1 < |cnf| && (classifyClause((cnf)[i1], assignment) == conflict()))
+  (exists i0: int {:nowarn} :: 0 <= i0 < |cnf| && (classifyClause((cnf)[i0], assignment) == conflict()))
 }
 by method {
-  forall i1: int {:nowarn} | 0 <= i1 < |cnf| ensures true {
-    var x2: seq<Literal> := (cnf)[i1];
-    var tmp3: ClauseStatus := classifyClause(x2, assignment);
-    var tmp4: ClauseStatus := conflict();
+  forall i0: int {:nowarn} | 0 <= i0 < |cnf| ensures true {
+    var x0: seq<Literal> := (cnf)[i0];
+    var tmp1: ClauseStatus := classifyClause(x0, assignment);
+    var tmp2: ClauseStatus := conflict();
   }
-  var tmp5: bool := (exists i5: int {:nowarn} :: 0 <= i5 < |cnf| && (classifyClause((cnf)[i5], assignment) == conflict()));
-  return tmp5;
+  var tmp3: bool := (exists i1: int {:nowarn} :: 0 <= i1 < |cnf| && (classifyClause((cnf)[i1], assignment) == conflict()));
+  return tmp3;
   assert false;
 }
 
@@ -203,7 +203,7 @@ function findUnassignedVar(cnf: seq<seq<Literal>>, index: int, assignment: map<i
   requires ((0 <= index) && (index <= |cnf|))
   decreases (|cnf| - index)
 {
-  (if (index >= |cnf|) then None else (var clause1 := cnf[index]; (if (!evalClause(clause1, assignment)) then (var tmp2 := firstUnassignedIndex(clause1, 0, assignment); if tmp2.Some? then (if ((tmp2.value >= 0) && (tmp2.value < |clause1|)) then Some((clause1[tmp2.value]).variable) else findUnassignedVar(cnf, (index + 1), assignment)) else findUnassignedVar(cnf, (index + 1), assignment)) else findUnassignedVar(cnf, (index + 1), assignment))))
+  (if (index >= |cnf|) then None else (var clause0 := cnf[index]; (if (!evalClause(clause0, assignment)) then (var tmp1 := firstUnassignedIndex(clause0, 0, assignment); if tmp1.Some? then (if ((tmp1.value >= 0) && (tmp1.value < |clause0|)) then Some((clause0[tmp1.value]).variable) else findUnassignedVar(cnf, (index + 1), assignment)) else findUnassignedVar(cnf, (index + 1), assignment)) else findUnassignedVar(cnf, (index + 1), assignment))))
 }
 by method {
   var tmp1: int := |cnf|;

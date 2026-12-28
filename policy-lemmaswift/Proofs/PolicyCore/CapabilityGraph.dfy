@@ -4,30 +4,30 @@
 // Swift: revoking
 function CapabilityGraph_revoking(self: CapabilityGraph, entity: SwiftText): CapabilityGraph
 {
-  (var next2 := (self).revoked; MakeCapabilityGraph((self).tuples, (next2 + {entity})))
+  (var next0 := (self).revoked; MakeCapabilityGraph((self).tuples, (next0 + {entity})))
 }
 by method {
-  var tmp2: set<SwiftText> := (self).revoked;
-  var next: set<SwiftText> := tmp2;
+  var tmp1: set<SwiftText> := (self).revoked;
+  var next: set<SwiftText> := tmp1;
   var v: SwiftText := entity;
-  var tmp3: bool := (v in next);
-  var tmp4: (bool, SwiftText) := ((!tmp3), v);
-  var v0: (bool, SwiftText) := tmp4;
+  var tmp2: bool := (v in next);
+  var tmp3: (bool, SwiftText) := ((!tmp2), v);
+  var v0: (bool, SwiftText) := tmp3;
   next := next + {v};
-  var tmp5: seq<RelationTuple> := (self).tuples;
-  var tmp6: CapabilityGraph := MakeCapabilityGraph(tmp5, next);
-  return tmp6;
+  var tmp4: seq<RelationTuple> := (self).tuples;
+  var tmp5: CapabilityGraph := MakeCapabilityGraph(tmp4, next);
+  return tmp5;
   assert false;
 }
 
 // Swift: removingTuple
 function CapabilityGraph_removingTuple(self: CapabilityGraph, target: RelationTuple): CapabilityGraph
 {
-  MakeCapabilityGraph(SeqFilter((self).tuples, (x1: RelationTuple) => (x1 != target)), (self).revoked)
+  MakeCapabilityGraph(SeqFilter((self).tuples, (x0: RelationTuple) => (x0 != target)), (self).revoked)
 }
 by method {
   var tmp1: seq<RelationTuple> := (self).tuples;
-  var tmp2: seq<RelationTuple> := SeqFilter(tmp1, (x2: RelationTuple) => (x2 != target));
+  var tmp2: seq<RelationTuple> := SeqFilter(tmp1, (x0: RelationTuple) => (x0 != target));
   var tmp3: set<SwiftText> := (self).revoked;
   var tmp4: CapabilityGraph := MakeCapabilityGraph(tmp2, tmp3);
   return tmp4;
@@ -38,7 +38,7 @@ by method {
 function CapabilityGraph_expandTuples(remaining: seq<RelationTuple>, frontier: set<SwiftText>, revoked: set<SwiftText>, accumulated: set<SwiftText>): set<SwiftText>
   decreases |remaining|
 {
-  (if (|remaining| == 0) then accumulated else (var head1 := remaining[0]; (var tail2 := DropFirst(remaining, 1); (if (((head1).subject in frontier) && (!((head1).parent in revoked))) then CapabilityGraph_expandTuples(tail2, frontier, revoked, (accumulated + {(head1).parent})) else CapabilityGraph_expandTuples(tail2, frontier, revoked, accumulated)))))
+  (if (|remaining| == 0) then accumulated else (var head0 := remaining[0]; (var tail0 := DropFirst(remaining, 1); (if (((head0).subject in frontier) && (!((head0).parent in revoked))) then CapabilityGraph_expandTuples(tail0, frontier, revoked, (accumulated + {(head0).parent})) else CapabilityGraph_expandTuples(tail0, frontier, revoked, accumulated)))))
 }
 by method {
   var tmp1: bool := (|remaining| == 0);

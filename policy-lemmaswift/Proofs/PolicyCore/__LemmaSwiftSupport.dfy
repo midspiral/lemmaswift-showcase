@@ -101,9 +101,11 @@ predicate TextSequenceContains(values: seq<SwiftText>, target: SwiftText)
 type SwiftUInt8 = value: int | 0 <= value <= 255 witness 0
 function AsUInt8(value: int): SwiftUInt8 requires 0 <= value <= 255 { value }
 
-datatype RelationTuple = MakeRelationTuple(subject: SwiftText, parent: SwiftText)
+datatype AccessRequest = MakeAccessRequest(principal: SwiftText, action: SwiftText, resource: SwiftText, environmentTags: set<SwiftText>)
 
 datatype CapabilityGraph = MakeCapabilityGraph(tuples: seq<RelationTuple>, revoked: set<SwiftText>)
+
+datatype Decision = permit | forbid | notApplicable
 
 datatype Effect = allow | deny
 
@@ -111,7 +113,5 @@ datatype PolicyExpr = always | never | hasPrincipal(value0: SwiftText) | hasActi
 
 datatype PolicyRule = MakePolicyRule(id: SwiftText, effect: Effect, condition: PolicyExpr)
 
-datatype AccessRequest = MakeAccessRequest(principal: SwiftText, action: SwiftText, resource: SwiftText, environmentTags: set<SwiftText>)
-
-datatype Decision = permit | forbid | notApplicable
+datatype RelationTuple = MakeRelationTuple(subject: SwiftText, parent: SwiftText)
 

@@ -5,7 +5,7 @@
 function CheckedArith_neg(a: SwiftInt): CellValue
   requires (-9223372036854775808 <= a <= 9223372036854775807)
 {
-  (if (a == (-9223372036854775808)) then error(overflow()) else number((-(a as int))))
+  (if (a == (-9223372036854775808)) then error(overflow()) else number0((-(a as int))))
 }
 by method {
   var tmp1: int := (-9223372036854775808);
@@ -18,7 +18,7 @@ by method {
   }
   var tmp4: int := (-a);
   assert -9223372036854775808 <= tmp4 <= 9223372036854775807;
-  var tmp5: CellValue := number(tmp4);
+  var tmp5: CellValue := number0(tmp4);
   return tmp5;
   assert false;
 }
@@ -26,7 +26,7 @@ by method {
 lemma CheckedArith_neg_ensures(a: SwiftInt)
   requires (-9223372036854775808 <= a <= 9223372036854775807)
   ensures ((!(a == (-9223372036854775808))) || (CheckedArith_neg(a) == error(overflow())))
-  ensures ((!(a != (-9223372036854775808))) || (CheckedArith_neg(a) == number((-(a as int)))))
+  ensures ((!(a != (-9223372036854775808))) || (CheckedArith_neg(a) == number0((-(a as int)))))
 {
 }
 
@@ -35,7 +35,7 @@ function CheckedArith_add(a: SwiftInt, b: SwiftInt): CellValue
   requires (-9223372036854775808 <= a <= 9223372036854775807)
   requires (-9223372036854775808 <= b <= 9223372036854775807)
 {
-  (var res1 := (var rawVal := (a as int) + (b as int); if -9223372036854775808 <= rawVal <= 9223372036854775807 then (rawVal, false) else if rawVal > 9223372036854775807 then (rawVal - 18446744073709551616, true) else (rawVal + 18446744073709551616, true)); (if ((res1).1 || ((res1).0 == (-9223372036854775808))) then error(overflow()) else number((res1).0)))
+  (var res1 := (var rawVal := (a as int) + (b as int); if -9223372036854775808 <= rawVal <= 9223372036854775807 then (rawVal, false) else if rawVal > 9223372036854775807 then (rawVal - 18446744073709551616, true) else (rawVal + 18446744073709551616, true)); (if ((res1).1 || ((res1).0 == (-9223372036854775808))) then error(overflow()) else number0((res1).0)))
 }
 by method {
   var tmp1: (SwiftInt, bool) := (var rawVal := (a as int) + (b as int); if -9223372036854775808 <= rawVal <= 9223372036854775807 then (rawVal, false) else if rawVal > 9223372036854775807 then (rawVal - 18446744073709551616, true) else (rawVal + 18446744073709551616, true));
@@ -55,7 +55,7 @@ by method {
   } else {
   }
   var tmp8: SwiftInt := (res).0;
-  var tmp9: CellValue := number(tmp8);
+  var tmp9: CellValue := number0(tmp8);
   return tmp9;
   assert false;
 }
@@ -63,7 +63,7 @@ by method {
 lemma CheckedArith_add_ensures(a: SwiftInt, b: SwiftInt)
   requires (-9223372036854775808 <= a <= 9223372036854775807)
   requires (-9223372036854775808 <= b <= 9223372036854775807)
-  ensures (match CheckedArith_add(a, b) { case number(tmp1) => ((tmp1 == ((a as int) + (b as int))) && (tmp1 != (-9223372036854775808))) case error(tmp1) => (tmp1 == overflow()) case blank() => false case text(tmp1) => false })
+  ensures (match CheckedArith_add(a, b) { case number0(tmp1) => ((tmp1 == ((a as int) + (b as int))) && (tmp1 != (-9223372036854775808))) case error(tmp1) => (tmp1 == overflow()) case blank0() => false case text0(tmp1) => false })
 {
 }
 
@@ -72,7 +72,7 @@ function CheckedArith_sub(a: SwiftInt, b: SwiftInt): CellValue
   requires (-9223372036854775808 <= a <= 9223372036854775807)
   requires (-9223372036854775808 <= b <= 9223372036854775807)
 {
-  (var res1 := (var rawVal := (a as int) - (b as int); if -9223372036854775808 <= rawVal <= 9223372036854775807 then (rawVal, false) else if rawVal > 9223372036854775807 then (rawVal - 18446744073709551616, true) else (rawVal + 18446744073709551616, true)); (if ((res1).1 || ((res1).0 == (-9223372036854775808))) then error(overflow()) else number((res1).0)))
+  (var res1 := (var rawVal := (a as int) - (b as int); if -9223372036854775808 <= rawVal <= 9223372036854775807 then (rawVal, false) else if rawVal > 9223372036854775807 then (rawVal - 18446744073709551616, true) else (rawVal + 18446744073709551616, true)); (if ((res1).1 || ((res1).0 == (-9223372036854775808))) then error(overflow()) else number0((res1).0)))
 }
 by method {
   var tmp1: (SwiftInt, bool) := (var rawVal := (a as int) - (b as int); if -9223372036854775808 <= rawVal <= 9223372036854775807 then (rawVal, false) else if rawVal > 9223372036854775807 then (rawVal - 18446744073709551616, true) else (rawVal + 18446744073709551616, true));
@@ -92,7 +92,7 @@ by method {
   } else {
   }
   var tmp8: SwiftInt := (res).0;
-  var tmp9: CellValue := number(tmp8);
+  var tmp9: CellValue := number0(tmp8);
   return tmp9;
   assert false;
 }
@@ -100,7 +100,7 @@ by method {
 lemma CheckedArith_sub_ensures(a: SwiftInt, b: SwiftInt)
   requires (-9223372036854775808 <= a <= 9223372036854775807)
   requires (-9223372036854775808 <= b <= 9223372036854775807)
-  ensures (match CheckedArith_sub(a, b) { case number(tmp1) => ((tmp1 == ((a as int) - (b as int))) && (tmp1 != (-9223372036854775808))) case error(tmp1) => (tmp1 == overflow()) case blank() => false case text(tmp1) => false })
+  ensures (match CheckedArith_sub(a, b) { case number0(tmp1) => ((tmp1 == ((a as int) - (b as int))) && (tmp1 != (-9223372036854775808))) case error(tmp1) => (tmp1 == overflow()) case blank0() => false case text0(tmp1) => false })
 {
 }
 
@@ -111,7 +111,7 @@ function CheckedArith_mulNonNeg(a: SwiftInt, b: SwiftInt): Option<SwiftInt>
   requires ((a >= 0) && (b >= 0))
   decreases b
 {
-  (if ((a == 0) || (b == 0)) then Some(0) else (if (b == 1) then Some(a) else (var tmp1 := CheckedArith_mulNonNeg(a, JSTruncDiv(b, 2)); if tmp1.Some? then (var doubled2 := (var rawVal := (tmp1.value as int) + (tmp1.value as int); if -9223372036854775808 <= rawVal <= 9223372036854775807 then (rawVal, false) else if rawVal > 9223372036854775807 then (rawVal - 18446744073709551616, true) else (rawVal + 18446744073709551616, true)); (if (doubled2).1 then None else (if (JSRem(b, 2) == 0) then Some((doubled2).0) else (var plusA3 := (var rawVal := ((doubled2).0 as int) + (a as int); if -9223372036854775808 <= rawVal <= 9223372036854775807 then (rawVal, false) else if rawVal > 9223372036854775807 then (rawVal - 18446744073709551616, true) else (rawVal + 18446744073709551616, true)); (if (plusA3).1 then None else Some((plusA3).0)))))) else None)))
+  (if ((a == 0) || (b == 0)) then Some(0) else (if (b == 1) then Some(a) else (var tmp1 := CheckedArith_mulNonNeg(a, JSTruncDiv(b, 2)); if tmp1.Some? then (var doubled0 := (var rawVal := (tmp1.value as int) + (tmp1.value as int); if -9223372036854775808 <= rawVal <= 9223372036854775807 then (rawVal, false) else if rawVal > 9223372036854775807 then (rawVal - 18446744073709551616, true) else (rawVal + 18446744073709551616, true)); (if (doubled0).1 then None else (if (JSRem(b, 2) == 0) then Some((doubled0).0) else (var plusA0 := (var rawVal := ((doubled0).0 as int) + (a as int); if -9223372036854775808 <= rawVal <= 9223372036854775807 then (rawVal, false) else if rawVal > 9223372036854775807 then (rawVal - 18446744073709551616, true) else (rawVal + 18446744073709551616, true)); (if (plusA0).1 then None else Some((plusA0).0)))))) else None)))
 }
 by method {
   var tmp1: int := 0;
@@ -192,7 +192,7 @@ function CheckedArith_mul(a: SwiftInt, b: SwiftInt): CellValue
   requires (-9223372036854775808 <= a <= 9223372036854775807)
   requires (-9223372036854775808 <= b <= 9223372036854775807)
 {
-  (if ((a == 0) || (b == 0)) then number(0) else (if ((a == (-9223372036854775808)) || (b == (-9223372036854775808))) then error(overflow()) else (var tmp1 := CheckedArith_mulNonNeg((if (a < 0) then (-(a as int)) else a), (if (b < 0) then (-(b as int)) else b)); if tmp1.Some? then (if (tmp1.value == (-9223372036854775808)) then error(overflow()) else (if ((a < 0) != (b < 0)) then number((-(tmp1.value as int))) else number(tmp1.value))) else error(overflow()))))
+  (if ((a == 0) || (b == 0)) then number0(0) else (if ((a == (-9223372036854775808)) || (b == (-9223372036854775808))) then error(overflow()) else (var tmp1 := CheckedArith_mulNonNeg((if (a < 0) then (-(a as int)) else a), (if (b < 0) then (-(b as int)) else b)); if tmp1.Some? then (if (tmp1.value == (-9223372036854775808)) then error(overflow()) else (if ((a < 0) != (b < 0)) then number0((-(tmp1.value as int))) else number0(tmp1.value))) else error(overflow()))))
 }
 by method {
   var tmp1: int := 0;
@@ -206,7 +206,7 @@ by method {
   if tmp2 {
     var tmp4: int := 0;
     assert -9223372036854775808 <= tmp4 <= 9223372036854775807;
-    var tmp5: CellValue := number(tmp4);
+    var tmp5: CellValue := number0(tmp4);
     return tmp5;
   } else {
   }
@@ -267,10 +267,10 @@ by method {
     if negResult {
       var tmp25: int := (-mag);
       assert -9223372036854775808 <= tmp25 <= 9223372036854775807;
-      var tmp26: CellValue := number(tmp25);
+      var tmp26: CellValue := number0(tmp25);
       tmp24 := tmp26;
     } else {
-      var tmp27: CellValue := number(mag);
+      var tmp27: CellValue := number0(mag);
       tmp24 := tmp27;
     }
     return tmp24;
@@ -287,7 +287,7 @@ function CheckedArith_div(a: SwiftInt, b: SwiftInt): CellValue
   requires (-9223372036854775808 <= a <= 9223372036854775807)
   requires (-9223372036854775808 <= b <= 9223372036854775807)
 {
-  (if (b == 0) then error(divByZero()) else (if ((a == (-9223372036854775808)) && (b == (-1))) then error(overflow()) else (var q1 := JSTruncDiv(a, b); (if (q1 == (-9223372036854775808)) then error(overflow()) else number(q1)))))
+  (if (b == 0) then error(divByZero()) else (if ((a == (-9223372036854775808)) && (b == (-1))) then error(overflow()) else (var q0 := JSTruncDiv(a, b); (if (q0 == (-9223372036854775808)) then error(overflow()) else number0(q0)))))
 }
 by method {
   var tmp1: int := 0;
@@ -325,7 +325,7 @@ by method {
     return tmp12;
   } else {
   }
-  var tmp13: CellValue := number(q);
+  var tmp13: CellValue := number0(q);
   return tmp13;
   assert false;
 }
@@ -335,7 +335,7 @@ lemma CheckedArith_div_ensures(a: SwiftInt, b: SwiftInt)
   requires (-9223372036854775808 <= b <= 9223372036854775807)
   ensures ((!(b == 0)) || (CheckedArith_div(a, b) == error(divByZero())))
   ensures ((!(((b != 0) && (a == (-9223372036854775808))) && (b == (-1)))) || (CheckedArith_div(a, b) == error(overflow())))
-  ensures (match CheckedArith_div(a, b) { case number(tmp1) => ((b != 0) && (tmp1 == JSTruncDiv(a, b))) case error(tmp1) => true case blank() => false case text(tmp1) => false })
+  ensures (match CheckedArith_div(a, b) { case number0(tmp1) => ((b != 0) && (tmp1 == JSTruncDiv(a, b))) case error(tmp1) => true case blank0() => false case text0(tmp1) => false })
 {
 }
 
@@ -447,7 +447,7 @@ by method {
 // Swift: contentDependsOn
 function contentDependsOn(content: CellContent, target: CellRef): bool
 {
-  (match content { case formula(tmp1, tmp2) => exprDependsOn(tmp2, target) case blank0() => false case number1(tmp1) => false case text2(tmp1) => false case invalidFormula(tmp1, tmp2) => false })
+  (match content { case formula(tmp1, tmp2) => exprDependsOn(tmp2, target) case blank() => false case number(tmp1) => false case text(tmp1) => false case invalidFormula(tmp1, tmp2) => false })
 }
 by method {
   match content {
@@ -456,13 +456,13 @@ by method {
       var tmp3: bool := exprDependsOn(expr, target);
       return tmp3;
     }
-    case blank0() => {
+    case blank() => {
       return false;
     }
-    case number1(tmp4) => {
+    case number(tmp4) => {
       return false;
     }
-    case text2(tmp5) => {
+    case text(tmp5) => {
       return false;
     }
     case invalidFormula(tmp6, tmp7) => {
@@ -473,128 +473,128 @@ by method {
 }
 
 // Swift: exprDependencies
-method exprDependencies(expr: FormulaExpr) returns (res3: SwiftSet<CellRef>)
-  ensures (|res3| <= 9223372036854775807)
-  ensures (|res3| <= 10000)
+method exprDependencies(expr: FormulaExpr) returns (res0: SwiftSet<CellRef>)
+  ensures (|res0| <= 9223372036854775807)
+  ensures (|res0| <= 10000)
 {
   match expr {
-    case lit(tmp4) => {
-      var tmp5: SwiftSet<CellRef> := {};
-      res3 := tmp5;
+    case lit(tmp1) => {
+      var tmp2: SwiftSet<CellRef> := {};
+      res0 := tmp2;
       return;
     }
-    case ref(tmp6) => {
-      var r: CellRef := tmp6;
-      var tmp7: SwiftSet<CellRef> := {r};
-      res3 := tmp7;
+    case ref(tmp3) => {
+      var r: CellRef := tmp3;
+      var tmp4: SwiftSet<CellRef> := {r};
+      res0 := tmp4;
       return;
     }
-    case neg(tmp8) => {
-      var inner: FormulaExpr := tmp8;
-      var tmp9: SwiftSet<CellRef> := exprDependencies(inner);
-      res3 := tmp9;
+    case neg(tmp5) => {
+      var inner: FormulaExpr := tmp5;
+      var tmp6: SwiftSet<CellRef> := exprDependencies(inner);
+      res0 := tmp6;
       return;
     }
-    case binary(tmp10, tmp11, tmp12) => {
-      var lhs: FormulaExpr := tmp11;
-      var rhs: FormulaExpr := tmp12;
-      var tmp13: SwiftSet<CellRef> := exprDependencies(lhs);
-      var dl: SwiftSet<CellRef> := tmp13;
-      var tmp14: SwiftSet<CellRef> := exprDependencies(rhs);
-      var dr: SwiftSet<CellRef> := tmp14;
+    case binary(tmp7, tmp8, tmp9) => {
+      var lhs: FormulaExpr := tmp8;
+      var rhs: FormulaExpr := tmp9;
+      var tmp10: SwiftSet<CellRef> := exprDependencies(lhs);
+      var dl: SwiftSet<CellRef> := tmp10;
+      var tmp11: SwiftSet<CellRef> := exprDependencies(rhs);
+      var dr: SwiftSet<CellRef> := tmp11;
       assert |dl + dr| <= 9223372036854775807;
-      var tmp15: SwiftSet<CellRef> := (dl + dr);
-      var merged: SwiftSet<CellRef> := tmp15;
-      var tmp16: SwiftInt := AsInt64(|merged|);
-      var tmp17: int := 10000;
-      assert -9223372036854775808 <= tmp17 <= 9223372036854775807;
-      var tmp18: SwiftSet<CellRef>;
-      if (tmp16 <= tmp17) {
-        tmp18 := merged;
+      var tmp12: SwiftSet<CellRef> := (dl + dr);
+      var merged: SwiftSet<CellRef> := tmp12;
+      var tmp13: SwiftInt := AsInt64(|merged|);
+      var tmp14: int := 10000;
+      assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
+      var tmp15: SwiftSet<CellRef>;
+      if (tmp13 <= tmp14) {
+        tmp15 := merged;
       } else {
-        tmp18 := dl;
+        tmp15 := dl;
       }
-      res3 := tmp18;
+      res0 := tmp15;
       return;
     }
-    case aggregate(tmp19, tmp20) => {
-      var range: CellRange := tmp20;
-      var tmp21: bool := CellRange_isValid(range);
-      var tmp22: bool := tmp21;
-      if tmp22 {
-        var tmp23: SwiftInt := CellRange_cellCount(range);
-        var tmp24: int := 256;
-        assert -9223372036854775808 <= tmp24 <= 9223372036854775807;
-        tmp22 := (tmp23 <= tmp24);
+    case aggregate(tmp16, tmp17) => {
+      var range: CellRange := tmp17;
+      var tmp18: bool := CellRange_isValid(range);
+      var tmp19: bool := tmp18;
+      if tmp19 {
+        var tmp20: SwiftInt := CellRange_cellCount(range);
+        var tmp21: int := 256;
+        assert -9223372036854775808 <= tmp21 <= 9223372036854775807;
+        tmp19 := (tmp20 <= tmp21);
       }
-      if tmp22 {
-        var tmp25: SwiftArray<CellRef> := CellRange_expandCells(range);
-        var cells: SwiftArray<CellRef> := tmp25;
-        var tmp26: SwiftSet<CellRef> := {};
-        var out: SwiftSet<CellRef> := tmp26;
-        var tmp27: SwiftArray<CellRef> := cells;
-        for tmp28: int := 0 to |tmp27|
+      if tmp19 {
+        var tmp22: SwiftArray<CellRef> := CellRange_expandCells(range);
+        var cells: SwiftArray<CellRef> := tmp22;
+        var tmp23: SwiftSet<CellRef> := {};
+        var out: SwiftSet<CellRef> := tmp23;
+        var tmp24: SwiftArray<CellRef> := cells;
+        for tmp25: int := 0 to |tmp24|
           invariant (|out| <= 10000)
         {
-          var ref0: CellRef := tmp27[tmp28];
-          var tmp29: SwiftInt := AsInt64(|out|);
-          var tmp30: int := 10000;
-          assert -9223372036854775808 <= tmp30 <= 9223372036854775807;
-          if (tmp29 < tmp30) {
+          var ref0: CellRef := tmp24[tmp25];
+          var tmp26: SwiftInt := AsInt64(|out|);
+          var tmp27: int := 10000;
+          assert -9223372036854775808 <= tmp27 <= 9223372036854775807;
+          if (tmp26 < tmp27) {
             var v: CellRef := ref0;
-            var tmp31: bool := (v in out);
-            var tmp32: (bool, CellRef) := ((!tmp31), v);
-            var v1: (bool, CellRef) := tmp32;
+            var tmp28: bool := (v in out);
+            var tmp29: (bool, CellRef) := ((!tmp28), v);
+            var v0: (bool, CellRef) := tmp29;
             out := out + {v};
           } else {
           }
         }
-        res3 := out;
+        res0 := out;
         return;
       } else {
-        var tmp33: SwiftSet<CellRef> := {};
-        res3 := tmp33;
+        var tmp30: SwiftSet<CellRef> := {};
+        res0 := tmp30;
         return;
       }
     }
-    case ifExpr(tmp34, tmp35, tmp36, tmp37, tmp38) => {
-      var cl: FormulaExpr := tmp35;
-      var cr: FormulaExpr := tmp36;
-      var thenE: FormulaExpr := tmp37;
-      var elseE: FormulaExpr := tmp38;
-      var tmp39: SwiftSet<CellRef> := exprDependencies(cl);
-      var tmp40: SwiftSet<CellRef> := exprDependencies(cr);
+    case ifExpr(tmp31, tmp32, tmp33, tmp34, tmp35) => {
+      var cl: FormulaExpr := tmp32;
+      var cr: FormulaExpr := tmp33;
+      var thenE: FormulaExpr := tmp34;
+      var elseE: FormulaExpr := tmp35;
+      var tmp36: SwiftSet<CellRef> := exprDependencies(cl);
+      var tmp37: SwiftSet<CellRef> := exprDependencies(cr);
+      assert |tmp36 + tmp37| <= 9223372036854775807;
+      var tmp38: SwiftSet<CellRef> := (tmp36 + tmp37);
+      var d1: SwiftSet<CellRef> := tmp38;
+      var tmp39: SwiftSet<CellRef> := exprDependencies(thenE);
+      var tmp40: SwiftSet<CellRef> := exprDependencies(elseE);
       assert |tmp39 + tmp40| <= 9223372036854775807;
       var tmp41: SwiftSet<CellRef> := (tmp39 + tmp40);
-      var d1: SwiftSet<CellRef> := tmp41;
-      var tmp42: SwiftSet<CellRef> := exprDependencies(thenE);
-      var tmp43: SwiftSet<CellRef> := exprDependencies(elseE);
-      assert |tmp42 + tmp43| <= 9223372036854775807;
-      var tmp44: SwiftSet<CellRef> := (tmp42 + tmp43);
-      var d2: SwiftSet<CellRef> := tmp44;
+      var d2: SwiftSet<CellRef> := tmp41;
       assert |d1 + d2| <= 9223372036854775807;
-      var tmp45: SwiftSet<CellRef> := (d1 + d2);
-      var merged2: SwiftSet<CellRef> := tmp45;
-      var tmp46: SwiftInt := AsInt64(|merged2|);
-      var tmp47: int := 10000;
-      assert -9223372036854775808 <= tmp47 <= 9223372036854775807;
-      var tmp48: SwiftSet<CellRef>;
-      if (tmp46 <= tmp47) {
-        tmp48 := merged2;
+      var tmp42: SwiftSet<CellRef> := (d1 + d2);
+      var merged0: SwiftSet<CellRef> := tmp42;
+      var tmp43: SwiftInt := AsInt64(|merged0|);
+      var tmp44: int := 10000;
+      assert -9223372036854775808 <= tmp44 <= 9223372036854775807;
+      var tmp45: SwiftSet<CellRef>;
+      if (tmp43 <= tmp44) {
+        tmp45 := merged0;
       } else {
-        var tmp49: SwiftInt := AsInt64(|d1|);
-        var tmp50: int := 10000;
-        assert -9223372036854775808 <= tmp50 <= 9223372036854775807;
-        var tmp51: SwiftSet<CellRef>;
-        if (tmp49 <= tmp50) {
-          tmp51 := d1;
+        var tmp46: SwiftInt := AsInt64(|d1|);
+        var tmp47: int := 10000;
+        assert -9223372036854775808 <= tmp47 <= 9223372036854775807;
+        var tmp48: SwiftSet<CellRef>;
+        if (tmp46 <= tmp47) {
+          tmp48 := d1;
         } else {
-          var tmp52: SwiftSet<CellRef> := {};
-          tmp51 := tmp52;
+          var tmp49: SwiftSet<CellRef> := {};
+          tmp48 := tmp49;
         }
-        tmp48 := tmp51;
+        tmp45 := tmp48;
       }
-      res3 := tmp48;
+      res0 := tmp45;
       return;
     }
   }
@@ -602,194 +602,194 @@ method exprDependencies(expr: FormulaExpr) returns (res3: SwiftSet<CellRef>)
 }
 
 // Swift: cellDepsInKeys
-method cellDepsInKeys(content: CellContent, keys: SwiftArray<CellRef>) returns (res1: SwiftSet<CellRef>)
+method cellDepsInKeys(content: CellContent, keys: SwiftArray<CellRef>) returns (res0: SwiftSet<CellRef>)
   requires (|keys| <= 9223372036854775807)
   requires (|keys| <= 256)
-  ensures (|res1| <= 9223372036854775807)
-  ensures (|res1| <= |keys|)
-  ensures (forall q2: int {:nowarn} :: ((!((0 <= q2) && (q2 < |keys|))) || ((keys[q2] in res1) == contentDependsOn(content, keys[q2]))))
+  ensures (|res0| <= 9223372036854775807)
+  ensures (|res0| <= |keys|)
+  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |keys|))) || ((keys[q0] in res0) == contentDependsOn(content, keys[q0]))))
 {
-  var tmp2: SwiftSet<CellRef> := {};
-  var deps: SwiftSet<CellRef> := tmp2;
-  var tmp3: SwiftArray<CellRef> := keys;
-  for tmp4: int := 0 to |tmp3|
-    invariant (|deps| <= tmp4)
-    invariant (forall q5: int {:nowarn} :: ((!(((0 <= q5) && (q5 < |keys|)) && (!contentDependsOn(content, keys[q5])))) || (!(keys[q5] in deps))))
-    invariant (forall q5: int {:nowarn} :: ((!((0 <= q5) && (q5 < tmp4))) || ((keys[q5] in deps) == contentDependsOn(content, keys[q5]))))
+  var tmp1: SwiftSet<CellRef> := {};
+  var deps: SwiftSet<CellRef> := tmp1;
+  var tmp2: SwiftArray<CellRef> := keys;
+  for tmp3: int := 0 to |tmp2|
+    invariant (|deps| <= tmp3)
+    invariant (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < |keys|)) && (!contentDependsOn(content, keys[q0])))) || (!(keys[q0] in deps))))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < tmp3))) || ((keys[q0] in deps) == contentDependsOn(content, keys[q0]))))
   {
-    var k: CellRef := tmp3[tmp4];
-    var tmp5: bool := contentDependsOn(content, k);
-    if tmp5 {
+    var k: CellRef := tmp2[tmp3];
+    var tmp4: bool := contentDependsOn(content, k);
+    if tmp4 {
       var v: CellRef := k;
-      var tmp6: bool := (v in deps);
-      var tmp7: (bool, CellRef) := ((!tmp6), v);
-      var v0: (bool, CellRef) := tmp7;
+      var tmp5: bool := (v in deps);
+      var tmp6: (bool, CellRef) := ((!tmp5), v);
+      var v0: (bool, CellRef) := tmp6;
       deps := deps + {v};
     } else {
     }
   }
-  res1 := deps;
+  res0 := deps;
   return;
   assert false;
 }
 
 // Swift: evalAggregateStep
-function evalAggregateStep(op: AggOp, cells: SwiftArray<CellRef>, idx: SwiftInt, env: SwiftMap<CellRef, CellValue>, sum0: SwiftInt, count1: SwiftInt, minVal: SwiftInt, maxVal: SwiftInt, hasNum: bool): CellValue
+function evalAggregateStep(op: AggOp, cells: SwiftArray<CellRef>, idx: SwiftInt, env: SwiftMap<CellRef, CellValue>, sum0: SwiftInt, count0: SwiftInt, minVal: SwiftInt, maxVal: SwiftInt, hasNum: bool): CellValue
   requires (|cells| <= 9223372036854775807)
   requires (-9223372036854775808 <= idx <= 9223372036854775807)
   requires (|env| <= 9223372036854775807)
   requires (-9223372036854775808 <= sum0 <= 9223372036854775807)
-  requires (-9223372036854775808 <= count1 <= 9223372036854775807)
+  requires (-9223372036854775808 <= count0 <= 9223372036854775807)
   requires (-9223372036854775808 <= minVal <= 9223372036854775807)
   requires (-9223372036854775808 <= maxVal <= 9223372036854775807)
   requires ((0 <= idx) && (idx <= |cells|))
-  requires ((0 <= count1) && (count1 <= idx))
-  requires (hasNum == (count1 > 0))
+  requires ((0 <= count0) && (count0 <= idx))
+  requires (hasNum == (count0 > 0))
   decreases ((|cells| as int) - (idx as int))
 {
-  (if (idx == |cells|) then (match op { case sum() => number(sum0) case count() => number(count1) case avg() => CheckedArith_div(sum0, count1) case min() => (if hasNum then number(minVal) else number(0)) case max() => (if hasNum then number(maxVal) else number(0)) }) else (match (var tmp3 := (if cells[idx] in env then Some(env[cells[idx]]) else None); if tmp3.Some? then tmp3.value else blank()) { case error(tmp3) => error(tmp3) case number(tmp3) => (match CheckedArith_add(sum0, tmp3) { case number(tmp4) => evalAggregateStep(op, cells, ((idx as int) + (1 as int)), env, tmp4, ((count1 as int) + (1 as int)), (if hasNum then (if (tmp3 < minVal) then tmp3 else minVal) else tmp3), (if hasNum then (if (tmp3 > maxVal) then tmp3 else maxVal) else tmp3), true) case error(tmp4) => error(tmp4) case blank() => error(overflow()) case text(tmp4) => error(overflow()) }) case blank() => evalAggregateStep(op, cells, ((idx as int) + (1 as int)), env, sum0, count1, minVal, maxVal, hasNum) case text(tmp3) => evalAggregateStep(op, cells, ((idx as int) + (1 as int)), env, sum0, count1, minVal, maxVal, hasNum) }))
+  (if (idx == |cells|) then (match op { case sum() => number0(sum0) case count() => number0(count0) case avg() => CheckedArith_div(sum0, count0) case min() => (if hasNum then number0(minVal) else number0(0)) case max() => (if hasNum then number0(maxVal) else number0(0)) }) else (match (var tmp1 := (if cells[idx] in env then Some(env[cells[idx]]) else None); if tmp1.Some? then tmp1.value else blank0()) { case error(tmp1) => error(tmp1) case number0(tmp1) => (match CheckedArith_add(sum0, tmp1) { case number0(tmp2) => evalAggregateStep(op, cells, ((idx as int) + (1 as int)), env, tmp2, ((count0 as int) + (1 as int)), (if hasNum then (if (tmp1 < minVal) then tmp1 else minVal) else tmp1), (if hasNum then (if (tmp1 > maxVal) then tmp1 else maxVal) else tmp1), true) case error(tmp2) => error(tmp2) case blank0() => error(overflow()) case text0(tmp2) => error(overflow()) }) case blank0() => evalAggregateStep(op, cells, ((idx as int) + (1 as int)), env, sum0, count0, minVal, maxVal, hasNum) case text0(tmp1) => evalAggregateStep(op, cells, ((idx as int) + (1 as int)), env, sum0, count0, minVal, maxVal, hasNum) }))
 }
 by method {
-  var tmp3: int := |cells|;
-  assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
-  if (idx == tmp3) {
+  var tmp1: int := |cells|;
+  assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
+  if (idx == tmp1) {
     match op {
       case sum() => {
-        var tmp4: CellValue := number(sum0);
-        return tmp4;
+        var tmp2: CellValue := number0(sum0);
+        return tmp2;
       }
       case count() => {
-        var tmp5: CellValue := number(count1);
-        return tmp5;
+        var tmp3: CellValue := number0(count0);
+        return tmp3;
       }
       case avg() => {
-        var tmp6: CellValue := CheckedArith_div(sum0, count1);
-        return tmp6;
+        var tmp4: CellValue := CheckedArith_div(sum0, count0);
+        return tmp4;
       }
       case min() => {
-        var tmp7: CellValue;
+        var tmp5: CellValue;
         if hasNum {
-          var tmp8: CellValue := number(minVal);
-          tmp7 := tmp8;
+          var tmp6: CellValue := number0(minVal);
+          tmp5 := tmp6;
         } else {
-          var tmp9: int := 0;
-          assert -9223372036854775808 <= tmp9 <= 9223372036854775807;
-          var tmp10: CellValue := number(tmp9);
-          tmp7 := tmp10;
+          var tmp7: int := 0;
+          assert -9223372036854775808 <= tmp7 <= 9223372036854775807;
+          var tmp8: CellValue := number0(tmp7);
+          tmp5 := tmp8;
         }
-        return tmp7;
+        return tmp5;
       }
       case max() => {
-        var tmp11: CellValue;
+        var tmp9: CellValue;
         if hasNum {
-          var tmp12: CellValue := number(maxVal);
-          tmp11 := tmp12;
+          var tmp10: CellValue := number0(maxVal);
+          tmp9 := tmp10;
         } else {
-          var tmp13: int := 0;
-          assert -9223372036854775808 <= tmp13 <= 9223372036854775807;
-          var tmp14: CellValue := number(tmp13);
-          tmp11 := tmp14;
+          var tmp11: int := 0;
+          assert -9223372036854775808 <= tmp11 <= 9223372036854775807;
+          var tmp12: CellValue := number0(tmp11);
+          tmp9 := tmp12;
         }
-        return tmp11;
+        return tmp9;
       }
     }
   } else {
   }
-  var tmp15: CellValue;
+  var tmp13: CellValue;
   assert 0 <= idx < |cells|;
-  var tmp16: CellRef := cells[idx];
-  var tmp17: Option<CellValue> := (if tmp16 in env then Some(env[tmp16]) else None);
-  var tmp18: Option<CellValue> := tmp17;
-  if tmp18.Some? {
-    var tmp: CellValue := tmp18.value;
-    tmp15 := tmp;
+  var tmp14: CellRef := cells[idx];
+  var tmp15: Option<CellValue> := (if tmp14 in env then Some(env[tmp14]) else None);
+  var tmp16: Option<CellValue> := tmp15;
+  if tmp16.Some? {
+    var tmp: CellValue := tmp16.value;
+    tmp13 := tmp;
   } else {
-    var tmp19: CellValue := blank();
-    tmp15 := tmp19;
+    var tmp17: CellValue := blank0();
+    tmp13 := tmp17;
   }
-  var val: CellValue := tmp15;
+  var val: CellValue := tmp13;
   match val {
-    case error(tmp20) => {
-      var err: SheetError := tmp20;
-      var tmp21: CellValue := error(err);
-      return tmp21;
+    case error(tmp18) => {
+      var err: SheetError := tmp18;
+      var tmp19: CellValue := error(err);
+      return tmp19;
     }
-    case number(tmp22) => {
-      var n: SwiftInt := tmp22;
-      var tmp23: CellValue := CheckedArith_add(sum0, n);
-      var nextSum: CellValue := tmp23;
+    case number0(tmp20) => {
+      var n: SwiftInt := tmp20;
+      var tmp21: CellValue := CheckedArith_add(sum0, n);
+      var nextSum: CellValue := tmp21;
       match nextSum {
-        case number(tmp24) => {
-          var s: SwiftInt := tmp24;
+        case number0(tmp22) => {
+          var s: SwiftInt := tmp22;
+          var tmp23: SwiftInt;
+          if hasNum {
+            var tmp24: SwiftInt;
+            if (n < minVal) {
+              tmp24 := n;
+            } else {
+              tmp24 := minVal;
+            }
+            tmp23 := tmp24;
+          } else {
+            tmp23 := n;
+          }
+          var nextMin: SwiftInt := tmp23;
           var tmp25: SwiftInt;
           if hasNum {
             var tmp26: SwiftInt;
-            if (n < minVal) {
+            if (n > maxVal) {
               tmp26 := n;
             } else {
-              tmp26 := minVal;
+              tmp26 := maxVal;
             }
             tmp25 := tmp26;
           } else {
             tmp25 := n;
           }
-          var nextMin: SwiftInt := tmp25;
-          var tmp27: SwiftInt;
-          if hasNum {
-            var tmp28: SwiftInt;
-            if (n > maxVal) {
-              tmp28 := n;
-            } else {
-              tmp28 := maxVal;
-            }
-            tmp27 := tmp28;
-          } else {
-            tmp27 := n;
-          }
-          var nextMax: SwiftInt := tmp27;
+          var nextMax: SwiftInt := tmp25;
+          var tmp27: int := 1;
+          assert -9223372036854775808 <= tmp27 <= 9223372036854775807;
+          var tmp28: int := (idx + tmp27);
+          assert -9223372036854775808 <= tmp28 <= 9223372036854775807;
           var tmp29: int := 1;
           assert -9223372036854775808 <= tmp29 <= 9223372036854775807;
-          var tmp30: int := (idx + tmp29);
+          var tmp30: int := (count0 + tmp29);
           assert -9223372036854775808 <= tmp30 <= 9223372036854775807;
-          var tmp31: int := 1;
-          assert -9223372036854775808 <= tmp31 <= 9223372036854775807;
-          var tmp32: int := (count1 + tmp31);
-          assert -9223372036854775808 <= tmp32 <= 9223372036854775807;
-          var tmp33: CellValue := evalAggregateStep(op, cells, tmp30, env, s, tmp32, nextMin, nextMax, true);
+          var tmp31: CellValue := evalAggregateStep(op, cells, tmp28, env, s, tmp30, nextMin, nextMax, true);
+          return tmp31;
+        }
+        case error(tmp32) => {
+          var e: SheetError := tmp32;
+          var tmp33: CellValue := error(e);
           return tmp33;
         }
-        case error(tmp34) => {
-          var e: SheetError := tmp34;
-          var tmp35: CellValue := error(e);
+        case blank0() => {
+          var tmp34: SheetError := overflow();
+          var tmp35: CellValue := error(tmp34);
           return tmp35;
         }
-        case blank() => {
-          var tmp36: SheetError := overflow();
-          var tmp37: CellValue := error(tmp36);
-          return tmp37;
-        }
-        case text(tmp38) => {
-          var tmp39: SheetError := overflow();
-          var tmp40: CellValue := error(tmp39);
-          return tmp40;
+        case text0(tmp36) => {
+          var tmp37: SheetError := overflow();
+          var tmp38: CellValue := error(tmp37);
+          return tmp38;
         }
       }
     }
-    case blank() => {
-      var tmp41: int := 1;
-      assert -9223372036854775808 <= tmp41 <= 9223372036854775807;
-      var tmp42: int := (idx + tmp41);
-      assert -9223372036854775808 <= tmp42 <= 9223372036854775807;
-      var tmp43: CellValue := evalAggregateStep(op, cells, tmp42, env, sum0, count1, minVal, maxVal, hasNum);
-      return tmp43;
+    case blank0() => {
+      var tmp39: int := 1;
+      assert -9223372036854775808 <= tmp39 <= 9223372036854775807;
+      var tmp40: int := (idx + tmp39);
+      assert -9223372036854775808 <= tmp40 <= 9223372036854775807;
+      var tmp41: CellValue := evalAggregateStep(op, cells, tmp40, env, sum0, count0, minVal, maxVal, hasNum);
+      return tmp41;
     }
-    case text(tmp44) => {
-      var tmp45: int := 1;
-      assert -9223372036854775808 <= tmp45 <= 9223372036854775807;
-      var tmp46: int := (idx + tmp45);
-      assert -9223372036854775808 <= tmp46 <= 9223372036854775807;
-      var tmp47: CellValue := evalAggregateStep(op, cells, tmp46, env, sum0, count1, minVal, maxVal, hasNum);
-      return tmp47;
+    case text0(tmp42) => {
+      var tmp43: int := 1;
+      assert -9223372036854775808 <= tmp43 <= 9223372036854775807;
+      var tmp44: int := (idx + tmp43);
+      assert -9223372036854775808 <= tmp44 <= 9223372036854775807;
+      var tmp45: CellValue := evalAggregateStep(op, cells, tmp44, env, sum0, count0, minVal, maxVal, hasNum);
+      return tmp45;
     }
   }
   assert false;
@@ -824,230 +824,230 @@ by method {
 function evalExpr(expr: FormulaExpr, env: SwiftMap<CellRef, CellValue>): CellValue
   requires (|env| <= 9223372036854775807)
 {
-  (match expr { case lit(tmp13) => (if (tmp13 == (-9223372036854775808)) then error(overflow()) else number(tmp13)) case ref(tmp13) => (match (var tmp14 := (if tmp13 in env then Some(env[tmp13]) else None); if tmp14.Some? then tmp14.value else blank()) { case blank() => number(0) case number(tmp14) => number(tmp14) case error(tmp14) => error(tmp14) case text(tmp14) => error(typeMismatch()) }) case neg(tmp13) => (match evalExpr(tmp13, env) { case number(tmp14) => CheckedArith_neg(tmp14) case error(tmp14) => error(tmp14) case blank() => error(typeMismatch()) case text(tmp14) => error(typeMismatch()) }) case binary(tmp13, tmp14, tmp15) => (match evalExpr(tmp14, env) { case error(tmp16) => error(tmp16) case number(tmp16) => (match evalExpr(tmp15, env) { case error(tmp17) => error(tmp17) case number(tmp17) => (match tmp13 { case add() => CheckedArith_add(tmp16, tmp17) case sub() => CheckedArith_sub(tmp16, tmp17) case mul() => CheckedArith_mul(tmp16, tmp17) case div() => CheckedArith_div(tmp16, tmp17) }) case blank() => error(typeMismatch()) case text(tmp17) => error(typeMismatch()) }) case blank() => error(typeMismatch()) case text(tmp16) => error(typeMismatch()) }) case aggregate(tmp13, tmp14) => (if (CellRange_isValid(tmp14) && (CellRange_cellCount(tmp14) <= 256)) then evalAggregate(tmp13, tmp14, env) else error(invalidRef())) case ifExpr(tmp13, tmp14, tmp15, tmp16, tmp17) => (match evalExpr(tmp14, env) { case error(tmp18) => error(tmp18) case number(tmp18) => (match evalExpr(tmp15, env) { case error(tmp19) => error(tmp19) case number(tmp19) => (if CheckedArith_evalCmp(tmp13, tmp18, tmp19) then evalExpr(tmp16, env) else evalExpr(tmp17, env)) case blank() => error(typeMismatch()) case text(tmp19) => error(typeMismatch()) }) case blank() => error(typeMismatch()) case text(tmp18) => error(typeMismatch()) }) })
+  (match expr { case lit(tmp1) => (if (tmp1 == (-9223372036854775808)) then error(overflow()) else number0(tmp1)) case ref(tmp1) => (match (var tmp2 := (if tmp1 in env then Some(env[tmp1]) else None); if tmp2.Some? then tmp2.value else blank0()) { case blank0() => number0(0) case number0(tmp2) => number0(tmp2) case error(tmp2) => error(tmp2) case text0(tmp2) => error(typeMismatch()) }) case neg(tmp1) => (match evalExpr(tmp1, env) { case number0(tmp2) => CheckedArith_neg(tmp2) case error(tmp2) => error(tmp2) case blank0() => error(typeMismatch()) case text0(tmp2) => error(typeMismatch()) }) case binary(tmp1, tmp2, tmp3) => (match evalExpr(tmp2, env) { case error(tmp4) => error(tmp4) case number0(tmp4) => (match evalExpr(tmp3, env) { case error(tmp5) => error(tmp5) case number0(tmp5) => (match tmp1 { case add() => CheckedArith_add(tmp4, tmp5) case sub() => CheckedArith_sub(tmp4, tmp5) case mul() => CheckedArith_mul(tmp4, tmp5) case div() => CheckedArith_div(tmp4, tmp5) }) case blank0() => error(typeMismatch()) case text0(tmp5) => error(typeMismatch()) }) case blank0() => error(typeMismatch()) case text0(tmp4) => error(typeMismatch()) }) case aggregate(tmp1, tmp2) => (if (CellRange_isValid(tmp2) && (CellRange_cellCount(tmp2) <= 256)) then evalAggregate(tmp1, tmp2, env) else error(invalidRef())) case ifExpr(tmp1, tmp2, tmp3, tmp4, tmp5) => (match evalExpr(tmp2, env) { case error(tmp6) => error(tmp6) case number0(tmp6) => (match evalExpr(tmp3, env) { case error(tmp7) => error(tmp7) case number0(tmp7) => (if CheckedArith_evalCmp(tmp1, tmp6, tmp7) then evalExpr(tmp4, env) else evalExpr(tmp5, env)) case blank0() => error(typeMismatch()) case text0(tmp7) => error(typeMismatch()) }) case blank0() => error(typeMismatch()) case text0(tmp6) => error(typeMismatch()) }) })
 }
 by method {
   match expr {
-    case lit(tmp13) => {
-      var n: SwiftInt := tmp13;
-      var tmp14: int := (-9223372036854775808);
-      assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
-      if (n == tmp14) {
-        var tmp15: SheetError := overflow();
-        var tmp16: CellValue := error(tmp15);
-        return tmp16;
+    case lit(tmp1) => {
+      var n: SwiftInt := tmp1;
+      var tmp2: int := (-9223372036854775808);
+      assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
+      if (n == tmp2) {
+        var tmp3: SheetError := overflow();
+        var tmp4: CellValue := error(tmp3);
+        return tmp4;
       } else {
       }
-      var tmp17: CellValue := number(n);
-      return tmp17;
+      var tmp5: CellValue := number0(n);
+      return tmp5;
     }
-    case ref(tmp18) => {
-      var r: CellRef := tmp18;
-      var tmp19: CellValue;
-      var tmp20: Option<CellValue> := (if r in env then Some(env[r]) else None);
-      var tmp21: Option<CellValue> := tmp20;
-      if tmp21.Some? {
-        var tmp: CellValue := tmp21.value;
-        tmp19 := tmp;
+    case ref(tmp6) => {
+      var r: CellRef := tmp6;
+      var tmp7: CellValue;
+      var tmp8: Option<CellValue> := (if r in env then Some(env[r]) else None);
+      var tmp9: Option<CellValue> := tmp8;
+      if tmp9.Some? {
+        var tmp: CellValue := tmp9.value;
+        tmp7 := tmp;
       } else {
-        var tmp22: CellValue := blank();
-        tmp19 := tmp22;
+        var tmp10: CellValue := blank0();
+        tmp7 := tmp10;
       }
-      var val: CellValue := tmp19;
+      var val: CellValue := tmp7;
       match val {
-        case blank() => {
-          var tmp23: int := 0;
-          assert -9223372036854775808 <= tmp23 <= 9223372036854775807;
-          var tmp24: CellValue := number(tmp23);
-          return tmp24;
+        case blank0() => {
+          var tmp11: int := 0;
+          assert -9223372036854775808 <= tmp11 <= 9223372036854775807;
+          var tmp12: CellValue := number0(tmp11);
+          return tmp12;
         }
-        case number(tmp25) => {
-          var n0: SwiftInt := tmp25;
-          var tmp26: CellValue := number(n0);
-          return tmp26;
+        case number0(tmp13) => {
+          var n0: SwiftInt := tmp13;
+          var tmp14: CellValue := number0(n0);
+          return tmp14;
         }
-        case error(tmp27) => {
-          var e: SheetError := tmp27;
-          var tmp28: CellValue := error(e);
-          return tmp28;
+        case error(tmp15) => {
+          var e: SheetError := tmp15;
+          var tmp16: CellValue := error(e);
+          return tmp16;
         }
-        case text(tmp29) => {
-          var tmp30: SheetError := typeMismatch();
-          var tmp31: CellValue := error(tmp30);
-          return tmp31;
+        case text0(tmp17) => {
+          var tmp18: SheetError := typeMismatch();
+          var tmp19: CellValue := error(tmp18);
+          return tmp19;
         }
       }
     }
-    case neg(tmp32) => {
-      var inner: FormulaExpr := tmp32;
-      var tmp33: CellValue := evalExpr(inner, env);
-      var v: CellValue := tmp33;
+    case neg(tmp20) => {
+      var inner: FormulaExpr := tmp20;
+      var tmp21: CellValue := evalExpr(inner, env);
+      var v: CellValue := tmp21;
       match v {
-        case number(tmp34) => {
-          var n1: SwiftInt := tmp34;
-          var tmp35: CellValue := CheckedArith_neg(n1);
-          return tmp35;
+        case number0(tmp22) => {
+          var n1: SwiftInt := tmp22;
+          var tmp23: CellValue := CheckedArith_neg(n1);
+          return tmp23;
         }
-        case error(tmp36) => {
-          var e2: SheetError := tmp36;
-          var tmp37: CellValue := error(e2);
-          return tmp37;
+        case error(tmp24) => {
+          var e0: SheetError := tmp24;
+          var tmp25: CellValue := error(e0);
+          return tmp25;
         }
-        case blank() => {
-          var tmp38: SheetError := typeMismatch();
-          var tmp39: CellValue := error(tmp38);
-          return tmp39;
+        case blank0() => {
+          var tmp26: SheetError := typeMismatch();
+          var tmp27: CellValue := error(tmp26);
+          return tmp27;
         }
-        case text(tmp40) => {
-          var tmp41: SheetError := typeMismatch();
-          var tmp42: CellValue := error(tmp41);
-          return tmp42;
+        case text0(tmp28) => {
+          var tmp29: SheetError := typeMismatch();
+          var tmp30: CellValue := error(tmp29);
+          return tmp30;
         }
       }
     }
-    case binary(tmp43, tmp44, tmp45) => {
-      var op: BinaryOp := tmp43;
-      var lhs: FormulaExpr := tmp44;
-      var rhs: FormulaExpr := tmp45;
-      var tmp46: CellValue := evalExpr(lhs, env);
-      var lv: CellValue := tmp46;
+    case binary(tmp31, tmp32, tmp33) => {
+      var op: BinaryOp := tmp31;
+      var lhs: FormulaExpr := tmp32;
+      var rhs: FormulaExpr := tmp33;
+      var tmp34: CellValue := evalExpr(lhs, env);
+      var lv: CellValue := tmp34;
       match lv {
-        case error(tmp47) => {
-          var e3: SheetError := tmp47;
-          var tmp48: CellValue := error(e3);
-          return tmp48;
+        case error(tmp35) => {
+          var e1: SheetError := tmp35;
+          var tmp36: CellValue := error(e1);
+          return tmp36;
         }
-        case number(tmp49) => {
-          var a: SwiftInt := tmp49;
-          var tmp50: CellValue := evalExpr(rhs, env);
-          var rv: CellValue := tmp50;
+        case number0(tmp37) => {
+          var a: SwiftInt := tmp37;
+          var tmp38: CellValue := evalExpr(rhs, env);
+          var rv: CellValue := tmp38;
           match rv {
-            case error(tmp51) => {
-              var e4: SheetError := tmp51;
-              var tmp52: CellValue := error(e4);
-              return tmp52;
+            case error(tmp39) => {
+              var e2: SheetError := tmp39;
+              var tmp40: CellValue := error(e2);
+              return tmp40;
             }
-            case number(tmp53) => {
-              var b: SwiftInt := tmp53;
+            case number0(tmp41) => {
+              var b: SwiftInt := tmp41;
               match op {
                 case add() => {
-                  var tmp54: CellValue := CheckedArith_add(a, b);
-                  return tmp54;
+                  var tmp42: CellValue := CheckedArith_add(a, b);
+                  return tmp42;
                 }
                 case sub() => {
-                  var tmp55: CellValue := CheckedArith_sub(a, b);
-                  return tmp55;
+                  var tmp43: CellValue := CheckedArith_sub(a, b);
+                  return tmp43;
                 }
                 case mul() => {
-                  var tmp56: CellValue := CheckedArith_mul(a, b);
-                  return tmp56;
+                  var tmp44: CellValue := CheckedArith_mul(a, b);
+                  return tmp44;
                 }
                 case div() => {
-                  var tmp57: CellValue := CheckedArith_div(a, b);
-                  return tmp57;
+                  var tmp45: CellValue := CheckedArith_div(a, b);
+                  return tmp45;
                 }
               }
             }
-            case blank() => {
-              var tmp58: SheetError := typeMismatch();
-              var tmp59: CellValue := error(tmp58);
-              return tmp59;
+            case blank0() => {
+              var tmp46: SheetError := typeMismatch();
+              var tmp47: CellValue := error(tmp46);
+              return tmp47;
             }
-            case text(tmp60) => {
-              var tmp61: SheetError := typeMismatch();
-              var tmp62: CellValue := error(tmp61);
-              return tmp62;
+            case text0(tmp48) => {
+              var tmp49: SheetError := typeMismatch();
+              var tmp50: CellValue := error(tmp49);
+              return tmp50;
             }
           }
         }
-        case blank() => {
-          var tmp63: SheetError := typeMismatch();
-          var tmp64: CellValue := error(tmp63);
-          return tmp64;
+        case blank0() => {
+          var tmp51: SheetError := typeMismatch();
+          var tmp52: CellValue := error(tmp51);
+          return tmp52;
         }
-        case text(tmp65) => {
-          var tmp66: SheetError := typeMismatch();
-          var tmp67: CellValue := error(tmp66);
-          return tmp67;
+        case text0(tmp53) => {
+          var tmp54: SheetError := typeMismatch();
+          var tmp55: CellValue := error(tmp54);
+          return tmp55;
         }
       }
     }
-    case aggregate(tmp68, tmp69) => {
-      var op5: AggOp := tmp68;
-      var range: CellRange := tmp69;
-      var tmp70: bool := CellRange_isValid(range);
-      var tmp71: bool := tmp70;
-      if tmp71 {
-        var tmp72: SwiftInt := CellRange_cellCount(range);
-        var tmp73: int := 256;
-        assert -9223372036854775808 <= tmp73 <= 9223372036854775807;
-        tmp71 := (tmp72 <= tmp73);
+    case aggregate(tmp56, tmp57) => {
+      var op0: AggOp := tmp56;
+      var range: CellRange := tmp57;
+      var tmp58: bool := CellRange_isValid(range);
+      var tmp59: bool := tmp58;
+      if tmp59 {
+        var tmp60: SwiftInt := CellRange_cellCount(range);
+        var tmp61: int := 256;
+        assert -9223372036854775808 <= tmp61 <= 9223372036854775807;
+        tmp59 := (tmp60 <= tmp61);
       }
-      if tmp71 {
-        var tmp74: CellValue := evalAggregate(op5, range, env);
-        return tmp74;
+      if tmp59 {
+        var tmp62: CellValue := evalAggregate(op0, range, env);
+        return tmp62;
       } else {
       }
-      var tmp75: SheetError := invalidRef();
-      var tmp76: CellValue := error(tmp75);
-      return tmp76;
+      var tmp63: SheetError := invalidRef();
+      var tmp64: CellValue := error(tmp63);
+      return tmp64;
     }
-    case ifExpr(tmp77, tmp78, tmp79, tmp80, tmp81) => {
-      var cmp: CmpOp := tmp77;
-      var cl: FormulaExpr := tmp78;
-      var cr: FormulaExpr := tmp79;
-      var thenE: FormulaExpr := tmp80;
-      var elseE: FormulaExpr := tmp81;
-      var tmp82: CellValue := evalExpr(cl, env);
-      var lv6: CellValue := tmp82;
-      match lv6 {
-        case error(tmp83) => {
-          var e7: SheetError := tmp83;
-          var tmp84: CellValue := error(e7);
-          return tmp84;
+    case ifExpr(tmp65, tmp66, tmp67, tmp68, tmp69) => {
+      var cmp: CmpOp := tmp65;
+      var cl: FormulaExpr := tmp66;
+      var cr: FormulaExpr := tmp67;
+      var thenE: FormulaExpr := tmp68;
+      var elseE: FormulaExpr := tmp69;
+      var tmp70: CellValue := evalExpr(cl, env);
+      var lv0: CellValue := tmp70;
+      match lv0 {
+        case error(tmp71) => {
+          var e3: SheetError := tmp71;
+          var tmp72: CellValue := error(e3);
+          return tmp72;
         }
-        case number(tmp85) => {
-          var a8: SwiftInt := tmp85;
-          var tmp86: CellValue := evalExpr(cr, env);
-          var rv9: CellValue := tmp86;
-          match rv9 {
-            case error(tmp87) => {
-              var e10: SheetError := tmp87;
-              var tmp88: CellValue := error(e10);
-              return tmp88;
+        case number0(tmp73) => {
+          var a0: SwiftInt := tmp73;
+          var tmp74: CellValue := evalExpr(cr, env);
+          var rv0: CellValue := tmp74;
+          match rv0 {
+            case error(tmp75) => {
+              var e4: SheetError := tmp75;
+              var tmp76: CellValue := error(e4);
+              return tmp76;
             }
-            case number(tmp89) => {
-              var b11: SwiftInt := tmp89;
-              var tmp90: bool := CheckedArith_evalCmp(cmp, a8, b11);
-              if tmp90 {
-                var tmp91: CellValue := evalExpr(thenE, env);
-                return tmp91;
+            case number0(tmp77) => {
+              var b0: SwiftInt := tmp77;
+              var tmp78: bool := CheckedArith_evalCmp(cmp, a0, b0);
+              if tmp78 {
+                var tmp79: CellValue := evalExpr(thenE, env);
+                return tmp79;
               } else {
-                var tmp92: CellValue := evalExpr(elseE, env);
-                return tmp92;
+                var tmp80: CellValue := evalExpr(elseE, env);
+                return tmp80;
               }
             }
-            case blank() => {
-              var tmp93: SheetError := typeMismatch();
-              var tmp94: CellValue := error(tmp93);
-              return tmp94;
+            case blank0() => {
+              var tmp81: SheetError := typeMismatch();
+              var tmp82: CellValue := error(tmp81);
+              return tmp82;
             }
-            case text(tmp95) => {
-              var tmp96: SheetError := typeMismatch();
-              var tmp97: CellValue := error(tmp96);
-              return tmp97;
+            case text0(tmp83) => {
+              var tmp84: SheetError := typeMismatch();
+              var tmp85: CellValue := error(tmp84);
+              return tmp85;
             }
           }
         }
-        case blank() => {
-          var tmp98: SheetError := typeMismatch();
-          var tmp99: CellValue := error(tmp98);
-          return tmp99;
+        case blank0() => {
+          var tmp86: SheetError := typeMismatch();
+          var tmp87: CellValue := error(tmp86);
+          return tmp87;
         }
-        case text(tmp100) => {
-          var tmp101: SheetError := typeMismatch();
-          var tmp102: CellValue := error(tmp101);
-          return tmp102;
+        case text0(tmp88) => {
+          var tmp89: SheetError := typeMismatch();
+          var tmp90: CellValue := error(tmp89);
+          return tmp90;
         }
       }
     }
@@ -1059,15 +1059,15 @@ by method {
 function evalContent(content: CellContent, env: SwiftMap<CellRef, CellValue>): CellValue
   requires (|env| <= 9223372036854775807)
 {
-  (match content { case blank0() => blank() case number1(tmp1) => (if (tmp1 == (-9223372036854775808)) then error(overflow()) else number(tmp1)) case text2(tmp1) => text(tmp1) case formula(tmp1, tmp2) => evalExpr(tmp2, env) case invalidFormula(tmp1, tmp2) => error(tmp2) })
+  (match content { case blank() => blank0() case number(tmp1) => (if (tmp1 == (-9223372036854775808)) then error(overflow()) else number0(tmp1)) case text(tmp1) => text0(tmp1) case formula(tmp1, tmp2) => evalExpr(tmp2, env) case invalidFormula(tmp1, tmp2) => error(tmp2) })
 }
 by method {
   match content {
-    case blank0() => {
-      var tmp1: CellValue := blank();
+    case blank() => {
+      var tmp1: CellValue := blank0();
       return tmp1;
     }
-    case number1(tmp2) => {
+    case number(tmp2) => {
       var n: SwiftInt := tmp2;
       var tmp3: int := (-9223372036854775808);
       assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
@@ -1077,12 +1077,12 @@ by method {
         return tmp5;
       } else {
       }
-      var tmp6: CellValue := number(n);
+      var tmp6: CellValue := number0(n);
       return tmp6;
     }
-    case text2(tmp7) => {
+    case text(tmp7) => {
       var s: SwiftText := tmp7;
-      var tmp8: CellValue := text(s);
+      var tmp8: CellValue := text0(s);
       return tmp8;
     }
     case formula(tmp9, tmp10) => {
@@ -1104,19 +1104,19 @@ method buildDependencyMap(keys: SwiftArray<CellRef>, cells: SwiftMap<CellRef, Ce
   requires (|keys| <= 9223372036854775807)
   requires (|cells| <= 9223372036854775807)
   requires (|keys| <= 256)
-  requires (forall q1: int {:nowarn} :: ((!((0 <= q1) && (q1 < |keys|))) || (forall q2: int {:nowarn} :: ((!((q1 < q2) && (q2 < |keys|))) || (keys[q1] != keys[q2])))))
+  requires (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |keys|))) || (forall q1: int {:nowarn} :: ((!((q0 < q1) && (q1 < |keys|))) || (keys[q0] != keys[q1])))))
   ensures (|res0| <= 9223372036854775807)
   ensures (|res0| <= |keys|)
-  ensures (forall q1: int {:nowarn} :: ((!((0 <= q1) && (q1 < |keys|))) || ((if keys[q1] in res0 then Some(res0[keys[q1]]) else None)).Some?))
-  ensures (forall q1: int {:nowarn} :: ((!((0 <= q1) && (q1 < |keys|))) || (forall q2: int {:nowarn} :: ((!((0 <= q2) && (q2 < |keys|))) || ((keys[q2] in ((if keys[q1] in res0 then Some(res0[keys[q1]]) else None)).value) == contentDependsOn((var tmp3 := (if keys[q1] in cells then Some(cells[keys[q1]]) else None); if tmp3.Some? then tmp3.value else blank0()), keys[q2]))))))
+  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |keys|))) || ((if keys[q0] in res0 then Some(res0[keys[q0]]) else None)).Some?))
+  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |keys|))) || (forall q1: int {:nowarn} :: ((!((0 <= q1) && (q1 < |keys|))) || ((keys[q1] in ((if keys[q0] in res0 then Some(res0[keys[q0]]) else None)).value) == contentDependsOn((var tmp1 := (if keys[q0] in cells then Some(cells[keys[q0]]) else None); if tmp1.Some? then tmp1.value else blank()), keys[q1]))))))
 {
   var tmp1: SwiftMap<CellRef, SwiftSet<CellRef>> := map[];
   var depsMap: SwiftMap<CellRef, SwiftSet<CellRef>> := tmp1;
   var tmp2: SwiftArray<CellRef> := keys;
   for tmp3: int := 0 to |tmp2|
     invariant (|depsMap| <= tmp3)
-    invariant (forall q4: int {:nowarn} :: ((!((0 <= q4) && (q4 < tmp3))) || ((if keys[q4] in depsMap then Some(depsMap[keys[q4]]) else None)).Some?))
-    invariant (forall q4: int {:nowarn} :: ((!((0 <= q4) && (q4 < tmp3))) || (forall q5: int {:nowarn} :: ((!((0 <= q5) && (q5 < |keys|))) || ((keys[q5] in ((if keys[q4] in depsMap then Some(depsMap[keys[q4]]) else None)).value) == contentDependsOn((var tmp6 := (if keys[q4] in cells then Some(cells[keys[q4]]) else None); if tmp6.Some? then tmp6.value else blank0()), keys[q5]))))))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < tmp3))) || ((if keys[q0] in depsMap then Some(depsMap[keys[q0]]) else None)).Some?))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < tmp3))) || (forall q1: int {:nowarn} :: ((!((0 <= q1) && (q1 < |keys|))) || ((keys[q1] in ((if keys[q0] in depsMap then Some(depsMap[keys[q0]]) else None)).value) == contentDependsOn((var tmp4 := (if keys[q0] in cells then Some(cells[keys[q0]]) else None); if tmp4.Some? then tmp4.value else blank()), keys[q1]))))))
   {
     var k: CellRef := tmp2[tmp3];
     var tmp4: CellContent;
@@ -1126,7 +1126,7 @@ method buildDependencyMap(keys: SwiftArray<CellRef>, cells: SwiftMap<CellRef, Ce
       var tmp: CellContent := tmp6.value;
       tmp4 := tmp;
     } else {
-      var tmp7: CellContent := blank0();
+      var tmp7: CellContent := blank();
       tmp4 := tmp7;
     }
     var content: CellContent := tmp4;
@@ -1145,15 +1145,15 @@ method findNextReadyKey(keys: SwiftArray<CellRef>, depsMap: SwiftMap<CellRef, Sw
   requires (|resolved| <= 9223372036854775807)
   requires (|unresolved| <= 9223372036854775807)
   requires (|keys| <= 256)
-  requires (forall q1: int {:nowarn} :: ((!((0 <= q1) && (q1 < |keys|))) || ((if keys[q1] in depsMap then Some(depsMap[keys[q1]]) else None)).Some?))
-  ensures (var tmp1 := res0; if tmp1.Some? then ((((0 <= tmp1.value) && (tmp1.value < |keys|)) && (keys[tmp1.value] in unresolved)) && (((if keys[tmp1.value] in depsMap then Some(depsMap[keys[tmp1.value]]) else None)).value <= resolved)) else (forall q2: int {:nowarn} :: ((!(((0 <= q2) && (q2 < |keys|)) && (keys[q2] in unresolved))) || (!(((if keys[q2] in depsMap then Some(depsMap[keys[q2]]) else None)).value <= resolved)))))
+  requires (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |keys|))) || ((if keys[q0] in depsMap then Some(depsMap[keys[q0]]) else None)).Some?))
+  ensures (var tmp1 := res0; if tmp1.Some? then ((((0 <= tmp1.value) && (tmp1.value < |keys|)) && (keys[tmp1.value] in unresolved)) && (((if keys[tmp1.value] in depsMap then Some(depsMap[keys[tmp1.value]]) else None)).value <= resolved)) else (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < |keys|)) && (keys[q0] in unresolved))) || (!(((if keys[q0] in depsMap then Some(depsMap[keys[q0]]) else None)).value <= resolved)))))
 {
   var tmp1: int := 0;
   assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
   var i: SwiftInt := tmp1;
   while true
     invariant ((0 <= i) && (i <= |keys|))
-    invariant (forall q2: int {:nowarn} :: ((!(((0 <= q2) && (q2 < i)) && (keys[q2] in unresolved))) || (!(((if keys[q2] in depsMap then Some(depsMap[keys[q2]]) else None)).value <= resolved))))
+    invariant (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < i)) && (keys[q0] in unresolved))) || (!(((if keys[q0] in depsMap then Some(depsMap[keys[q0]]) else None)).value <= resolved))))
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant (|keys| <= 9223372036854775807)
     invariant (|depsMap| <= 9223372036854775807)
@@ -1202,58 +1202,58 @@ method findNextReadyKey(keys: SwiftArray<CellRef>, depsMap: SwiftMap<CellRef, Sw
 }
 
 // Swift: computeTopologicalPlan
-method computeTopologicalPlan(keys: SwiftArray<CellRef>, depsMap: SwiftMap<CellRef, SwiftSet<CellRef>>) returns (res6: EvaluationPlan)
+method computeTopologicalPlan(keys: SwiftArray<CellRef>, depsMap: SwiftMap<CellRef, SwiftSet<CellRef>>) returns (res0: EvaluationPlan)
   requires (|keys| <= 9223372036854775807)
   requires (|depsMap| <= 9223372036854775807)
   requires (|keys| <= 256)
-  requires (forall q7: int {:nowarn} :: ((!((0 <= q7) && (q7 < |keys|))) || (forall q8: int {:nowarn} :: ((!((q7 < q8) && (q8 < |keys|))) || (keys[q7] != keys[q8])))))
-  requires (forall q7: int {:nowarn} :: ((!((0 <= q7) && (q7 < |keys|))) || ((if keys[q7] in depsMap then Some(depsMap[keys[q7]]) else None)).Some?))
-  ensures ((|(res6).order| <= 9223372036854775807) && (|(res6).resolved| <= 9223372036854775807) && (|(res6).ranks| <= 9223372036854775807) && (|(res6).deps| <= 9223372036854775807) && (|(res6).cycleCells| <= 9223372036854775807))
-  ensures (|(res6).order| <= |keys|)
-  ensures (|(res6).resolved| == |(res6).order|)
-  ensures (((|(res6).order| as int) + (|(res6).cycleCells| as int)) == |keys|)
-  ensures ((res6).deps == depsMap)
-  ensures ((res6).resolved !! (res6).cycleCells)
-  ensures (forall q7: int {:nowarn} :: ((!((0 <= q7) && (q7 < |(res6).order|))) || (((res6).order[q7] in (res6).resolved) && ((if (res6).order[q7] in (res6).ranks then Some((res6).ranks[(res6).order[q7]]) else None) == Some(q7)))))
-  ensures (forall q7: int {:nowarn} :: ((!((0 <= q7) && (q7 < |(res6).order|))) || (forall q8: int {:nowarn} :: ((!((q7 < q8) && (q8 < |(res6).order|))) || ((res6).order[q7] != (res6).order[q8])))))
-  ensures (forall q7: int {:nowarn} :: ((!((0 <= q7) && (q7 < |keys|))) || ((keys[q7] in (res6).resolved) != (keys[q7] in (res6).cycleCells))))
-  ensures (forall q7: int {:nowarn} :: ((!(((0 <= q7) && (q7 < |keys|)) && (keys[q7] in (res6).resolved))) || (((((if keys[q7] in (res6).ranks then Some((res6).ranks[keys[q7]]) else None)).Some? && (0 <= ((if keys[q7] in (res6).ranks then Some((res6).ranks[keys[q7]]) else None)).value)) && (((if keys[q7] in (res6).ranks then Some((res6).ranks[keys[q7]]) else None)).value < |(res6).order|)) && ((res6).order[((if keys[q7] in (res6).ranks then Some((res6).ranks[keys[q7]]) else None)).value] == keys[q7]))))
-  ensures (forall q7: int {:nowarn} :: ((!((0 <= q7) && (q7 < |(res6).order|))) || (((if (res6).order[q7] in (res6).deps then Some((res6).deps[(res6).order[q7]]) else None)).Some? && (forall q8: int {:nowarn} :: ((!(((0 <= q8) && (q8 < |keys|)) && (keys[q8] in ((if (res6).order[q7] in (res6).deps then Some((res6).deps[(res6).order[q7]]) else None)).value))) || (((((if keys[q8] in (res6).ranks then Some((res6).ranks[keys[q8]]) else None)).Some? && (0 <= ((if keys[q8] in (res6).ranks then Some((res6).ranks[keys[q8]]) else None)).value)) && (((if keys[q8] in (res6).ranks then Some((res6).ranks[keys[q8]]) else None)).value < q7)) && ((res6).order[((if keys[q8] in (res6).ranks then Some((res6).ranks[keys[q8]]) else None)).value] == keys[q8])))))))
-  ensures (forall q7: int {:nowarn} :: ((!(((0 <= q7) && (q7 < |keys|)) && (keys[q7] in (res6).cycleCells))) || (!(((if keys[q7] in (res6).deps then Some((res6).deps[keys[q7]]) else None)).value <= (res6).resolved))))
+  requires (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |keys|))) || (forall q1: int {:nowarn} :: ((!((q0 < q1) && (q1 < |keys|))) || (keys[q0] != keys[q1])))))
+  requires (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |keys|))) || ((if keys[q0] in depsMap then Some(depsMap[keys[q0]]) else None)).Some?))
+  ensures ((|(res0).order| <= 9223372036854775807) && (|(res0).resolved| <= 9223372036854775807) && (|(res0).ranks| <= 9223372036854775807) && (|(res0).deps| <= 9223372036854775807) && (|(res0).cycleCells| <= 9223372036854775807))
+  ensures (|(res0).order| <= |keys|)
+  ensures (|(res0).resolved| == |(res0).order|)
+  ensures (((|(res0).order| as int) + (|(res0).cycleCells| as int)) == |keys|)
+  ensures ((res0).deps == depsMap)
+  ensures ((res0).resolved !! (res0).cycleCells)
+  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(res0).order|))) || (((res0).order[q0] in (res0).resolved) && ((if (res0).order[q0] in (res0).ranks then Some((res0).ranks[(res0).order[q0]]) else None) == Some(q0)))))
+  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(res0).order|))) || (forall q1: int {:nowarn} :: ((!((q0 < q1) && (q1 < |(res0).order|))) || ((res0).order[q0] != (res0).order[q1])))))
+  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |keys|))) || ((keys[q0] in (res0).resolved) != (keys[q0] in (res0).cycleCells))))
+  ensures (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < |keys|)) && (keys[q0] in (res0).resolved))) || (((((if keys[q0] in (res0).ranks then Some((res0).ranks[keys[q0]]) else None)).Some? && (0 <= ((if keys[q0] in (res0).ranks then Some((res0).ranks[keys[q0]]) else None)).value)) && (((if keys[q0] in (res0).ranks then Some((res0).ranks[keys[q0]]) else None)).value < |(res0).order|)) && ((res0).order[((if keys[q0] in (res0).ranks then Some((res0).ranks[keys[q0]]) else None)).value] == keys[q0]))))
+  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(res0).order|))) || (((if (res0).order[q0] in (res0).deps then Some((res0).deps[(res0).order[q0]]) else None)).Some? && (forall q1: int {:nowarn} :: ((!(((0 <= q1) && (q1 < |keys|)) && (keys[q1] in ((if (res0).order[q0] in (res0).deps then Some((res0).deps[(res0).order[q0]]) else None)).value))) || (((((if keys[q1] in (res0).ranks then Some((res0).ranks[keys[q1]]) else None)).Some? && (0 <= ((if keys[q1] in (res0).ranks then Some((res0).ranks[keys[q1]]) else None)).value)) && (((if keys[q1] in (res0).ranks then Some((res0).ranks[keys[q1]]) else None)).value < q0)) && ((res0).order[((if keys[q1] in (res0).ranks then Some((res0).ranks[keys[q1]]) else None)).value] == keys[q1])))))))
+  ensures (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < |keys|)) && (keys[q0] in (res0).cycleCells))) || (!(((if keys[q0] in (res0).deps then Some((res0).deps[keys[q0]]) else None)).value <= (res0).resolved))))
 {
-  var tmp7: SwiftSet<CellRef> := {};
-  var unresolved: SwiftSet<CellRef> := tmp7;
-  var tmp8: SwiftArray<CellRef> := keys;
-  for tmp9: int := 0 to |tmp8|
-    invariant (|unresolved| == tmp9)
-    invariant (forall q10: int {:nowarn} :: ((!((0 <= q10) && (q10 < tmp9))) || (keys[q10] in unresolved)))
-    invariant (forall q10: int {:nowarn} :: ((!((tmp9 <= q10) && (q10 < |keys|))) || (!(keys[q10] in unresolved))))
+  var tmp1: SwiftSet<CellRef> := {};
+  var unresolved: SwiftSet<CellRef> := tmp1;
+  var tmp2: SwiftArray<CellRef> := keys;
+  for tmp3: int := 0 to |tmp2|
+    invariant (|unresolved| == tmp3)
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < tmp3))) || (keys[q0] in unresolved)))
+    invariant (forall q0: int {:nowarn} :: ((!((tmp3 <= q0) && (q0 < |keys|))) || (!(keys[q0] in unresolved))))
   {
-    var k: CellRef := tmp8[tmp9];
+    var k: CellRef := tmp2[tmp3];
     var v: CellRef := k;
-    var tmp10: bool := (v in unresolved);
-    var tmp11: (bool, CellRef) := ((!tmp10), v);
-    var v0: (bool, CellRef) := tmp11;
+    var tmp4: bool := (v in unresolved);
+    var tmp5: (bool, CellRef) := ((!tmp4), v);
+    var v0: (bool, CellRef) := tmp5;
     unresolved := unresolved + {v};
   }
-  var tmp12: SwiftSet<CellRef> := {};
-  var resolved: SwiftSet<CellRef> := tmp12;
-  var tmp13: SwiftArray<CellRef> := [];
-  var order: SwiftArray<CellRef> := tmp13;
-  var tmp14: SwiftMap<CellRef, SwiftInt> := map[];
-  var ranks: SwiftMap<CellRef, SwiftInt> := tmp14;
+  var tmp6: SwiftSet<CellRef> := {};
+  var resolved: SwiftSet<CellRef> := tmp6;
+  var tmp7: SwiftArray<CellRef> := [];
+  var order: SwiftArray<CellRef> := tmp7;
+  var tmp8: SwiftMap<CellRef, SwiftInt> := map[];
+  var ranks: SwiftMap<CellRef, SwiftInt> := tmp8;
   var done: bool := false;
   while true
     invariant (resolved !! unresolved)
     invariant (|order| == |resolved|)
     invariant (((|order| as int) + (|unresolved| as int)) == |keys|)
     invariant (|ranks| == |order|)
-    invariant (forall q15: int {:nowarn} :: ((!((0 <= q15) && (q15 < |keys|))) || ((keys[q15] in resolved) != (keys[q15] in unresolved))))
-    invariant (forall q15: int {:nowarn} :: ((!((0 <= q15) && (q15 < |order|))) || (((order[q15] in resolved) && ((if order[q15] in ranks then Some(ranks[order[q15]]) else None) == Some(q15))) && ((if order[q15] in depsMap then Some(depsMap[order[q15]]) else None)).Some?)))
-    invariant (forall q15: int {:nowarn} :: ((!((0 <= q15) && (q15 < |keys|))) || ((keys[q15] in resolved) == ((if keys[q15] in ranks then Some(ranks[keys[q15]]) else None)).Some?)))
-    invariant (forall q15: int {:nowarn} :: ((!(((0 <= q15) && (q15 < |keys|)) && ((if keys[q15] in ranks then Some(ranks[keys[q15]]) else None)).Some?)) || (((0 <= ((if keys[q15] in ranks then Some(ranks[keys[q15]]) else None)).value) && (((if keys[q15] in ranks then Some(ranks[keys[q15]]) else None)).value < |order|)) && (order[((if keys[q15] in ranks then Some(ranks[keys[q15]]) else None)).value] == keys[q15]))))
-    invariant (forall q15: int {:nowarn} :: ((!((0 <= q15) && (q15 < |order|))) || (forall q16: int {:nowarn} :: ((!(((0 <= q16) && (q16 < |keys|)) && (keys[q16] in ((if order[q15] in depsMap then Some(depsMap[order[q15]]) else None)).value))) || ((((if keys[q16] in ranks then Some(ranks[keys[q16]]) else None)).Some? && (0 <= ((if keys[q16] in ranks then Some(ranks[keys[q16]]) else None)).value)) && (((if keys[q16] in ranks then Some(ranks[keys[q16]]) else None)).value < q15))))))
-    invariant ((!done) || (forall q15: int {:nowarn} :: ((!(((0 <= q15) && (q15 < |keys|)) && (keys[q15] in unresolved))) || (!(((if keys[q15] in depsMap then Some(depsMap[keys[q15]]) else None)).value <= resolved)))))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |keys|))) || ((keys[q0] in resolved) != (keys[q0] in unresolved))))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |order|))) || (((order[q0] in resolved) && ((if order[q0] in ranks then Some(ranks[order[q0]]) else None) == Some(q0))) && ((if order[q0] in depsMap then Some(depsMap[order[q0]]) else None)).Some?)))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |keys|))) || ((keys[q0] in resolved) == ((if keys[q0] in ranks then Some(ranks[keys[q0]]) else None)).Some?)))
+    invariant (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < |keys|)) && ((if keys[q0] in ranks then Some(ranks[keys[q0]]) else None)).Some?)) || (((0 <= ((if keys[q0] in ranks then Some(ranks[keys[q0]]) else None)).value) && (((if keys[q0] in ranks then Some(ranks[keys[q0]]) else None)).value < |order|)) && (order[((if keys[q0] in ranks then Some(ranks[keys[q0]]) else None)).value] == keys[q0]))))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |order|))) || (forall q1: int {:nowarn} :: ((!(((0 <= q1) && (q1 < |keys|)) && (keys[q1] in ((if order[q0] in depsMap then Some(depsMap[order[q0]]) else None)).value))) || ((((if keys[q1] in ranks then Some(ranks[keys[q1]]) else None)).Some? && (0 <= ((if keys[q1] in ranks then Some(ranks[keys[q1]]) else None)).value)) && (((if keys[q1] in ranks then Some(ranks[keys[q1]]) else None)).value < q0))))))
+    invariant ((!done) || (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < |keys|)) && (keys[q0] in unresolved))) || (!(((if keys[q0] in depsMap then Some(depsMap[keys[q0]]) else None)).value <= resolved)))))
     invariant (|unresolved| <= 9223372036854775807)
     invariant (|order| <= 9223372036854775807)
     invariant (|ranks| <= 9223372036854775807)
@@ -1263,42 +1263,42 @@ method computeTopologicalPlan(keys: SwiftArray<CellRef>, depsMap: SwiftMap<CellR
     decreases (((if done then 0 else 1) as int) + (|unresolved| as int))
   {
     if !((!done)) { break; }
-    var tmp15: Option<SwiftInt> := findNextReadyKey(keys, depsMap, resolved, unresolved);
-    var tmp16: Option<SwiftInt> := tmp15;
-    if tmp16.Some? {
-      var idx: SwiftInt := tmp16.value;
+    var tmp9: Option<SwiftInt> := findNextReadyKey(keys, depsMap, resolved, unresolved);
+    var tmp10: Option<SwiftInt> := tmp9;
+    if tmp10.Some? {
+      var idx: SwiftInt := tmp10.value;
       assert 0 <= idx < |keys|;
-      var tmp17: CellRef := keys[idx];
-      var k1: CellRef := tmp17;
-      var tmp18: int := |order|;
-      assert -9223372036854775808 <= tmp18 <= 9223372036854775807;
-      var nextRank: SwiftInt := tmp18;
+      var tmp11: CellRef := keys[idx];
+      var k0: CellRef := tmp11;
+      var tmp12: int := |order|;
+      assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
+      var nextRank: SwiftInt := tmp12;
       assert |order| < 9223372036854775807;
-      order := order + [k1];
-      var v2: CellRef := k1;
-      var tmp19: bool := (v2 in resolved);
-      var tmp20: (bool, CellRef) := ((!tmp19), v2);
-      var v3: (bool, CellRef) := tmp20;
-      resolved := resolved + {v2};
-      var v4: CellRef := k1;
-      var tmp21: bool := (v4 in unresolved);
-      var tmp22: Option<CellRef>;
-      if tmp21 {
-        var tmp23: Option<CellRef> := Some(v4);
-        tmp22 := tmp23;
+      order := order + [k0];
+      var v1: CellRef := k0;
+      var tmp13: bool := (v1 in resolved);
+      var tmp14: (bool, CellRef) := ((!tmp13), v1);
+      var v2: (bool, CellRef) := tmp14;
+      resolved := resolved + {v1};
+      var v3: CellRef := k0;
+      var tmp15: bool := (v3 in unresolved);
+      var tmp16: Option<CellRef>;
+      if tmp15 {
+        var tmp17: Option<CellRef> := Some(v3);
+        tmp16 := tmp17;
       } else {
-        var tmp24: Option<CellRef> := None;
-        tmp22 := tmp24;
+        var tmp18: Option<CellRef> := None;
+        tmp16 := tmp18;
       }
-      var v5: Option<CellRef> := tmp22;
-      unresolved := unresolved - {v4};
-      ranks := ranks[k1 := nextRank];
+      var v4: Option<CellRef> := tmp16;
+      unresolved := unresolved - {v3};
+      ranks := ranks[k0 := nextRank];
     } else {
       done := true;
     }
   }
-  var tmp25: EvaluationPlan := MakeEvaluationPlan(order, resolved, ranks, depsMap, unresolved);
-  res6 := tmp25;
+  var tmp19: EvaluationPlan := MakeEvaluationPlan(order, resolved, ranks, depsMap, unresolved);
+  res0 := tmp19;
   return;
   assert false;
 }
@@ -1308,13 +1308,13 @@ method computeEvaluationPlan(keys: SwiftArray<CellRef>, cells: SwiftMap<CellRef,
   requires (|keys| <= 9223372036854775807)
   requires (|cells| <= 9223372036854775807)
   requires (|keys| <= 256)
-  requires (forall q1: int {:nowarn} :: ((!((0 <= q1) && (q1 < |keys|))) || (forall q2: int {:nowarn} :: ((!((q1 < q2) && (q2 < |keys|))) || (keys[q1] != keys[q2])))))
+  requires (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |keys|))) || (forall q1: int {:nowarn} :: ((!((q0 < q1) && (q1 < |keys|))) || (keys[q0] != keys[q1])))))
   ensures ((|(res0).order| <= 9223372036854775807) && (|(res0).resolved| <= 9223372036854775807) && (|(res0).ranks| <= 9223372036854775807) && (|(res0).deps| <= 9223372036854775807) && (|(res0).cycleCells| <= 9223372036854775807))
   ensures (|(res0).order| <= |keys|)
   ensures ((res0).resolved !! (res0).cycleCells)
-  ensures (forall q1: int {:nowarn} :: ((!((0 <= q1) && (q1 < |(res0).order|))) || (((res0).order[q1] in (res0).resolved) && ((if (res0).order[q1] in (res0).ranks then Some((res0).ranks[(res0).order[q1]]) else None) == Some(q1)))))
-  ensures (forall q1: int {:nowarn} :: ((!((0 <= q1) && (q1 < |keys|))) || ((keys[q1] in (res0).resolved) != (keys[q1] in (res0).cycleCells))))
-  ensures (forall q1: int {:nowarn} :: ((!((0 <= q1) && (q1 < |keys|))) || ((if keys[q1] in (res0).deps then Some((res0).deps[keys[q1]]) else None)).Some?))
+  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(res0).order|))) || (((res0).order[q0] in (res0).resolved) && ((if (res0).order[q0] in (res0).ranks then Some((res0).ranks[(res0).order[q0]]) else None) == Some(q0)))))
+  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |keys|))) || ((keys[q0] in (res0).resolved) != (keys[q0] in (res0).cycleCells))))
+  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |keys|))) || ((if keys[q0] in (res0).deps then Some((res0).deps[keys[q0]]) else None)).Some?))
 {
   var tmp1: SwiftMap<CellRef, SwiftSet<CellRef>> := buildDependencyMap(keys, cells);
   var depsMap: SwiftMap<CellRef, SwiftSet<CellRef>> := tmp1;
@@ -1335,80 +1335,80 @@ method evaluateCellValue(content: CellContent, env: SwiftMap<CellRef, CellValue>
 }
 
 // Swift: setCell
-method SheetModel_setCell(self_in2: SheetModel, ref0: CellRef, content: CellContent) returns (self: SheetModel)
-  requires ((|(self_in2).cells| <= 9223372036854775807) && ((|(self_in2).undoStack| <= 9223372036854775807) && (forall i3: int :: 0 <= i3 < |(self_in2).undoStack| ==> (|(self_in2).undoStack[i3]| <= 9223372036854775807))) && ((|(self_in2).redoStack| <= 9223372036854775807) && (forall i3: int :: 0 <= i3 < |(self_in2).redoStack| ==> (|(self_in2).redoStack[i3]| <= 9223372036854775807))))
+method SheetModel_setCell(self_in0: SheetModel, ref0: CellRef, content: CellContent) returns (self: SheetModel)
+  requires ((|(self_in0).cells| <= 9223372036854775807) && ((|(self_in0).undoStack| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(self_in0).undoStack| ==> (|(self_in0).undoStack[i0]| <= 9223372036854775807))) && ((|(self_in0).redoStack| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(self_in0).redoStack| ==> (|(self_in0).redoStack[i0]| <= 9223372036854775807))))
   requires CellRef_isValid(ref0)
-  requires (|(self_in2).cells| < 256)
-  requires (|(self_in2).undoStack| < 64)
-  ensures (|(self).undoStack| == ((|(self_in2).undoStack| as int) + (1 as int)))
-  ensures ((self).undoStack[((|(self).undoStack| as int) - (1 as int))] == (self_in2).cells)
+  requires (|(self_in0).cells| < 256)
+  requires (|(self_in0).undoStack| < 64)
+  ensures (|(self).undoStack| == ((|(self_in0).undoStack| as int) + (1 as int)))
+  ensures ((self).undoStack[((|(self).undoStack| as int) - (1 as int))] == (self_in0).cells)
   ensures (|(self).redoStack| == 0)
-  ensures ((!(content == blank0())) || (!((if ref0 in (self).cells then Some((self).cells[ref0]) else None)).Some?))
-  ensures ((!(content != blank0())) || ((if ref0 in (self).cells then Some((self).cells[ref0]) else None) == Some(content)))
+  ensures ((!(content == blank())) || (!((if ref0 in (self).cells then Some((self).cells[ref0]) else None)).Some?))
+  ensures ((!(content != blank())) || ((if ref0 in (self).cells then Some((self).cells[ref0]) else None) == Some(content)))
 {
-  self := self_in2;
-  var tmp3: SwiftArray<SwiftMap<CellRef, CellContent>> := (self).undoStack;
-  var tmp4: SwiftMap<CellRef, CellContent> := (self).cells;
-  var tmp5: SwiftArray<SwiftMap<CellRef, CellContent>> := [tmp4];
-  assert |tmp3| + |tmp5| <= 9223372036854775807;
-  var tmp6: SwiftArray<SwiftMap<CellRef, CellContent>> := (tmp3 + tmp5);
-  self := (self).(undoStack := tmp6);
-  var tmp7: SwiftArray<SwiftMap<CellRef, CellContent>> := [];
-  self := (self).(redoStack := tmp7);
-  var tmp8: CellContent := blank0();
-  if (content == tmp8) {
-    var tmp9: SwiftMap<CellRef, CellContent> := (self).cells;
-    var tmp10: SwiftMap<CellRef, CellContent> := (tmp9 - {ref0});
-    self := (self).(cells := tmp10);
+  self := self_in0;
+  var tmp1: SwiftArray<SwiftMap<CellRef, CellContent>> := (self).undoStack;
+  var tmp2: SwiftMap<CellRef, CellContent> := (self).cells;
+  var tmp3: SwiftArray<SwiftMap<CellRef, CellContent>> := [tmp2];
+  assert |tmp1| + |tmp3| <= 9223372036854775807;
+  var tmp4: SwiftArray<SwiftMap<CellRef, CellContent>> := (tmp1 + tmp3);
+  self := (self).(undoStack := tmp4);
+  var tmp5: SwiftArray<SwiftMap<CellRef, CellContent>> := [];
+  self := (self).(redoStack := tmp5);
+  var tmp6: CellContent := blank();
+  if (content == tmp6) {
+    var tmp7: SwiftMap<CellRef, CellContent> := (self).cells;
+    var tmp8: SwiftMap<CellRef, CellContent> := (tmp7 - {ref0});
+    self := (self).(cells := tmp8);
   } else {
-    var tmp11: SwiftMap<CellRef, CellContent> := (self).cells;
-    assert |tmp11[ref0 := content]| <= 9223372036854775807;
-    var tmp12: SwiftMap<CellRef, CellContent> := (tmp11[ref0 := content]);
-    self := (self).(cells := tmp12);
+    var tmp9: SwiftMap<CellRef, CellContent> := (self).cells;
+    assert |tmp9[ref0 := content]| <= 9223372036854775807;
+    var tmp10: SwiftMap<CellRef, CellContent> := (tmp9[ref0 := content]);
+    self := (self).(cells := tmp10);
   }
 }
 
 // Swift: undo
-method SheetModel_undo(self_in1: SheetModel) returns (self: SheetModel, res0: bool)
-  requires ((|(self_in1).cells| <= 9223372036854775807) && ((|(self_in1).undoStack| <= 9223372036854775807) && (forall i2: int :: 0 <= i2 < |(self_in1).undoStack| ==> (|(self_in1).undoStack[i2]| <= 9223372036854775807))) && ((|(self_in1).redoStack| <= 9223372036854775807) && (forall i2: int :: 0 <= i2 < |(self_in1).redoStack| ==> (|(self_in1).redoStack[i2]| <= 9223372036854775807))))
-  requires (|(self_in1).redoStack| < 64)
-  ensures ((!(|(self_in1).undoStack| == 0)) || ((!res0) && (self == self_in1)))
-  ensures ((!(!(|(self_in1).undoStack| == 0))) || ((((res0 && ((self).cells == (self_in1).undoStack[((|(self_in1).undoStack| as int) - (1 as int))])) && (|(self).undoStack| == ((|(self_in1).undoStack| as int) - (1 as int)))) && (|(self).redoStack| == ((|(self_in1).redoStack| as int) + (1 as int)))) && ((self).redoStack[((|(self).redoStack| as int) - (1 as int))] == (self_in1).cells)))
+method SheetModel_undo(self_in0: SheetModel) returns (self: SheetModel, res0: bool)
+  requires ((|(self_in0).cells| <= 9223372036854775807) && ((|(self_in0).undoStack| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(self_in0).undoStack| ==> (|(self_in0).undoStack[i0]| <= 9223372036854775807))) && ((|(self_in0).redoStack| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(self_in0).redoStack| ==> (|(self_in0).redoStack[i0]| <= 9223372036854775807))))
+  requires (|(self_in0).redoStack| < 64)
+  ensures ((!(|(self_in0).undoStack| == 0)) || ((!res0) && (self == self_in0)))
+  ensures ((!(!(|(self_in0).undoStack| == 0))) || ((((res0 && ((self).cells == (self_in0).undoStack[((|(self_in0).undoStack| as int) - (1 as int))])) && (|(self).undoStack| == ((|(self_in0).undoStack| as int) - (1 as int)))) && (|(self).redoStack| == ((|(self_in0).redoStack| as int) + (1 as int)))) && ((self).redoStack[((|(self).redoStack| as int) - (1 as int))] == (self_in0).cells)))
 {
-  self := self_in1;
-  var tmp2: SwiftArray<SwiftMap<CellRef, CellContent>> := (self).undoStack;
-  var tmp3: bool := (|tmp2| == 0);
-  if (!tmp3) {
-    var tmp4: SwiftArray<SwiftMap<CellRef, CellContent>> := (self).redoStack;
-    var tmp5: SwiftMap<CellRef, CellContent> := (self).cells;
-    var tmp6: SwiftArray<SwiftMap<CellRef, CellContent>> := [tmp5];
-    assert |tmp4| + |tmp6| <= 9223372036854775807;
-    var tmp7: SwiftArray<SwiftMap<CellRef, CellContent>> := (tmp4 + tmp6);
-    self := (self).(redoStack := tmp7);
+  self := self_in0;
+  var tmp1: SwiftArray<SwiftMap<CellRef, CellContent>> := (self).undoStack;
+  var tmp2: bool := (|tmp1| == 0);
+  if (!tmp2) {
+    var tmp3: SwiftArray<SwiftMap<CellRef, CellContent>> := (self).redoStack;
+    var tmp4: SwiftMap<CellRef, CellContent> := (self).cells;
+    var tmp5: SwiftArray<SwiftMap<CellRef, CellContent>> := [tmp4];
+    assert |tmp3| + |tmp5| <= 9223372036854775807;
+    var tmp6: SwiftArray<SwiftMap<CellRef, CellContent>> := (tmp3 + tmp5);
+    self := (self).(redoStack := tmp6);
+    var tmp7: SwiftArray<SwiftMap<CellRef, CellContent>> := (self).undoStack;
     var tmp8: SwiftArray<SwiftMap<CellRef, CellContent>> := (self).undoStack;
-    var tmp9: SwiftArray<SwiftMap<CellRef, CellContent>> := (self).undoStack;
-    var tmp10: int := |tmp9|;
+    var tmp9: int := |tmp8|;
+    assert -9223372036854775808 <= tmp9 <= 9223372036854775807;
+    var tmp10: int := 1;
     assert -9223372036854775808 <= tmp10 <= 9223372036854775807;
-    var tmp11: int := 1;
+    var tmp11: int := (tmp9 - tmp10);
     assert -9223372036854775808 <= tmp11 <= 9223372036854775807;
-    var tmp12: int := (tmp10 - tmp11);
-    assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
-    assert 0 <= tmp12 < |tmp8|;
-    var tmp13: SwiftMap<CellRef, CellContent> := tmp8[tmp12];
-    var prev: SwiftMap<CellRef, CellContent> := tmp13;
-    var tmp14: SwiftArray<SwiftMap<CellRef, CellContent>> := (self).undoStack;
-    var tmp15: int := 0;
-    assert -9223372036854775808 <= tmp15 <= 9223372036854775807;
-    var tmp16: SwiftArray<SwiftMap<CellRef, CellContent>> := (self).undoStack;
-    var tmp17: int := |tmp16|;
+    assert 0 <= tmp11 < |tmp7|;
+    var tmp12: SwiftMap<CellRef, CellContent> := tmp7[tmp11];
+    var prev: SwiftMap<CellRef, CellContent> := tmp12;
+    var tmp13: SwiftArray<SwiftMap<CellRef, CellContent>> := (self).undoStack;
+    var tmp14: int := 0;
+    assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
+    var tmp15: SwiftArray<SwiftMap<CellRef, CellContent>> := (self).undoStack;
+    var tmp16: int := |tmp15|;
+    assert -9223372036854775808 <= tmp16 <= 9223372036854775807;
+    var tmp17: int := 1;
     assert -9223372036854775808 <= tmp17 <= 9223372036854775807;
-    var tmp18: int := 1;
+    var tmp18: int := (tmp16 - tmp17);
     assert -9223372036854775808 <= tmp18 <= 9223372036854775807;
-    var tmp19: int := (tmp17 - tmp18);
-    assert -9223372036854775808 <= tmp19 <= 9223372036854775807;
-    assert 0 <= tmp15 && tmp15 <= tmp19 && tmp19 <= |tmp14|;
-    var tmp20: SwiftArray<SwiftMap<CellRef, CellContent>> := tmp14[tmp15..tmp19];
-    self := (self).(undoStack := tmp20);
+    assert 0 <= tmp14 && tmp14 <= tmp18 && tmp18 <= |tmp13|;
+    var tmp19: SwiftArray<SwiftMap<CellRef, CellContent>> := tmp13[tmp14..tmp18];
+    self := (self).(undoStack := tmp19);
     self := (self).(cells := prev);
     res0 := true;
     return;
@@ -1420,46 +1420,46 @@ method SheetModel_undo(self_in1: SheetModel) returns (self: SheetModel, res0: bo
 }
 
 // Swift: redo
-method SheetModel_redo(self_in1: SheetModel) returns (self: SheetModel, res0: bool)
-  requires ((|(self_in1).cells| <= 9223372036854775807) && ((|(self_in1).undoStack| <= 9223372036854775807) && (forall i2: int :: 0 <= i2 < |(self_in1).undoStack| ==> (|(self_in1).undoStack[i2]| <= 9223372036854775807))) && ((|(self_in1).redoStack| <= 9223372036854775807) && (forall i2: int :: 0 <= i2 < |(self_in1).redoStack| ==> (|(self_in1).redoStack[i2]| <= 9223372036854775807))))
-  requires (|(self_in1).undoStack| < 64)
-  ensures ((!(|(self_in1).redoStack| == 0)) || ((!res0) && (self == self_in1)))
-  ensures ((!(!(|(self_in1).redoStack| == 0))) || ((((res0 && ((self).cells == (self_in1).redoStack[((|(self_in1).redoStack| as int) - (1 as int))])) && (|(self).redoStack| == ((|(self_in1).redoStack| as int) - (1 as int)))) && (|(self).undoStack| == ((|(self_in1).undoStack| as int) + (1 as int)))) && ((self).undoStack[((|(self).undoStack| as int) - (1 as int))] == (self_in1).cells)))
+method SheetModel_redo(self_in0: SheetModel) returns (self: SheetModel, res0: bool)
+  requires ((|(self_in0).cells| <= 9223372036854775807) && ((|(self_in0).undoStack| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(self_in0).undoStack| ==> (|(self_in0).undoStack[i0]| <= 9223372036854775807))) && ((|(self_in0).redoStack| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(self_in0).redoStack| ==> (|(self_in0).redoStack[i0]| <= 9223372036854775807))))
+  requires (|(self_in0).undoStack| < 64)
+  ensures ((!(|(self_in0).redoStack| == 0)) || ((!res0) && (self == self_in0)))
+  ensures ((!(!(|(self_in0).redoStack| == 0))) || ((((res0 && ((self).cells == (self_in0).redoStack[((|(self_in0).redoStack| as int) - (1 as int))])) && (|(self).redoStack| == ((|(self_in0).redoStack| as int) - (1 as int)))) && (|(self).undoStack| == ((|(self_in0).undoStack| as int) + (1 as int)))) && ((self).undoStack[((|(self).undoStack| as int) - (1 as int))] == (self_in0).cells)))
 {
-  self := self_in1;
-  var tmp2: SwiftArray<SwiftMap<CellRef, CellContent>> := (self).redoStack;
-  var tmp3: bool := (|tmp2| == 0);
-  if (!tmp3) {
-    var tmp4: SwiftArray<SwiftMap<CellRef, CellContent>> := (self).undoStack;
-    var tmp5: SwiftMap<CellRef, CellContent> := (self).cells;
-    var tmp6: SwiftArray<SwiftMap<CellRef, CellContent>> := [tmp5];
-    assert |tmp4| + |tmp6| <= 9223372036854775807;
-    var tmp7: SwiftArray<SwiftMap<CellRef, CellContent>> := (tmp4 + tmp6);
-    self := (self).(undoStack := tmp7);
+  self := self_in0;
+  var tmp1: SwiftArray<SwiftMap<CellRef, CellContent>> := (self).redoStack;
+  var tmp2: bool := (|tmp1| == 0);
+  if (!tmp2) {
+    var tmp3: SwiftArray<SwiftMap<CellRef, CellContent>> := (self).undoStack;
+    var tmp4: SwiftMap<CellRef, CellContent> := (self).cells;
+    var tmp5: SwiftArray<SwiftMap<CellRef, CellContent>> := [tmp4];
+    assert |tmp3| + |tmp5| <= 9223372036854775807;
+    var tmp6: SwiftArray<SwiftMap<CellRef, CellContent>> := (tmp3 + tmp5);
+    self := (self).(undoStack := tmp6);
+    var tmp7: SwiftArray<SwiftMap<CellRef, CellContent>> := (self).redoStack;
     var tmp8: SwiftArray<SwiftMap<CellRef, CellContent>> := (self).redoStack;
-    var tmp9: SwiftArray<SwiftMap<CellRef, CellContent>> := (self).redoStack;
-    var tmp10: int := |tmp9|;
+    var tmp9: int := |tmp8|;
+    assert -9223372036854775808 <= tmp9 <= 9223372036854775807;
+    var tmp10: int := 1;
     assert -9223372036854775808 <= tmp10 <= 9223372036854775807;
-    var tmp11: int := 1;
+    var tmp11: int := (tmp9 - tmp10);
     assert -9223372036854775808 <= tmp11 <= 9223372036854775807;
-    var tmp12: int := (tmp10 - tmp11);
-    assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
-    assert 0 <= tmp12 < |tmp8|;
-    var tmp13: SwiftMap<CellRef, CellContent> := tmp8[tmp12];
-    var next: SwiftMap<CellRef, CellContent> := tmp13;
-    var tmp14: SwiftArray<SwiftMap<CellRef, CellContent>> := (self).redoStack;
-    var tmp15: int := 0;
-    assert -9223372036854775808 <= tmp15 <= 9223372036854775807;
-    var tmp16: SwiftArray<SwiftMap<CellRef, CellContent>> := (self).redoStack;
-    var tmp17: int := |tmp16|;
+    assert 0 <= tmp11 < |tmp7|;
+    var tmp12: SwiftMap<CellRef, CellContent> := tmp7[tmp11];
+    var next: SwiftMap<CellRef, CellContent> := tmp12;
+    var tmp13: SwiftArray<SwiftMap<CellRef, CellContent>> := (self).redoStack;
+    var tmp14: int := 0;
+    assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
+    var tmp15: SwiftArray<SwiftMap<CellRef, CellContent>> := (self).redoStack;
+    var tmp16: int := |tmp15|;
+    assert -9223372036854775808 <= tmp16 <= 9223372036854775807;
+    var tmp17: int := 1;
     assert -9223372036854775808 <= tmp17 <= 9223372036854775807;
-    var tmp18: int := 1;
+    var tmp18: int := (tmp16 - tmp17);
     assert -9223372036854775808 <= tmp18 <= 9223372036854775807;
-    var tmp19: int := (tmp17 - tmp18);
-    assert -9223372036854775808 <= tmp19 <= 9223372036854775807;
-    assert 0 <= tmp15 && tmp15 <= tmp19 && tmp19 <= |tmp14|;
-    var tmp20: SwiftArray<SwiftMap<CellRef, CellContent>> := tmp14[tmp15..tmp19];
-    self := (self).(redoStack := tmp20);
+    assert 0 <= tmp14 && tmp14 <= tmp18 && tmp18 <= |tmp13|;
+    var tmp19: SwiftArray<SwiftMap<CellRef, CellContent>> := tmp13[tmp14..tmp18];
+    self := (self).(redoStack := tmp19);
     self := (self).(cells := next);
     res0 := true;
     return;
@@ -1471,70 +1471,70 @@ method SheetModel_redo(self_in1: SheetModel) returns (self: SheetModel, res0: bo
 }
 
 // Swift: evaluate
-method SheetModel_evaluate(self: SheetModel, activeKeys: SwiftArray<CellRef>) returns (res1: SheetEvaluation)
-  requires ((|(self).cells| <= 9223372036854775807) && ((|(self).undoStack| <= 9223372036854775807) && (forall i2: int :: 0 <= i2 < |(self).undoStack| ==> (|(self).undoStack[i2]| <= 9223372036854775807))) && ((|(self).redoStack| <= 9223372036854775807) && (forall i2: int :: 0 <= i2 < |(self).redoStack| ==> (|(self).redoStack[i2]| <= 9223372036854775807))))
+method SheetModel_evaluate(self: SheetModel, activeKeys: SwiftArray<CellRef>) returns (res0: SheetEvaluation)
+  requires ((|(self).cells| <= 9223372036854775807) && ((|(self).undoStack| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(self).undoStack| ==> (|(self).undoStack[i0]| <= 9223372036854775807))) && ((|(self).redoStack| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(self).redoStack| ==> (|(self).redoStack[i0]| <= 9223372036854775807))))
   requires (|activeKeys| <= 9223372036854775807)
   requires (|activeKeys| <= 256)
-  requires (forall q2: int {:nowarn} :: ((!((0 <= q2) && (q2 < |activeKeys|))) || (forall q3: int {:nowarn} :: ((!((q2 < q3) && (q3 < |activeKeys|))) || (activeKeys[q2] != activeKeys[q3])))))
-  ensures ((|(res1).values| <= 9223372036854775807) && (|(res1).order| <= 9223372036854775807) && (|(res1).ranks| <= 9223372036854775807) && (|(res1).deps| <= 9223372036854775807) && (|(res1).cycleCells| <= 9223372036854775807))
-  ensures (|(res1).order| <= |activeKeys|)
-  ensures (forall q2: int {:nowarn} :: ((!(((0 <= q2) && (q2 < |activeKeys|)) && (activeKeys[q2] in (res1).cycleCells))) || ((if activeKeys[q2] in (res1).values then Some((res1).values[activeKeys[q2]]) else None) == Some(error(cycle())))))
+  requires (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |activeKeys|))) || (forall q1: int {:nowarn} :: ((!((q0 < q1) && (q1 < |activeKeys|))) || (activeKeys[q0] != activeKeys[q1])))))
+  ensures ((|(res0).values| <= 9223372036854775807) && (|(res0).order| <= 9223372036854775807) && (|(res0).ranks| <= 9223372036854775807) && (|(res0).deps| <= 9223372036854775807) && (|(res0).cycleCells| <= 9223372036854775807))
+  ensures (|(res0).order| <= |activeKeys|)
+  ensures (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < |activeKeys|)) && (activeKeys[q0] in (res0).cycleCells))) || ((if activeKeys[q0] in (res0).values then Some((res0).values[activeKeys[q0]]) else None) == Some(error(cycle())))))
 {
-  var tmp2: SwiftMap<CellRef, CellContent> := (self).cells;
-  var tmp3: EvaluationPlan := computeEvaluationPlan(activeKeys, tmp2);
-  var plan: EvaluationPlan := tmp3;
-  var tmp4: SwiftMap<CellRef, CellValue> := map[];
-  var values: SwiftMap<CellRef, CellValue> := tmp4;
-  var tmp5: SwiftArray<CellRef> := activeKeys;
-  for tmp6: int := 0 to |tmp5|
-    invariant (|values| <= tmp6)
-    invariant (forall q7: int {:nowarn} :: ((!(((0 <= q7) && (q7 < tmp6)) && (activeKeys[q7] in (plan).cycleCells))) || ((if activeKeys[q7] in values then Some(values[activeKeys[q7]]) else None) == Some(error(cycle())))))
+  var tmp1: SwiftMap<CellRef, CellContent> := (self).cells;
+  var tmp2: EvaluationPlan := computeEvaluationPlan(activeKeys, tmp1);
+  var plan: EvaluationPlan := tmp2;
+  var tmp3: SwiftMap<CellRef, CellValue> := map[];
+  var values: SwiftMap<CellRef, CellValue> := tmp3;
+  var tmp4: SwiftArray<CellRef> := activeKeys;
+  for tmp5: int := 0 to |tmp4|
+    invariant (|values| <= tmp5)
+    invariant (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < tmp5)) && (activeKeys[q0] in (plan).cycleCells))) || ((if activeKeys[q0] in values then Some(values[activeKeys[q0]]) else None) == Some(error(cycle())))))
   {
-    var k: CellRef := tmp5[tmp6];
-    var tmp7: SwiftSet<CellRef> := (plan).cycleCells;
-    var tmp8: bool := (k in tmp7);
-    if tmp8 {
-      var tmp9: SheetError := cycle();
-      var tmp10: CellValue := error(tmp9);
-      values := values[k := tmp10];
+    var k: CellRef := tmp4[tmp5];
+    var tmp6: SwiftSet<CellRef> := (plan).cycleCells;
+    var tmp7: bool := (k in tmp6);
+    if tmp7 {
+      var tmp8: SheetError := cycle();
+      var tmp9: CellValue := error(tmp8);
+      values := values[k := tmp9];
     } else {
     }
   }
-  var tmp11: SwiftArray<CellRef> := (plan).order;
-  var tmp12: SwiftArray<CellRef> := tmp11;
-  for tmp13: int := 0 to |tmp12|
-    invariant (|values| <= ((|activeKeys| as int) + (tmp13 as int)))
-    invariant (forall q14: int {:nowarn} :: ((!(((0 <= q14) && (q14 < |activeKeys|)) && (activeKeys[q14] in (plan).cycleCells))) || ((if activeKeys[q14] in values then Some(values[activeKeys[q14]]) else None) == Some(error(cycle())))))
+  var tmp10: SwiftArray<CellRef> := (plan).order;
+  var tmp11: SwiftArray<CellRef> := tmp10;
+  for tmp12: int := 0 to |tmp11|
+    invariant (|values| <= ((|activeKeys| as int) + (tmp12 as int)))
+    invariant (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < |activeKeys|)) && (activeKeys[q0] in (plan).cycleCells))) || ((if activeKeys[q0] in values then Some(values[activeKeys[q0]]) else None) == Some(error(cycle())))))
   {
-    var ref0: CellRef := tmp12[tmp13];
-    var tmp14: CellContent;
-    var tmp15: SwiftMap<CellRef, CellContent> := (self).cells;
-    var tmp16: Option<CellContent> := (if ref0 in tmp15 then Some(tmp15[ref0]) else None);
-    var tmp17: Option<CellContent> := tmp16;
-    if tmp17.Some? {
-      var tmp: CellContent := tmp17.value;
-      tmp14 := tmp;
+    var ref0: CellRef := tmp11[tmp12];
+    var tmp13: CellContent;
+    var tmp14: SwiftMap<CellRef, CellContent> := (self).cells;
+    var tmp15: Option<CellContent> := (if ref0 in tmp14 then Some(tmp14[ref0]) else None);
+    var tmp16: Option<CellContent> := tmp15;
+    if tmp16.Some? {
+      var tmp: CellContent := tmp16.value;
+      tmp13 := tmp;
     } else {
-      var tmp18: CellContent := blank0();
-      tmp14 := tmp18;
+      var tmp17: CellContent := blank();
+      tmp13 := tmp17;
     }
-    var content: CellContent := tmp14;
-    var tmp19: CellValue := evaluateCellValue(content, values);
-    values := values[ref0 := tmp19];
+    var content: CellContent := tmp13;
+    var tmp18: CellValue := evaluateCellValue(content, values);
+    values := values[ref0 := tmp18];
   }
-  var tmp20: SwiftArray<CellRef> := (plan).order;
-  var tmp21: SwiftMap<CellRef, SwiftInt> := (plan).ranks;
-  var tmp22: SwiftMap<CellRef, SwiftSet<CellRef>> := (plan).deps;
-  var tmp23: SwiftSet<CellRef> := (plan).cycleCells;
-  var tmp24: SheetEvaluation := MakeSheetEvaluation(values, tmp20, tmp21, tmp22, tmp23);
-  res1 := tmp24;
+  var tmp19: SwiftArray<CellRef> := (plan).order;
+  var tmp20: SwiftMap<CellRef, SwiftInt> := (plan).ranks;
+  var tmp21: SwiftMap<CellRef, SwiftSet<CellRef>> := (plan).deps;
+  var tmp22: SwiftSet<CellRef> := (plan).cycleCells;
+  var tmp23: SheetEvaluation := MakeSheetEvaluation(values, tmp19, tmp20, tmp21, tmp22);
+  res0 := tmp23;
   return;
   assert false;
 }
 
 // Swift: init
 method SheetModel_init() returns (res0: SheetModel)
-  ensures ((|(res0).cells| <= 9223372036854775807) && ((|(res0).undoStack| <= 9223372036854775807) && (forall i1: int :: 0 <= i1 < |(res0).undoStack| ==> (|(res0).undoStack[i1]| <= 9223372036854775807))) && ((|(res0).redoStack| <= 9223372036854775807) && (forall i1: int :: 0 <= i1 < |(res0).redoStack| ==> (|(res0).redoStack[i1]| <= 9223372036854775807))))
+  ensures ((|(res0).cells| <= 9223372036854775807) && ((|(res0).undoStack| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(res0).undoStack| ==> (|(res0).undoStack[i0]| <= 9223372036854775807))) && ((|(res0).redoStack| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(res0).redoStack| ==> (|(res0).redoStack[i0]| <= 9223372036854775807))))
   ensures (((|(res0).cells| == 0) && (|(res0).undoStack| == 0)) && (|(res0).redoStack| == 0))
 {
   var tmp1: SwiftMap<CellRef, CellContent> := map[];

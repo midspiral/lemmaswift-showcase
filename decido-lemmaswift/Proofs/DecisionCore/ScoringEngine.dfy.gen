@@ -159,219 +159,219 @@ function ScoringEngine_compareTallies(tallyA: OptionTally, tallyB: OptionTally):
   requires OptionTally_isValidTally(tallyA)
   requires OptionTally_isValidTally(tallyB)
 {
-  (var diff5 := (((tallyA).netScore as int) - ((tallyB).netScore as int)); (var margin6 := (if (diff5 >= 0) then diff5 else (-(diff5 as int))); (var bothVetoed7 := (((tallyA).dealBreakerCount > 0) && ((tallyB).dealBreakerCount > 0)); (if ((tallyA).dealBreakerCount < (tallyB).dealBreakerCount) then MakeDecisionComparison(tallyA, tallyB, optionA0(), dealBreakerVeto(), margin6, bothVetoed7, 95) else (if ((tallyB).dealBreakerCount < (tallyA).dealBreakerCount) then MakeDecisionComparison(tallyA, tallyB, optionB1(), dealBreakerVeto(), margin6, bothVetoed7, 5) else (if ((tallyA).mustCount > (tallyB).mustCount) then (var rawShift8 := ((15 as int) + ((((((tallyA).mustCount as int) - ((tallyB).mustCount as int)) as int) * (10 as int)) as int)); MakeDecisionComparison(tallyA, tallyB, optionA0(), mustHaveAdvantage(), margin6, bothVetoed7, ((50 as int) + ((if (rawShift8 > 40) then 40 else rawShift8) as int)))) else (if ((tallyB).mustCount > (tallyA).mustCount) then (var rawShift8 := ((15 as int) + ((((((tallyB).mustCount as int) - ((tallyA).mustCount as int)) as int) * (10 as int)) as int)); MakeDecisionComparison(tallyA, tallyB, optionB1(), mustHaveAdvantage(), margin6, bothVetoed7, ((50 as int) - ((if (rawShift8 > 40) then 40 else rawShift8) as int)))) else (if (diff5 != 0) then (var totalWeight8 := (((((((tallyA).proPoints as int) + ((tallyA).conPoints as int)) as int) + ((tallyB).proPoints as int)) as int) + ((tallyB).conPoints as int)); (var scaled9 := (if (totalWeight8 > 0) then JSTruncDiv(((margin6 as int) * (50 as int)), totalWeight8) else 50); (var shift10 := (if (scaled9 < 1) then 1 else (if (scaled9 > 50) then 50 else scaled9)); (if (diff5 > 0) then MakeDecisionComparison(tallyA, tallyB, optionA0(), weightedScoreLead(), margin6, bothVetoed7, ((50 as int) + (shift10 as int))) else MakeDecisionComparison(tallyA, tallyB, optionB1(), weightedScoreLead(), margin6, bothVetoed7, ((50 as int) - (shift10 as int))))))) else MakeDecisionComparison(tallyA, tallyB, tie(), tied(), 0, bothVetoed7, 50)))))))))
+  (var diff0 := (((tallyA).netScore as int) - ((tallyB).netScore as int)); (var margin0 := (if (diff0 >= 0) then diff0 else (-(diff0 as int))); (var bothVetoed0 := (((tallyA).dealBreakerCount > 0) && ((tallyB).dealBreakerCount > 0)); (if ((tallyA).dealBreakerCount < (tallyB).dealBreakerCount) then MakeDecisionComparison(tallyA, tallyB, optionA0(), dealBreakerVeto(), margin0, bothVetoed0, 95) else (if ((tallyB).dealBreakerCount < (tallyA).dealBreakerCount) then MakeDecisionComparison(tallyA, tallyB, optionB0(), dealBreakerVeto(), margin0, bothVetoed0, 5) else (if ((tallyA).mustCount > (tallyB).mustCount) then (var rawShift1 := ((15 as int) + ((((((tallyA).mustCount as int) - ((tallyB).mustCount as int)) as int) * (10 as int)) as int)); MakeDecisionComparison(tallyA, tallyB, optionA0(), mustHaveAdvantage(), margin0, bothVetoed0, ((50 as int) + ((if (rawShift1 > 40) then 40 else rawShift1) as int)))) else (if ((tallyB).mustCount > (tallyA).mustCount) then (var rawShift1 := ((15 as int) + ((((((tallyB).mustCount as int) - ((tallyA).mustCount as int)) as int) * (10 as int)) as int)); MakeDecisionComparison(tallyA, tallyB, optionB0(), mustHaveAdvantage(), margin0, bothVetoed0, ((50 as int) - ((if (rawShift1 > 40) then 40 else rawShift1) as int)))) else (if (diff0 != 0) then (var totalWeight0 := (((((((tallyA).proPoints as int) + ((tallyA).conPoints as int)) as int) + ((tallyB).proPoints as int)) as int) + ((tallyB).conPoints as int)); (var scaled0 := (if (totalWeight0 > 0) then JSTruncDiv(((margin0 as int) * (50 as int)), totalWeight0) else 50); (var shift2 := (if (scaled0 < 1) then 1 else (if (scaled0 > 50) then 50 else scaled0)); (if (diff0 > 0) then MakeDecisionComparison(tallyA, tallyB, optionA0(), weightedScoreLead(), margin0, bothVetoed0, ((50 as int) + (shift2 as int))) else MakeDecisionComparison(tallyA, tallyB, optionB0(), weightedScoreLead(), margin0, bothVetoed0, ((50 as int) - (shift2 as int))))))) else MakeDecisionComparison(tallyA, tallyB, tie(), tied(), 0, bothVetoed0, 50)))))))))
 }
 by method {
-  var tmp5: SwiftInt := (tallyA).netScore;
-  var tmp6: SwiftInt := (tallyB).netScore;
-  var tmp7: int := (tmp5 - tmp6);
-  assert -9223372036854775808 <= tmp7 <= 9223372036854775807;
-  var diff: SwiftInt := tmp7;
+  var tmp1: SwiftInt := (tallyA).netScore;
+  var tmp2: SwiftInt := (tallyB).netScore;
+  var tmp3: int := (tmp1 - tmp2);
+  assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
+  var diff: SwiftInt := tmp3;
+  var tmp4: int := 0;
+  assert -9223372036854775808 <= tmp4 <= 9223372036854775807;
+  var tmp5: SwiftInt;
+  if (diff >= tmp4) {
+    tmp5 := diff;
+  } else {
+    var tmp6: int := (-diff);
+    assert -9223372036854775808 <= tmp6 <= 9223372036854775807;
+    tmp5 := tmp6;
+  }
+  var margin: SwiftInt := tmp5;
+  var tmp7: SwiftInt := (tallyA).dealBreakerCount;
   var tmp8: int := 0;
   assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
-  var tmp9: SwiftInt;
-  if (diff >= tmp8) {
-    tmp9 := diff;
-  } else {
-    var tmp10: int := (-diff);
-    assert -9223372036854775808 <= tmp10 <= 9223372036854775807;
-    tmp9 := tmp10;
+  var tmp9: bool := (tmp7 > tmp8);
+  if tmp9 {
+    var tmp10: SwiftInt := (tallyB).dealBreakerCount;
+    var tmp11: int := 0;
+    assert -9223372036854775808 <= tmp11 <= 9223372036854775807;
+    tmp9 := (tmp10 > tmp11);
   }
-  var margin: SwiftInt := tmp9;
-  var tmp11: SwiftInt := (tallyA).dealBreakerCount;
-  var tmp12: int := 0;
-  assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
-  var tmp13: bool := (tmp11 > tmp12);
-  if tmp13 {
-    var tmp14: SwiftInt := (tallyB).dealBreakerCount;
-    var tmp15: int := 0;
-    assert -9223372036854775808 <= tmp15 <= 9223372036854775807;
-    tmp13 := (tmp14 > tmp15);
-  }
-  var bothVetoed: bool := tmp13;
-  var tmp16: SwiftInt := (tallyA).dealBreakerCount;
-  var tmp17: SwiftInt := (tallyB).dealBreakerCount;
-  if (tmp16 < tmp17) {
-    var tmp18: VerdictWinner := optionA0();
-    var tmp19: VerdictReason := dealBreakerVeto();
-    var tmp20: int := 95;
-    assert -9223372036854775808 <= tmp20 <= 9223372036854775807;
-    var tmp21: DecisionComparison := MakeDecisionComparison(tallyA, tallyB, tmp18, tmp19, margin, bothVetoed, tmp20);
-    return tmp21;
+  var bothVetoed: bool := tmp9;
+  var tmp12: SwiftInt := (tallyA).dealBreakerCount;
+  var tmp13: SwiftInt := (tallyB).dealBreakerCount;
+  if (tmp12 < tmp13) {
+    var tmp14: VerdictWinner := optionA0();
+    var tmp15: VerdictReason := dealBreakerVeto();
+    var tmp16: int := 95;
+    assert -9223372036854775808 <= tmp16 <= 9223372036854775807;
+    var tmp17: DecisionComparison := MakeDecisionComparison(tallyA, tallyB, tmp14, tmp15, margin, bothVetoed, tmp16);
+    return tmp17;
   } else {
   }
-  var tmp22: SwiftInt := (tallyB).dealBreakerCount;
-  var tmp23: SwiftInt := (tallyA).dealBreakerCount;
-  if (tmp22 < tmp23) {
-    var tmp24: VerdictWinner := optionB1();
-    var tmp25: VerdictReason := dealBreakerVeto();
-    var tmp26: int := 5;
-    assert -9223372036854775808 <= tmp26 <= 9223372036854775807;
-    var tmp27: DecisionComparison := MakeDecisionComparison(tallyA, tallyB, tmp24, tmp25, margin, bothVetoed, tmp26);
-    return tmp27;
+  var tmp18: SwiftInt := (tallyB).dealBreakerCount;
+  var tmp19: SwiftInt := (tallyA).dealBreakerCount;
+  if (tmp18 < tmp19) {
+    var tmp20: VerdictWinner := optionB0();
+    var tmp21: VerdictReason := dealBreakerVeto();
+    var tmp22: int := 5;
+    assert -9223372036854775808 <= tmp22 <= 9223372036854775807;
+    var tmp23: DecisionComparison := MakeDecisionComparison(tallyA, tallyB, tmp20, tmp21, margin, bothVetoed, tmp22);
+    return tmp23;
   } else {
   }
-  var tmp28: SwiftInt := (tallyA).mustCount;
-  var tmp29: SwiftInt := (tallyB).mustCount;
-  if (tmp28 > tmp29) {
-    var tmp30: SwiftInt := (tallyA).mustCount;
-    var tmp31: SwiftInt := (tallyB).mustCount;
-    var tmp32: int := (tmp30 - tmp31);
+  var tmp24: SwiftInt := (tallyA).mustCount;
+  var tmp25: SwiftInt := (tallyB).mustCount;
+  if (tmp24 > tmp25) {
+    var tmp26: SwiftInt := (tallyA).mustCount;
+    var tmp27: SwiftInt := (tallyB).mustCount;
+    var tmp28: int := (tmp26 - tmp27);
+    assert -9223372036854775808 <= tmp28 <= 9223372036854775807;
+    var mustDiff: SwiftInt := tmp28;
+    var tmp29: int := 15;
+    assert -9223372036854775808 <= tmp29 <= 9223372036854775807;
+    var tmp30: int := 10;
+    assert -9223372036854775808 <= tmp30 <= 9223372036854775807;
+    var tmp31: int := (mustDiff * tmp30);
+    assert -9223372036854775808 <= tmp31 <= 9223372036854775807;
+    var tmp32: int := (tmp29 + tmp31);
     assert -9223372036854775808 <= tmp32 <= 9223372036854775807;
-    var mustDiff: SwiftInt := tmp32;
-    var tmp33: int := 15;
+    var rawShift: SwiftInt := tmp32;
+    var tmp33: int := 40;
     assert -9223372036854775808 <= tmp33 <= 9223372036854775807;
-    var tmp34: int := 10;
-    assert -9223372036854775808 <= tmp34 <= 9223372036854775807;
-    var tmp35: int := (mustDiff * tmp34);
-    assert -9223372036854775808 <= tmp35 <= 9223372036854775807;
-    var tmp36: int := (tmp33 + tmp35);
-    assert -9223372036854775808 <= tmp36 <= 9223372036854775807;
-    var rawShift: SwiftInt := tmp36;
-    var tmp37: int := 40;
-    assert -9223372036854775808 <= tmp37 <= 9223372036854775807;
-    var tmp38: SwiftInt;
-    if (rawShift > tmp37) {
-      var tmp39: int := 40;
-      assert -9223372036854775808 <= tmp39 <= 9223372036854775807;
-      tmp38 := tmp39;
+    var tmp34: SwiftInt;
+    if (rawShift > tmp33) {
+      var tmp35: int := 40;
+      assert -9223372036854775808 <= tmp35 <= 9223372036854775807;
+      tmp34 := tmp35;
     } else {
-      tmp38 := rawShift;
+      tmp34 := rawShift;
     }
-    var shift: SwiftInt := tmp38;
-    var tmp40: VerdictWinner := optionA0();
-    var tmp41: VerdictReason := mustHaveAdvantage();
-    var tmp42: int := 50;
-    assert -9223372036854775808 <= tmp42 <= 9223372036854775807;
-    var tmp43: int := (tmp42 + shift);
-    assert -9223372036854775808 <= tmp43 <= 9223372036854775807;
-    var tmp44: DecisionComparison := MakeDecisionComparison(tallyA, tallyB, tmp40, tmp41, margin, bothVetoed, tmp43);
-    return tmp44;
+    var shift: SwiftInt := tmp34;
+    var tmp36: VerdictWinner := optionA0();
+    var tmp37: VerdictReason := mustHaveAdvantage();
+    var tmp38: int := 50;
+    assert -9223372036854775808 <= tmp38 <= 9223372036854775807;
+    var tmp39: int := (tmp38 + shift);
+    assert -9223372036854775808 <= tmp39 <= 9223372036854775807;
+    var tmp40: DecisionComparison := MakeDecisionComparison(tallyA, tallyB, tmp36, tmp37, margin, bothVetoed, tmp39);
+    return tmp40;
   } else {
   }
-  var tmp45: SwiftInt := (tallyB).mustCount;
-  var tmp46: SwiftInt := (tallyA).mustCount;
-  if (tmp45 > tmp46) {
-    var tmp47: SwiftInt := (tallyB).mustCount;
-    var tmp48: SwiftInt := (tallyA).mustCount;
-    var tmp49: int := (tmp47 - tmp48);
+  var tmp41: SwiftInt := (tallyB).mustCount;
+  var tmp42: SwiftInt := (tallyA).mustCount;
+  if (tmp41 > tmp42) {
+    var tmp43: SwiftInt := (tallyB).mustCount;
+    var tmp44: SwiftInt := (tallyA).mustCount;
+    var tmp45: int := (tmp43 - tmp44);
+    assert -9223372036854775808 <= tmp45 <= 9223372036854775807;
+    var mustDiff0: SwiftInt := tmp45;
+    var tmp46: int := 15;
+    assert -9223372036854775808 <= tmp46 <= 9223372036854775807;
+    var tmp47: int := 10;
+    assert -9223372036854775808 <= tmp47 <= 9223372036854775807;
+    var tmp48: int := (mustDiff0 * tmp47);
+    assert -9223372036854775808 <= tmp48 <= 9223372036854775807;
+    var tmp49: int := (tmp46 + tmp48);
     assert -9223372036854775808 <= tmp49 <= 9223372036854775807;
-    var mustDiff0: SwiftInt := tmp49;
-    var tmp50: int := 15;
+    var rawShift0: SwiftInt := tmp49;
+    var tmp50: int := 40;
     assert -9223372036854775808 <= tmp50 <= 9223372036854775807;
-    var tmp51: int := 10;
-    assert -9223372036854775808 <= tmp51 <= 9223372036854775807;
-    var tmp52: int := (mustDiff0 * tmp51);
-    assert -9223372036854775808 <= tmp52 <= 9223372036854775807;
-    var tmp53: int := (tmp50 + tmp52);
-    assert -9223372036854775808 <= tmp53 <= 9223372036854775807;
-    var rawShift1: SwiftInt := tmp53;
-    var tmp54: int := 40;
-    assert -9223372036854775808 <= tmp54 <= 9223372036854775807;
-    var tmp55: SwiftInt;
-    if (rawShift1 > tmp54) {
-      var tmp56: int := 40;
-      assert -9223372036854775808 <= tmp56 <= 9223372036854775807;
-      tmp55 := tmp56;
+    var tmp51: SwiftInt;
+    if (rawShift0 > tmp50) {
+      var tmp52: int := 40;
+      assert -9223372036854775808 <= tmp52 <= 9223372036854775807;
+      tmp51 := tmp52;
     } else {
-      tmp55 := rawShift1;
+      tmp51 := rawShift0;
     }
-    var shift2: SwiftInt := tmp55;
-    var tmp57: VerdictWinner := optionB1();
-    var tmp58: VerdictReason := mustHaveAdvantage();
-    var tmp59: int := 50;
-    assert -9223372036854775808 <= tmp59 <= 9223372036854775807;
-    var tmp60: int := (tmp59 - shift2);
-    assert -9223372036854775808 <= tmp60 <= 9223372036854775807;
-    var tmp61: DecisionComparison := MakeDecisionComparison(tallyA, tallyB, tmp57, tmp58, margin, bothVetoed, tmp60);
-    return tmp61;
+    var shift0: SwiftInt := tmp51;
+    var tmp53: VerdictWinner := optionB0();
+    var tmp54: VerdictReason := mustHaveAdvantage();
+    var tmp55: int := 50;
+    assert -9223372036854775808 <= tmp55 <= 9223372036854775807;
+    var tmp56: int := (tmp55 - shift0);
+    assert -9223372036854775808 <= tmp56 <= 9223372036854775807;
+    var tmp57: DecisionComparison := MakeDecisionComparison(tallyA, tallyB, tmp53, tmp54, margin, bothVetoed, tmp56);
+    return tmp57;
   } else {
   }
-  var tmp62: int := 0;
-  assert -9223372036854775808 <= tmp62 <= 9223372036854775807;
-  if (diff != tmp62) {
-    var tmp63: SwiftInt := (tallyA).proPoints;
-    var tmp64: SwiftInt := (tallyA).conPoints;
+  var tmp58: int := 0;
+  assert -9223372036854775808 <= tmp58 <= 9223372036854775807;
+  if (diff != tmp58) {
+    var tmp59: SwiftInt := (tallyA).proPoints;
+    var tmp60: SwiftInt := (tallyA).conPoints;
+    var tmp61: int := (tmp59 + tmp60);
+    assert -9223372036854775808 <= tmp61 <= 9223372036854775807;
+    var tmp62: SwiftInt := (tallyB).proPoints;
+    var tmp63: int := (tmp61 + tmp62);
+    assert -9223372036854775808 <= tmp63 <= 9223372036854775807;
+    var tmp64: SwiftInt := (tallyB).conPoints;
     var tmp65: int := (tmp63 + tmp64);
     assert -9223372036854775808 <= tmp65 <= 9223372036854775807;
-    var tmp66: SwiftInt := (tallyB).proPoints;
-    var tmp67: int := (tmp65 + tmp66);
-    assert -9223372036854775808 <= tmp67 <= 9223372036854775807;
-    var tmp68: SwiftInt := (tallyB).conPoints;
-    var tmp69: int := (tmp67 + tmp68);
-    assert -9223372036854775808 <= tmp69 <= 9223372036854775807;
-    var totalWeight: SwiftInt := tmp69;
-    var tmp70: int := 0;
-    assert -9223372036854775808 <= tmp70 <= 9223372036854775807;
-    var tmp71: SwiftInt;
-    if (totalWeight > tmp70) {
-      var tmp72: int := 50;
-      assert -9223372036854775808 <= tmp72 <= 9223372036854775807;
-      var tmp73: int := (margin * tmp72);
-      assert -9223372036854775808 <= tmp73 <= 9223372036854775807;
+    var totalWeight: SwiftInt := tmp65;
+    var tmp66: int := 0;
+    assert -9223372036854775808 <= tmp66 <= 9223372036854775807;
+    var tmp67: SwiftInt;
+    if (totalWeight > tmp66) {
+      var tmp68: int := 50;
+      assert -9223372036854775808 <= tmp68 <= 9223372036854775807;
+      var tmp69: int := (margin * tmp68);
+      assert -9223372036854775808 <= tmp69 <= 9223372036854775807;
       assert totalWeight != 0;
-      assert !(tmp73 == -9223372036854775808 && totalWeight == -1);
-      var tmp74: int := JSTruncDiv(tmp73, totalWeight);
+      assert !(tmp69 == -9223372036854775808 && totalWeight == -1);
+      var tmp70: int := JSTruncDiv(tmp69, totalWeight);
+      assert -9223372036854775808 <= tmp70 <= 9223372036854775807;
+      tmp67 := tmp70;
+    } else {
+      var tmp71: int := 50;
+      assert -9223372036854775808 <= tmp71 <= 9223372036854775807;
+      tmp67 := tmp71;
+    }
+    var scaled: SwiftInt := tmp67;
+    var tmp72: int := 1;
+    assert -9223372036854775808 <= tmp72 <= 9223372036854775807;
+    var tmp73: SwiftInt;
+    if (scaled < tmp72) {
+      var tmp74: int := 1;
       assert -9223372036854775808 <= tmp74 <= 9223372036854775807;
-      tmp71 := tmp74;
+      tmp73 := tmp74;
     } else {
       var tmp75: int := 50;
       assert -9223372036854775808 <= tmp75 <= 9223372036854775807;
-      tmp71 := tmp75;
-    }
-    var scaled: SwiftInt := tmp71;
-    var tmp76: int := 1;
-    assert -9223372036854775808 <= tmp76 <= 9223372036854775807;
-    var tmp77: SwiftInt;
-    if (scaled < tmp76) {
-      var tmp78: int := 1;
-      assert -9223372036854775808 <= tmp78 <= 9223372036854775807;
-      tmp77 := tmp78;
-    } else {
-      var tmp79: int := 50;
-      assert -9223372036854775808 <= tmp79 <= 9223372036854775807;
-      var tmp80: SwiftInt;
-      if (scaled > tmp79) {
-        var tmp81: int := 50;
-        assert -9223372036854775808 <= tmp81 <= 9223372036854775807;
-        tmp80 := tmp81;
+      var tmp76: SwiftInt;
+      if (scaled > tmp75) {
+        var tmp77: int := 50;
+        assert -9223372036854775808 <= tmp77 <= 9223372036854775807;
+        tmp76 := tmp77;
       } else {
-        tmp80 := scaled;
+        tmp76 := scaled;
       }
-      tmp77 := tmp80;
+      tmp73 := tmp76;
     }
-    var shift3: SwiftInt := tmp77;
-    var tmp82: int := 0;
-    assert -9223372036854775808 <= tmp82 <= 9223372036854775807;
-    if (diff > tmp82) {
-      var tmp83: VerdictWinner := optionA0();
-      var tmp84: VerdictReason := weightedScoreLead();
-      var tmp85: int := 50;
-      assert -9223372036854775808 <= tmp85 <= 9223372036854775807;
-      var tmp86: int := (tmp85 + shift3);
-      assert -9223372036854775808 <= tmp86 <= 9223372036854775807;
-      var tmp87: DecisionComparison := MakeDecisionComparison(tallyA, tallyB, tmp83, tmp84, margin, bothVetoed, tmp86);
-      return tmp87;
+    var shift1: SwiftInt := tmp73;
+    var tmp78: int := 0;
+    assert -9223372036854775808 <= tmp78 <= 9223372036854775807;
+    if (diff > tmp78) {
+      var tmp79: VerdictWinner := optionA0();
+      var tmp80: VerdictReason := weightedScoreLead();
+      var tmp81: int := 50;
+      assert -9223372036854775808 <= tmp81 <= 9223372036854775807;
+      var tmp82: int := (tmp81 + shift1);
+      assert -9223372036854775808 <= tmp82 <= 9223372036854775807;
+      var tmp83: DecisionComparison := MakeDecisionComparison(tallyA, tallyB, tmp79, tmp80, margin, bothVetoed, tmp82);
+      return tmp83;
     } else {
     }
-    var tmp88: VerdictWinner := optionB1();
-    var tmp89: VerdictReason := weightedScoreLead();
-    var tmp90: int := 50;
-    assert -9223372036854775808 <= tmp90 <= 9223372036854775807;
-    var tmp91: int := (tmp90 - shift3);
-    assert -9223372036854775808 <= tmp91 <= 9223372036854775807;
-    var tmp92: DecisionComparison := MakeDecisionComparison(tallyA, tallyB, tmp88, tmp89, margin, bothVetoed, tmp91);
-    return tmp92;
+    var tmp84: VerdictWinner := optionB0();
+    var tmp85: VerdictReason := weightedScoreLead();
+    var tmp86: int := 50;
+    assert -9223372036854775808 <= tmp86 <= 9223372036854775807;
+    var tmp87: int := (tmp86 - shift1);
+    assert -9223372036854775808 <= tmp87 <= 9223372036854775807;
+    var tmp88: DecisionComparison := MakeDecisionComparison(tallyA, tallyB, tmp84, tmp85, margin, bothVetoed, tmp87);
+    return tmp88;
   } else {
   }
-  var tmp93: VerdictWinner := tie();
-  var tmp94: VerdictReason := tied();
-  var tmp95: int := 0;
-  assert -9223372036854775808 <= tmp95 <= 9223372036854775807;
-  var tmp96: int := 50;
-  assert -9223372036854775808 <= tmp96 <= 9223372036854775807;
-  var tmp97: DecisionComparison := MakeDecisionComparison(tallyA, tallyB, tmp93, tmp94, tmp95, bothVetoed, tmp96);
-  return tmp97;
+  var tmp89: VerdictWinner := tie();
+  var tmp90: VerdictReason := tied();
+  var tmp91: int := 0;
+  assert -9223372036854775808 <= tmp91 <= 9223372036854775807;
+  var tmp92: int := 50;
+  assert -9223372036854775808 <= tmp92 <= 9223372036854775807;
+  var tmp93: DecisionComparison := MakeDecisionComparison(tallyA, tallyB, tmp89, tmp90, tmp91, bothVetoed, tmp92);
+  return tmp93;
   assert false;
 }
 
@@ -383,7 +383,7 @@ lemma ScoringEngine_compareTallies_ensures(tallyA: OptionTally, tallyB: OptionTa
   ensures ((ScoringEngine_compareTallies(tallyA, tallyB)).scoreMargin >= 0)
   ensures (((ScoringEngine_compareTallies(tallyA, tallyB)).balancePercentA >= 0) && ((ScoringEngine_compareTallies(tallyA, tallyB)).balancePercentA <= 100))
   ensures ((!((ScoringEngine_compareTallies(tallyA, tallyB)).winner == optionA0())) || ((ScoringEngine_compareTallies(tallyA, tallyB)).balancePercentA > 50))
-  ensures ((!((ScoringEngine_compareTallies(tallyA, tallyB)).winner == optionB1())) || ((ScoringEngine_compareTallies(tallyA, tallyB)).balancePercentA < 50))
+  ensures ((!((ScoringEngine_compareTallies(tallyA, tallyB)).winner == optionB0())) || ((ScoringEngine_compareTallies(tallyA, tallyB)).balancePercentA < 50))
   ensures ((!((ScoringEngine_compareTallies(tallyA, tallyB)).winner == tie())) || ((ScoringEngine_compareTallies(tallyA, tallyB)).balancePercentA == 50))
   ensures (((ScoringEngine_compareTallies(tallyA, tallyB)).winner == tie()) == ((ScoringEngine_compareTallies(tallyA, tallyB)).reason == tied()))
   ensures ((ScoringEngine_compareTallies(tallyA, tallyB)).bothHaveDealBreakers == (((tallyA).dealBreakerCount > 0) && ((tallyB).dealBreakerCount > 0)))
@@ -399,7 +399,7 @@ method ScoringEngine_evaluateDecision(decision: Decision) returns (res0: Decisio
   ensures (((((res0).tallyB).proCount as int) + (((res0).tallyB).conCount as int)) == |((decision).optionB).factors|)
   ensures (((res0).balancePercentA >= 0) && ((res0).balancePercentA <= 100))
   ensures ((!((res0).winner == optionA0())) || ((res0).balancePercentA > 50))
-  ensures ((!((res0).winner == optionB1())) || ((res0).balancePercentA < 50))
+  ensures ((!((res0).winner == optionB0())) || ((res0).balancePercentA < 50))
   ensures ((!((res0).winner == tie())) || ((res0).balancePercentA == 50))
 {
   var tmp1: DecisionOption := (decision).optionA;
@@ -635,15 +635,15 @@ by method {
 // Swift: swapped
 function VerdictWinner_swapped(self: VerdictWinner): VerdictWinner
 {
-  (match self { case optionA0() => optionB1() case optionB1() => optionA0() case tie() => tie() })
+  (match self { case optionA0() => optionB0() case optionB0() => optionA0() case tie() => tie() })
 }
 by method {
   match self {
     case optionA0() => {
-      var tmp1: VerdictWinner := optionB1();
+      var tmp1: VerdictWinner := optionB0();
       return tmp1;
     }
-    case optionB1() => {
+    case optionB0() => {
       var tmp2: VerdictWinner := optionA0();
       return tmp2;
     }

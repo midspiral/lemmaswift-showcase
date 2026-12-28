@@ -2,113 +2,113 @@
 
 
 // Swift: enroll
-method VaultKeyring_enroll(self_in2: VaultKeyring, id: SwiftUUID, seed: SwiftUInt32, role: EnvelopeRole, swift_label: SwiftText, createdAt: VaultTimestamp, ttlSeconds: SwiftUInt64, maxPayloadBytes: SwiftInt) returns (self: VaultKeyring, res1: SwiftResult<(), VaultError>)
-  requires ((|(self_in2).records| <= 9223372036854775807) && (|(self_in2).activeIds| <= 9223372036854775807) && (|(self_in2).revokedIds| <= 9223372036854775807))
+method VaultKeyring_enroll(self_in0: VaultKeyring, id: SwiftUUID, seed: SwiftUInt32, role: EnvelopeRole, swift_label: SwiftText, createdAt: VaultTimestamp, ttlSeconds: SwiftUInt64, maxPayloadBytes: SwiftInt) returns (self: VaultKeyring, res0: SwiftResult<(), VaultError>)
+  requires ((|(self_in0).records| <= 9223372036854775807) && (|(self_in0).activeIds| <= 9223372036854775807) && (|(self_in0).revokedIds| <= 9223372036854775807))
   requires (0 <= seed <= 4294967295)
   requires (0 <= ttlSeconds <= 18446744073709551615)
   requires (-9223372036854775808 <= maxPayloadBytes <= 9223372036854775807)
-  requires VaultKeyring_isValid(self_in2)
-  requires ((|(self_in2).records| < 1000000) && (|(self_in2).activeIds| < 1000000))
+  requires VaultKeyring_isValid(self_in0)
+  requires ((|(self_in0).records| < 1000000) && (|(self_in0).activeIds| < 1000000))
   requires VaultTimestamp_isNormalized(createdAt)
   requires ((maxPayloadBytes >= 0) && (maxPayloadBytes <= 65536))
   ensures VaultKeyring_isValid(self)
-  ensures ((self).revokedIds == (self_in2).revokedIds)
-  ensures (match res1 { case Ok(tmp3) => (!(id in (self_in2).revokedIds)) case Err(tmp3) => ((!(id in (self_in2).revokedIds)) || (tmp3 == keyRevoked())) })
-  ensures (match res1 { case Ok(tmp3) => (((id in (self).activeIds) && (!(id in (self).revokedIds))) && ((if id in (self).records then Some((self).records[id]) else None)).Some?) case Err(tmp3) => (self == self_in2) })
+  ensures ((self).revokedIds == (self_in0).revokedIds)
+  ensures (match res0 { case Ok(tmp1) => (!(id in (self_in0).revokedIds)) case Err(tmp1) => ((!(id in (self_in0).revokedIds)) || (tmp1 == keyRevoked())) })
+  ensures (match res0 { case Ok(tmp1) => (((id in (self).activeIds) && (!(id in (self).revokedIds))) && ((if id in (self).records then Some((self).records[id]) else None)).Some?) case Err(tmp1) => (self == self_in0) })
 {
-  self := self_in2;
-  var tmp3: SwiftSet<SwiftUUID> := (self).revokedIds;
-  var tmp4: bool := (id in tmp3);
-  if tmp4 {
-    var tmp5: VaultError := keyRevoked();
-    res1 := Err(tmp5);
+  self := self_in0;
+  var tmp1: SwiftSet<SwiftUUID> := (self).revokedIds;
+  var tmp2: bool := (id in tmp1);
+  if tmp2 {
+    var tmp3: VaultError := keyRevoked();
+    res0 := Err(tmp3);
     return;
   } else {
   }
-  var tmp6: SwiftSet<SwiftUUID> := (self).activeIds;
-  var tmp7: bool := (id in tmp6);
-  var tmp8: bool := tmp7;
-  if !tmp8 {
-    var tmp9: SwiftMap<SwiftUUID, KeyRecord> := (self).records;
-    var tmp10: Option<KeyRecord> := (if id in tmp9 then Some(tmp9[id]) else None);
-    var tmp11: bool := (tmp10).Some?;
-    tmp8 := tmp11;
+  var tmp4: SwiftSet<SwiftUUID> := (self).activeIds;
+  var tmp5: bool := (id in tmp4);
+  var tmp6: bool := tmp5;
+  if !tmp6 {
+    var tmp7: SwiftMap<SwiftUUID, KeyRecord> := (self).records;
+    var tmp8: Option<KeyRecord> := (if id in tmp7 then Some(tmp7[id]) else None);
+    var tmp9: bool := (tmp8).Some?;
+    tmp6 := tmp9;
   }
-  if tmp8 {
-    var tmp12: VaultError := keyAlreadyExists();
-    res1 := Err(tmp12);
+  if tmp6 {
+    var tmp10: VaultError := keyAlreadyExists();
+    res0 := Err(tmp10);
     return;
   } else {
   }
-  var tmp13: Option<SwiftUInt64> := VaultTimestamp_deadlineSeconds(createdAt, ttlSeconds);
-  var tmp14: Option<SwiftUInt64> := tmp13;
-  if tmp14.Some? {
-    var deadline: SwiftUInt64 := tmp14.value;
-    var tmp15: KeyRecord := KeyRecord_init(id, seed, role, swift_label, createdAt, deadline, maxPayloadBytes);
-    var rec: KeyRecord := tmp15;
-    var tmp16: SwiftMap<SwiftUUID, KeyRecord> := (self).records;
-    assert |tmp16[id := rec]| <= 9223372036854775807;
-    var tmp17: SwiftMap<SwiftUUID, KeyRecord> := (tmp16[id := rec]);
-    self := (self).(records := tmp17);
+  var tmp11: Option<SwiftUInt64> := VaultTimestamp_deadlineSeconds(createdAt, ttlSeconds);
+  var tmp12: Option<SwiftUInt64> := tmp11;
+  if tmp12.Some? {
+    var deadline: SwiftUInt64 := tmp12.value;
+    var tmp13: KeyRecord := KeyRecord_init(id, seed, role, swift_label, createdAt, deadline, maxPayloadBytes);
+    var rec: KeyRecord := tmp13;
+    var tmp14: SwiftMap<SwiftUUID, KeyRecord> := (self).records;
+    assert |tmp14[id := rec]| <= 9223372036854775807;
+    var tmp15: SwiftMap<SwiftUUID, KeyRecord> := (tmp14[id := rec]);
+    self := (self).(records := tmp15);
     var v: SwiftUUID := id;
-    var tmp18: SwiftSet<SwiftUUID> := (self).activeIds;
-    var tmp19: bool := (v in tmp18);
-    var tmp20: (bool, SwiftUUID) := ((!tmp19), v);
-    var v0: (bool, SwiftUUID) := tmp20;
-    var tmp21: SwiftSet<SwiftUUID> := (self).activeIds;
-    var tmp22: SwiftSet<SwiftUUID> := {v};
-    assert |tmp21 + tmp22| <= 9223372036854775807;
-    var tmp23: SwiftSet<SwiftUUID> := (tmp21 + tmp22);
-    self := (self).(activeIds := tmp23);
+    var tmp16: SwiftSet<SwiftUUID> := (self).activeIds;
+    var tmp17: bool := (v in tmp16);
+    var tmp18: (bool, SwiftUUID) := ((!tmp17), v);
+    var v0: (bool, SwiftUUID) := tmp18;
+    var tmp19: SwiftSet<SwiftUUID> := (self).activeIds;
+    var tmp20: SwiftSet<SwiftUUID> := {v};
+    assert |tmp19 + tmp20| <= 9223372036854775807;
+    var tmp21: SwiftSet<SwiftUUID> := (tmp19 + tmp20);
+    self := (self).(activeIds := tmp21);
   } else {
-    var tmp24: VaultError := deadlineOverflow();
-    res1 := Err(tmp24);
+    var tmp22: VaultError := deadlineOverflow();
+    res0 := Err(tmp22);
     return;
   }
-  res1 := Ok(());
+  res0 := Ok(());
 }
 
 // Swift: revoke
-method VaultKeyring_revoke(self_in1: VaultKeyring, ids: SwiftArray<SwiftUUID>) returns (self: VaultKeyring)
-  requires ((|(self_in1).records| <= 9223372036854775807) && (|(self_in1).activeIds| <= 9223372036854775807) && (|(self_in1).revokedIds| <= 9223372036854775807))
+method VaultKeyring_revoke(self_in0: VaultKeyring, ids: SwiftArray<SwiftUUID>) returns (self: VaultKeyring)
+  requires ((|(self_in0).records| <= 9223372036854775807) && (|(self_in0).activeIds| <= 9223372036854775807) && (|(self_in0).revokedIds| <= 9223372036854775807))
   requires (|ids| <= 9223372036854775807)
-  requires VaultKeyring_isValid(self_in1)
-  requires (((|(self_in1).records| < 1000000) && (|(self_in1).revokedIds| < 1000000)) && (|ids| < 1000000))
+  requires VaultKeyring_isValid(self_in0)
+  requires (((|(self_in0).records| < 1000000) && (|(self_in0).revokedIds| < 1000000)) && (|ids| < 1000000))
   ensures VaultKeyring_isValid(self)
-  ensures ((self).records == (self_in1).records)
-  ensures ((self_in1).revokedIds <= (self).revokedIds)
+  ensures ((self).records == (self_in0).records)
+  ensures ((self_in0).revokedIds <= (self).revokedIds)
   ensures ((self).activeIds !! (self).revokedIds)
-  ensures (forall q2: int {:nowarn} :: ((!((0 <= q2) && (q2 < |ids|))) || (!(ids[q2] in (self).activeIds))))
-  ensures (forall q2: int {:nowarn} :: ((!((0 <= q2) && (q2 < |ids|))) || ((!((if ids[q2] in (self).records then Some((self).records[ids[q2]]) else None)).Some?) || (ids[q2] in (self).revokedIds))))
+  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |ids|))) || (!(ids[q0] in (self).activeIds))))
+  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |ids|))) || ((!((if ids[q0] in (self).records then Some((self).records[ids[q0]]) else None)).Some?) || (ids[q0] in (self).revokedIds))))
 {
-  self := self_in1;
-  var tmp2: SwiftArray<SwiftUUID> := [];
-  var known: SwiftArray<SwiftUUID> := tmp2;
-  var tmp3: SwiftArray<SwiftUUID> := ids;
-  for tmp4: int := 0 to |tmp3|
-    invariant (|known| <= tmp4)
-    invariant (forall q5: int {:nowarn} :: ((!((0 <= q5) && (q5 < |known|))) || ((if known[q5] in (self).records then Some((self).records[known[q5]]) else None)).Some?))
-    invariant (forall q5: int {:nowarn} :: ((!((0 <= q5) && (q5 < tmp4))) || ((!((if ids[q5] in (self).records then Some((self).records[ids[q5]]) else None)).Some?) || (ids[q5] in known))))
+  self := self_in0;
+  var tmp1: SwiftArray<SwiftUUID> := [];
+  var known: SwiftArray<SwiftUUID> := tmp1;
+  var tmp2: SwiftArray<SwiftUUID> := ids;
+  for tmp3: int := 0 to |tmp2|
+    invariant (|known| <= tmp3)
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |known|))) || ((if known[q0] in (self).records then Some((self).records[known[q0]]) else None)).Some?))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < tmp3))) || ((!((if ids[q0] in (self).records then Some((self).records[ids[q0]]) else None)).Some?) || (ids[q0] in known))))
   {
-    var id: SwiftUUID := tmp3[tmp4];
-    var tmp5: SwiftMap<SwiftUUID, KeyRecord> := (self).records;
-    var tmp6: Option<KeyRecord> := (if id in tmp5 then Some(tmp5[id]) else None);
-    var tmp7: bool := (tmp6).Some?;
-    if tmp7 {
+    var id: SwiftUUID := tmp2[tmp3];
+    var tmp4: SwiftMap<SwiftUUID, KeyRecord> := (self).records;
+    var tmp5: Option<KeyRecord> := (if id in tmp4 then Some(tmp4[id]) else None);
+    var tmp6: bool := (tmp5).Some?;
+    if tmp6 {
       assert |known| < 9223372036854775807;
       known := known + [id];
     } else {
     }
   }
-  var tmp8: SwiftSet<SwiftUUID> := (self).revokedIds;
-  var tmp9: SwiftSet<SwiftUUID> := SeqToSet(known);
-  assert |tmp8 + tmp9| <= 9223372036854775807;
-  var tmp10: SwiftSet<SwiftUUID> := (tmp8 + tmp9);
-  self := (self).(revokedIds := tmp10);
-  var tmp11: SwiftSet<SwiftUUID> := (self).activeIds;
-  var tmp12: SwiftSet<SwiftUUID> := (self).revokedIds;
-  var tmp13: SwiftSet<SwiftUUID> := (tmp11 - tmp12);
-  self := (self).(activeIds := tmp13);
+  var tmp7: SwiftSet<SwiftUUID> := (self).revokedIds;
+  var tmp8: SwiftSet<SwiftUUID> := SeqToSet(known);
+  assert |tmp7 + tmp8| <= 9223372036854775807;
+  var tmp9: SwiftSet<SwiftUUID> := (tmp7 + tmp8);
+  self := (self).(revokedIds := tmp9);
+  var tmp10: SwiftSet<SwiftUUID> := (self).activeIds;
+  var tmp11: SwiftSet<SwiftUUID> := (self).revokedIds;
+  var tmp12: SwiftSet<SwiftUUID> := (tmp10 - tmp11);
+  self := (self).(activeIds := tmp12);
 }
 
 // Swift: mintNonce
@@ -136,60 +136,60 @@ method VaultKeyring_totalActiveBudget(self: VaultKeyring, ids: SwiftArray<SwiftU
   ensures (res0 >= 0)
   ensures (res0 <= ((|ids| as int) * (65536 as int)))
 {
-  forall i1: int {:nowarn} | 0 <= i1 < |ids| ensures true {
-    var x2: SwiftUUID := (ids)[i1];
-    var tmp3: SwiftSet<SwiftUUID> := (self).activeIds;
-    var tmp4: bool := (x2 in tmp3);
-    var tmp5: Option<KeyRecord>;
-    if tmp4 {
-      var tmp6: SwiftMap<SwiftUUID, KeyRecord> := (self).records;
-      var tmp7: Option<KeyRecord> := (if x2 in tmp6 then Some(tmp6[x2]) else None);
-      tmp5 := tmp7;
+  forall i0: int {:nowarn} | 0 <= i0 < |ids| ensures true {
+    var x0: SwiftUUID := (ids)[i0];
+    var tmp1: SwiftSet<SwiftUUID> := (self).activeIds;
+    var tmp2: bool := (x0 in tmp1);
+    var tmp3: Option<KeyRecord>;
+    if tmp2 {
+      var tmp4: SwiftMap<SwiftUUID, KeyRecord> := (self).records;
+      var tmp5: Option<KeyRecord> := (if x0 in tmp4 then Some(tmp4[x0]) else None);
+      tmp3 := tmp5;
     } else {
-      var tmp8: Option<KeyRecord> := None;
-      tmp5 := tmp8;
+      var tmp6: Option<KeyRecord> := None;
+      tmp3 := tmp6;
     }
   }
-  var tmp9: SwiftArray<KeyRecord> := SeqCompact<KeyRecord>(seq(|ids|, i9 requires 0 <= i9 < |ids| => var x10 := (ids)[i9]; (if (x10 in (self).activeIds) then (if x10 in (self).records then Some((self).records[x10]) else None) else None)));
-  var activeRecords: SwiftArray<KeyRecord> := tmp9;
-  var tmp10: int := 0;
-  assert -9223372036854775808 <= tmp10 <= 9223372036854775807;
-  var total: SwiftInt := tmp10;
-  var tmp11: SwiftArray<KeyRecord> := activeRecords;
-  for tmp12: int := 0 to |tmp11|
-    invariant ((0 <= total) && (total <= ((tmp12 as int) * (65536 as int))))
+  var tmp7: SwiftArray<KeyRecord> := SeqCompact<KeyRecord>(seq(|ids|, i1 requires 0 <= i1 < |ids| => var x1 := (ids)[i1]; (if (x1 in (self).activeIds) then (if x1 in (self).records then Some((self).records[x1]) else None) else None)));
+  var activeRecords: SwiftArray<KeyRecord> := tmp7;
+  var tmp8: int := 0;
+  assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
+  var total: SwiftInt := tmp8;
+  var tmp9: SwiftArray<KeyRecord> := activeRecords;
+  for tmp10: int := 0 to |tmp9|
+    invariant ((0 <= total) && (total <= ((tmp10 as int) * (65536 as int))))
   {
-    var rec: KeyRecord := tmp11[tmp12];
-    var tmp13: bool := KeyRecord_isUnexpired(rec, now);
-    if tmp13 {
+    var rec: KeyRecord := tmp9[tmp10];
+    var tmp11: bool := KeyRecord_isUnexpired(rec, now);
+    if tmp11 {
       var clamped: SwiftInt;
-      var tmp14: SwiftInt := (rec).maxPayloadBytes;
-      var v: SwiftInt := tmp14;
+      var tmp12: SwiftInt := (rec).maxPayloadBytes;
+      var v: SwiftInt := tmp12;
       label localfn_4321: {
-        var tmp15: int := 0;
-        assert -9223372036854775808 <= tmp15 <= 9223372036854775807;
-        if (v < tmp15) {
-          var tmp16: int := 0;
-          assert -9223372036854775808 <= tmp16 <= 9223372036854775807;
-          clamped := tmp16;
+        var tmp13: int := 0;
+        assert -9223372036854775808 <= tmp13 <= 9223372036854775807;
+        if (v < tmp13) {
+          var tmp14: int := 0;
+          assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
+          clamped := tmp14;
           break localfn_4321;
         } else {
         }
-        var tmp17: int := 65536;
-        assert -9223372036854775808 <= tmp17 <= 9223372036854775807;
-        if (v > tmp17) {
-          var tmp18: int := 65536;
-          assert -9223372036854775808 <= tmp18 <= 9223372036854775807;
-          clamped := tmp18;
+        var tmp15: int := 65536;
+        assert -9223372036854775808 <= tmp15 <= 9223372036854775807;
+        if (v > tmp15) {
+          var tmp16: int := 65536;
+          assert -9223372036854775808 <= tmp16 <= 9223372036854775807;
+          clamped := tmp16;
           break localfn_4321;
         } else {
         }
         clamped := v;
         break localfn_4321;
       }
-      var tmp19: int := (total + clamped);
-      assert -9223372036854775808 <= tmp19 <= 9223372036854775807;
-      total := tmp19;
+      var tmp17: int := (total + clamped);
+      assert -9223372036854775808 <= tmp17 <= 9223372036854775807;
+      total := tmp17;
     } else {
     }
   }
@@ -199,45 +199,45 @@ method VaultKeyring_totalActiveBudget(self: VaultKeyring, ids: SwiftArray<SwiftU
 }
 
 // Swift: cappedBudgetSum
-method VaultKeyring_cappedBudgetSum(budgets: SwiftArray<SwiftUInt16>) returns (res1: SwiftUInt16)
-  requires ((|budgets| <= 9223372036854775807) && (forall i2: int :: 0 <= i2 < |budgets| ==> (0 <= budgets[i2] <= 65535)))
-  ensures (0 <= res1 <= 65535)
-  ensures (res1 <= 65535)
+method VaultKeyring_cappedBudgetSum(budgets: SwiftArray<SwiftUInt16>) returns (res0: SwiftUInt16)
+  requires ((|budgets| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |budgets| ==> (0 <= budgets[i0] <= 65535)))
+  ensures (0 <= res0 <= 65535)
+  ensures (res0 <= 65535)
 {
-  var tmp2: int := 0;
+  var tmp1: int := 0;
+  assert 0 <= tmp1 <= 65535;
+  var initial: SwiftUInt16 := tmp1;
+  var tmp2: int := 65535;
   assert 0 <= tmp2 <= 65535;
-  var initial: SwiftUInt16 := tmp2;
-  var tmp3: int := 65535;
-  assert 0 <= tmp3 <= 65535;
-  var maxCap: SwiftUInt16 := tmp3;
+  var maxCap: SwiftUInt16 := tmp2;
   var v: SwiftUInt16 := initial;
-  var tmp4: SwiftArray<SwiftUInt16> := budgets;
-  for tmp5: int := 0 to |tmp4|
+  var tmp3: SwiftArray<SwiftUInt16> := budgets;
+  for tmp4: int := 0 to |tmp3|
   {
-    var v0: SwiftUInt16 := tmp4[tmp5];
+    var v0: SwiftUInt16 := tmp3[tmp4];
     label reduce_step_4598: {
       assert 0 <= v <= 4294967295;
-      var tmp6: SwiftUInt32 := AsSwiftUInt32(v);
+      var tmp5: SwiftUInt32 := AsSwiftUInt32(v);
       assert 0 <= v0 <= 4294967295;
-      var tmp7: SwiftUInt32 := AsSwiftUInt32(v0);
-      var tmp8: int := (tmp6 + tmp7);
+      var tmp6: SwiftUInt32 := AsSwiftUInt32(v0);
+      var tmp7: int := (tmp5 + tmp6);
+      assert 0 <= tmp7 <= 4294967295;
+      var sum: SwiftUInt32 := tmp7;
+      var tmp8: int := 65535;
       assert 0 <= tmp8 <= 4294967295;
-      var sum: SwiftUInt32 := tmp8;
-      var tmp9: int := 65535;
-      assert 0 <= tmp9 <= 4294967295;
-      var tmp10: SwiftUInt16;
-      if (sum > tmp9) {
-        tmp10 := maxCap;
+      var tmp9: SwiftUInt16;
+      if (sum > tmp8) {
+        tmp9 := maxCap;
       } else {
         assert 0 <= sum <= 65535;
-        var tmp11: SwiftUInt16 := AsSwiftUInt16(sum);
-        tmp10 := tmp11;
+        var tmp10: SwiftUInt16 := AsSwiftUInt16(sum);
+        tmp9 := tmp10;
       }
-      v := tmp10;
+      v := tmp9;
       break reduce_step_4598;
     }
   }
-  res1 := v;
+  res0 := v;
   return;
   assert false;
 }
@@ -248,16 +248,16 @@ function VaultKeyring_filterActive(self: VaultKeyring, candidates: SwiftArray<Sw
   requires (|candidates| <= 9223372036854775807)
   requires VaultKeyring_isValid(self)
 {
-  SeqFilter(candidates, (x1: SwiftUUID) => (x1 in (self).activeIds))
+  SeqFilter(candidates, (x0: SwiftUUID) => (x0 in (self).activeIds))
 }
 by method {
-  forall i1: int {:nowarn} | 0 <= i1 < |candidates| ensures true {
-    var x2: SwiftUUID := (candidates)[i1];
-    var tmp3: SwiftSet<SwiftUUID> := (self).activeIds;
-    var tmp4: bool := (x2 in tmp3);
+  forall i0: int {:nowarn} | 0 <= i0 < |candidates| ensures true {
+    var x0: SwiftUUID := (candidates)[i0];
+    var tmp1: SwiftSet<SwiftUUID> := (self).activeIds;
+    var tmp2: bool := (x0 in tmp1);
   }
-  var tmp5: SwiftArray<SwiftUUID> := SeqFilter(candidates, (x5: SwiftUUID) => (x5 in (self).activeIds));
-  return tmp5;
+  var tmp3: SwiftArray<SwiftUUID> := SeqFilter(candidates, (x1: SwiftUUID) => (x1 in (self).activeIds));
+  return tmp3;
   assert false;
 }
 
@@ -306,7 +306,7 @@ lemma VaultKeyring_canonicalPairFingerprint_ensures(a: SwiftText, b: SwiftText)
 function VaultKeyring_isValid(self: VaultKeyring): bool
   requires ((|(self).records| <= 9223372036854775807) && (|(self).activeIds| <= 9223372036854775807) && (|(self).revokedIds| <= 9223372036854775807))
 {
-  (var allKeys1 := ((self).records).Keys; ((((((self).nonceRange).lowerBound <= ((self).nonceRange).upperBound) && ((self).activeIds !! (self).revokedIds)) && ((self).activeIds <= allKeys1)) && ((self).revokedIds <= allKeys1)))
+  (var allKeys0 := ((self).records).Keys; ((((((self).nonceRange).lowerBound <= ((self).nonceRange).upperBound) && ((self).activeIds !! (self).revokedIds)) && ((self).activeIds <= allKeys0)) && ((self).revokedIds <= allKeys0)))
 }
 by method {
   var tmp1: SwiftMap<SwiftUUID, KeyRecord> := (self).records;

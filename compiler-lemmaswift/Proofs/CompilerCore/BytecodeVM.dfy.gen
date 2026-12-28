@@ -4,126 +4,126 @@
 // Swift: compile
 function compile(expr: Expr): seq<OpCode>
 {
-  (match expr { case literal(tmp10) => [push(tmp10)] case variable(tmp10) => [load(tmp10)] case add(tmp10, tmp11) => ((compile(tmp10) + compile(tmp11)) + [add0()]) case sub(tmp10, tmp11) => ((compile(tmp10) + compile(tmp11)) + [sub1()]) case mul(tmp10, tmp11) => ((compile(tmp10) + compile(tmp11)) + [mul2()]) case neg(tmp10) => (compile(tmp10) + [neg3()]) case eq(tmp10, tmp11) => ((compile(tmp10) + compile(tmp11)) + [eq4()]) case lt(tmp10, tmp11) => ((compile(tmp10) + compile(tmp11)) + [lt5()]) case ifZero(tmp10, tmp11, tmp12) => (var thenCode13 := compile(tmp11); (var elseCode14 := compile(tmp12); ((((compile(tmp10) + [jumpIfNonZero((|thenCode13| + 1))]) + thenCode13) + [jump(|elseCode14|)]) + elseCode14))) case letBind(tmp10, tmp11, tmp12) => (((([pushEnv()] + compile(tmp11)) + [bind(tmp10)]) + compile(tmp12)) + [popEnv()]) })
+  (match expr { case literal(tmp1) => [push(tmp1)] case variable(tmp1) => [load(tmp1)] case add(tmp1, tmp2) => ((compile(tmp1) + compile(tmp2)) + [add0()]) case sub(tmp1, tmp2) => ((compile(tmp1) + compile(tmp2)) + [sub0()]) case mul(tmp1, tmp2) => ((compile(tmp1) + compile(tmp2)) + [mul0()]) case neg(tmp1) => (compile(tmp1) + [neg0()]) case eq(tmp1, tmp2) => ((compile(tmp1) + compile(tmp2)) + [eq0()]) case lt(tmp1, tmp2) => ((compile(tmp1) + compile(tmp2)) + [lt0()]) case ifZero(tmp1, tmp2, tmp3) => (var thenCode0 := compile(tmp2); (var elseCode0 := compile(tmp3); ((((compile(tmp1) + [jumpIfNonZero((|thenCode0| + 1))]) + thenCode0) + [jump(|elseCode0|)]) + elseCode0))) case letBind(tmp1, tmp2, tmp3) => (((([pushEnv()] + compile(tmp2)) + [bind(tmp1)]) + compile(tmp3)) + [popEnv()]) })
 }
 by method {
   match expr {
-    case literal(tmp10) => {
-      var n: int := tmp10;
-      var tmp11: OpCode := push(n);
-      var tmp12: seq<OpCode> := [tmp11];
-      return tmp12;
+    case literal(tmp1) => {
+      var n: int := tmp1;
+      var tmp2: OpCode := push(n);
+      var tmp3: seq<OpCode> := [tmp2];
+      return tmp3;
     }
-    case variable(tmp13) => {
-      var name: SwiftText := tmp13;
-      var tmp14: OpCode := load(name);
-      var tmp15: seq<OpCode> := [tmp14];
-      return tmp15;
+    case variable(tmp4) => {
+      var name: SwiftText := tmp4;
+      var tmp5: OpCode := load(name);
+      var tmp6: seq<OpCode> := [tmp5];
+      return tmp6;
     }
-    case add(tmp16, tmp17) => {
-      var lhs: Expr := tmp16;
-      var rhs: Expr := tmp17;
-      var tmp18: seq<OpCode> := compile(lhs);
-      var tmp19: seq<OpCode> := compile(rhs);
-      var tmp20: seq<OpCode> := (tmp18 + tmp19);
-      var tmp21: OpCode := add0();
-      var tmp22: seq<OpCode> := [tmp21];
-      var tmp23: seq<OpCode> := (tmp20 + tmp22);
-      return tmp23;
+    case add(tmp7, tmp8) => {
+      var lhs: Expr := tmp7;
+      var rhs: Expr := tmp8;
+      var tmp9: seq<OpCode> := compile(lhs);
+      var tmp10: seq<OpCode> := compile(rhs);
+      var tmp11: seq<OpCode> := (tmp9 + tmp10);
+      var tmp12: OpCode := add0();
+      var tmp13: seq<OpCode> := [tmp12];
+      var tmp14: seq<OpCode> := (tmp11 + tmp13);
+      return tmp14;
     }
-    case sub(tmp24, tmp25) => {
-      var lhs0: Expr := tmp24;
-      var rhs1: Expr := tmp25;
-      var tmp26: seq<OpCode> := compile(lhs0);
-      var tmp27: seq<OpCode> := compile(rhs1);
-      var tmp28: seq<OpCode> := (tmp26 + tmp27);
-      var tmp29: OpCode := sub1();
-      var tmp30: seq<OpCode> := [tmp29];
-      var tmp31: seq<OpCode> := (tmp28 + tmp30);
-      return tmp31;
+    case sub(tmp15, tmp16) => {
+      var lhs0: Expr := tmp15;
+      var rhs0: Expr := tmp16;
+      var tmp17: seq<OpCode> := compile(lhs0);
+      var tmp18: seq<OpCode> := compile(rhs0);
+      var tmp19: seq<OpCode> := (tmp17 + tmp18);
+      var tmp20: OpCode := sub0();
+      var tmp21: seq<OpCode> := [tmp20];
+      var tmp22: seq<OpCode> := (tmp19 + tmp21);
+      return tmp22;
     }
-    case mul(tmp32, tmp33) => {
-      var lhs2: Expr := tmp32;
-      var rhs3: Expr := tmp33;
-      var tmp34: seq<OpCode> := compile(lhs2);
-      var tmp35: seq<OpCode> := compile(rhs3);
-      var tmp36: seq<OpCode> := (tmp34 + tmp35);
-      var tmp37: OpCode := mul2();
-      var tmp38: seq<OpCode> := [tmp37];
-      var tmp39: seq<OpCode> := (tmp36 + tmp38);
-      return tmp39;
+    case mul(tmp23, tmp24) => {
+      var lhs1: Expr := tmp23;
+      var rhs1: Expr := tmp24;
+      var tmp25: seq<OpCode> := compile(lhs1);
+      var tmp26: seq<OpCode> := compile(rhs1);
+      var tmp27: seq<OpCode> := (tmp25 + tmp26);
+      var tmp28: OpCode := mul0();
+      var tmp29: seq<OpCode> := [tmp28];
+      var tmp30: seq<OpCode> := (tmp27 + tmp29);
+      return tmp30;
     }
-    case neg(tmp40) => {
-      var inner: Expr := tmp40;
-      var tmp41: seq<OpCode> := compile(inner);
-      var tmp42: OpCode := neg3();
-      var tmp43: seq<OpCode> := [tmp42];
-      var tmp44: seq<OpCode> := (tmp41 + tmp43);
-      return tmp44;
+    case neg(tmp31) => {
+      var inner: Expr := tmp31;
+      var tmp32: seq<OpCode> := compile(inner);
+      var tmp33: OpCode := neg0();
+      var tmp34: seq<OpCode> := [tmp33];
+      var tmp35: seq<OpCode> := (tmp32 + tmp34);
+      return tmp35;
     }
-    case eq(tmp45, tmp46) => {
-      var lhs4: Expr := tmp45;
-      var rhs5: Expr := tmp46;
-      var tmp47: seq<OpCode> := compile(lhs4);
-      var tmp48: seq<OpCode> := compile(rhs5);
-      var tmp49: seq<OpCode> := (tmp47 + tmp48);
-      var tmp50: OpCode := eq4();
-      var tmp51: seq<OpCode> := [tmp50];
-      var tmp52: seq<OpCode> := (tmp49 + tmp51);
-      return tmp52;
+    case eq(tmp36, tmp37) => {
+      var lhs2: Expr := tmp36;
+      var rhs2: Expr := tmp37;
+      var tmp38: seq<OpCode> := compile(lhs2);
+      var tmp39: seq<OpCode> := compile(rhs2);
+      var tmp40: seq<OpCode> := (tmp38 + tmp39);
+      var tmp41: OpCode := eq0();
+      var tmp42: seq<OpCode> := [tmp41];
+      var tmp43: seq<OpCode> := (tmp40 + tmp42);
+      return tmp43;
     }
-    case lt(tmp53, tmp54) => {
-      var lhs6: Expr := tmp53;
-      var rhs7: Expr := tmp54;
-      var tmp55: seq<OpCode> := compile(lhs6);
-      var tmp56: seq<OpCode> := compile(rhs7);
-      var tmp57: seq<OpCode> := (tmp55 + tmp56);
-      var tmp58: OpCode := lt5();
-      var tmp59: seq<OpCode> := [tmp58];
-      var tmp60: seq<OpCode> := (tmp57 + tmp59);
-      return tmp60;
+    case lt(tmp44, tmp45) => {
+      var lhs3: Expr := tmp44;
+      var rhs3: Expr := tmp45;
+      var tmp46: seq<OpCode> := compile(lhs3);
+      var tmp47: seq<OpCode> := compile(rhs3);
+      var tmp48: seq<OpCode> := (tmp46 + tmp47);
+      var tmp49: OpCode := lt0();
+      var tmp50: seq<OpCode> := [tmp49];
+      var tmp51: seq<OpCode> := (tmp48 + tmp50);
+      return tmp51;
     }
-    case ifZero(tmp61, tmp62, tmp63) => {
-      var cond: Expr := tmp61;
-      var thenBranch: Expr := tmp62;
-      var elseBranch: Expr := tmp63;
-      var tmp64: seq<OpCode> := compile(cond);
-      var condCode: seq<OpCode> := tmp64;
-      var tmp65: seq<OpCode> := compile(thenBranch);
-      var thenCode: seq<OpCode> := tmp65;
-      var tmp66: seq<OpCode> := compile(elseBranch);
-      var elseCode: seq<OpCode> := tmp66;
-      var tmp67: int := |thenCode|;
-      var tmp68: int := 1;
-      var tmp69: int := (tmp67 + tmp68);
-      var tmp70: OpCode := jumpIfNonZero(tmp69);
-      var tmp71: seq<OpCode> := [tmp70];
-      var tmp72: seq<OpCode> := (condCode + tmp71);
-      var tmp73: seq<OpCode> := (tmp72 + thenCode);
-      var tmp74: int := |elseCode|;
-      var tmp75: OpCode := jump(tmp74);
-      var tmp76: seq<OpCode> := [tmp75];
-      var tmp77: seq<OpCode> := (tmp73 + tmp76);
-      var tmp78: seq<OpCode> := (tmp77 + elseCode);
-      return tmp78;
+    case ifZero(tmp52, tmp53, tmp54) => {
+      var cond: Expr := tmp52;
+      var thenBranch: Expr := tmp53;
+      var elseBranch: Expr := tmp54;
+      var tmp55: seq<OpCode> := compile(cond);
+      var condCode: seq<OpCode> := tmp55;
+      var tmp56: seq<OpCode> := compile(thenBranch);
+      var thenCode: seq<OpCode> := tmp56;
+      var tmp57: seq<OpCode> := compile(elseBranch);
+      var elseCode: seq<OpCode> := tmp57;
+      var tmp58: int := |thenCode|;
+      var tmp59: int := 1;
+      var tmp60: int := (tmp58 + tmp59);
+      var tmp61: OpCode := jumpIfNonZero(tmp60);
+      var tmp62: seq<OpCode> := [tmp61];
+      var tmp63: seq<OpCode> := (condCode + tmp62);
+      var tmp64: seq<OpCode> := (tmp63 + thenCode);
+      var tmp65: int := |elseCode|;
+      var tmp66: OpCode := jump(tmp65);
+      var tmp67: seq<OpCode> := [tmp66];
+      var tmp68: seq<OpCode> := (tmp64 + tmp67);
+      var tmp69: seq<OpCode> := (tmp68 + elseCode);
+      return tmp69;
     }
-    case letBind(tmp79, tmp80, tmp81) => {
-      var name8: SwiftText := tmp79;
-      var value: Expr := tmp80;
-      var body: Expr := tmp81;
-      var tmp82: OpCode := pushEnv();
+    case letBind(tmp70, tmp71, tmp72) => {
+      var name0: SwiftText := tmp70;
+      var value: Expr := tmp71;
+      var body: Expr := tmp72;
+      var tmp73: OpCode := pushEnv();
+      var tmp74: seq<OpCode> := [tmp73];
+      var tmp75: seq<OpCode> := compile(value);
+      var tmp76: seq<OpCode> := (tmp74 + tmp75);
+      var tmp77: OpCode := bind(name0);
+      var tmp78: seq<OpCode> := [tmp77];
+      var tmp79: seq<OpCode> := (tmp76 + tmp78);
+      var tmp80: seq<OpCode> := compile(body);
+      var tmp81: seq<OpCode> := (tmp79 + tmp80);
+      var tmp82: OpCode := popEnv();
       var tmp83: seq<OpCode> := [tmp82];
-      var tmp84: seq<OpCode> := compile(value);
-      var tmp85: seq<OpCode> := (tmp83 + tmp84);
-      var tmp86: OpCode := bind(name8);
-      var tmp87: seq<OpCode> := [tmp86];
-      var tmp88: seq<OpCode> := (tmp85 + tmp87);
-      var tmp89: seq<OpCode> := compile(body);
-      var tmp90: seq<OpCode> := (tmp88 + tmp89);
-      var tmp91: OpCode := popEnv();
-      var tmp92: seq<OpCode> := [tmp91];
-      var tmp93: seq<OpCode> := (tmp90 + tmp92);
-      return tmp93;
+      var tmp84: seq<OpCode> := (tmp81 + tmp83);
+      return tmp84;
     }
   }
   assert false;
@@ -144,220 +144,268 @@ by method {
 // Swift: stepVM
 function stepVM(program: seq<OpCode>, state: VMState): Option<VMState>
 {
-  (if (((state).pc < 0) || ((state).pc >= |program|)) then None else (var nextPC29 := ((state).pc + 1); (match program[(state).pc] { case push(tmp30) => Some(MakeVMState(nextPC29, ((state).stack + [tmp30]), (state).env, (state).envStack)) case load(tmp30) => Some(MakeVMState(nextPC29, ((state).stack + [(var tmp31 := (if tmp30 in (state).env then Some((state).env[tmp30]) else None); if tmp31.Some? then tmp31.value else 0)]), (state).env, (state).envStack)) case add0() => (if (|(state).stack| < 2) then None else (var n30 := |(state).stack|; Some(MakeVMState(nextPC29, ((state).stack[0..(n30 - 2)] + [((state).stack[(n30 - 2)] + (state).stack[(n30 - 1)])]), (state).env, (state).envStack)))) case sub1() => (if (|(state).stack| < 2) then None else (var n30 := |(state).stack|; Some(MakeVMState(nextPC29, ((state).stack[0..(n30 - 2)] + [((state).stack[(n30 - 2)] - (state).stack[(n30 - 1)])]), (state).env, (state).envStack)))) case mul2() => (if (|(state).stack| < 2) then None else (var n30 := |(state).stack|; Some(MakeVMState(nextPC29, ((state).stack[0..(n30 - 2)] + [((state).stack[(n30 - 2)] * (state).stack[(n30 - 1)])]), (state).env, (state).envStack)))) case neg3() => (if (|(state).stack| < 1) then None else (var n30 := |(state).stack|; Some(MakeVMState(nextPC29, ((state).stack[0..(n30 - 1)] + [(-(state).stack[(n30 - 1)])]), (state).env, (state).envStack)))) case eq4() => (if (|(state).stack| < 2) then None else (var n30 := |(state).stack|; Some(MakeVMState(nextPC29, ((state).stack[0..(n30 - 2)] + [(if ((state).stack[(n30 - 2)] == (state).stack[(n30 - 1)]) then 1 else 0)]), (state).env, (state).envStack)))) case lt5() => (if (|(state).stack| < 2) then None else (var n30 := |(state).stack|; Some(MakeVMState(nextPC29, ((state).stack[0..(n30 - 2)] + [(if ((state).stack[(n30 - 2)] < (state).stack[(n30 - 1)]) then 1 else 0)]), (state).env, (state).envStack)))) case jumpIfNonZero(tmp30) => (if (|(state).stack| < 1) then None else (var n31 := |(state).stack|; Some(MakeVMState((if ((state).stack[(n31 - 1)] != 0) then (nextPC29 + tmp30) else nextPC29), (state).stack[0..(n31 - 1)], (state).env, (state).envStack)))) case jump(tmp30) => Some(MakeVMState((nextPC29 + tmp30), (state).stack, (state).env, (state).envStack)) case pushEnv() => Some(MakeVMState(nextPC29, (state).stack, (state).env, ((state).envStack + [(state).env]))) case bind(tmp30) => (if (|(state).stack| < 1) then None else (var n31 := |(state).stack|; Some(MakeVMState(nextPC29, (state).stack[0..(n31 - 1)], (state).env[tmp30 := (state).stack[(n31 - 1)]], (state).envStack)))) case popEnv() => (if (|(state).envStack| < 1) then None else (var m30 := |(state).envStack|; Some(MakeVMState(nextPC29, (state).stack, (state).envStack[(m30 - 1)], (state).envStack[0..(m30 - 1)])))) })))
+  (if (((state).pc < 0) || ((state).pc >= |program|)) then None else (var nextPC0 := ((state).pc + 1); (match program[(state).pc] { case push(tmp1) => Some(MakeVMState(nextPC0, ((state).stack + [tmp1]), (state).env, (state).envStack)) case load(tmp1) => Some(MakeVMState(nextPC0, ((state).stack + [(var tmp2 := (if tmp1 in (state).env then Some((state).env[tmp1]) else None); if tmp2.Some? then tmp2.value else 0)]), (state).env, (state).envStack)) case add0() => (if (|(state).stack| < 2) then None else (var n8 := |(state).stack|; Some(MakeVMState(nextPC0, ((state).stack[0..(n8 - 2)] + [((state).stack[(n8 - 2)] + (state).stack[(n8 - 1)])]), (state).env, (state).envStack)))) case sub0() => (if (|(state).stack| < 2) then None else (var n8 := |(state).stack|; Some(MakeVMState(nextPC0, ((state).stack[0..(n8 - 2)] + [((state).stack[(n8 - 2)] - (state).stack[(n8 - 1)])]), (state).env, (state).envStack)))) case mul0() => (if (|(state).stack| < 2) then None else (var n8 := |(state).stack|; Some(MakeVMState(nextPC0, ((state).stack[0..(n8 - 2)] + [((state).stack[(n8 - 2)] * (state).stack[(n8 - 1)])]), (state).env, (state).envStack)))) case neg0() => (if (|(state).stack| < 1) then None else (var n8 := |(state).stack|; Some(MakeVMState(nextPC0, ((state).stack[0..(n8 - 1)] + [(-(state).stack[(n8 - 1)])]), (state).env, (state).envStack)))) case eq0() => (if (|(state).stack| < 2) then None else (var n8 := |(state).stack|; Some(MakeVMState(nextPC0, ((state).stack[0..(n8 - 2)] + [(if ((state).stack[(n8 - 2)] == (state).stack[(n8 - 1)]) then 1 else 0)]), (state).env, (state).envStack)))) case lt0() => (if (|(state).stack| < 2) then None else (var n8 := |(state).stack|; Some(MakeVMState(nextPC0, ((state).stack[0..(n8 - 2)] + [(if ((state).stack[(n8 - 2)] < (state).stack[(n8 - 1)]) then 1 else 0)]), (state).env, (state).envStack)))) case jumpIfNonZero(tmp1) => (if (|(state).stack| < 1) then None else (var n8 := |(state).stack|; Some(MakeVMState((if ((state).stack[(n8 - 1)] != 0) then (nextPC0 + tmp1) else nextPC0), (state).stack[0..(n8 - 1)], (state).env, (state).envStack)))) case jump(tmp1) => Some(MakeVMState((nextPC0 + tmp1), (state).stack, (state).env, (state).envStack)) case pushEnv() => Some(MakeVMState(nextPC0, (state).stack, (state).env, ((state).envStack + [(state).env]))) case bind(tmp1) => (if (|(state).stack| < 1) then None else (var n8 := |(state).stack|; Some(MakeVMState(nextPC0, (state).stack[0..(n8 - 1)], (state).env[tmp1 := (state).stack[(n8 - 1)]], (state).envStack)))) case popEnv() => (if (|(state).envStack| < 1) then None else (var m0 := |(state).envStack|; Some(MakeVMState(nextPC0, (state).stack, (state).envStack[(m0 - 1)], (state).envStack[0..(m0 - 1)])))) })))
 }
 by method {
-  var tmp29: int := (state).pc;
-  var tmp30: int := 0;
-  var tmp31: bool := (tmp29 < tmp30);
-  if !tmp31 {
-    var tmp32: int := (state).pc;
-    var tmp33: int := |program|;
-    tmp31 := (tmp32 >= tmp33);
+  var tmp1: int := (state).pc;
+  var tmp2: int := 0;
+  var tmp3: bool := (tmp1 < tmp2);
+  if !tmp3 {
+    var tmp4: int := (state).pc;
+    var tmp5: int := |program|;
+    tmp3 := (tmp4 >= tmp5);
   }
-  if tmp31 {
-    var tmp34: Option<VMState> := None;
-    return tmp34;
+  if tmp3 {
+    var tmp6: Option<VMState> := None;
+    return tmp6;
   } else {
   }
-  var tmp35: int := (state).pc;
-  assert 0 <= tmp35 < |program|;
-  var tmp36: OpCode := program[tmp35];
-  var op: OpCode := tmp36;
-  var tmp37: int := (state).pc;
-  var tmp38: int := 1;
-  var tmp39: int := (tmp37 + tmp38);
-  var nextPC: int := tmp39;
+  var tmp7: int := (state).pc;
+  assert 0 <= tmp7 < |program|;
+  var tmp8: OpCode := program[tmp7];
+  var op: OpCode := tmp8;
+  var tmp9: int := (state).pc;
+  var tmp10: int := 1;
+  var tmp11: int := (tmp9 + tmp10);
+  var nextPC: int := tmp11;
   match op {
-    case push(tmp40) => {
-      var n: int := tmp40;
-      var tmp41: seq<int> := (state).stack;
-      var tmp42: seq<int> := [n];
-      var tmp43: seq<int> := (tmp41 + tmp42);
-      var tmp44: map<SwiftText, int> := (state).env;
-      var tmp45: seq<map<SwiftText, int>> := (state).envStack;
-      var tmp46: VMState := MakeVMState(nextPC, tmp43, tmp44, tmp45);
-      var tmp47: Option<VMState> := Some(tmp46);
-      return tmp47;
+    case push(tmp12) => {
+      var n: int := tmp12;
+      var tmp13: seq<int> := (state).stack;
+      var tmp14: seq<int> := [n];
+      var tmp15: seq<int> := (tmp13 + tmp14);
+      var tmp16: map<SwiftText, int> := (state).env;
+      var tmp17: seq<map<SwiftText, int>> := (state).envStack;
+      var tmp18: VMState := MakeVMState(nextPC, tmp15, tmp16, tmp17);
+      var tmp19: Option<VMState> := Some(tmp18);
+      return tmp19;
     }
-    case load(tmp48) => {
-      var name: SwiftText := tmp48;
-      var tmp49: int;
-      var tmp50: map<SwiftText, int> := (state).env;
-      var tmp51: Option<int> := (if name in tmp50 then Some(tmp50[name]) else None);
-      var tmp52: Option<int> := tmp51;
-      if tmp52.Some? {
-        var tmp: int := tmp52.value;
-        tmp49 := tmp;
+    case load(tmp20) => {
+      var name: SwiftText := tmp20;
+      var tmp21: int;
+      var tmp22: map<SwiftText, int> := (state).env;
+      var tmp23: Option<int> := (if name in tmp22 then Some(tmp22[name]) else None);
+      var tmp24: Option<int> := tmp23;
+      if tmp24.Some? {
+        var tmp: int := tmp24.value;
+        tmp21 := tmp;
       } else {
-        var tmp53: int := 0;
-        tmp49 := tmp53;
+        var tmp25: int := 0;
+        tmp21 := tmp25;
       }
-      var v: int := tmp49;
-      var tmp54: seq<int> := (state).stack;
-      var tmp55: seq<int> := [v];
-      var tmp56: seq<int> := (tmp54 + tmp55);
-      var tmp57: map<SwiftText, int> := (state).env;
-      var tmp58: seq<map<SwiftText, int>> := (state).envStack;
-      var tmp59: VMState := MakeVMState(nextPC, tmp56, tmp57, tmp58);
-      var tmp60: Option<VMState> := Some(tmp59);
-      return tmp60;
+      var v: int := tmp21;
+      var tmp26: seq<int> := (state).stack;
+      var tmp27: seq<int> := [v];
+      var tmp28: seq<int> := (tmp26 + tmp27);
+      var tmp29: map<SwiftText, int> := (state).env;
+      var tmp30: seq<map<SwiftText, int>> := (state).envStack;
+      var tmp31: VMState := MakeVMState(nextPC, tmp28, tmp29, tmp30);
+      var tmp32: Option<VMState> := Some(tmp31);
+      return tmp32;
     }
     case add0() => {
-      var tmp61: seq<int> := (state).stack;
-      var tmp62: int := |tmp61|;
-      var tmp63: int := 2;
-      if (tmp62 < tmp63) {
-        var tmp64: Option<VMState> := None;
-        return tmp64;
+      var tmp33: seq<int> := (state).stack;
+      var tmp34: int := |tmp33|;
+      var tmp35: int := 2;
+      if (tmp34 < tmp35) {
+        var tmp36: Option<VMState> := None;
+        return tmp36;
       } else {
       }
+      var tmp37: seq<int> := (state).stack;
+      var tmp38: int := |tmp37|;
+      var n0: int := tmp38;
+      var tmp39: seq<int> := (state).stack;
+      var tmp40: int := 2;
+      var tmp41: int := (n0 - tmp40);
+      assert 0 <= tmp41 < |tmp39|;
+      var tmp42: int := tmp39[tmp41];
+      var lhs: int := tmp42;
+      var tmp43: seq<int> := (state).stack;
+      var tmp44: int := 1;
+      var tmp45: int := (n0 - tmp44);
+      assert 0 <= tmp45 < |tmp43|;
+      var tmp46: int := tmp43[tmp45];
+      var rhs: int := tmp46;
+      var tmp47: seq<int> := (state).stack;
+      var tmp48: int := 0;
+      var tmp49: int := 2;
+      var tmp50: int := (n0 - tmp49);
+      assert 0 <= tmp48 && tmp48 <= tmp50 && tmp50 <= |tmp47|;
+      var tmp51: seq<int> := tmp47[tmp48..tmp50];
+      var base: seq<int> := tmp51;
+      var tmp52: int := (lhs + rhs);
+      var tmp53: seq<int> := [tmp52];
+      var tmp54: seq<int> := (base + tmp53);
+      var tmp55: map<SwiftText, int> := (state).env;
+      var tmp56: seq<map<SwiftText, int>> := (state).envStack;
+      var tmp57: VMState := MakeVMState(nextPC, tmp54, tmp55, tmp56);
+      var tmp58: Option<VMState> := Some(tmp57);
+      return tmp58;
+    }
+    case sub0() => {
+      var tmp59: seq<int> := (state).stack;
+      var tmp60: int := |tmp59|;
+      var tmp61: int := 2;
+      if (tmp60 < tmp61) {
+        var tmp62: Option<VMState> := None;
+        return tmp62;
+      } else {
+      }
+      var tmp63: seq<int> := (state).stack;
+      var tmp64: int := |tmp63|;
+      var n1: int := tmp64;
       var tmp65: seq<int> := (state).stack;
-      var tmp66: int := |tmp65|;
-      var n0: int := tmp66;
-      var tmp67: seq<int> := (state).stack;
-      var tmp68: int := 2;
-      var tmp69: int := (n0 - tmp68);
-      assert 0 <= tmp69 < |tmp67|;
-      var tmp70: int := tmp67[tmp69];
-      var lhs: int := tmp70;
-      var tmp71: seq<int> := (state).stack;
-      var tmp72: int := 1;
-      var tmp73: int := (n0 - tmp72);
-      assert 0 <= tmp73 < |tmp71|;
-      var tmp74: int := tmp71[tmp73];
-      var rhs: int := tmp74;
-      var tmp75: seq<int> := (state).stack;
-      var tmp76: int := 0;
-      var tmp77: int := 2;
-      var tmp78: int := (n0 - tmp77);
-      assert 0 <= tmp76 && tmp76 <= tmp78 && tmp78 <= |tmp75|;
-      var tmp79: seq<int> := tmp75[tmp76..tmp78];
-      var base: seq<int> := tmp79;
-      var tmp80: int := (lhs + rhs);
-      var tmp81: seq<int> := [tmp80];
-      var tmp82: seq<int> := (base + tmp81);
-      var tmp83: map<SwiftText, int> := (state).env;
-      var tmp84: seq<map<SwiftText, int>> := (state).envStack;
-      var tmp85: VMState := MakeVMState(nextPC, tmp82, tmp83, tmp84);
-      var tmp86: Option<VMState> := Some(tmp85);
-      return tmp86;
+      var tmp66: int := 2;
+      var tmp67: int := (n1 - tmp66);
+      assert 0 <= tmp67 < |tmp65|;
+      var tmp68: int := tmp65[tmp67];
+      var lhs0: int := tmp68;
+      var tmp69: seq<int> := (state).stack;
+      var tmp70: int := 1;
+      var tmp71: int := (n1 - tmp70);
+      assert 0 <= tmp71 < |tmp69|;
+      var tmp72: int := tmp69[tmp71];
+      var rhs0: int := tmp72;
+      var tmp73: seq<int> := (state).stack;
+      var tmp74: int := 0;
+      var tmp75: int := 2;
+      var tmp76: int := (n1 - tmp75);
+      assert 0 <= tmp74 && tmp74 <= tmp76 && tmp76 <= |tmp73|;
+      var tmp77: seq<int> := tmp73[tmp74..tmp76];
+      var base0: seq<int> := tmp77;
+      var tmp78: int := (lhs0 - rhs0);
+      var tmp79: seq<int> := [tmp78];
+      var tmp80: seq<int> := (base0 + tmp79);
+      var tmp81: map<SwiftText, int> := (state).env;
+      var tmp82: seq<map<SwiftText, int>> := (state).envStack;
+      var tmp83: VMState := MakeVMState(nextPC, tmp80, tmp81, tmp82);
+      var tmp84: Option<VMState> := Some(tmp83);
+      return tmp84;
     }
-    case sub1() => {
-      var tmp87: seq<int> := (state).stack;
-      var tmp88: int := |tmp87|;
-      var tmp89: int := 2;
-      if (tmp88 < tmp89) {
-        var tmp90: Option<VMState> := None;
-        return tmp90;
+    case mul0() => {
+      var tmp85: seq<int> := (state).stack;
+      var tmp86: int := |tmp85|;
+      var tmp87: int := 2;
+      if (tmp86 < tmp87) {
+        var tmp88: Option<VMState> := None;
+        return tmp88;
       } else {
       }
+      var tmp89: seq<int> := (state).stack;
+      var tmp90: int := |tmp89|;
+      var n2: int := tmp90;
       var tmp91: seq<int> := (state).stack;
-      var tmp92: int := |tmp91|;
-      var n1: int := tmp92;
-      var tmp93: seq<int> := (state).stack;
-      var tmp94: int := 2;
-      var tmp95: int := (n1 - tmp94);
-      assert 0 <= tmp95 < |tmp93|;
-      var tmp96: int := tmp93[tmp95];
-      var lhs2: int := tmp96;
-      var tmp97: seq<int> := (state).stack;
-      var tmp98: int := 1;
-      var tmp99: int := (n1 - tmp98);
-      assert 0 <= tmp99 < |tmp97|;
-      var tmp100: int := tmp97[tmp99];
-      var rhs3: int := tmp100;
-      var tmp101: seq<int> := (state).stack;
-      var tmp102: int := 0;
-      var tmp103: int := 2;
-      var tmp104: int := (n1 - tmp103);
-      assert 0 <= tmp102 && tmp102 <= tmp104 && tmp104 <= |tmp101|;
-      var tmp105: seq<int> := tmp101[tmp102..tmp104];
-      var base4: seq<int> := tmp105;
-      var tmp106: int := (lhs2 - rhs3);
-      var tmp107: seq<int> := [tmp106];
-      var tmp108: seq<int> := (base4 + tmp107);
-      var tmp109: map<SwiftText, int> := (state).env;
-      var tmp110: seq<map<SwiftText, int>> := (state).envStack;
-      var tmp111: VMState := MakeVMState(nextPC, tmp108, tmp109, tmp110);
-      var tmp112: Option<VMState> := Some(tmp111);
-      return tmp112;
+      var tmp92: int := 2;
+      var tmp93: int := (n2 - tmp92);
+      assert 0 <= tmp93 < |tmp91|;
+      var tmp94: int := tmp91[tmp93];
+      var lhs1: int := tmp94;
+      var tmp95: seq<int> := (state).stack;
+      var tmp96: int := 1;
+      var tmp97: int := (n2 - tmp96);
+      assert 0 <= tmp97 < |tmp95|;
+      var tmp98: int := tmp95[tmp97];
+      var rhs1: int := tmp98;
+      var tmp99: seq<int> := (state).stack;
+      var tmp100: int := 0;
+      var tmp101: int := 2;
+      var tmp102: int := (n2 - tmp101);
+      assert 0 <= tmp100 && tmp100 <= tmp102 && tmp102 <= |tmp99|;
+      var tmp103: seq<int> := tmp99[tmp100..tmp102];
+      var base1: seq<int> := tmp103;
+      var tmp104: int := (lhs1 * rhs1);
+      var tmp105: seq<int> := [tmp104];
+      var tmp106: seq<int> := (base1 + tmp105);
+      var tmp107: map<SwiftText, int> := (state).env;
+      var tmp108: seq<map<SwiftText, int>> := (state).envStack;
+      var tmp109: VMState := MakeVMState(nextPC, tmp106, tmp107, tmp108);
+      var tmp110: Option<VMState> := Some(tmp109);
+      return tmp110;
     }
-    case mul2() => {
-      var tmp113: seq<int> := (state).stack;
-      var tmp114: int := |tmp113|;
-      var tmp115: int := 2;
-      if (tmp114 < tmp115) {
-        var tmp116: Option<VMState> := None;
-        return tmp116;
+    case neg0() => {
+      var tmp111: seq<int> := (state).stack;
+      var tmp112: int := |tmp111|;
+      var tmp113: int := 1;
+      if (tmp112 < tmp113) {
+        var tmp114: Option<VMState> := None;
+        return tmp114;
       } else {
       }
+      var tmp115: seq<int> := (state).stack;
+      var tmp116: int := |tmp115|;
+      var n3: int := tmp116;
       var tmp117: seq<int> := (state).stack;
-      var tmp118: int := |tmp117|;
-      var n5: int := tmp118;
-      var tmp119: seq<int> := (state).stack;
-      var tmp120: int := 2;
-      var tmp121: int := (n5 - tmp120);
-      assert 0 <= tmp121 < |tmp119|;
-      var tmp122: int := tmp119[tmp121];
-      var lhs6: int := tmp122;
-      var tmp123: seq<int> := (state).stack;
-      var tmp124: int := 1;
-      var tmp125: int := (n5 - tmp124);
-      assert 0 <= tmp125 < |tmp123|;
-      var tmp126: int := tmp123[tmp125];
-      var rhs7: int := tmp126;
-      var tmp127: seq<int> := (state).stack;
-      var tmp128: int := 0;
-      var tmp129: int := 2;
-      var tmp130: int := (n5 - tmp129);
-      assert 0 <= tmp128 && tmp128 <= tmp130 && tmp130 <= |tmp127|;
-      var tmp131: seq<int> := tmp127[tmp128..tmp130];
-      var base8: seq<int> := tmp131;
-      var tmp132: int := (lhs6 * rhs7);
-      var tmp133: seq<int> := [tmp132];
-      var tmp134: seq<int> := (base8 + tmp133);
-      var tmp135: map<SwiftText, int> := (state).env;
-      var tmp136: seq<map<SwiftText, int>> := (state).envStack;
-      var tmp137: VMState := MakeVMState(nextPC, tmp134, tmp135, tmp136);
-      var tmp138: Option<VMState> := Some(tmp137);
-      return tmp138;
+      var tmp118: int := 1;
+      var tmp119: int := (n3 - tmp118);
+      assert 0 <= tmp119 < |tmp117|;
+      var tmp120: int := tmp117[tmp119];
+      var top: int := tmp120;
+      var tmp121: seq<int> := (state).stack;
+      var tmp122: int := 0;
+      var tmp123: int := 1;
+      var tmp124: int := (n3 - tmp123);
+      assert 0 <= tmp122 && tmp122 <= tmp124 && tmp124 <= |tmp121|;
+      var tmp125: seq<int> := tmp121[tmp122..tmp124];
+      var base2: seq<int> := tmp125;
+      var tmp126: int := (-top);
+      var tmp127: seq<int> := [tmp126];
+      var tmp128: seq<int> := (base2 + tmp127);
+      var tmp129: map<SwiftText, int> := (state).env;
+      var tmp130: seq<map<SwiftText, int>> := (state).envStack;
+      var tmp131: VMState := MakeVMState(nextPC, tmp128, tmp129, tmp130);
+      var tmp132: Option<VMState> := Some(tmp131);
+      return tmp132;
     }
-    case neg3() => {
-      var tmp139: seq<int> := (state).stack;
-      var tmp140: int := |tmp139|;
-      var tmp141: int := 1;
-      if (tmp140 < tmp141) {
-        var tmp142: Option<VMState> := None;
-        return tmp142;
+    case eq0() => {
+      var tmp133: seq<int> := (state).stack;
+      var tmp134: int := |tmp133|;
+      var tmp135: int := 2;
+      if (tmp134 < tmp135) {
+        var tmp136: Option<VMState> := None;
+        return tmp136;
       } else {
       }
+      var tmp137: seq<int> := (state).stack;
+      var tmp138: int := |tmp137|;
+      var n4: int := tmp138;
+      var tmp139: seq<int> := (state).stack;
+      var tmp140: int := 2;
+      var tmp141: int := (n4 - tmp140);
+      assert 0 <= tmp141 < |tmp139|;
+      var tmp142: int := tmp139[tmp141];
+      var lhs2: int := tmp142;
       var tmp143: seq<int> := (state).stack;
-      var tmp144: int := |tmp143|;
-      var n9: int := tmp144;
-      var tmp145: seq<int> := (state).stack;
-      var tmp146: int := 1;
-      var tmp147: int := (n9 - tmp146);
-      assert 0 <= tmp147 < |tmp145|;
-      var tmp148: int := tmp145[tmp147];
-      var top: int := tmp148;
-      var tmp149: seq<int> := (state).stack;
-      var tmp150: int := 0;
-      var tmp151: int := 1;
-      var tmp152: int := (n9 - tmp151);
-      assert 0 <= tmp150 && tmp150 <= tmp152 && tmp152 <= |tmp149|;
-      var tmp153: seq<int> := tmp149[tmp150..tmp152];
-      var base10: seq<int> := tmp153;
-      var tmp154: int := (-top);
-      var tmp155: seq<int> := [tmp154];
-      var tmp156: seq<int> := (base10 + tmp155);
+      var tmp144: int := 1;
+      var tmp145: int := (n4 - tmp144);
+      assert 0 <= tmp145 < |tmp143|;
+      var tmp146: int := tmp143[tmp145];
+      var rhs2: int := tmp146;
+      var tmp147: seq<int> := (state).stack;
+      var tmp148: int := 0;
+      var tmp149: int := 2;
+      var tmp150: int := (n4 - tmp149);
+      assert 0 <= tmp148 && tmp148 <= tmp150 && tmp150 <= |tmp147|;
+      var tmp151: seq<int> := tmp147[tmp148..tmp150];
+      var base3: seq<int> := tmp151;
+      var tmp152: int;
+      if (lhs2 == rhs2) {
+        var tmp153: int := 1;
+        tmp152 := tmp153;
+      } else {
+        var tmp154: int := 0;
+        tmp152 := tmp154;
+      }
+      var res: int := tmp152;
+      var tmp155: seq<int> := [res];
+      var tmp156: seq<int> := (base3 + tmp155);
       var tmp157: map<SwiftText, int> := (state).env;
       var tmp158: seq<map<SwiftText, int>> := (state).envStack;
       var tmp159: VMState := MakeVMState(nextPC, tmp156, tmp157, tmp158);
       var tmp160: Option<VMState> := Some(tmp159);
       return tmp160;
     }
-    case eq4() => {
+    case lt0() => {
       var tmp161: seq<int> := (state).stack;
       var tmp162: int := |tmp161|;
       var tmp163: int := 2;
@@ -368,216 +416,168 @@ by method {
       }
       var tmp165: seq<int> := (state).stack;
       var tmp166: int := |tmp165|;
-      var n11: int := tmp166;
+      var n5: int := tmp166;
       var tmp167: seq<int> := (state).stack;
       var tmp168: int := 2;
-      var tmp169: int := (n11 - tmp168);
+      var tmp169: int := (n5 - tmp168);
       assert 0 <= tmp169 < |tmp167|;
       var tmp170: int := tmp167[tmp169];
-      var lhs12: int := tmp170;
+      var lhs3: int := tmp170;
       var tmp171: seq<int> := (state).stack;
       var tmp172: int := 1;
-      var tmp173: int := (n11 - tmp172);
+      var tmp173: int := (n5 - tmp172);
       assert 0 <= tmp173 < |tmp171|;
       var tmp174: int := tmp171[tmp173];
-      var rhs13: int := tmp174;
+      var rhs3: int := tmp174;
       var tmp175: seq<int> := (state).stack;
       var tmp176: int := 0;
       var tmp177: int := 2;
-      var tmp178: int := (n11 - tmp177);
+      var tmp178: int := (n5 - tmp177);
       assert 0 <= tmp176 && tmp176 <= tmp178 && tmp178 <= |tmp175|;
       var tmp179: seq<int> := tmp175[tmp176..tmp178];
-      var base14: seq<int> := tmp179;
+      var base4: seq<int> := tmp179;
       var tmp180: int;
-      if (lhs12 == rhs13) {
+      if (lhs3 < rhs3) {
         var tmp181: int := 1;
         tmp180 := tmp181;
       } else {
         var tmp182: int := 0;
         tmp180 := tmp182;
       }
-      var res: int := tmp180;
-      var tmp183: seq<int> := [res];
-      var tmp184: seq<int> := (base14 + tmp183);
+      var res1: int := tmp180;
+      var tmp183: seq<int> := [res1];
+      var tmp184: seq<int> := (base4 + tmp183);
       var tmp185: map<SwiftText, int> := (state).env;
       var tmp186: seq<map<SwiftText, int>> := (state).envStack;
       var tmp187: VMState := MakeVMState(nextPC, tmp184, tmp185, tmp186);
       var tmp188: Option<VMState> := Some(tmp187);
       return tmp188;
     }
-    case lt5() => {
-      var tmp189: seq<int> := (state).stack;
-      var tmp190: int := |tmp189|;
-      var tmp191: int := 2;
-      if (tmp190 < tmp191) {
-        var tmp192: Option<VMState> := None;
-        return tmp192;
+    case jumpIfNonZero(tmp189) => {
+      var offset: int := tmp189;
+      var tmp190: seq<int> := (state).stack;
+      var tmp191: int := |tmp190|;
+      var tmp192: int := 1;
+      if (tmp191 < tmp192) {
+        var tmp193: Option<VMState> := None;
+        return tmp193;
       } else {
       }
-      var tmp193: seq<int> := (state).stack;
-      var tmp194: int := |tmp193|;
-      var n15: int := tmp194;
-      var tmp195: seq<int> := (state).stack;
-      var tmp196: int := 2;
-      var tmp197: int := (n15 - tmp196);
-      assert 0 <= tmp197 < |tmp195|;
-      var tmp198: int := tmp195[tmp197];
-      var lhs16: int := tmp198;
-      var tmp199: seq<int> := (state).stack;
-      var tmp200: int := 1;
-      var tmp201: int := (n15 - tmp200);
-      assert 0 <= tmp201 < |tmp199|;
-      var tmp202: int := tmp199[tmp201];
-      var rhs17: int := tmp202;
-      var tmp203: seq<int> := (state).stack;
-      var tmp204: int := 0;
-      var tmp205: int := 2;
-      var tmp206: int := (n15 - tmp205);
-      assert 0 <= tmp204 && tmp204 <= tmp206 && tmp206 <= |tmp203|;
-      var tmp207: seq<int> := tmp203[tmp204..tmp206];
-      var base18: seq<int> := tmp207;
-      var tmp208: int;
-      if (lhs16 < rhs17) {
-        var tmp209: int := 1;
-        tmp208 := tmp209;
+      var tmp194: seq<int> := (state).stack;
+      var tmp195: int := |tmp194|;
+      var n6: int := tmp195;
+      var tmp196: seq<int> := (state).stack;
+      var tmp197: int := 1;
+      var tmp198: int := (n6 - tmp197);
+      assert 0 <= tmp198 < |tmp196|;
+      var tmp199: int := tmp196[tmp198];
+      var top0: int := tmp199;
+      var tmp200: seq<int> := (state).stack;
+      var tmp201: int := 0;
+      var tmp202: int := 1;
+      var tmp203: int := (n6 - tmp202);
+      assert 0 <= tmp201 && tmp201 <= tmp203 && tmp203 <= |tmp200|;
+      var tmp204: seq<int> := tmp200[tmp201..tmp203];
+      var base5: seq<int> := tmp204;
+      var tmp205: int := 0;
+      var tmp206: int;
+      if (top0 != tmp205) {
+        var tmp207: int := (nextPC + offset);
+        tmp206 := tmp207;
       } else {
-        var tmp210: int := 0;
-        tmp208 := tmp210;
+        tmp206 := nextPC;
       }
-      var res19: int := tmp208;
-      var tmp211: seq<int> := [res19];
-      var tmp212: seq<int> := (base18 + tmp211);
-      var tmp213: map<SwiftText, int> := (state).env;
-      var tmp214: seq<map<SwiftText, int>> := (state).envStack;
-      var tmp215: VMState := MakeVMState(nextPC, tmp212, tmp213, tmp214);
-      var tmp216: Option<VMState> := Some(tmp215);
-      return tmp216;
+      var targetPC: int := tmp206;
+      var tmp208: map<SwiftText, int> := (state).env;
+      var tmp209: seq<map<SwiftText, int>> := (state).envStack;
+      var tmp210: VMState := MakeVMState(targetPC, base5, tmp208, tmp209);
+      var tmp211: Option<VMState> := Some(tmp210);
+      return tmp211;
     }
-    case jumpIfNonZero(tmp217) => {
-      var offset: int := tmp217;
-      var tmp218: seq<int> := (state).stack;
-      var tmp219: int := |tmp218|;
-      var tmp220: int := 1;
-      if (tmp219 < tmp220) {
-        var tmp221: Option<VMState> := None;
-        return tmp221;
-      } else {
-      }
-      var tmp222: seq<int> := (state).stack;
-      var tmp223: int := |tmp222|;
-      var n20: int := tmp223;
-      var tmp224: seq<int> := (state).stack;
-      var tmp225: int := 1;
-      var tmp226: int := (n20 - tmp225);
-      assert 0 <= tmp226 < |tmp224|;
-      var tmp227: int := tmp224[tmp226];
-      var top21: int := tmp227;
+    case jump(tmp212) => {
+      var offset0: int := tmp212;
+      var tmp213: int := (nextPC + offset0);
+      var tmp214: seq<int> := (state).stack;
+      var tmp215: map<SwiftText, int> := (state).env;
+      var tmp216: seq<map<SwiftText, int>> := (state).envStack;
+      var tmp217: VMState := MakeVMState(tmp213, tmp214, tmp215, tmp216);
+      var tmp218: Option<VMState> := Some(tmp217);
+      return tmp218;
+    }
+    case pushEnv() => {
+      var tmp219: seq<int> := (state).stack;
+      var tmp220: map<SwiftText, int> := (state).env;
+      var tmp221: seq<map<SwiftText, int>> := (state).envStack;
+      var tmp222: map<SwiftText, int> := (state).env;
+      var tmp223: seq<map<SwiftText, int>> := [tmp222];
+      var tmp224: seq<map<SwiftText, int>> := (tmp221 + tmp223);
+      var tmp225: VMState := MakeVMState(nextPC, tmp219, tmp220, tmp224);
+      var tmp226: Option<VMState> := Some(tmp225);
+      return tmp226;
+    }
+    case bind(tmp227) => {
+      var name0: SwiftText := tmp227;
       var tmp228: seq<int> := (state).stack;
-      var tmp229: int := 0;
+      var tmp229: int := |tmp228|;
       var tmp230: int := 1;
-      var tmp231: int := (n20 - tmp230);
-      assert 0 <= tmp229 && tmp229 <= tmp231 && tmp231 <= |tmp228|;
-      var tmp232: seq<int> := tmp228[tmp229..tmp231];
-      var base22: seq<int> := tmp232;
-      var tmp233: int := 0;
-      var tmp234: int;
-      if (top21 != tmp233) {
-        var tmp235: int := (nextPC + offset);
-        tmp234 := tmp235;
+      if (tmp229 < tmp230) {
+        var tmp231: Option<VMState> := None;
+        return tmp231;
       } else {
-        tmp234 := nextPC;
       }
-      var targetPC: int := tmp234;
-      var tmp236: map<SwiftText, int> := (state).env;
-      var tmp237: seq<map<SwiftText, int>> := (state).envStack;
-      var tmp238: VMState := MakeVMState(targetPC, base22, tmp236, tmp237);
-      var tmp239: Option<VMState> := Some(tmp238);
-      return tmp239;
-    }
-    case jump(tmp240) => {
-      var offset23: int := tmp240;
-      var tmp241: int := (nextPC + offset23);
-      var tmp242: seq<int> := (state).stack;
+      var tmp232: seq<int> := (state).stack;
+      var tmp233: int := |tmp232|;
+      var n7: int := tmp233;
+      var tmp234: seq<int> := (state).stack;
+      var tmp235: int := 1;
+      var tmp236: int := (n7 - tmp235);
+      assert 0 <= tmp236 < |tmp234|;
+      var tmp237: int := tmp234[tmp236];
+      var top1: int := tmp237;
+      var tmp238: seq<int> := (state).stack;
+      var tmp239: int := 0;
+      var tmp240: int := 1;
+      var tmp241: int := (n7 - tmp240);
+      assert 0 <= tmp239 && tmp239 <= tmp241 && tmp241 <= |tmp238|;
+      var tmp242: seq<int> := tmp238[tmp239..tmp241];
+      var base6: seq<int> := tmp242;
       var tmp243: map<SwiftText, int> := (state).env;
+      var nextEnv: map<SwiftText, int> := tmp243;
+      nextEnv := nextEnv[name0 := top1];
       var tmp244: seq<map<SwiftText, int>> := (state).envStack;
-      var tmp245: VMState := MakeVMState(tmp241, tmp242, tmp243, tmp244);
+      var tmp245: VMState := MakeVMState(nextPC, base6, nextEnv, tmp244);
       var tmp246: Option<VMState> := Some(tmp245);
       return tmp246;
     }
-    case pushEnv() => {
-      var tmp247: seq<int> := (state).stack;
-      var tmp248: map<SwiftText, int> := (state).env;
-      var tmp249: seq<map<SwiftText, int>> := (state).envStack;
-      var tmp250: map<SwiftText, int> := (state).env;
-      var tmp251: seq<map<SwiftText, int>> := [tmp250];
-      var tmp252: seq<map<SwiftText, int>> := (tmp249 + tmp251);
-      var tmp253: VMState := MakeVMState(nextPC, tmp247, tmp248, tmp252);
-      var tmp254: Option<VMState> := Some(tmp253);
-      return tmp254;
-    }
-    case bind(tmp255) => {
-      var name24: SwiftText := tmp255;
-      var tmp256: seq<int> := (state).stack;
-      var tmp257: int := |tmp256|;
-      var tmp258: int := 1;
-      if (tmp257 < tmp258) {
-        var tmp259: Option<VMState> := None;
-        return tmp259;
-      } else {
-      }
-      var tmp260: seq<int> := (state).stack;
-      var tmp261: int := |tmp260|;
-      var n25: int := tmp261;
-      var tmp262: seq<int> := (state).stack;
-      var tmp263: int := 1;
-      var tmp264: int := (n25 - tmp263);
-      assert 0 <= tmp264 < |tmp262|;
-      var tmp265: int := tmp262[tmp264];
-      var top26: int := tmp265;
-      var tmp266: seq<int> := (state).stack;
-      var tmp267: int := 0;
-      var tmp268: int := 1;
-      var tmp269: int := (n25 - tmp268);
-      assert 0 <= tmp267 && tmp267 <= tmp269 && tmp269 <= |tmp266|;
-      var tmp270: seq<int> := tmp266[tmp267..tmp269];
-      var base27: seq<int> := tmp270;
-      var tmp271: map<SwiftText, int> := (state).env;
-      var nextEnv: map<SwiftText, int> := tmp271;
-      nextEnv := nextEnv[name24 := top26];
-      var tmp272: seq<map<SwiftText, int>> := (state).envStack;
-      var tmp273: VMState := MakeVMState(nextPC, base27, nextEnv, tmp272);
-      var tmp274: Option<VMState> := Some(tmp273);
-      return tmp274;
-    }
     case popEnv() => {
-      var tmp275: seq<map<SwiftText, int>> := (state).envStack;
-      var tmp276: int := |tmp275|;
-      var tmp277: int := 1;
-      if (tmp276 < tmp277) {
-        var tmp278: Option<VMState> := None;
-        return tmp278;
+      var tmp247: seq<map<SwiftText, int>> := (state).envStack;
+      var tmp248: int := |tmp247|;
+      var tmp249: int := 1;
+      if (tmp248 < tmp249) {
+        var tmp250: Option<VMState> := None;
+        return tmp250;
       } else {
       }
-      var tmp279: seq<map<SwiftText, int>> := (state).envStack;
-      var tmp280: int := |tmp279|;
-      var m: int := tmp280;
-      var tmp281: seq<map<SwiftText, int>> := (state).envStack;
-      var tmp282: int := 1;
-      var tmp283: int := (m - tmp282);
-      assert 0 <= tmp283 < |tmp281|;
-      var tmp284: map<SwiftText, int> := tmp281[tmp283];
-      var saved: map<SwiftText, int> := tmp284;
-      var tmp285: seq<map<SwiftText, int>> := (state).envStack;
-      var tmp286: int := 0;
-      var tmp287: int := 1;
-      var tmp288: int := (m - tmp287);
-      assert 0 <= tmp286 && tmp286 <= tmp288 && tmp288 <= |tmp285|;
-      var tmp289: seq<map<SwiftText, int>> := tmp285[tmp286..tmp288];
-      var restEnv: seq<map<SwiftText, int>> := tmp289;
-      var tmp290: seq<int> := (state).stack;
-      var tmp291: VMState := MakeVMState(nextPC, tmp290, saved, restEnv);
-      var tmp292: Option<VMState> := Some(tmp291);
-      return tmp292;
+      var tmp251: seq<map<SwiftText, int>> := (state).envStack;
+      var tmp252: int := |tmp251|;
+      var m: int := tmp252;
+      var tmp253: seq<map<SwiftText, int>> := (state).envStack;
+      var tmp254: int := 1;
+      var tmp255: int := (m - tmp254);
+      assert 0 <= tmp255 < |tmp253|;
+      var tmp256: map<SwiftText, int> := tmp253[tmp255];
+      var saved: map<SwiftText, int> := tmp256;
+      var tmp257: seq<map<SwiftText, int>> := (state).envStack;
+      var tmp258: int := 0;
+      var tmp259: int := 1;
+      var tmp260: int := (m - tmp259);
+      assert 0 <= tmp258 && tmp258 <= tmp260 && tmp260 <= |tmp257|;
+      var tmp261: seq<map<SwiftText, int>> := tmp257[tmp258..tmp260];
+      var restEnv: seq<map<SwiftText, int>> := tmp261;
+      var tmp262: seq<int> := (state).stack;
+      var tmp263: VMState := MakeVMState(nextPC, tmp262, saved, restEnv);
+      var tmp264: Option<VMState> := Some(tmp263);
+      return tmp264;
     }
   }
   assert false;

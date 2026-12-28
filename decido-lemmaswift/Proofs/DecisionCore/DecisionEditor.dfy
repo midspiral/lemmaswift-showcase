@@ -61,9 +61,9 @@ lemma DecisionEditor_replacingFactors_ensures(factors: SwiftArray<DecisionFactor
 method DecisionEditor_appendFactor(factor: DecisionFactor, side: OptionSide, decision: Decision) returns (res0: SwiftResult<Decision, DecisionError>)
   requires (((|((decision).optionA).factors| <= 9223372036854775807)) && ((|((decision).optionB).factors| <= 9223372036854775807)))
   requires Decision_isValid(decision)
-  requires (forall q1: int {:nowarn} :: (forall q2: int {:nowarn} :: ((!(((0 <= q1) && (q1 < q2)) && (q2 < |(Decision_option(decision, side)).factors|))) || (((Decision_option(decision, side)).factors[q1]).id != ((Decision_option(decision, side)).factors[q2]).id))))
+  requires (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |(Decision_option(decision, side)).factors|))) || (((Decision_option(decision, side)).factors[q0]).id != ((Decision_option(decision, side)).factors[q1]).id))))
   ensures (((res0).Ok? ==> (((|(((res0).value).optionA).factors| <= 9223372036854775807)) && ((|(((res0).value).optionB).factors| <= 9223372036854775807)))))
-  ensures (match res0 { case Ok(tmp1) => (((((Decision_isValid(tmp1) && (Decision_option(tmp1, OptionSide_opposite(side)) == Decision_option(decision, OptionSide_opposite(side)))) && (|(Decision_option(tmp1, side)).factors| == ((|(Decision_option(decision, side)).factors| as int) + (1 as int)))) && ((Decision_option(tmp1, side)).factors[|(Decision_option(decision, side)).factors|] == factor)) && (forall q2: int {:nowarn} :: ((!((0 <= q2) && (q2 < |(Decision_option(decision, side)).factors|))) || ((Decision_option(tmp1, side)).factors[q2] == (Decision_option(decision, side)).factors[q2])))) && (forall q2: int {:nowarn} :: (forall q3: int {:nowarn} :: ((!(((0 <= q2) && (q2 < q3)) && (q3 < |(Decision_option(tmp1, side)).factors|))) || (((Decision_option(tmp1, side)).factors[q2]).id != ((Decision_option(tmp1, side)).factors[q3]).id))))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (((((Decision_isValid(tmp1) && (Decision_option(tmp1, OptionSide_opposite(side)) == Decision_option(decision, OptionSide_opposite(side)))) && (|(Decision_option(tmp1, side)).factors| == ((|(Decision_option(decision, side)).factors| as int) + (1 as int)))) && ((Decision_option(tmp1, side)).factors[|(Decision_option(decision, side)).factors|] == factor)) && (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(Decision_option(decision, side)).factors|))) || ((Decision_option(tmp1, side)).factors[q0] == (Decision_option(decision, side)).factors[q0])))) && (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |(Decision_option(tmp1, side)).factors|))) || (((Decision_option(tmp1, side)).factors[q0]).id != ((Decision_option(tmp1, side)).factors[q1]).id))))) case Err(tmp1) => true })
 {
   var tmp1: DecisionOption := Decision_option(decision, side);
   var tmp2: SwiftArray<DecisionFactor> := (tmp1).factors;
@@ -83,7 +83,7 @@ method DecisionEditor_appendFactor(factor: DecisionFactor, side: OptionSide, dec
   var i: SwiftInt := tmp6;
   while true
     invariant ((0 <= i) && (i <= |existing|))
-    invariant (forall q7: int {:nowarn} :: ((!((0 <= q7) && (q7 < i))) || ((existing[q7]).id != (factor).id)))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < i))) || ((existing[q0]).id != (factor).id)))
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant (((|((decision).optionA).factors| <= 9223372036854775807)) && ((|((decision).optionB).factors| <= 9223372036854775807)))
     invariant (|existing| <= 9223372036854775807)
@@ -122,9 +122,9 @@ method DecisionEditor_updateFactor(index: SwiftInt, side: OptionSide, factor: De
   requires (-9223372036854775808 <= index <= 9223372036854775807)
   requires (((|((decision).optionA).factors| <= 9223372036854775807)) && ((|((decision).optionB).factors| <= 9223372036854775807)))
   requires Decision_isValid(decision)
-  requires (forall q1: int {:nowarn} :: (forall q2: int {:nowarn} :: ((!(((0 <= q1) && (q1 < q2)) && (q2 < |(Decision_option(decision, side)).factors|))) || (((Decision_option(decision, side)).factors[q1]).id != ((Decision_option(decision, side)).factors[q2]).id))))
+  requires (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |(Decision_option(decision, side)).factors|))) || (((Decision_option(decision, side)).factors[q0]).id != ((Decision_option(decision, side)).factors[q1]).id))))
   ensures (((res0).Ok? ==> (((|(((res0).value).optionA).factors| <= 9223372036854775807)) && ((|(((res0).value).optionB).factors| <= 9223372036854775807)))))
-  ensures (match res0 { case Ok(tmp1) => ((((((((0 <= index) && (index < |(Decision_option(decision, side)).factors|)) && Decision_isValid(tmp1)) && (Decision_option(tmp1, OptionSide_opposite(side)) == Decision_option(decision, OptionSide_opposite(side)))) && (|(Decision_option(tmp1, side)).factors| == |(Decision_option(decision, side)).factors|)) && ((Decision_option(tmp1, side)).factors[index] == factor)) && (forall q2: int {:nowarn} :: ((!(((0 <= q2) && (q2 < |(Decision_option(decision, side)).factors|)) && (q2 != index))) || ((Decision_option(tmp1, side)).factors[q2] == (Decision_option(decision, side)).factors[q2])))) && (forall q2: int {:nowarn} :: (forall q3: int {:nowarn} :: ((!(((0 <= q2) && (q2 < q3)) && (q3 < |(Decision_option(tmp1, side)).factors|))) || (((Decision_option(tmp1, side)).factors[q2]).id != ((Decision_option(tmp1, side)).factors[q3]).id))))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => ((((((((0 <= index) && (index < |(Decision_option(decision, side)).factors|)) && Decision_isValid(tmp1)) && (Decision_option(tmp1, OptionSide_opposite(side)) == Decision_option(decision, OptionSide_opposite(side)))) && (|(Decision_option(tmp1, side)).factors| == |(Decision_option(decision, side)).factors|)) && ((Decision_option(tmp1, side)).factors[index] == factor)) && (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < |(Decision_option(decision, side)).factors|)) && (q0 != index))) || ((Decision_option(tmp1, side)).factors[q0] == (Decision_option(decision, side)).factors[q0])))) && (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |(Decision_option(tmp1, side)).factors|))) || (((Decision_option(tmp1, side)).factors[q0]).id != ((Decision_option(tmp1, side)).factors[q1]).id))))) case Err(tmp1) => true })
 {
   var tmp1: DecisionOption := Decision_option(decision, side);
   var tmp2: SwiftArray<DecisionFactor> := (tmp1).factors;
@@ -148,7 +148,7 @@ method DecisionEditor_updateFactor(index: SwiftInt, side: OptionSide, factor: De
   var i: SwiftInt := tmp7;
   while true
     invariant ((0 <= i) && (i <= |existing|))
-    invariant (forall q8: int {:nowarn} :: ((!(((0 <= q8) && (q8 < i)) && (q8 != index))) || ((existing[q8]).id != (factor).id)))
+    invariant (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < i)) && (q0 != index))) || ((existing[q0]).id != (factor).id)))
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant (-9223372036854775808 <= index <= 9223372036854775807)
     invariant (((|((decision).optionA).factors| <= 9223372036854775807)) && ((|((decision).optionB).factors| <= 9223372036854775807)))
@@ -192,7 +192,7 @@ method DecisionEditor_setImportance(index: SwiftInt, side: OptionSide, importanc
   requires (-9223372036854775808 <= index <= 9223372036854775807)
   requires (((|((decision).optionA).factors| <= 9223372036854775807)) && ((|((decision).optionB).factors| <= 9223372036854775807)))
   requires Decision_isValid(decision)
-  requires (forall q1: int {:nowarn} :: (forall q2: int {:nowarn} :: ((!(((0 <= q1) && (q1 < q2)) && (q2 < |(Decision_option(decision, side)).factors|))) || (((Decision_option(decision, side)).factors[q1]).id != ((Decision_option(decision, side)).factors[q2]).id))))
+  requires (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |(Decision_option(decision, side)).factors|))) || (((Decision_option(decision, side)).factors[q0]).id != ((Decision_option(decision, side)).factors[q1]).id))))
   ensures (((res0).Ok? ==> (((|(((res0).value).optionA).factors| <= 9223372036854775807)) && ((|(((res0).value).optionB).factors| <= 9223372036854775807)))))
   ensures (match res0 { case Ok(tmp1) => ((((((((0 <= index) && (index < |(Decision_option(decision, side)).factors|)) && Decision_isValid(tmp1)) && (|(Decision_option(tmp1, side)).factors| == |(Decision_option(decision, side)).factors|)) && (((Decision_option(tmp1, side)).factors[index]).importance == importance)) && DecisionFactor_isCanonical((Decision_option(tmp1, side)).factors[index])) && (((Decision_option(tmp1, side)).factors[index]).id == ((Decision_option(decision, side)).factors[index]).id)) && (Decision_option(tmp1, OptionSide_opposite(side)) == Decision_option(decision, OptionSide_opposite(side)))) case Err(tmp1) => true })
 {
@@ -231,7 +231,7 @@ method DecisionEditor_toggleKind(index: SwiftInt, side: OptionSide, decision: De
   requires (-9223372036854775808 <= index <= 9223372036854775807)
   requires (((|((decision).optionA).factors| <= 9223372036854775807)) && ((|((decision).optionB).factors| <= 9223372036854775807)))
   requires Decision_isValid(decision)
-  requires (forall q1: int {:nowarn} :: (forall q2: int {:nowarn} :: ((!(((0 <= q1) && (q1 < q2)) && (q2 < |(Decision_option(decision, side)).factors|))) || (((Decision_option(decision, side)).factors[q1]).id != ((Decision_option(decision, side)).factors[q2]).id))))
+  requires (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |(Decision_option(decision, side)).factors|))) || (((Decision_option(decision, side)).factors[q0]).id != ((Decision_option(decision, side)).factors[q1]).id))))
   ensures (((res0).Ok? ==> (((|(((res0).value).optionA).factors| <= 9223372036854775807)) && ((|(((res0).value).optionB).factors| <= 9223372036854775807)))))
   ensures (match res0 { case Ok(tmp1) => ((((((((0 <= index) && (index < |(Decision_option(decision, side)).factors|)) && Decision_isValid(tmp1)) && (|(Decision_option(tmp1, side)).factors| == |(Decision_option(decision, side)).factors|)) && (((Decision_option(tmp1, side)).factors[index]).kind != ((Decision_option(decision, side)).factors[index]).kind)) && DecisionFactor_isCanonical((Decision_option(tmp1, side)).factors[index])) && (((Decision_option(tmp1, side)).factors[index]).id == ((Decision_option(decision, side)).factors[index]).id)) && (Decision_option(tmp1, OptionSide_opposite(side)) == Decision_option(decision, OptionSide_opposite(side)))) case Err(tmp1) => true })
 {
@@ -270,9 +270,9 @@ method DecisionEditor_removeFactor(index: SwiftInt, side: OptionSide, decision: 
   requires (-9223372036854775808 <= index <= 9223372036854775807)
   requires (((|((decision).optionA).factors| <= 9223372036854775807)) && ((|((decision).optionB).factors| <= 9223372036854775807)))
   requires Decision_isValid(decision)
-  requires (forall q1: int {:nowarn} :: (forall q2: int {:nowarn} :: ((!(((0 <= q1) && (q1 < q2)) && (q2 < |(Decision_option(decision, side)).factors|))) || (((Decision_option(decision, side)).factors[q1]).id != ((Decision_option(decision, side)).factors[q2]).id))))
+  requires (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |(Decision_option(decision, side)).factors|))) || (((Decision_option(decision, side)).factors[q0]).id != ((Decision_option(decision, side)).factors[q1]).id))))
   ensures (((res0).Ok? ==> (((|(((res0).value).optionA).factors| <= 9223372036854775807)) && ((|(((res0).value).optionB).factors| <= 9223372036854775807)))))
-  ensures (match res0 { case Ok(tmp1) => ((((((((0 <= index) && (index < |(Decision_option(decision, side)).factors|)) && Decision_isValid(tmp1)) && (Decision_option(tmp1, OptionSide_opposite(side)) == Decision_option(decision, OptionSide_opposite(side)))) && (|(Decision_option(tmp1, side)).factors| == ((|(Decision_option(decision, side)).factors| as int) - (1 as int)))) && (forall q2: int {:nowarn} :: ((!((0 <= q2) && (q2 < index))) || ((Decision_option(tmp1, side)).factors[q2] == (Decision_option(decision, side)).factors[q2])))) && (forall q2: int {:nowarn} :: ((!((index <= q2) && (q2 < |(Decision_option(tmp1, side)).factors|))) || ((Decision_option(tmp1, side)).factors[q2] == (Decision_option(decision, side)).factors[((q2 as int) + (1 as int))])))) && (forall q2: int {:nowarn} :: (forall q3: int {:nowarn} :: ((!(((0 <= q2) && (q2 < q3)) && (q3 < |(Decision_option(tmp1, side)).factors|))) || (((Decision_option(tmp1, side)).factors[q2]).id != ((Decision_option(tmp1, side)).factors[q3]).id))))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => ((((((((0 <= index) && (index < |(Decision_option(decision, side)).factors|)) && Decision_isValid(tmp1)) && (Decision_option(tmp1, OptionSide_opposite(side)) == Decision_option(decision, OptionSide_opposite(side)))) && (|(Decision_option(tmp1, side)).factors| == ((|(Decision_option(decision, side)).factors| as int) - (1 as int)))) && (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < index))) || ((Decision_option(tmp1, side)).factors[q0] == (Decision_option(decision, side)).factors[q0])))) && (forall q0: int {:nowarn} :: ((!((index <= q0) && (q0 < |(Decision_option(tmp1, side)).factors|))) || ((Decision_option(tmp1, side)).factors[q0] == (Decision_option(decision, side)).factors[((q0 as int) + (1 as int))])))) && (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |(Decision_option(tmp1, side)).factors|))) || (((Decision_option(tmp1, side)).factors[q0]).id != ((Decision_option(tmp1, side)).factors[q1]).id))))) case Err(tmp1) => true })
 {
   var tmp1: DecisionOption := Decision_option(decision, side);
   var tmp2: SwiftArray<DecisionFactor> := (tmp1).factors;
@@ -300,8 +300,8 @@ method DecisionEditor_removeFactor(index: SwiftInt, side: OptionSide, decision: 
     invariant ((0 <= i) && (i <= |existing|))
     invariant ((!(i <= index)) || (|updated| == i))
     invariant ((!(i > index)) || (|updated| == ((i as int) - (1 as int))))
-    invariant (forall q9: int {:nowarn} :: ((!(((0 <= q9) && (q9 < |updated|)) && (q9 < index))) || (updated[q9] == existing[q9])))
-    invariant (forall q9: int {:nowarn} :: ((!((index <= q9) && (q9 < |updated|))) || (updated[q9] == existing[((q9 as int) + (1 as int))])))
+    invariant (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < |updated|)) && (q0 < index))) || (updated[q0] == existing[q0])))
+    invariant (forall q0: int {:nowarn} :: ((!((index <= q0) && (q0 < |updated|))) || (updated[q0] == existing[((q0 as int) + (1 as int))])))
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant (-9223372036854775808 <= index <= 9223372036854775807)
     invariant (|updated| <= 9223372036854775807)
@@ -336,13 +336,13 @@ method DecisionEditor_swapAdjacent(factors: SwiftArray<DecisionFactor>, index: S
   requires (|factors| <= 9223372036854775807)
   requires (-9223372036854775808 <= index <= 9223372036854775807)
   requires ((0 <= index) && (((index as int) + (1 as int)) < |factors|))
-  requires (forall q1: int {:nowarn} :: (forall q2: int {:nowarn} :: ((!(((0 <= q1) && (q1 < q2)) && (q2 < |factors|))) || ((factors[q1]).id != (factors[q2]).id))))
+  requires (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |factors|))) || ((factors[q0]).id != (factors[q1]).id))))
   ensures (|res0| <= 9223372036854775807)
   ensures (|res0| == |factors|)
   ensures ((res0[index] == factors[((index as int) + (1 as int))]) && (res0[((index as int) + (1 as int))] == factors[index]))
-  ensures (forall q1: int {:nowarn} :: ((!((((0 <= q1) && (q1 < |factors|)) && (q1 != index)) && (q1 != ((index as int) + (1 as int))))) || (res0[q1] == factors[q1])))
+  ensures (forall q0: int {:nowarn} :: ((!((((0 <= q0) && (q0 < |factors|)) && (q0 != index)) && (q0 != ((index as int) + (1 as int))))) || (res0[q0] == factors[q0])))
   ensures Perm(res0, factors)
-  ensures (forall q1: int {:nowarn} :: (forall q2: int {:nowarn} :: ((!(((0 <= q1) && (q1 < q2)) && (q2 < |res0|))) || ((res0[q1]).id != (res0[q2]).id))))
+  ensures (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |res0|))) || ((res0[q0]).id != (res0[q1]).id))))
 {
   var updated: SwiftArray<DecisionFactor> := factors;
   assert 0 <= index < |updated|;
@@ -374,9 +374,9 @@ method DecisionEditor_moveFactor(sourceIndex: SwiftInt, destinationIndex: SwiftI
   requires (-9223372036854775808 <= destinationIndex <= 9223372036854775807)
   requires (((|((decision).optionA).factors| <= 9223372036854775807)) && ((|((decision).optionB).factors| <= 9223372036854775807)))
   requires Decision_isValid(decision)
-  requires (forall q1: int {:nowarn} :: (forall q2: int {:nowarn} :: ((!(((0 <= q1) && (q1 < q2)) && (q2 < |(Decision_option(decision, side)).factors|))) || (((Decision_option(decision, side)).factors[q1]).id != ((Decision_option(decision, side)).factors[q2]).id))))
+  requires (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |(Decision_option(decision, side)).factors|))) || (((Decision_option(decision, side)).factors[q0]).id != ((Decision_option(decision, side)).factors[q1]).id))))
   ensures (((res0).Ok? ==> (((|(((res0).value).optionA).factors| <= 9223372036854775807)) && ((|(((res0).value).optionB).factors| <= 9223372036854775807)))))
-  ensures (match res0 { case Ok(tmp1) => ((((((((((0 <= sourceIndex) && (sourceIndex < |(Decision_option(decision, side)).factors|)) && (0 <= destinationIndex)) && (destinationIndex < |(Decision_option(decision, side)).factors|)) && Decision_isValid(tmp1)) && (Decision_option(tmp1, OptionSide_opposite(side)) == Decision_option(decision, OptionSide_opposite(side)))) && (|(Decision_option(tmp1, side)).factors| == |(Decision_option(decision, side)).factors|)) && ((Decision_option(tmp1, side)).factors[destinationIndex] == (Decision_option(decision, side)).factors[sourceIndex])) && Perm((Decision_option(tmp1, side)).factors, (Decision_option(decision, side)).factors)) && (forall q2: int {:nowarn} :: (forall q3: int {:nowarn} :: ((!(((0 <= q2) && (q2 < q3)) && (q3 < |(Decision_option(tmp1, side)).factors|))) || (((Decision_option(tmp1, side)).factors[q2]).id != ((Decision_option(tmp1, side)).factors[q3]).id))))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => ((((((((((0 <= sourceIndex) && (sourceIndex < |(Decision_option(decision, side)).factors|)) && (0 <= destinationIndex)) && (destinationIndex < |(Decision_option(decision, side)).factors|)) && Decision_isValid(tmp1)) && (Decision_option(tmp1, OptionSide_opposite(side)) == Decision_option(decision, OptionSide_opposite(side)))) && (|(Decision_option(tmp1, side)).factors| == |(Decision_option(decision, side)).factors|)) && ((Decision_option(tmp1, side)).factors[destinationIndex] == (Decision_option(decision, side)).factors[sourceIndex])) && Perm((Decision_option(tmp1, side)).factors, (Decision_option(decision, side)).factors)) && (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |(Decision_option(tmp1, side)).factors|))) || (((Decision_option(tmp1, side)).factors[q0]).id != ((Decision_option(tmp1, side)).factors[q1]).id))))) case Err(tmp1) => true })
 {
   var tmp1: DecisionOption := Decision_option(decision, side);
   var tmp2: SwiftArray<DecisionFactor> := (tmp1).factors;
@@ -420,7 +420,7 @@ method DecisionEditor_moveFactor(sourceIndex: SwiftInt, destinationIndex: SwiftI
       invariant (|updated| == |existing|)
       invariant (updated[pos] == existing[sourceIndex])
       invariant Perm(updated, existing)
-      invariant (forall q11: int {:nowarn} :: (forall q12: int {:nowarn} :: ((!(((0 <= q11) && (q11 < q12)) && (q12 < |updated|))) || ((updated[q11]).id != (updated[q12]).id))))
+      invariant (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |updated|))) || ((updated[q0]).id != (updated[q1]).id))))
       invariant (-9223372036854775808 <= sourceIndex <= 9223372036854775807)
       invariant (-9223372036854775808 <= destinationIndex <= 9223372036854775807)
       invariant (-9223372036854775808 <= pos <= 9223372036854775807)
@@ -444,7 +444,7 @@ method DecisionEditor_moveFactor(sourceIndex: SwiftInt, destinationIndex: SwiftI
       invariant (|updated| == |existing|)
       invariant (updated[pos] == existing[sourceIndex])
       invariant Perm(updated, existing)
-      invariant (forall q14: int {:nowarn} :: (forall q15: int {:nowarn} :: ((!(((0 <= q14) && (q14 < q15)) && (q15 < |updated|))) || ((updated[q14]).id != (updated[q15]).id))))
+      invariant (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |updated|))) || ((updated[q0]).id != (updated[q1]).id))))
       invariant (-9223372036854775808 <= sourceIndex <= 9223372036854775807)
       invariant (-9223372036854775808 <= destinationIndex <= 9223372036854775807)
       invariant (-9223372036854775808 <= pos <= 9223372036854775807)

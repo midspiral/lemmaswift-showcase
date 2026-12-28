@@ -57,7 +57,7 @@ by method {
 function UndoEditor_undo<Element(==)>(self: UndoEditor<Element>): UndoEditor<Element>
   requires UndoEditor_isValid(self)
 {
-  (if (|(self).undoStack| == 0) then self else (var previous1 := (self).undoStack[(|(self).undoStack| - 1)]; MakeUndoEditor(previous1, (self).undoStack[0..(|(self).undoStack| - 1)], ((self).redoStack + [(self).current]), (if ((self).cursor <= Rope_length(previous1)) then (self).cursor else Rope_length(previous1)))))
+  (if (|(self).undoStack| == 0) then self else (var previous0 := (self).undoStack[(|(self).undoStack| - 1)]; MakeUndoEditor(previous0, (self).undoStack[0..(|(self).undoStack| - 1)], ((self).redoStack + [(self).current]), (if ((self).cursor <= Rope_length(previous0)) then (self).cursor else Rope_length(previous0)))))
 }
 by method {
   var tmp1: seq<Rope<Element>> := (self).undoStack;
@@ -107,7 +107,7 @@ by method {
 function UndoEditor_redo<Element(==)>(self: UndoEditor<Element>): UndoEditor<Element>
   requires UndoEditor_isValid(self)
 {
-  (if (|(self).redoStack| == 0) then self else (var restored1 := (self).redoStack[(|(self).redoStack| - 1)]; MakeUndoEditor(restored1, ((self).undoStack + [(self).current]), (self).redoStack[0..(|(self).redoStack| - 1)], (if ((self).cursor <= Rope_length(restored1)) then (self).cursor else Rope_length(restored1)))))
+  (if (|(self).redoStack| == 0) then self else (var restored0 := (self).redoStack[(|(self).redoStack| - 1)]; MakeUndoEditor(restored0, ((self).undoStack + [(self).current]), (self).redoStack[0..(|(self).redoStack| - 1)], (if ((self).cursor <= Rope_length(restored0)) then (self).cursor else Rope_length(restored0)))))
 }
 by method {
   var tmp1: seq<Rope<Element>> := (self).redoStack;
@@ -171,7 +171,7 @@ by method {
 // Swift: isValid
 function UndoEditor_isValid<Element(==)>(self: UndoEditor<Element>): bool
 {
-  (((((Rope_isWellFormed((self).current) && Rope_isBalanced((self).current)) && (0 <= (self).cursor)) && ((self).cursor <= Rope_length((self).current))) && (forall i1: int {:nowarn} :: 0 <= i1 < |(self).undoStack| ==> (Rope_isWellFormed(((self).undoStack)[i1]) && Rope_isBalanced(((self).undoStack)[i1])))) && (forall i1: int {:nowarn} :: 0 <= i1 < |(self).redoStack| ==> (Rope_isWellFormed(((self).redoStack)[i1]) && Rope_isBalanced(((self).redoStack)[i1]))))
+  (((((Rope_isWellFormed((self).current) && Rope_isBalanced((self).current)) && (0 <= (self).cursor)) && ((self).cursor <= Rope_length((self).current))) && (forall i0: int {:nowarn} :: 0 <= i0 < |(self).undoStack| ==> (Rope_isWellFormed(((self).undoStack)[i0]) && Rope_isBalanced(((self).undoStack)[i0])))) && (forall i0: int {:nowarn} :: 0 <= i0 < |(self).redoStack| ==> (Rope_isWellFormed(((self).redoStack)[i0]) && Rope_isBalanced(((self).redoStack)[i0]))))
 }
 by method {
   var tmp1: Rope<Element> := (self).current;
@@ -198,34 +198,34 @@ by method {
   var tmp13: bool := tmp9;
   if tmp13 {
     var tmp14: seq<Rope<Element>> := (self).undoStack;
-    forall i15: int {:nowarn} | 0 <= i15 < |tmp14| ensures true {
-      var x16: Rope<Element> := (tmp14)[i15];
-      var tmp17: bool := Rope_isWellFormed(x16);
-      var tmp18: bool := tmp17;
-      if tmp18 {
-        var tmp19: bool := Rope_isBalanced(x16);
-        tmp18 := tmp19;
+    forall i0: int {:nowarn} | 0 <= i0 < |tmp14| ensures true {
+      var x0: Rope<Element> := (tmp14)[i0];
+      var tmp15: bool := Rope_isWellFormed(x0);
+      var tmp16: bool := tmp15;
+      if tmp16 {
+        var tmp17: bool := Rope_isBalanced(x0);
+        tmp16 := tmp17;
       }
     }
-    var tmp20: bool := (forall i20: int {:nowarn} :: 0 <= i20 < |tmp14| ==> (Rope_isWellFormed((tmp14)[i20]) && Rope_isBalanced((tmp14)[i20])));
-    tmp13 := tmp20;
+    var tmp18: bool := (forall i1: int {:nowarn} :: 0 <= i1 < |tmp14| ==> (Rope_isWellFormed((tmp14)[i1]) && Rope_isBalanced((tmp14)[i1])));
+    tmp13 := tmp18;
   }
-  var tmp21: bool := tmp13;
-  if tmp21 {
-    var tmp22: seq<Rope<Element>> := (self).redoStack;
-    forall i23: int {:nowarn} | 0 <= i23 < |tmp22| ensures true {
-      var x24: Rope<Element> := (tmp22)[i23];
-      var tmp25: bool := Rope_isWellFormed(x24);
-      var tmp26: bool := tmp25;
-      if tmp26 {
-        var tmp27: bool := Rope_isBalanced(x24);
-        tmp26 := tmp27;
+  var tmp19: bool := tmp13;
+  if tmp19 {
+    var tmp20: seq<Rope<Element>> := (self).redoStack;
+    forall i1: int {:nowarn} | 0 <= i1 < |tmp20| ensures true {
+      var x1: Rope<Element> := (tmp20)[i1];
+      var tmp21: bool := Rope_isWellFormed(x1);
+      var tmp22: bool := tmp21;
+      if tmp22 {
+        var tmp23: bool := Rope_isBalanced(x1);
+        tmp22 := tmp23;
       }
     }
-    var tmp28: bool := (forall i28: int {:nowarn} :: 0 <= i28 < |tmp22| ==> (Rope_isWellFormed((tmp22)[i28]) && Rope_isBalanced((tmp22)[i28])));
-    tmp21 := tmp28;
+    var tmp24: bool := (forall i2: int {:nowarn} :: 0 <= i2 < |tmp20| ==> (Rope_isWellFormed((tmp20)[i2]) && Rope_isBalanced((tmp20)[i2])));
+    tmp19 := tmp24;
   }
-  return tmp21;
+  return tmp19;
   assert false;
 }
 

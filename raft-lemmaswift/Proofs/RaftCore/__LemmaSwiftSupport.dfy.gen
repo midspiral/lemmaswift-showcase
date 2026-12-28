@@ -101,15 +101,15 @@ predicate TextSequenceContains(values: seq<SwiftText>, target: SwiftText)
 type SwiftUInt8 = value: int | 0 <= value <= 255 witness 0
 function AsUInt8(value: int): SwiftUInt8 requires 0 <= value <= 255 { value }
 
-datatype Role = follower | candidate | leader
+datatype ClusterState = MakeClusterState(nodes: seq<NodeState>, network: seq<Packet>)
 
 datatype LogEntry = MakeLogEntry(term: int, command: SwiftText)
 
 datatype NodeState = MakeNodeState(id: int, clusterSize: int, currentTerm: int, votedFor: Option<int>, role: Role, votesGranted: set<int>, log: seq<LogEntry>, commitIndex: int)
 
-datatype RPC = requestVote(term: int, candidateId: int, lastLogIndex: int, lastLogTerm: int) | requestVoteReply(term: int, voterId: int, granted: bool) | appendEntries(term: int, leaderId: int, prevLogIndex: int, prevLogTerm: int, entry: Option<LogEntry>, leaderCommit: int) | appendEntriesReply(term: int, followerId: int, matchIndex: int, success: bool)
-
 datatype Packet = MakePacket(from: int, swift_to: int, rpc: RPC)
 
-datatype ClusterState = MakeClusterState(nodes: seq<NodeState>, network: seq<Packet>)
+datatype RPC = requestVote(term: int, candidateId: int, lastLogIndex: int, lastLogTerm: int) | requestVoteReply(term: int, voterId: int, granted: bool) | appendEntries(term: int, leaderId: int, prevLogIndex: int, prevLogTerm: int, entry: Option<LogEntry>, leaderCommit: int) | appendEntriesReply(term: int, followerId: int, matchIndex: int, success: bool)
+
+datatype Role = follower | candidate | leader
 

@@ -34,19 +34,19 @@
       },
       "generatedHashes" : {
         "Clock.dfy" : "772fa8a59184099118a7ba70f3d00b38ffd4ee50a34db4f2cf2642ef31eb6897",
-        "ORSet.dfy" : "476ff49ec46f8854345252b27358a702609955a53b4bae38cc65f7fb5a9c5ea9",
-        "RegistersAndCounters.dfy" : "b028728ba8daa68d39b69de3b6618af79ff72b3143c00665d2923a60f60b94dd",
-        "SyncedLibrary.dfy" : "58785aeadc09eade5ee6832ffd48eb3287c5782e2c05d123aa948ccd7d8d9ab0",
-        "__LemmaSwiftSupport.dfy" : "735a5c59ed45b75ac95b924ab316a6702b72a72c1a4003c96e6c88ae528f2cc2"
+        "ORSet.dfy" : "408a8ff3ac970a943ff8ab75f3a76f4b6584a22ea7426574778747afb6aa58fb",
+        "RegistersAndCounters.dfy" : "c9c8ed0ff41073a51c6adaf66fff55bab896956e1525f20d4671f1e94baf591d",
+        "SyncedLibrary.dfy" : "731ce2f2aa38ed37a782ee3faf0ce038e868e85009d52b072c537dc15cb29138",
+        "__LemmaSwiftSupport.dfy" : "509c48e962f1f713999b4a3013a491df8478cbe610ab043700195d146fdc03ae"
       },
       "projectHash" : "0776442df09ffbf86205371854ba6f41fc7a222404cef6882e6bb7b83cf4069e",
       "proofHashes" : {
         "Clock.dfy" : "772fa8a59184099118a7ba70f3d00b38ffd4ee50a34db4f2cf2642ef31eb6897",
-        "ORSet.dfy" : "476ff49ec46f8854345252b27358a702609955a53b4bae38cc65f7fb5a9c5ea9",
-        "RegistersAndCounters.dfy" : "b028728ba8daa68d39b69de3b6618af79ff72b3143c00665d2923a60f60b94dd",
+        "ORSet.dfy" : "408a8ff3ac970a943ff8ab75f3a76f4b6584a22ea7426574778747afb6aa58fb",
+        "RegistersAndCounters.dfy" : "c9c8ed0ff41073a51c6adaf66fff55bab896956e1525f20d4671f1e94baf591d",
         "SemilatticeProofs.dfy" : "6b8bdfa0960f5dabbb5a17c193eb1a643f7572614c400a91fa97d08e40f90783",
-        "SyncedLibrary.dfy" : "58785aeadc09eade5ee6832ffd48eb3287c5782e2c05d123aa948ccd7d8d9ab0",
-        "__LemmaSwiftSupport.dfy" : "735a5c59ed45b75ac95b924ab316a6702b72a72c1a4003c96e6c88ae528f2cc2"
+        "SyncedLibrary.dfy" : "731ce2f2aa38ed37a782ee3faf0ce038e868e85009d52b072c537dc15cb29138",
+        "__LemmaSwiftSupport.dfy" : "509c48e962f1f713999b4a3013a491df8478cbe610ab043700195d146fdc03ae"
       },
       "sourceHashes" : {
         "Clock.swift" : "b2f86d6b31405e62159bea0cb7c41b4318863ba648b29ea7be8a2a11841043d3",

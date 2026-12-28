@@ -2,126 +2,126 @@
 
 
 // Swift: convert
-method UnitConverter_convert(quantity: Rational, from: CulinaryUnit, swift_to: CulinaryUnit, gramsPerMl: Option<Rational>) returns (res3: SwiftResult<Rational, KitchenScaleError>)
-  ensures (match res3 { case Ok(tmp4) => (((Rational_isPositive(quantity) && Rational_isPositive(tmp4)) && ((!(from == swift_to)) || (tmp4 == quantity))) && ((!(from != swift_to)) || ((CulinaryUnit_family(from) != count()) && (CulinaryUnit_family(swift_to) != count())))) case Err(tmp4) => true })
-  ensures (match res3 { case Ok(tmp4) => ((!((CulinaryUnit_family(from) == CulinaryUnit_family(swift_to)) && (from != swift_to))) || ((((((((tmp4).numerator as int) * ((CulinaryUnit_baseFactor(swift_to)).numerator as int)) as int) * ((quantity).denominator as int)) as int) * ((CulinaryUnit_baseFactor(from)).denominator as int)) == (((((((quantity).numerator as int) * ((CulinaryUnit_baseFactor(from)).numerator as int)) as int) * ((tmp4).denominator as int)) as int) * ((CulinaryUnit_baseFactor(swift_to)).denominator as int)))) case Err(tmp4) => true })
-  ensures (match res3 { case Ok(tmp4) => ((!((CulinaryUnit_family(from) == volume()) && (CulinaryUnit_family(swift_to) == weight()))) || (((gramsPerMl).Some? && Rational_isPositive((gramsPerMl).value)) && ((((((((((tmp4).numerator as int) * ((CulinaryUnit_baseFactor(swift_to)).numerator as int)) as int) * ((quantity).denominator as int)) as int) * ((CulinaryUnit_baseFactor(from)).denominator as int)) as int) * (((gramsPerMl).value).denominator as int)) == (((((((((quantity).numerator as int) * ((CulinaryUnit_baseFactor(from)).numerator as int)) as int) * (((gramsPerMl).value).numerator as int)) as int) * ((tmp4).denominator as int)) as int) * ((CulinaryUnit_baseFactor(swift_to)).denominator as int))))) case Err(tmp4) => true })
-  ensures (match res3 { case Ok(tmp4) => ((!((CulinaryUnit_family(from) == weight()) && (CulinaryUnit_family(swift_to) == volume()))) || (((gramsPerMl).Some? && Rational_isPositive((gramsPerMl).value)) && ((((((((((tmp4).numerator as int) * ((CulinaryUnit_baseFactor(swift_to)).numerator as int)) as int) * (((gramsPerMl).value).numerator as int)) as int) * ((quantity).denominator as int)) as int) * ((CulinaryUnit_baseFactor(from)).denominator as int)) == (((((((((quantity).numerator as int) * ((CulinaryUnit_baseFactor(from)).numerator as int)) as int) * ((tmp4).denominator as int)) as int) * ((CulinaryUnit_baseFactor(swift_to)).denominator as int)) as int) * (((gramsPerMl).value).denominator as int))))) case Err(tmp4) => true })
-  ensures (match res3 { case Ok(tmp4) => true case Err(tmp4) => ((((((!Rational_isPositive(quantity)) && (tmp4 == nonPositiveQuantity())) || (((from != swift_to) && ((CulinaryUnit_family(from) == count()) || (CulinaryUnit_family(swift_to) == count()))) && (tmp4 == incompatibleUnits()))) || (((((CulinaryUnit_family(from) != CulinaryUnit_family(swift_to)) && (CulinaryUnit_family(from) != count())) && (CulinaryUnit_family(swift_to) != count())) && (!(gramsPerMl).Some?)) && (tmp4 == missingDensity()))) || ((((CulinaryUnit_family(from) != CulinaryUnit_family(swift_to)) && (CulinaryUnit_family(from) != count())) && (CulinaryUnit_family(swift_to) != count())) && (tmp4 == nonPositiveDensity()))) || (tmp4 == arithmeticOverflow0())) })
+method UnitConverter_convert(quantity: Rational, from: CulinaryUnit, swift_to: CulinaryUnit, gramsPerMl: Option<Rational>) returns (res0: SwiftResult<Rational, KitchenScaleError>)
+  ensures (match res0 { case Ok(tmp1) => (((Rational_isPositive(quantity) && Rational_isPositive(tmp1)) && ((!(from == swift_to)) || (tmp1 == quantity))) && ((!(from != swift_to)) || ((CulinaryUnit_family(from) != count()) && (CulinaryUnit_family(swift_to) != count())))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => ((!((CulinaryUnit_family(from) == CulinaryUnit_family(swift_to)) && (from != swift_to))) || ((((((((tmp1).numerator as int) * ((CulinaryUnit_baseFactor(swift_to)).numerator as int)) as int) * ((quantity).denominator as int)) as int) * ((CulinaryUnit_baseFactor(from)).denominator as int)) == (((((((quantity).numerator as int) * ((CulinaryUnit_baseFactor(from)).numerator as int)) as int) * ((tmp1).denominator as int)) as int) * ((CulinaryUnit_baseFactor(swift_to)).denominator as int)))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => ((!((CulinaryUnit_family(from) == volume()) && (CulinaryUnit_family(swift_to) == weight()))) || (((gramsPerMl).Some? && Rational_isPositive((gramsPerMl).value)) && ((((((((((tmp1).numerator as int) * ((CulinaryUnit_baseFactor(swift_to)).numerator as int)) as int) * ((quantity).denominator as int)) as int) * ((CulinaryUnit_baseFactor(from)).denominator as int)) as int) * (((gramsPerMl).value).denominator as int)) == (((((((((quantity).numerator as int) * ((CulinaryUnit_baseFactor(from)).numerator as int)) as int) * (((gramsPerMl).value).numerator as int)) as int) * ((tmp1).denominator as int)) as int) * ((CulinaryUnit_baseFactor(swift_to)).denominator as int))))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => ((!((CulinaryUnit_family(from) == weight()) && (CulinaryUnit_family(swift_to) == volume()))) || (((gramsPerMl).Some? && Rational_isPositive((gramsPerMl).value)) && ((((((((((tmp1).numerator as int) * ((CulinaryUnit_baseFactor(swift_to)).numerator as int)) as int) * (((gramsPerMl).value).numerator as int)) as int) * ((quantity).denominator as int)) as int) * ((CulinaryUnit_baseFactor(from)).denominator as int)) == (((((((((quantity).numerator as int) * ((CulinaryUnit_baseFactor(from)).numerator as int)) as int) * ((tmp1).denominator as int)) as int) * ((CulinaryUnit_baseFactor(swift_to)).denominator as int)) as int) * (((gramsPerMl).value).denominator as int))))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => true case Err(tmp1) => ((((((!Rational_isPositive(quantity)) && (tmp1 == nonPositiveQuantity())) || (((from != swift_to) && ((CulinaryUnit_family(from) == count()) || (CulinaryUnit_family(swift_to) == count()))) && (tmp1 == incompatibleUnits()))) || (((((CulinaryUnit_family(from) != CulinaryUnit_family(swift_to)) && (CulinaryUnit_family(from) != count())) && (CulinaryUnit_family(swift_to) != count())) && (!(gramsPerMl).Some?)) && (tmp1 == missingDensity()))) || ((((CulinaryUnit_family(from) != CulinaryUnit_family(swift_to)) && (CulinaryUnit_family(from) != count())) && (CulinaryUnit_family(swift_to) != count())) && (tmp1 == nonPositiveDensity()))) || (tmp1 == arithmeticOverflow0())) })
 {
-  var tmp4: bool := Rational_isPositive(quantity);
-  if (!tmp4) {
-    var tmp5: KitchenScaleError := nonPositiveQuantity();
-    res3 := Err(tmp5);
+  var tmp1: bool := Rational_isPositive(quantity);
+  if (!tmp1) {
+    var tmp2: KitchenScaleError := nonPositiveQuantity();
+    res0 := Err(tmp2);
     return;
   } else {
   }
   if (from == swift_to) {
-    res3 := Ok(quantity);
+    res0 := Ok(quantity);
     return;
   } else {
   }
-  var tmp6: UnitFamily := CulinaryUnit_family(from);
-  var fromFamily: UnitFamily := tmp6;
-  var tmp7: UnitFamily := CulinaryUnit_family(swift_to);
-  var toFamily: UnitFamily := tmp7;
-  var tmp8: UnitFamily := count();
-  var tmp9: bool := (fromFamily == tmp8);
-  if !tmp9 {
-    var tmp10: UnitFamily := count();
-    tmp9 := (toFamily == tmp10);
+  var tmp3: UnitFamily := CulinaryUnit_family(from);
+  var fromFamily: UnitFamily := tmp3;
+  var tmp4: UnitFamily := CulinaryUnit_family(swift_to);
+  var toFamily: UnitFamily := tmp4;
+  var tmp5: UnitFamily := count();
+  var tmp6: bool := (fromFamily == tmp5);
+  if !tmp6 {
+    var tmp7: UnitFamily := count();
+    tmp6 := (toFamily == tmp7);
   }
-  if tmp9 {
-    var tmp11: KitchenScaleError := incompatibleUnits();
-    res3 := Err(tmp11);
+  if tmp6 {
+    var tmp8: KitchenScaleError := incompatibleUnits();
+    res0 := Err(tmp8);
     return;
   } else {
   }
   if (fromFamily == toFamily) {
-    var tmp12: Rational := CulinaryUnit_baseFactor(from);
-    var tmp13: SwiftResult<Rational, KitchenScaleError> := Rational_multiplying(quantity, tmp12);
+    var tmp9: Rational := CulinaryUnit_baseFactor(from);
+    var tmp10: SwiftResult<Rational, KitchenScaleError> := Rational_multiplying(quantity, tmp9);
+    if (tmp10).Err? {
+      res0 := Err((tmp10).error);
+      return;
+    }
+    var tmp11: Rational := (tmp10).value;
+    var inBase: Rational := tmp11;
+    var tmp12: Rational := CulinaryUnit_baseFactor(swift_to);
+    var tmp13: SwiftResult<Rational, KitchenScaleError> := Rational_dividing(inBase, tmp12);
     if (tmp13).Err? {
-      res3 := Err((tmp13).error);
+      res0 := Err((tmp13).error);
       return;
     }
     var tmp14: Rational := (tmp13).value;
-    var inBase: Rational := tmp14;
-    var tmp15: Rational := CulinaryUnit_baseFactor(swift_to);
-    var tmp16: SwiftResult<Rational, KitchenScaleError> := Rational_dividing(inBase, tmp15);
-    if (tmp16).Err? {
-      res3 := Err((tmp16).error);
-      return;
-    }
-    var tmp17: Rational := (tmp16).value;
-    res3 := Ok(tmp17);
+    res0 := Ok(tmp14);
     return;
   } else {
   }
-  var tmp18: Option<Rational> := gramsPerMl;
-  if tmp18.Some? {
-    var density: Rational := tmp18.value;
-    var tmp19: bool := Rational_isPositive(density);
-    if (!tmp19) {
-      var tmp20: KitchenScaleError := nonPositiveDensity();
-      res3 := Err(tmp20);
+  var tmp15: Option<Rational> := gramsPerMl;
+  if tmp15.Some? {
+    var density: Rational := tmp15.value;
+    var tmp16: bool := Rational_isPositive(density);
+    if (!tmp16) {
+      var tmp17: KitchenScaleError := nonPositiveDensity();
+      res0 := Err(tmp17);
       return;
     } else {
     }
-    var tmp21: UnitFamily := volume();
-    if (fromFamily == tmp21) {
-      var tmp22: Rational := CulinaryUnit_baseFactor(from);
-      var tmp23: SwiftResult<Rational, KitchenScaleError> := Rational_multiplying(quantity, tmp22);
-      if (tmp23).Err? {
-        res3 := Err((tmp23).error);
+    var tmp18: UnitFamily := volume();
+    if (fromFamily == tmp18) {
+      var tmp19: Rational := CulinaryUnit_baseFactor(from);
+      var tmp20: SwiftResult<Rational, KitchenScaleError> := Rational_multiplying(quantity, tmp19);
+      if (tmp20).Err? {
+        res0 := Err((tmp20).error);
         return;
       }
-      var tmp24: Rational := (tmp23).value;
-      var ml0: Rational := tmp24;
-      var tmp25: SwiftResult<Rational, KitchenScaleError> := Rational_multiplying(ml0, density);
+      var tmp21: Rational := (tmp20).value;
+      var ml0: Rational := tmp21;
+      var tmp22: SwiftResult<Rational, KitchenScaleError> := Rational_multiplying(ml0, density);
+      if (tmp22).Err? {
+        res0 := Err((tmp22).error);
+        return;
+      }
+      var tmp23: Rational := (tmp22).value;
+      var grams: Rational := tmp23;
+      var tmp24: Rational := CulinaryUnit_baseFactor(swift_to);
+      var tmp25: SwiftResult<Rational, KitchenScaleError> := Rational_dividing(grams, tmp24);
       if (tmp25).Err? {
-        res3 := Err((tmp25).error);
+        res0 := Err((tmp25).error);
         return;
       }
       var tmp26: Rational := (tmp25).value;
-      var grams: Rational := tmp26;
-      var tmp27: Rational := CulinaryUnit_baseFactor(swift_to);
-      var tmp28: SwiftResult<Rational, KitchenScaleError> := Rational_dividing(grams, tmp27);
+      res0 := Ok(tmp26);
+      return;
+    } else {
+      var tmp27: Rational := CulinaryUnit_baseFactor(from);
+      var tmp28: SwiftResult<Rational, KitchenScaleError> := Rational_multiplying(quantity, tmp27);
       if (tmp28).Err? {
-        res3 := Err((tmp28).error);
+        res0 := Err((tmp28).error);
         return;
       }
       var tmp29: Rational := (tmp28).value;
-      res3 := Ok(tmp29);
-      return;
-    } else {
-      var tmp30: Rational := CulinaryUnit_baseFactor(from);
-      var tmp31: SwiftResult<Rational, KitchenScaleError> := Rational_multiplying(quantity, tmp30);
-      if (tmp31).Err? {
-        res3 := Err((tmp31).error);
+      var grams0: Rational := tmp29;
+      var tmp30: SwiftResult<Rational, KitchenScaleError> := Rational_dividing(grams0, density);
+      if (tmp30).Err? {
+        res0 := Err((tmp30).error);
         return;
       }
-      var tmp32: Rational := (tmp31).value;
-      var grams1: Rational := tmp32;
-      var tmp33: SwiftResult<Rational, KitchenScaleError> := Rational_dividing(grams1, density);
+      var tmp31: Rational := (tmp30).value;
+      var ml1: Rational := tmp31;
+      var tmp32: Rational := CulinaryUnit_baseFactor(swift_to);
+      var tmp33: SwiftResult<Rational, KitchenScaleError> := Rational_dividing(ml1, tmp32);
       if (tmp33).Err? {
-        res3 := Err((tmp33).error);
+        res0 := Err((tmp33).error);
         return;
       }
       var tmp34: Rational := (tmp33).value;
-      var ml2: Rational := tmp34;
-      var tmp35: Rational := CulinaryUnit_baseFactor(swift_to);
-      var tmp36: SwiftResult<Rational, KitchenScaleError> := Rational_dividing(ml2, tmp35);
-      if (tmp36).Err? {
-        res3 := Err((tmp36).error);
-        return;
-      }
-      var tmp37: Rational := (tmp36).value;
-      res3 := Ok(tmp37);
+      res0 := Ok(tmp34);
       return;
     }
   } else {
-    var tmp38: KitchenScaleError := missingDensity();
-    res3 := Err(tmp38);
+    var tmp35: KitchenScaleError := missingDensity();
+    res0 := Err(tmp35);
     return;
   }
   assert false;

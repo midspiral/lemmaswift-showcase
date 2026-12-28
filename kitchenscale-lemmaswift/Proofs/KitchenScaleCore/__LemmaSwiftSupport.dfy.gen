@@ -102,45 +102,45 @@ type SwiftUInt8 = value: int | 0 <= value <= 255 witness 0
 type SwiftUUID(==, !new)
 function AsUInt8(value: int): SwiftUInt8 requires 0 <= value <= 255 { value }
 
-datatype Rational = MakeRational(numerator: SwiftInt, denominator: SwiftInt)
+datatype BakersFormula = MakeBakersFormula(title: SwiftText, flourBlend: SwiftArray<FlourComponent>, targetHydration: Rational, levainFraction: Rational, starterHydration: Rational, saltFraction: Rational, enrichmentFraction: Rational)
 
 datatype BakersMathError = emptyFlourBlend | nonPositiveFlourShare | flourBlendMustSumToOneHundredPercent | nonPositiveTargetHydration | negativeLevainPercentage | nonPositiveStarterHydration | negativeSaltPercentage | negativeEnrichmentPercentage | nonPositiveTargetWeight | impossibleNegativeAddedFlour | impossibleNegativeAddedWater | arithmeticOverflow
 
-datatype FlourComponent = MakeFlourComponent(id: SwiftUUID, name: SwiftText, share: Rational)
-
-datatype BakersFormula = MakeBakersFormula(title: SwiftText, flourBlend: SwiftArray<FlourComponent>, targetHydration: Rational, levainFraction: Rational, starterHydration: Rational, saltFraction: Rational, enrichmentFraction: Rational)
-
-datatype WeightedFlour = MakeWeightedFlour(id: SwiftUUID, name: SwiftText, share: Rational, grams: Rational)
-
-datatype SolvedBakersFormula = MakeSolvedBakersFormula(formula: BakersFormula, totalFlour: Rational, totalWater: Rational, levain: Rational, levainFlour: Rational, levainWater: Rational, addedFlour: Rational, addedFlours: SwiftArray<WeightedFlour>, addedWater: Rational, salt: Rational, enrichment: Rational, totalDoughWeight: Rational)
-
-datatype CulinaryUnit = tsp | tbsp | flOz | cup | ml | liter | g | kg | oz | lb | each
-
-datatype Ingredient = MakeIngredient(id: SwiftUUID, name: SwiftText, quantity: Rational, unit: CulinaryUnit, gramsPerMl: Option<Rational>)
-
-datatype Recipe = MakeRecipe(id: SwiftUUID, title: SwiftText, baseServings: Rational, notes: SwiftText, ingredients: SwiftArray<Ingredient>)
-
-datatype KitchenScaleError = zeroDenominator | arithmeticOverflow0 | nonPositiveQuantity | nonPositiveDensity | missingDensity | incompatibleUnits | nonPositiveServings | invalidRecipe | ingredientNotFound | historyCapacityExceeded
-
-datatype ScaledRecipeResult = MakeScaledRecipeResult(recipe: Recipe, scaleFactor: Rational, limitingQuantityInRecipeUnit: Option<Rational>)
-
-datatype StepResource = none | oven(tempF: SwiftInt)
+datatype CookingSchedule = MakeCookingSchedule(planID: SwiftUUID, title: SwiftText, targetServeMinute: SwiftInt, projectedServeMinute: SwiftInt, ovenRackCapacity: SwiftInt, entries: SwiftArray<ScheduledStep>)
 
 datatype CookingStep = MakeCookingStep(id: SwiftUUID, dishName: SwiftText, title: SwiftText, durationMinutes: SwiftInt, dependencies: SwiftArray<SwiftUUID>, resource: StepResource)
 
-datatype StepStatus = pending | inProgress | completed
+datatype CulinaryUnit = tsp | tbsp | flOz | cup | ml | liter | g | kg | oz | lb | each
 
-datatype ScheduledStep = MakeScheduledStep(id: SwiftUUID, step: CookingStep, startMinute: SwiftInt, endMinute: SwiftInt, status: StepStatus)
+datatype FlourComponent = MakeFlourComponent(id: SwiftUUID, name: SwiftText, share: Rational)
+
+datatype Ingredient = MakeIngredient(id: SwiftUUID, name: SwiftText, quantity: Rational, unit: CulinaryUnit, gramsPerMl: Option<Rational>)
+
+datatype KitchenScaleError = zeroDenominator | arithmeticOverflow0 | nonPositiveQuantity | nonPositiveDensity | missingDensity | incompatibleUnits | nonPositiveServings | invalidRecipe | ingredientNotFound | historyCapacityExceeded
 
 datatype MealPlan = MakeMealPlan(id: SwiftUUID, title: SwiftText, targetServeMinute: SwiftInt, ovenRackCapacity: SwiftInt, steps: SwiftArray<CookingStep>)
 
-datatype CookingSchedule = MakeCookingSchedule(planID: SwiftUUID, title: SwiftText, targetServeMinute: SwiftInt, projectedServeMinute: SwiftInt, ovenRackCapacity: SwiftInt, entries: SwiftArray<ScheduledStep>)
+datatype Rational = MakeRational(numerator: SwiftInt, denominator: SwiftInt)
+
+datatype Recipe = MakeRecipe(id: SwiftUUID, title: SwiftText, baseServings: Rational, notes: SwiftText, ingredients: SwiftArray<Ingredient>)
+
+datatype ScaledRecipeResult = MakeScaledRecipeResult(recipe: Recipe, scaleFactor: Rational, limitingQuantityInRecipeUnit: Option<Rational>)
+
+datatype ScheduledStep = MakeScheduledStep(id: SwiftUUID, step: CookingStep, startMinute: SwiftInt, endMinute: SwiftInt, status: StepStatus)
+
+datatype SolvedBakersFormula = MakeSolvedBakersFormula(formula: BakersFormula, totalFlour: Rational, totalWater: Rational, levain: Rational, levainFlour: Rational, levainWater: Rational, addedFlour: Rational, addedFlours: SwiftArray<WeightedFlour>, addedWater: Rational, salt: Rational, enrichment: Rational, totalDoughWeight: Rational)
+
+datatype StepResource = none | oven(tempF: SwiftInt)
+
+datatype StepStatus = pending | inProgress | completed
 
 datatype TimelineError = invalidOvenRackCapacity | duplicateStepID | nonPositiveDuration | nonPositiveOvenTemperature | unknownDependency | selfDependency | dependencyCycle | scheduleOverflow | unknownStep | nonPositiveDelay | cannotDelayCompletedStep | invalidScheduleState | delayConflictsWithActiveStep
 
 datatype UndoHistory<State(==)> = MakeUndoHistory(past: SwiftArray<State>, present: State, future: SwiftArray<State>)
 
 datatype UnitFamily = volume | weight | count
+
+datatype WeightedFlour = MakeWeightedFlour(id: SwiftUUID, name: SwiftText, share: Rational, grams: Rational)
 
 type SwiftInt = value: int | -9223372036854775808 <= value <= 9223372036854775807 witness 0
 type SwiftArray<T> = value: seq<T> | |value| <= 9223372036854775807 witness []

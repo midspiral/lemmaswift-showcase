@@ -7,7 +7,7 @@ function SensitivityAnalyzer_flipThreshold(comparison: DecisionComparison): Flip
   requires OptionTally_isValidTally((comparison).tallyB)
   requires (comparison == ScoringEngine_compareTallies((comparison).tallyA, (comparison).tallyB))
 {
-  (match (comparison).winner { case tie() => alreadyTied() case optionA0() => (match (comparison).reason { case dealBreakerVeto() => resolveDealBreakers(optionB(), ((((comparison).tallyB).dealBreakerCount as int) - (((comparison).tallyA).dealBreakerCount as int))) case mustHaveAdvantage() => closeMustGap(optionB(), ((((comparison).tallyA).mustCount as int) - (((comparison).tallyB).mustCount as int))) case weightedScoreLead() => closeScoreGap(optionB(), (comparison).scoreMargin, (((comparison).scoreMargin as int) + (1 as int))) case tied() => alreadyTied() }) case optionB1() => (match (comparison).reason { case dealBreakerVeto() => resolveDealBreakers(optionA(), ((((comparison).tallyA).dealBreakerCount as int) - (((comparison).tallyB).dealBreakerCount as int))) case mustHaveAdvantage() => closeMustGap(optionA(), ((((comparison).tallyB).mustCount as int) - (((comparison).tallyA).mustCount as int))) case weightedScoreLead() => closeScoreGap(optionA(), (comparison).scoreMargin, (((comparison).scoreMargin as int) + (1 as int))) case tied() => alreadyTied() }) })
+  (match (comparison).winner { case tie() => alreadyTied() case optionA0() => (match (comparison).reason { case dealBreakerVeto() => resolveDealBreakers(optionB(), ((((comparison).tallyB).dealBreakerCount as int) - (((comparison).tallyA).dealBreakerCount as int))) case mustHaveAdvantage() => closeMustGap(optionB(), ((((comparison).tallyA).mustCount as int) - (((comparison).tallyB).mustCount as int))) case weightedScoreLead() => closeScoreGap(optionB(), (comparison).scoreMargin, (((comparison).scoreMargin as int) + (1 as int))) case tied() => alreadyTied() }) case optionB0() => (match (comparison).reason { case dealBreakerVeto() => resolveDealBreakers(optionA(), ((((comparison).tallyA).dealBreakerCount as int) - (((comparison).tallyB).dealBreakerCount as int))) case mustHaveAdvantage() => closeMustGap(optionA(), ((((comparison).tallyB).mustCount as int) - (((comparison).tallyA).mustCount as int))) case weightedScoreLead() => closeScoreGap(optionA(), (comparison).scoreMargin, (((comparison).scoreMargin as int) + (1 as int))) case tied() => alreadyTied() }) })
 }
 by method {
   var tmp1: VerdictWinner := (comparison).winner;
@@ -58,7 +58,7 @@ by method {
         }
       }
     }
-    case optionB1() => {
+    case optionB0() => {
       var tmp25: VerdictReason := (comparison).reason;
       match tmp25 {
         case dealBreakerVeto() => {
@@ -109,7 +109,7 @@ function SensitivityAnalyzer_minimalWeightCombo(points: SwiftInt): (SwiftInt, Sw
   requires (-9223372036854775808 <= points <= 9223372036854775807)
   requires ((points >= 0) && (points <= 1001))
 {
-  (var highs1 := JSTruncDiv(points, 3); (var rem2 := ((points as int) - (((highs1 as int) * (3 as int)) as int)); (if (rem2 == 2) then (highs1, 1, 0) else (if (rem2 == 1) then (highs1, 0, 1) else (highs1, 0, 0)))))
+  (var highs0 := JSTruncDiv(points, 3); (var rem0 := ((points as int) - (((highs0 as int) * (3 as int)) as int)); (if (rem0 == 2) then (highs0, 1, 0) else (if (rem0 == 1) then (highs0, 0, 1) else (highs0, 0, 0)))))
 }
 by method {
   var tmp1: int := 3;
@@ -174,8 +174,8 @@ method SensitivityAnalyzer_withoutIndex(index: SwiftInt, factors: SwiftArray<Dec
   requires (|factors| <= 100)
   ensures (|res0| <= 9223372036854775807)
   ensures (|res0| == ((|factors| as int) - (1 as int)))
-  ensures (forall q1: int {:nowarn} :: ((!((0 <= q1) && (q1 < index))) || (res0[q1] == factors[q1])))
-  ensures (forall q1: int {:nowarn} :: ((!((index <= q1) && (q1 < |res0|))) || (res0[q1] == factors[((q1 as int) + (1 as int))])))
+  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < index))) || (res0[q0] == factors[q0])))
+  ensures (forall q0: int {:nowarn} :: ((!((index <= q0) && (q0 < |res0|))) || (res0[q0] == factors[((q0 as int) + (1 as int))])))
 {
   var tmp1: SwiftArray<DecisionFactor> := [];
   var result: SwiftArray<DecisionFactor> := tmp1;
@@ -186,8 +186,8 @@ method SensitivityAnalyzer_withoutIndex(index: SwiftInt, factors: SwiftArray<Dec
     invariant ((0 <= i) && (i <= |factors|))
     invariant ((!(i <= index)) || (|result| == i))
     invariant ((!(i > index)) || (|result| == ((i as int) - (1 as int))))
-    invariant (forall q3: int {:nowarn} :: ((!(((0 <= q3) && (q3 < |result|)) && (q3 < index))) || (result[q3] == factors[q3])))
-    invariant (forall q3: int {:nowarn} :: ((!((index <= q3) && (q3 < |result|))) || (result[q3] == factors[((q3 as int) + (1 as int))])))
+    invariant (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < |result|)) && (q0 < index))) || (result[q0] == factors[q0])))
+    invariant (forall q0: int {:nowarn} :: ((!((index <= q0) && (q0 < |result|))) || (result[q0] == factors[((q0 as int) + (1 as int))])))
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant (-9223372036854775808 <= index <= 9223372036854775807)
     invariant (|result| <= 9223372036854775807)
@@ -216,147 +216,147 @@ method SensitivityAnalyzer_withoutIndex(index: SwiftInt, factors: SwiftArray<Dec
 }
 
 // Swift: analyze
-method SensitivityAnalyzer_analyze(decision: Decision) returns (res2: SensitivityReport)
+method SensitivityAnalyzer_analyze(decision: Decision) returns (res0: SensitivityReport)
   requires (((|((decision).optionA).factors| <= 9223372036854775807)) && ((|((decision).optionB).factors| <= 9223372036854775807)))
   requires Decision_isValid(decision)
-  ensures ((|(res2).singleFactorFlips| <= 9223372036854775807))
-  ensures (OptionTally_isValidTally(((res2).baseline).tallyA) && OptionTally_isValidTally(((res2).baseline).tallyB))
-  ensures (forall q3: int {:nowarn} :: ((!((0 <= q3) && (q3 < |(res2).singleFactorFlips|))) || (((res2).singleFactorFlips[q3]).newWinner != ((res2).baseline).winner)))
-  ensures (forall q3: int {:nowarn} :: ((!((0 <= q3) && (q3 < |(res2).singleFactorFlips|))) || ((!(((res2).singleFactorFlips[q3]).side == optionA())) || (((0 <= ((res2).singleFactorFlips[q3]).factorIndex) && (((res2).singleFactorFlips[q3]).factorIndex < |((decision).optionA).factors|)) && (((res2).singleFactorFlips[q3]).factorId == (((decision).optionA).factors[((res2).singleFactorFlips[q3]).factorIndex]).id)))))
-  ensures (forall q3: int {:nowarn} :: ((!((0 <= q3) && (q3 < |(res2).singleFactorFlips|))) || ((!(((res2).singleFactorFlips[q3]).side == optionB())) || (((0 <= ((res2).singleFactorFlips[q3]).factorIndex) && (((res2).singleFactorFlips[q3]).factorIndex < |((decision).optionB).factors|)) && (((res2).singleFactorFlips[q3]).factorId == (((decision).optionB).factors[((res2).singleFactorFlips[q3]).factorIndex]).id)))))
+  ensures ((|(res0).singleFactorFlips| <= 9223372036854775807))
+  ensures (OptionTally_isValidTally(((res0).baseline).tallyA) && OptionTally_isValidTally(((res0).baseline).tallyB))
+  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(res0).singleFactorFlips|))) || (((res0).singleFactorFlips[q0]).newWinner != ((res0).baseline).winner)))
+  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(res0).singleFactorFlips|))) || ((!(((res0).singleFactorFlips[q0]).side == optionA())) || (((0 <= ((res0).singleFactorFlips[q0]).factorIndex) && (((res0).singleFactorFlips[q0]).factorIndex < |((decision).optionA).factors|)) && (((res0).singleFactorFlips[q0]).factorId == (((decision).optionA).factors[((res0).singleFactorFlips[q0]).factorIndex]).id)))))
+  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(res0).singleFactorFlips|))) || ((!(((res0).singleFactorFlips[q0]).side == optionB())) || (((0 <= ((res0).singleFactorFlips[q0]).factorIndex) && (((res0).singleFactorFlips[q0]).factorIndex < |((decision).optionB).factors|)) && (((res0).singleFactorFlips[q0]).factorId == (((decision).optionB).factors[((res0).singleFactorFlips[q0]).factorIndex]).id)))))
 {
-  var tmp3: DecisionOption := (decision).optionA;
-  var tmp4: SwiftArray<DecisionFactor> := (tmp3).factors;
-  var tmp5: OptionTally := ScoringEngine_evaluateOption(tmp4);
-  var tallyA: OptionTally := tmp5;
-  var tmp6: DecisionOption := (decision).optionB;
-  var tmp7: SwiftArray<DecisionFactor> := (tmp6).factors;
-  var tmp8: OptionTally := ScoringEngine_evaluateOption(tmp7);
-  var tallyB: OptionTally := tmp8;
-  var tmp9: DecisionComparison := ScoringEngine_compareTallies(tallyA, tallyB);
-  var baseline: DecisionComparison := tmp9;
-  var tmp10: FlipThreshold := SensitivityAnalyzer_flipThreshold(baseline);
-  var threshold: FlipThreshold := tmp10;
-  var tmp11: SwiftArray<SingleFactorFlip> := [];
-  var flips: SwiftArray<SingleFactorFlip> := tmp11;
-  var tmp12: int := 0;
-  assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
-  var i: SwiftInt := tmp12;
+  var tmp1: DecisionOption := (decision).optionA;
+  var tmp2: SwiftArray<DecisionFactor> := (tmp1).factors;
+  var tmp3: OptionTally := ScoringEngine_evaluateOption(tmp2);
+  var tallyA: OptionTally := tmp3;
+  var tmp4: DecisionOption := (decision).optionB;
+  var tmp5: SwiftArray<DecisionFactor> := (tmp4).factors;
+  var tmp6: OptionTally := ScoringEngine_evaluateOption(tmp5);
+  var tallyB: OptionTally := tmp6;
+  var tmp7: DecisionComparison := ScoringEngine_compareTallies(tallyA, tallyB);
+  var baseline: DecisionComparison := tmp7;
+  var tmp8: FlipThreshold := SensitivityAnalyzer_flipThreshold(baseline);
+  var threshold: FlipThreshold := tmp8;
+  var tmp9: SwiftArray<SingleFactorFlip> := [];
+  var flips: SwiftArray<SingleFactorFlip> := tmp9;
+  var tmp10: int := 0;
+  assert -9223372036854775808 <= tmp10 <= 9223372036854775807;
+  var i: SwiftInt := tmp10;
   while true
     invariant ((0 <= i) && (i <= |((decision).optionA).factors|))
     invariant (|flips| <= i)
-    invariant (forall q13: int {:nowarn} :: ((!((0 <= q13) && (q13 < |flips|))) || ((flips[q13]).newWinner != (baseline).winner)))
-    invariant (forall q13: int {:nowarn} :: ((!((0 <= q13) && (q13 < |flips|))) || (((((flips[q13]).side == optionA()) && (0 <= (flips[q13]).factorIndex)) && ((flips[q13]).factorIndex < |((decision).optionA).factors|)) && ((flips[q13]).factorId == (((decision).optionA).factors[(flips[q13]).factorIndex]).id))))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |flips|))) || ((flips[q0]).newWinner != (baseline).winner)))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |flips|))) || (((((flips[q0]).side == optionA()) && (0 <= (flips[q0]).factorIndex)) && ((flips[q0]).factorIndex < |((decision).optionA).factors|)) && ((flips[q0]).factorId == (((decision).optionA).factors[(flips[q0]).factorIndex]).id))))
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant (|flips| <= 9223372036854775807)
     invariant (((|((decision).optionA).factors| <= 9223372036854775807)) && ((|((decision).optionB).factors| <= 9223372036854775807)))
     decreases ((|((decision).optionA).factors| as int) - (i as int))
   {
-    var tmp13: DecisionOption := (decision).optionA;
-    var tmp14: SwiftArray<DecisionFactor> := (tmp13).factors;
-    var tmp15: int := |tmp14|;
-    assert -9223372036854775808 <= tmp15 <= 9223372036854775807;
-    if !((i < tmp15)) { break; }
-    var tmp16: DecisionOption := (decision).optionA;
-    var tmp17: SwiftArray<DecisionFactor> := (tmp16).factors;
-    var tmp18: SwiftArray<DecisionFactor> := SensitivityAnalyzer_withoutIndex(i, tmp17);
-    var reducedA: SwiftArray<DecisionFactor> := tmp18;
-    var tmp19: OptionTally := ScoringEngine_evaluateOption(reducedA);
-    var candidateTallyA: OptionTally := tmp19;
-    var tmp20: DecisionComparison := ScoringEngine_compareTallies(candidateTallyA, tallyB);
-    var candidateComparison: DecisionComparison := tmp20;
-    var tmp21: VerdictWinner := (candidateComparison).winner;
-    var tmp22: VerdictWinner := (baseline).winner;
-    if (tmp21 != tmp22) {
-      var tmp23: VerdictWinner := (baseline).winner;
-      var tmp24: VerdictWinner := tie();
-      var tmp25: bool := (tmp23 != tmp24);
-      if tmp25 {
-        var tmp26: VerdictWinner := (candidateComparison).winner;
-        var tmp27: VerdictWinner := (baseline).winner;
-        var tmp28: VerdictWinner := VerdictWinner_swapped(tmp27);
-        tmp25 := (tmp26 == tmp28);
+    var tmp11: DecisionOption := (decision).optionA;
+    var tmp12: SwiftArray<DecisionFactor> := (tmp11).factors;
+    var tmp13: int := |tmp12|;
+    assert -9223372036854775808 <= tmp13 <= 9223372036854775807;
+    if !((i < tmp13)) { break; }
+    var tmp14: DecisionOption := (decision).optionA;
+    var tmp15: SwiftArray<DecisionFactor> := (tmp14).factors;
+    var tmp16: SwiftArray<DecisionFactor> := SensitivityAnalyzer_withoutIndex(i, tmp15);
+    var reducedA: SwiftArray<DecisionFactor> := tmp16;
+    var tmp17: OptionTally := ScoringEngine_evaluateOption(reducedA);
+    var candidateTallyA: OptionTally := tmp17;
+    var tmp18: DecisionComparison := ScoringEngine_compareTallies(candidateTallyA, tallyB);
+    var candidateComparison: DecisionComparison := tmp18;
+    var tmp19: VerdictWinner := (candidateComparison).winner;
+    var tmp20: VerdictWinner := (baseline).winner;
+    if (tmp19 != tmp20) {
+      var tmp21: VerdictWinner := (baseline).winner;
+      var tmp22: VerdictWinner := tie();
+      var tmp23: bool := (tmp21 != tmp22);
+      if tmp23 {
+        var tmp24: VerdictWinner := (candidateComparison).winner;
+        var tmp25: VerdictWinner := (baseline).winner;
+        var tmp26: VerdictWinner := VerdictWinner_swapped(tmp25);
+        tmp23 := (tmp24 == tmp26);
       }
-      var reverses: bool := tmp25;
-      var tmp29: OptionSide := optionA();
-      var tmp30: DecisionOption := (decision).optionA;
-      var tmp31: SwiftArray<DecisionFactor> := (tmp30).factors;
-      assert 0 <= i < |tmp31|;
-      var tmp32: DecisionFactor := tmp31[i];
-      var tmp33: SwiftUUID := (tmp32).id;
-      var tmp34: VerdictWinner := (candidateComparison).winner;
-      var tmp35: SingleFactorFlip := MakeSingleFactorFlip(tmp29, i, tmp33, tmp34, reverses);
+      var reverses: bool := tmp23;
+      var tmp27: OptionSide := optionA();
+      var tmp28: DecisionOption := (decision).optionA;
+      var tmp29: SwiftArray<DecisionFactor> := (tmp28).factors;
+      assert 0 <= i < |tmp29|;
+      var tmp30: DecisionFactor := tmp29[i];
+      var tmp31: SwiftUUID := (tmp30).id;
+      var tmp32: VerdictWinner := (candidateComparison).winner;
+      var tmp33: SingleFactorFlip := MakeSingleFactorFlip(tmp27, i, tmp31, tmp32, reverses);
       assert |flips| < 9223372036854775807;
-      flips := flips + [tmp35];
+      flips := flips + [tmp33];
     } else {
     }
-    var tmp36: int := 1;
-    assert -9223372036854775808 <= tmp36 <= 9223372036854775807;
-    var tmp37: int := (i + tmp36);
-    assert -9223372036854775808 <= tmp37 <= 9223372036854775807;
-    i := tmp37;
+    var tmp34: int := 1;
+    assert -9223372036854775808 <= tmp34 <= 9223372036854775807;
+    var tmp35: int := (i + tmp34);
+    assert -9223372036854775808 <= tmp35 <= 9223372036854775807;
+    i := tmp35;
   }
-  var tmp38: int := 0;
-  assert -9223372036854775808 <= tmp38 <= 9223372036854775807;
-  var j: SwiftInt := tmp38;
+  var tmp36: int := 0;
+  assert -9223372036854775808 <= tmp36 <= 9223372036854775807;
+  var j: SwiftInt := tmp36;
   while true
     invariant ((0 <= j) && (j <= |((decision).optionB).factors|))
     invariant (|flips| <= ((|((decision).optionA).factors| as int) + (j as int)))
-    invariant (forall q39: int {:nowarn} :: ((!((0 <= q39) && (q39 < |flips|))) || ((flips[q39]).newWinner != (baseline).winner)))
-    invariant (forall q39: int {:nowarn} :: ((!((0 <= q39) && (q39 < |flips|))) || ((!((flips[q39]).side == optionA())) || (((0 <= (flips[q39]).factorIndex) && ((flips[q39]).factorIndex < |((decision).optionA).factors|)) && ((flips[q39]).factorId == (((decision).optionA).factors[(flips[q39]).factorIndex]).id)))))
-    invariant (forall q39: int {:nowarn} :: ((!((0 <= q39) && (q39 < |flips|))) || ((!((flips[q39]).side == optionB())) || (((0 <= (flips[q39]).factorIndex) && ((flips[q39]).factorIndex < |((decision).optionB).factors|)) && ((flips[q39]).factorId == (((decision).optionB).factors[(flips[q39]).factorIndex]).id)))))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |flips|))) || ((flips[q0]).newWinner != (baseline).winner)))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |flips|))) || ((!((flips[q0]).side == optionA())) || (((0 <= (flips[q0]).factorIndex) && ((flips[q0]).factorIndex < |((decision).optionA).factors|)) && ((flips[q0]).factorId == (((decision).optionA).factors[(flips[q0]).factorIndex]).id)))))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |flips|))) || ((!((flips[q0]).side == optionB())) || (((0 <= (flips[q0]).factorIndex) && ((flips[q0]).factorIndex < |((decision).optionB).factors|)) && ((flips[q0]).factorId == (((decision).optionB).factors[(flips[q0]).factorIndex]).id)))))
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant (-9223372036854775808 <= j <= 9223372036854775807)
     invariant (|flips| <= 9223372036854775807)
     invariant (((|((decision).optionA).factors| <= 9223372036854775807)) && ((|((decision).optionB).factors| <= 9223372036854775807)))
     decreases ((|((decision).optionB).factors| as int) - (j as int))
   {
-    var tmp39: DecisionOption := (decision).optionB;
-    var tmp40: SwiftArray<DecisionFactor> := (tmp39).factors;
-    var tmp41: int := |tmp40|;
-    assert -9223372036854775808 <= tmp41 <= 9223372036854775807;
-    if !((j < tmp41)) { break; }
-    var tmp42: DecisionOption := (decision).optionB;
-    var tmp43: SwiftArray<DecisionFactor> := (tmp42).factors;
-    var tmp44: SwiftArray<DecisionFactor> := SensitivityAnalyzer_withoutIndex(j, tmp43);
-    var reducedB: SwiftArray<DecisionFactor> := tmp44;
-    var tmp45: OptionTally := ScoringEngine_evaluateOption(reducedB);
-    var candidateTallyB: OptionTally := tmp45;
-    var tmp46: DecisionComparison := ScoringEngine_compareTallies(tallyA, candidateTallyB);
-    var candidateComparison0: DecisionComparison := tmp46;
-    var tmp47: VerdictWinner := (candidateComparison0).winner;
-    var tmp48: VerdictWinner := (baseline).winner;
-    if (tmp47 != tmp48) {
-      var tmp49: VerdictWinner := (baseline).winner;
-      var tmp50: VerdictWinner := tie();
-      var tmp51: bool := (tmp49 != tmp50);
-      if tmp51 {
-        var tmp52: VerdictWinner := (candidateComparison0).winner;
-        var tmp53: VerdictWinner := (baseline).winner;
-        var tmp54: VerdictWinner := VerdictWinner_swapped(tmp53);
-        tmp51 := (tmp52 == tmp54);
+    var tmp37: DecisionOption := (decision).optionB;
+    var tmp38: SwiftArray<DecisionFactor> := (tmp37).factors;
+    var tmp39: int := |tmp38|;
+    assert -9223372036854775808 <= tmp39 <= 9223372036854775807;
+    if !((j < tmp39)) { break; }
+    var tmp40: DecisionOption := (decision).optionB;
+    var tmp41: SwiftArray<DecisionFactor> := (tmp40).factors;
+    var tmp42: SwiftArray<DecisionFactor> := SensitivityAnalyzer_withoutIndex(j, tmp41);
+    var reducedB: SwiftArray<DecisionFactor> := tmp42;
+    var tmp43: OptionTally := ScoringEngine_evaluateOption(reducedB);
+    var candidateTallyB: OptionTally := tmp43;
+    var tmp44: DecisionComparison := ScoringEngine_compareTallies(tallyA, candidateTallyB);
+    var candidateComparison0: DecisionComparison := tmp44;
+    var tmp45: VerdictWinner := (candidateComparison0).winner;
+    var tmp46: VerdictWinner := (baseline).winner;
+    if (tmp45 != tmp46) {
+      var tmp47: VerdictWinner := (baseline).winner;
+      var tmp48: VerdictWinner := tie();
+      var tmp49: bool := (tmp47 != tmp48);
+      if tmp49 {
+        var tmp50: VerdictWinner := (candidateComparison0).winner;
+        var tmp51: VerdictWinner := (baseline).winner;
+        var tmp52: VerdictWinner := VerdictWinner_swapped(tmp51);
+        tmp49 := (tmp50 == tmp52);
       }
-      var reverses1: bool := tmp51;
-      var tmp55: OptionSide := optionB();
-      var tmp56: DecisionOption := (decision).optionB;
-      var tmp57: SwiftArray<DecisionFactor> := (tmp56).factors;
-      assert 0 <= j < |tmp57|;
-      var tmp58: DecisionFactor := tmp57[j];
-      var tmp59: SwiftUUID := (tmp58).id;
-      var tmp60: VerdictWinner := (candidateComparison0).winner;
-      var tmp61: SingleFactorFlip := MakeSingleFactorFlip(tmp55, j, tmp59, tmp60, reverses1);
+      var reverses0: bool := tmp49;
+      var tmp53: OptionSide := optionB();
+      var tmp54: DecisionOption := (decision).optionB;
+      var tmp55: SwiftArray<DecisionFactor> := (tmp54).factors;
+      assert 0 <= j < |tmp55|;
+      var tmp56: DecisionFactor := tmp55[j];
+      var tmp57: SwiftUUID := (tmp56).id;
+      var tmp58: VerdictWinner := (candidateComparison0).winner;
+      var tmp59: SingleFactorFlip := MakeSingleFactorFlip(tmp53, j, tmp57, tmp58, reverses0);
       assert |flips| < 9223372036854775807;
-      flips := flips + [tmp61];
+      flips := flips + [tmp59];
     } else {
     }
-    var tmp62: int := 1;
-    assert -9223372036854775808 <= tmp62 <= 9223372036854775807;
-    var tmp63: int := (j + tmp62);
-    assert -9223372036854775808 <= tmp63 <= 9223372036854775807;
-    j := tmp63;
+    var tmp60: int := 1;
+    assert -9223372036854775808 <= tmp60 <= 9223372036854775807;
+    var tmp61: int := (j + tmp60);
+    assert -9223372036854775808 <= tmp61 <= 9223372036854775807;
+    j := tmp61;
   }
-  var tmp64: SensitivityReport := MakeSensitivityReport(baseline, threshold, flips);
-  res2 := tmp64;
+  var tmp62: SensitivityReport := MakeSensitivityReport(baseline, threshold, flips);
+  res0 := tmp62;
   return;
   assert false;
 }

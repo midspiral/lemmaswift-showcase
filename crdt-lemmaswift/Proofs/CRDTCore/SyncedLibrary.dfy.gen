@@ -47,7 +47,7 @@ by method {
 function SyncedLibrary_createNote(self: SyncedLibrary, id: int, text: SwiftText, author: SwiftText, replicaId: int): SyncedLibrary
   requires (Timestamp_isValid((self).clock) && (replicaId >= 0))
 {
-  (var ts1 := Timestamp_next((self).clock, replicaId); MakeSyncedLibrary((self).notes[id := MakeSyncedNote(id, MakeLWWRegister(text, ts1), MakeLWWRegister(author, ts1), ORSet_empty(), MakeLWWBool(false, ts1), GCounter_zero())], ts1))
+  (var ts0 := Timestamp_next((self).clock, replicaId); MakeSyncedLibrary((self).notes[id := MakeSyncedNote(id, MakeLWWRegister(text, ts0), MakeLWWRegister(author, ts0), ORSet_empty(), MakeLWWBool(false, ts0), GCounter_zero())], ts0))
 }
 by method {
   var tmp1: Timestamp := (self).clock;
@@ -72,7 +72,7 @@ by method {
 function SyncedLibrary_editText(self: SyncedLibrary, id: int, text: SwiftText, replicaId: int): SyncedLibrary
   requires (Timestamp_isValid((self).clock) && (replicaId >= 0))
 {
-  (var tmp1 := (if id in (self).notes then Some((self).notes[id]) else None); if tmp1.Some? then (var ts2 := Timestamp_next((self).clock, replicaId); MakeSyncedLibrary((self).notes[id := MakeSyncedNote((tmp1.value).id, LWWRegister_updated((tmp1.value).text, text, ts2), (tmp1.value).author, (tmp1.value).tags, (tmp1.value).deleted, (tmp1.value).views)], ts2)) else self)
+  (var tmp1 := (if id in (self).notes then Some((self).notes[id]) else None); if tmp1.Some? then (var ts0 := Timestamp_next((self).clock, replicaId); MakeSyncedLibrary((self).notes[id := MakeSyncedNote((tmp1.value).id, LWWRegister_updated((tmp1.value).text, text, ts0), (tmp1.value).author, (tmp1.value).tags, (tmp1.value).deleted, (tmp1.value).views)], ts0)) else self)
 }
 by method {
   var tmp1: map<int, SyncedNote> := (self).notes;
@@ -107,7 +107,7 @@ by method {
 function SyncedLibrary_addTag(self: SyncedLibrary, id: int, tag: SwiftText, replicaId: int): SyncedLibrary
   requires (Timestamp_isValid((self).clock) && (replicaId >= 0))
 {
-  (var tmp1 := (if id in (self).notes then Some((self).notes[id]) else None); if tmp1.Some? then (var ts2 := Timestamp_next((self).clock, replicaId); MakeSyncedLibrary((self).notes[id := MakeSyncedNote((tmp1.value).id, (tmp1.value).text, (tmp1.value).author, ORSet_add((tmp1.value).tags, tag, ts2), (tmp1.value).deleted, (tmp1.value).views)], ts2)) else self)
+  (var tmp1 := (if id in (self).notes then Some((self).notes[id]) else None); if tmp1.Some? then (var ts0 := Timestamp_next((self).clock, replicaId); MakeSyncedLibrary((self).notes[id := MakeSyncedNote((tmp1.value).id, (tmp1.value).text, (tmp1.value).author, ORSet_add((tmp1.value).tags, tag, ts0), (tmp1.value).deleted, (tmp1.value).views)], ts0)) else self)
 }
 by method {
   var tmp1: map<int, SyncedNote> := (self).notes;
@@ -207,22 +207,22 @@ by method {
 // Swift: merge
 function SyncedLibrary_merge(self: SyncedLibrary, other: SyncedLibrary): SyncedLibrary
 {
-  MakeSyncedLibrary((map k1 | k1 in ((self).notes).Keys + ((other).notes).Keys :: if k1 in ((self).notes) && k1 in ((other).notes) then (var x2 := ((self).notes)[k1]; var y3 := ((other).notes)[k1]; SyncedNote_merge(x2, y3)) else if k1 in ((self).notes) then ((self).notes)[k1] else ((other).notes)[k1]), Timestamp_join((self).clock, (other).clock))
+  MakeSyncedLibrary((map k0 | k0 in ((self).notes).Keys + ((other).notes).Keys :: if k0 in ((self).notes) && k0 in ((other).notes) then (var x0 := ((self).notes)[k0]; var y0 := ((other).notes)[k0]; SyncedNote_merge(x0, y0)) else if k0 in ((self).notes) then ((self).notes)[k0] else ((other).notes)[k0]), Timestamp_join((self).clock, (other).clock))
 }
 by method {
   var tmp1: map<int, SyncedNote> := (self).notes;
   var tmp2: map<int, SyncedNote> := (other).notes;
-  forall mk3: int {:nowarn} | mk3 in (tmp1) && mk3 in (tmp2) ensures true {
-    var x4: SyncedNote := (tmp1)[mk3];
-    var x5: SyncedNote := (tmp2)[mk3];
-    var tmp6: SyncedNote := SyncedNote_merge(x4, x5);
+  forall mk0: int {:nowarn} | mk0 in (tmp1) && mk0 in (tmp2) ensures true {
+    var x0: SyncedNote := (tmp1)[mk0];
+    var x1: SyncedNote := (tmp2)[mk0];
+    var tmp3: SyncedNote := SyncedNote_merge(x0, x1);
   }
-  var tmp7: map<int, SyncedNote> := (map k7 | k7 in (tmp1).Keys + (tmp2).Keys :: if k7 in (tmp1) && k7 in (tmp2) then (var x8 := (tmp1)[k7]; var y9 := (tmp2)[k7]; SyncedNote_merge(x8, y9)) else if k7 in (tmp1) then (tmp1)[k7] else (tmp2)[k7]);
-  var tmp8: Timestamp := (self).clock;
-  var tmp9: Timestamp := (other).clock;
-  var tmp10: Timestamp := Timestamp_join(tmp8, tmp9);
-  var tmp11: SyncedLibrary := MakeSyncedLibrary(tmp7, tmp10);
-  return tmp11;
+  var tmp4: map<int, SyncedNote> := (map k0 | k0 in (tmp1).Keys + (tmp2).Keys :: if k0 in (tmp1) && k0 in (tmp2) then (var x2 := (tmp1)[k0]; var y0 := (tmp2)[k0]; SyncedNote_merge(x2, y0)) else if k0 in (tmp1) then (tmp1)[k0] else (tmp2)[k0]);
+  var tmp5: Timestamp := (self).clock;
+  var tmp6: Timestamp := (other).clock;
+  var tmp7: Timestamp := Timestamp_join(tmp5, tmp6);
+  var tmp8: SyncedLibrary := MakeSyncedLibrary(tmp4, tmp7);
+  return tmp8;
   assert false;
 }
 

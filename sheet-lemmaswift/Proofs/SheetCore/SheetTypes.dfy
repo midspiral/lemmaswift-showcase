@@ -472,7 +472,7 @@ method CellRef_parse(raw: SwiftText) returns (res0: Option<CellRef>)
       var tmp24: Option<SwiftUInt16> := tmp23;
       if tmp24.Some? {
         var rowNum: SwiftUInt16 := tmp24.value;
-        var tmp25: Option<CellRef> := CellRef_init10(colIdx, rowNum);
+        var tmp25: Option<CellRef> := CellRef_init0(colIdx, rowNum);
         res0 := tmp25;
         return;
       } else {
@@ -499,32 +499,32 @@ function CellRange_contains(self: CellRange, ref0: CellRef): bool
   ((((CellRef_isValid(ref0) && (CellRange_minCol(self) <= (ref0).col)) && ((ref0).col <= CellRange_maxCol(self))) && (CellRange_minRow(self) <= (ref0).row)) && ((ref0).row <= CellRange_maxRow(self)))
 }
 by method {
-  var tmp2: bool := CellRef_isValid(ref0);
-  var tmp3: bool := tmp2;
-  if tmp3 {
-    var tmp4: SwiftUInt8 := CellRange_minCol(self);
-    var tmp5: SwiftUInt8 := (ref0).col;
-    tmp3 := (tmp4 <= tmp5);
+  var tmp1: bool := CellRef_isValid(ref0);
+  var tmp2: bool := tmp1;
+  if tmp2 {
+    var tmp3: SwiftUInt8 := CellRange_minCol(self);
+    var tmp4: SwiftUInt8 := (ref0).col;
+    tmp2 := (tmp3 <= tmp4);
   }
-  var tmp6: bool := tmp3;
-  if tmp6 {
-    var tmp7: SwiftUInt8 := (ref0).col;
-    var tmp8: SwiftUInt8 := CellRange_maxCol(self);
-    tmp6 := (tmp7 <= tmp8);
+  var tmp5: bool := tmp2;
+  if tmp5 {
+    var tmp6: SwiftUInt8 := (ref0).col;
+    var tmp7: SwiftUInt8 := CellRange_maxCol(self);
+    tmp5 := (tmp6 <= tmp7);
   }
-  var tmp9: bool := tmp6;
-  if tmp9 {
-    var tmp10: SwiftUInt16 := CellRange_minRow(self);
-    var tmp11: SwiftUInt16 := (ref0).row;
-    tmp9 := (tmp10 <= tmp11);
+  var tmp8: bool := tmp5;
+  if tmp8 {
+    var tmp9: SwiftUInt16 := CellRange_minRow(self);
+    var tmp10: SwiftUInt16 := (ref0).row;
+    tmp8 := (tmp9 <= tmp10);
   }
-  var tmp12: bool := tmp9;
-  if tmp12 {
-    var tmp13: SwiftUInt16 := (ref0).row;
-    var tmp14: SwiftUInt16 := CellRange_maxRow(self);
-    tmp12 := (tmp13 <= tmp14);
+  var tmp11: bool := tmp8;
+  if tmp11 {
+    var tmp12: SwiftUInt16 := (ref0).row;
+    var tmp13: SwiftUInt16 := CellRange_maxRow(self);
+    tmp11 := (tmp12 <= tmp13);
   }
-  return tmp12;
+  return tmp11;
   assert false;
 }
 
@@ -547,48 +547,48 @@ function CellRange_expandFrom(self: CellRange, r: SwiftInt, c: SwiftInt, r0: Swi
   requires (CellRange_cellCount(self) <= 256)
   decreases ((((((((r1 as int) + (1 as int)) as int) - (r as int)) as int) * (28 as int)) as int) + (((((c1 as int) + (1 as int)) as int) - (c as int)) as int))
 {
-  (if (r > r1) then [] else (if (c > c1) then CellRange_expandFrom(self, ((r as int) + (1 as int)), c0, r0, r1, c0, c1) else (var rest2 := CellRange_expandFrom(self, r, ((c as int) + (1 as int)), r0, r1, c0, c1); (if (|rest2| < 256) then ([CellRef_init(AsUInt8(c), AsSwiftUInt16(r))] + rest2) else rest2))))
+  (if (r > r1) then [] else (if (c > c1) then CellRange_expandFrom(self, ((r as int) + (1 as int)), c0, r0, r1, c0, c1) else (var rest0 := CellRange_expandFrom(self, r, ((c as int) + (1 as int)), r0, r1, c0, c1); (if (|rest0| < 256) then ([CellRef_init(AsUInt8(c), AsSwiftUInt16(r))] + rest0) else rest0))))
 }
 by method {
   if (r > r1) {
-    var tmp2: SwiftArray<CellRef> := [];
-    return tmp2;
+    var tmp1: SwiftArray<CellRef> := [];
+    return tmp1;
   } else {
   }
   if (c > c1) {
-    var tmp3: int := 1;
+    var tmp2: int := 1;
+    assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
+    var tmp3: int := (r + tmp2);
     assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
-    var tmp4: int := (r + tmp3);
-    assert -9223372036854775808 <= tmp4 <= 9223372036854775807;
-    var tmp5: SwiftArray<CellRef> := CellRange_expandFrom(self, tmp4, c0, r0, r1, c0, c1);
-    return tmp5;
+    var tmp4: SwiftArray<CellRef> := CellRange_expandFrom(self, tmp3, c0, r0, r1, c0, c1);
+    return tmp4;
   } else {
   }
-  var tmp6: SwiftUInt8 := AsUInt8(c);
+  var tmp5: SwiftUInt8 := AsUInt8(c);
   assert 0 <= r <= 65535;
-  var tmp7: SwiftUInt16 := AsSwiftUInt16(r);
-  var tmp8: CellRef := CellRef_init(tmp6, tmp7);
-  var ref0: CellRef := tmp8;
-  var tmp9: int := 1;
+  var tmp6: SwiftUInt16 := AsSwiftUInt16(r);
+  var tmp7: CellRef := CellRef_init(tmp5, tmp6);
+  var ref0: CellRef := tmp7;
+  var tmp8: int := 1;
+  assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
+  var tmp9: int := (c + tmp8);
   assert -9223372036854775808 <= tmp9 <= 9223372036854775807;
-  var tmp10: int := (c + tmp9);
-  assert -9223372036854775808 <= tmp10 <= 9223372036854775807;
-  var tmp11: SwiftArray<CellRef> := CellRange_expandFrom(self, r, tmp10, r0, r1, c0, c1);
-  var rest: SwiftArray<CellRef> := tmp11;
-  var tmp12: int := |rest|;
+  var tmp10: SwiftArray<CellRef> := CellRange_expandFrom(self, r, tmp9, r0, r1, c0, c1);
+  var rest: SwiftArray<CellRef> := tmp10;
+  var tmp11: int := |rest|;
+  assert -9223372036854775808 <= tmp11 <= 9223372036854775807;
+  var tmp12: int := 256;
   assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
-  var tmp13: int := 256;
-  assert -9223372036854775808 <= tmp13 <= 9223372036854775807;
-  var tmp14: SwiftArray<CellRef>;
-  if (tmp12 < tmp13) {
-    var tmp15: SwiftArray<CellRef> := [ref0];
-    assert |tmp15| + |rest| <= 9223372036854775807;
-    var tmp16: SwiftArray<CellRef> := (tmp15 + rest);
-    tmp14 := tmp16;
+  var tmp13: SwiftArray<CellRef>;
+  if (tmp11 < tmp12) {
+    var tmp14: SwiftArray<CellRef> := [ref0];
+    assert |tmp14| + |rest| <= 9223372036854775807;
+    var tmp15: SwiftArray<CellRef> := (tmp14 + rest);
+    tmp13 := tmp15;
   } else {
-    tmp14 := rest;
+    tmp13 := rest;
   }
-  return tmp14;
+  return tmp13;
   assert false;
 }
 
@@ -903,7 +903,7 @@ lemma CellRef_init_ensures(col: SwiftUInt8, row: SwiftUInt16)
 }
 
 // Swift: init
-method CellRef_init10(col: SwiftUInt8, row: SwiftUInt16) returns (res0: Option<CellRef>)
+method CellRef_init0(col: SwiftUInt8, row: SwiftUInt16) returns (res0: Option<CellRef>)
   requires (0 <= col <= 255)
   requires (0 <= row <= 65535)
   ensures (var tmp1 := res0; if tmp1.Some? then ((((tmp1.value).col == col) && ((tmp1.value).row == row)) && CellRef_isValid(tmp1.value)) else (((col >= 26) || (row < 1)) || (row > 999)))

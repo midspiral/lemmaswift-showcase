@@ -7,20 +7,20 @@ method BakersMathSolver_addBakers(a: Rational, b: Rational) returns (res0: Swift
   ensures (match res0 { case Ok(tmp1) => (Rational_isCanonical(tmp1) && ((((((tmp1).numerator as int) * ((a).denominator as int)) as int) * ((b).denominator as int)) == (((((((a).numerator as int) * ((b).denominator as int)) as int) + ((((b).numerator as int) * ((a).denominator as int)) as int)) as int) * ((tmp1).denominator as int)))) case Err(tmp1) => (tmp1 == arithmeticOverflow()) })
 {
   var tmp1: Option<KitchenScaleError> := None;
-  label do_block2: {
-    var tmp3: SwiftResult<Rational, KitchenScaleError> := Rational_adding(a, b);
-    if (tmp3).Err? {
-      tmp1 := Some((tmp3).error);
-      break do_block2;
+  label do_block0: {
+    var tmp2: SwiftResult<Rational, KitchenScaleError> := Rational_adding(a, b);
+    if (tmp2).Err? {
+      tmp1 := Some((tmp2).error);
+      break do_block0;
     }
-    var tmp4: Rational := (tmp3).value;
-    res0 := Ok(tmp4);
+    var tmp3: Rational := (tmp2).value;
+    res0 := Ok(tmp3);
     return;
   }
   if tmp1.Some? {
     var v: KitchenScaleError := tmp1.value;
-    var tmp5: BakersMathError := arithmeticOverflow();
-    res0 := Err(tmp5);
+    var tmp4: BakersMathError := arithmeticOverflow();
+    res0 := Err(tmp4);
     return;
   }
   assert false;
@@ -32,20 +32,20 @@ method BakersMathSolver_subBakers(a: Rational, b: Rational) returns (res0: Swift
   ensures (match res0 { case Ok(tmp1) => (Rational_isCanonical(tmp1) && ((((((tmp1).numerator as int) * ((a).denominator as int)) as int) * ((b).denominator as int)) == (((((((a).numerator as int) * ((b).denominator as int)) as int) - ((((b).numerator as int) * ((a).denominator as int)) as int)) as int) * ((tmp1).denominator as int)))) case Err(tmp1) => (tmp1 == arithmeticOverflow()) })
 {
   var tmp1: Option<KitchenScaleError> := None;
-  label do_block2: {
-    var tmp3: SwiftResult<Rational, KitchenScaleError> := Rational_subtracting(a, b);
-    if (tmp3).Err? {
-      tmp1 := Some((tmp3).error);
-      break do_block2;
+  label do_block0: {
+    var tmp2: SwiftResult<Rational, KitchenScaleError> := Rational_subtracting(a, b);
+    if (tmp2).Err? {
+      tmp1 := Some((tmp2).error);
+      break do_block0;
     }
-    var tmp4: Rational := (tmp3).value;
-    res0 := Ok(tmp4);
+    var tmp3: Rational := (tmp2).value;
+    res0 := Ok(tmp3);
     return;
   }
   if tmp1.Some? {
     var v: KitchenScaleError := tmp1.value;
-    var tmp5: BakersMathError := arithmeticOverflow();
-    res0 := Err(tmp5);
+    var tmp4: BakersMathError := arithmeticOverflow();
+    res0 := Err(tmp4);
     return;
   }
   assert false;
@@ -57,20 +57,20 @@ method BakersMathSolver_mulBakers(a: Rational, b: Rational) returns (res0: Swift
   ensures (match res0 { case Ok(tmp1) => (Rational_isCanonical(tmp1) && ((((((tmp1).numerator as int) * ((a).denominator as int)) as int) * ((b).denominator as int)) == (((((a).numerator as int) * ((b).numerator as int)) as int) * ((tmp1).denominator as int)))) case Err(tmp1) => (tmp1 == arithmeticOverflow()) })
 {
   var tmp1: Option<KitchenScaleError> := None;
-  label do_block2: {
-    var tmp3: SwiftResult<Rational, KitchenScaleError> := Rational_multiplying(a, b);
-    if (tmp3).Err? {
-      tmp1 := Some((tmp3).error);
-      break do_block2;
+  label do_block0: {
+    var tmp2: SwiftResult<Rational, KitchenScaleError> := Rational_multiplying(a, b);
+    if (tmp2).Err? {
+      tmp1 := Some((tmp2).error);
+      break do_block0;
     }
-    var tmp4: Rational := (tmp3).value;
-    res0 := Ok(tmp4);
+    var tmp3: Rational := (tmp2).value;
+    res0 := Ok(tmp3);
     return;
   }
   if tmp1.Some? {
     var v: KitchenScaleError := tmp1.value;
-    var tmp5: BakersMathError := arithmeticOverflow();
-    res0 := Err(tmp5);
+    var tmp4: BakersMathError := arithmeticOverflow();
+    res0 := Err(tmp4);
     return;
   }
   assert false;
@@ -82,20 +82,20 @@ method BakersMathSolver_divBakers(a: Rational, b: Rational) returns (res0: Swift
   ensures (match res0 { case Ok(tmp1) => (Rational_isCanonical(tmp1) && ((((((tmp1).numerator as int) * ((a).denominator as int)) as int) * ((b).numerator as int)) == (((((a).numerator as int) * ((b).denominator as int)) as int) * ((tmp1).denominator as int)))) case Err(tmp1) => (tmp1 == arithmeticOverflow()) })
 {
   var tmp1: Option<KitchenScaleError> := None;
-  label do_block2: {
-    var tmp3: SwiftResult<Rational, KitchenScaleError> := Rational_dividing(a, b);
-    if (tmp3).Err? {
-      tmp1 := Some((tmp3).error);
-      break do_block2;
+  label do_block0: {
+    var tmp2: SwiftResult<Rational, KitchenScaleError> := Rational_dividing(a, b);
+    if (tmp2).Err? {
+      tmp1 := Some((tmp2).error);
+      break do_block0;
     }
-    var tmp4: Rational := (tmp3).value;
-    res0 := Ok(tmp4);
+    var tmp3: Rational := (tmp2).value;
+    res0 := Ok(tmp3);
     return;
   }
   if tmp1.Some? {
     var v: KitchenScaleError := tmp1.value;
-    var tmp5: BakersMathError := arithmeticOverflow();
-    res0 := Err(tmp5);
+    var tmp4: BakersMathError := arithmeticOverflow();
+    res0 := Err(tmp4);
     return;
   }
   assert false;
@@ -104,7 +104,7 @@ method BakersMathSolver_divBakers(a: Rational, b: Rational) returns (res0: Swift
 // Swift: validateFormula
 method BakersMathSolver_validateFormula(formula: BakersFormula) returns (res0: SwiftResult<Rational, BakersMathError>)
   requires ((|(formula).flourBlend| <= 9223372036854775807))
-  ensures (match res0 { case Ok(tmp1) => ((((((((!(|(formula).flourBlend| == 0)) && (tmp1 == Rational_one())) && Rational_isPositive((formula).targetHydration)) && Rational_isNonNegative((formula).levainFraction)) && ((!(((formula).levainFraction).numerator > 0)) || Rational_isPositive((formula).starterHydration))) && Rational_isNonNegative((formula).saltFraction)) && Rational_isNonNegative((formula).enrichmentFraction)) && (forall q2: int {:nowarn} :: ((!((0 <= q2) && (q2 < |(formula).flourBlend|))) || Rational_isPositive(((formula).flourBlend[q2]).share)))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => ((((((((!(|(formula).flourBlend| == 0)) && (tmp1 == Rational_one())) && Rational_isPositive((formula).targetHydration)) && Rational_isNonNegative((formula).levainFraction)) && ((!(((formula).levainFraction).numerator > 0)) || Rational_isPositive((formula).starterHydration))) && Rational_isNonNegative((formula).saltFraction)) && Rational_isNonNegative((formula).enrichmentFraction)) && (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(formula).flourBlend|))) || Rational_isPositive(((formula).flourBlend[q0]).share)))) case Err(tmp1) => true })
 {
   var tmp1: SwiftArray<FlourComponent> := (formula).flourBlend;
   var tmp2: bool := (|tmp1| == 0);
@@ -170,7 +170,7 @@ method BakersMathSolver_validateFormula(formula: BakersFormula) returns (res0: S
   while true
     invariant ((0 <= i) && (i <= |(formula).flourBlend|))
     invariant Rational_isNonNegative(shareSum)
-    invariant (forall q25: int {:nowarn} :: ((!((0 <= q25) && (q25 < i))) || Rational_isPositive(((formula).flourBlend[q25]).share)))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < i))) || Rational_isPositive(((formula).flourBlend[q0]).share)))
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant ((|(formula).flourBlend| <= 9223372036854775807))
     decreases ((|(formula).flourBlend| as int) - (i as int))
@@ -225,7 +225,7 @@ method BakersMathSolver_solveFromTotalFlour(formula: BakersFormula, totalFlourGr
   ensures (match res0 { case Ok(tmp1) => ((((((((((tmp1).totalWater).numerator as int) * ((totalFlourGrams).denominator as int)) as int) * (((formula).targetHydration).denominator as int)) == (((((totalFlourGrams).numerator as int) * (((formula).targetHydration).numerator as int)) as int) * (((tmp1).totalWater).denominator as int))) && (((((((tmp1).levain).numerator as int) * ((totalFlourGrams).denominator as int)) as int) * (((formula).levainFraction).denominator as int)) == (((((totalFlourGrams).numerator as int) * (((formula).levainFraction).numerator as int)) as int) * (((tmp1).levain).denominator as int)))) && (((((((tmp1).salt).numerator as int) * ((totalFlourGrams).denominator as int)) as int) * (((formula).saltFraction).denominator as int)) == (((((totalFlourGrams).numerator as int) * (((formula).saltFraction).numerator as int)) as int) * (((tmp1).salt).denominator as int)))) && (((((((tmp1).enrichment).numerator as int) * ((totalFlourGrams).denominator as int)) as int) * (((formula).enrichmentFraction).denominator as int)) == (((((totalFlourGrams).numerator as int) * (((formula).enrichmentFraction).numerator as int)) as int) * (((tmp1).enrichment).denominator as int)))) case Err(tmp1) => true })
   ensures (match res0 { case Ok(tmp1) => ((((((((((tmp1).levainFlour).numerator as int) * (((tmp1).levainWater).denominator as int)) as int) * (((tmp1).levain).denominator as int)) as int) + (((((((tmp1).levainWater).numerator as int) * (((tmp1).levainFlour).denominator as int)) as int) * (((tmp1).levain).denominator as int)) as int)) == ((((((tmp1).levain).numerator as int) * (((tmp1).levainFlour).denominator as int)) as int) * (((tmp1).levainWater).denominator as int))) && ((!(((tmp1).levain).numerator > 0)) || (((((((tmp1).levainWater).numerator as int) * (((tmp1).levainFlour).denominator as int)) as int) * (((formula).starterHydration).denominator as int)) == ((((((tmp1).levainFlour).numerator as int) * (((formula).starterHydration).numerator as int)) as int) * (((tmp1).levainWater).denominator as int))))) case Err(tmp1) => true })
   ensures (match res0 { case Ok(tmp1) => ((((((((tmp1).addedFlour).numerator as int) * ((totalFlourGrams).denominator as int)) as int) * (((tmp1).levainFlour).denominator as int)) == (((((((totalFlourGrams).numerator as int) * (((tmp1).levainFlour).denominator as int)) as int) - (((((tmp1).levainFlour).numerator as int) * ((totalFlourGrams).denominator as int)) as int)) as int) * (((tmp1).addedFlour).denominator as int))) && (((((((tmp1).addedWater).numerator as int) * (((tmp1).totalWater).denominator as int)) as int) * (((tmp1).levainWater).denominator as int)) == ((((((((tmp1).totalWater).numerator as int) * (((tmp1).levainWater).denominator as int)) as int) - (((((tmp1).levainWater).numerator as int) * (((tmp1).totalWater).denominator as int)) as int)) as int) * (((tmp1).addedWater).denominator as int)))) case Err(tmp1) => true })
-  ensures (match res0 { case Ok(tmp1) => (forall q2: int {:nowarn} :: ((!((0 <= q2) && (q2 < |(formula).flourBlend|))) || (((((((tmp1).addedFlours[q2]).id == ((formula).flourBlend[q2]).id) && (((tmp1).addedFlours[q2]).name == ((formula).flourBlend[q2]).name)) && (((tmp1).addedFlours[q2]).share == ((formula).flourBlend[q2]).share)) && Rational_isNonNegative(((tmp1).addedFlours[q2]).grams)) && ((((((((tmp1).addedFlours[q2]).grams).numerator as int) * (((tmp1).addedFlour).denominator as int)) as int) * ((((formula).flourBlend[q2]).share).denominator as int)) == ((((((tmp1).addedFlour).numerator as int) * ((((formula).flourBlend[q2]).share).numerator as int)) as int) * ((((tmp1).addedFlours[q2]).grams).denominator as int)))))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(formula).flourBlend|))) || (((((((tmp1).addedFlours[q0]).id == ((formula).flourBlend[q0]).id) && (((tmp1).addedFlours[q0]).name == ((formula).flourBlend[q0]).name)) && (((tmp1).addedFlours[q0]).share == ((formula).flourBlend[q0]).share)) && Rational_isNonNegative(((tmp1).addedFlours[q0]).grams)) && ((((((((tmp1).addedFlours[q0]).grams).numerator as int) * (((tmp1).addedFlour).denominator as int)) as int) * ((((formula).flourBlend[q0]).share).denominator as int)) == ((((((tmp1).addedFlour).numerator as int) * ((((formula).flourBlend[q0]).share).numerator as int)) as int) * ((((tmp1).addedFlours[q0]).grams).denominator as int)))))) case Err(tmp1) => true })
   ensures (match res0 { case Ok(tmp1) => (((((((((((tmp1).totalDoughWeight).numerator as int) * ((totalFlourGrams).denominator as int)) as int) * (((formula).targetHydration).denominator as int)) as int) * (((formula).saltFraction).denominator as int)) as int) * (((formula).enrichmentFraction).denominator as int)) == (((((totalFlourGrams).numerator as int) * (((((((((((((formula).targetHydration).denominator as int) * (((formula).saltFraction).denominator as int)) as int) * (((formula).enrichmentFraction).denominator as int)) as int) + (((((((formula).targetHydration).numerator as int) * (((formula).saltFraction).denominator as int)) as int) * (((formula).enrichmentFraction).denominator as int)) as int)) as int) + (((((((formula).saltFraction).numerator as int) * (((formula).targetHydration).denominator as int)) as int) * (((formula).enrichmentFraction).denominator as int)) as int)) as int) + (((((((formula).enrichmentFraction).numerator as int) * (((formula).targetHydration).denominator as int)) as int) * (((formula).saltFraction).denominator as int)) as int)) as int)) as int) * (((tmp1).totalDoughWeight).denominator as int))) case Err(tmp1) => true })
 {
   var tmp1: bool := Rational_isPositive(totalFlourGrams);
@@ -348,7 +348,7 @@ method BakersMathSolver_solveFromTotalFlour(formula: BakersFormula, totalFlourGr
   while true
     invariant ((0 <= i) && (i <= |(formula).flourBlend|))
     invariant (|distributed| == i)
-    invariant (forall q41: int {:nowarn} :: ((!((0 <= q41) && (q41 < i))) || ((((((distributed[q41]).id == ((formula).flourBlend[q41]).id) && ((distributed[q41]).name == ((formula).flourBlend[q41]).name)) && ((distributed[q41]).share == ((formula).flourBlend[q41]).share)) && Rational_isNonNegative((distributed[q41]).grams)) && (((((((distributed[q41]).grams).numerator as int) * ((addedFlour).denominator as int)) as int) * ((((formula).flourBlend[q41]).share).denominator as int)) == (((((addedFlour).numerator as int) * ((((formula).flourBlend[q41]).share).numerator as int)) as int) * (((distributed[q41]).grams).denominator as int))))))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < i))) || ((((((distributed[q0]).id == ((formula).flourBlend[q0]).id) && ((distributed[q0]).name == ((formula).flourBlend[q0]).name)) && ((distributed[q0]).share == ((formula).flourBlend[q0]).share)) && Rational_isNonNegative((distributed[q0]).grams)) && (((((((distributed[q0]).grams).numerator as int) * ((addedFlour).denominator as int)) as int) * ((((formula).flourBlend[q0]).share).denominator as int)) == (((((addedFlour).numerator as int) * ((((formula).flourBlend[q0]).share).numerator as int)) as int) * (((distributed[q0]).grams).denominator as int))))))
     invariant (|distributed| <= 9223372036854775807)
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant ((|(formula).flourBlend| <= 9223372036854775807))
@@ -477,7 +477,7 @@ method BakersMathSolver_exportToRecipe(solved: SolvedBakersFormula, recipeID: Sw
   requires Rational_isPositive(baseServings)
   requires (|(solved).addedFlours| <= 1000000)
   requires ((((Rational_isPositive((solved).totalFlour) && Rational_isNonNegative((solved).addedWater)) && Rational_isNonNegative((solved).levain)) && Rational_isNonNegative((solved).salt)) && Rational_isNonNegative((solved).enrichment))
-  requires (forall q1: int {:nowarn} :: ((!((0 <= q1) && (q1 < |(solved).addedFlours|))) || Rational_isNonNegative(((solved).addedFlours[q1]).grams)))
+  requires (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(solved).addedFlours|))) || Rational_isNonNegative(((solved).addedFlours[q0]).grams)))
   ensures ((|(res0).ingredients| <= 9223372036854775807))
   ensures Recipe_isValid(res0)
   ensures ((((res0).id == recipeID) && ((res0).title == ((solved).formula).title)) && ((res0).baseServings == baseServings))
@@ -490,7 +490,7 @@ method BakersMathSolver_exportToRecipe(solved: SolvedBakersFormula, recipeID: Sw
   while true
     invariant ((0 <= i) && (i <= |(solved).addedFlours|))
     invariant (|ingredients| <= i)
-    invariant (forall q3: int {:nowarn} :: ((!((0 <= q3) && (q3 < |ingredients|))) || Ingredient_isValid(ingredients[q3])))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |ingredients|))) || Ingredient_isValid(ingredients[q0])))
     invariant (|ingredients| <= 9223372036854775807)
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant (((|((solved).formula).flourBlend| <= 9223372036854775807)) && (|(solved).addedFlours| <= 9223372036854775807))

@@ -135,10 +135,10 @@ by method {
 function PlaybackSession_sumCompletedActual(records: SwiftArray<CompletedPartRecord>): SwiftInt
   requires (|records| <= 9223372036854775807)
   requires (|records| <= 100)
-  requires (forall i1: int {:nowarn} :: 0 <= i1 < |records| ==> CompletedPartRecord_isValid((records)[i1]))
+  requires (forall i0: int {:nowarn} :: 0 <= i0 < |records| ==> CompletedPartRecord_isValid((records)[i0]))
   decreases |records|
 {
-  (if (|records| == 0) then 0 else (var rest1 := PlaybackSession_sumCompletedActual(records[0..((|records| as int) - (1 as int))]); (var last2 := (records[((|records| as int) - (1 as int))]).actualSeconds; (if ((((rest1 < 0) || (rest1 > ((((|records| as int) - (1 as int)) as int) * (86400 as int)))) || (last2 < 0)) || (last2 > 86400)) then 0 else ((rest1 as int) + (last2 as int))))))
+  (if (|records| == 0) then 0 else (var rest0 := PlaybackSession_sumCompletedActual(records[0..((|records| as int) - (1 as int))]); (var last0 := (records[((|records| as int) - (1 as int))]).actualSeconds; (if ((((rest0 < 0) || (rest0 > ((((|records| as int) - (1 as int)) as int) * (86400 as int)))) || (last0 < 0)) || (last0 > 86400)) then 0 else ((rest0 as int) + (last0 as int))))))
 }
 by method {
   var tmp1: bool := (|records| == 0);
@@ -215,7 +215,7 @@ by method {
 lemma PlaybackSession_sumCompletedActual_ensures(records: SwiftArray<CompletedPartRecord>)
   requires (|records| <= 9223372036854775807)
   requires (|records| <= 100)
-  requires (forall i1: int {:nowarn} :: 0 <= i1 < |records| ==> CompletedPartRecord_isValid((records)[i1]))
+  requires (forall i0: int {:nowarn} :: 0 <= i0 < |records| ==> CompletedPartRecord_isValid((records)[i0]))
   ensures (-9223372036854775808 <= PlaybackSession_sumCompletedActual(records) <= 9223372036854775807)
 {
 }
@@ -224,10 +224,10 @@ lemma PlaybackSession_sumCompletedActual_ensures(records: SwiftArray<CompletedPa
 function PlaybackSession_sumCompletedPlanned(records: SwiftArray<CompletedPartRecord>): SwiftInt
   requires (|records| <= 9223372036854775807)
   requires (|records| <= 100)
-  requires (forall i1: int {:nowarn} :: 0 <= i1 < |records| ==> CompletedPartRecord_isValid((records)[i1]))
+  requires (forall i0: int {:nowarn} :: 0 <= i0 < |records| ==> CompletedPartRecord_isValid((records)[i0]))
   decreases |records|
 {
-  (if (|records| == 0) then 0 else (var rest1 := PlaybackSession_sumCompletedPlanned(records[0..((|records| as int) - (1 as int))]); (var last2 := (records[((|records| as int) - (1 as int))]).plannedSeconds; (if ((((rest1 < 0) || (rest1 > ((((|records| as int) - (1 as int)) as int) * (14400 as int)))) || (last2 < 0)) || (last2 > 14400)) then 0 else ((rest1 as int) + (last2 as int))))))
+  (if (|records| == 0) then 0 else (var rest0 := PlaybackSession_sumCompletedPlanned(records[0..((|records| as int) - (1 as int))]); (var last0 := (records[((|records| as int) - (1 as int))]).plannedSeconds; (if ((((rest0 < 0) || (rest0 > ((((|records| as int) - (1 as int)) as int) * (14400 as int)))) || (last0 < 0)) || (last0 > 14400)) then 0 else ((rest0 as int) + (last0 as int))))))
 }
 by method {
   var tmp1: bool := (|records| == 0);
@@ -304,7 +304,7 @@ by method {
 lemma PlaybackSession_sumCompletedPlanned_ensures(records: SwiftArray<CompletedPartRecord>)
   requires (|records| <= 9223372036854775807)
   requires (|records| <= 100)
-  requires (forall i1: int {:nowarn} :: 0 <= i1 < |records| ==> CompletedPartRecord_isValid((records)[i1]))
+  requires (forall i0: int {:nowarn} :: 0 <= i0 < |records| ==> CompletedPartRecord_isValid((records)[i0]))
   ensures (-9223372036854775808 <= PlaybackSession_sumCompletedPlanned(records) <= 9223372036854775807)
 {
 }
@@ -473,7 +473,7 @@ function PlaybackSession_currentProjectedTotalSeconds(self: PlaybackSession): Sw
   requires (((|((self).plan).parts| <= 9223372036854775807)) && (|(self).completedParts| <= 9223372036854775807))
   requires PlaybackSession_isValid(self)
 {
-  (if ((self).phase == finished()) then (self).totalElapsedSeconds else (var part1 := ((self).plan).parts[(self).activePartIndex]; (if ((((self).completedPlannedSeconds as int) + ((part1).plannedSeconds as int)) > (self).totalPlannedSeconds) then (self).totalElapsedSeconds else PacingEngine_projectedTotalSeconds((self).totalPlannedSeconds, (self).completedPlannedSeconds, (self).completedActualSeconds, (self).currentPartElapsedSeconds, (part1).plannedSeconds))))
+  (if ((self).phase == finished()) then (self).totalElapsedSeconds else (var part0 := ((self).plan).parts[(self).activePartIndex]; (if ((((self).completedPlannedSeconds as int) + ((part0).plannedSeconds as int)) > (self).totalPlannedSeconds) then (self).totalElapsedSeconds else PacingEngine_projectedTotalSeconds((self).totalPlannedSeconds, (self).completedPlannedSeconds, (self).completedActualSeconds, (self).currentPartElapsedSeconds, (part0).plannedSeconds))))
 }
 by method {
   var tmp1: PlaybackPhase := (self).phase;
@@ -518,197 +518,197 @@ lemma PlaybackSession_currentProjectedTotalSeconds_ensures(self: PlaybackSession
 }
 
 // Swift: start
-method PlaybackSession_start(self_in1: PlaybackSession, nowSeconds: SwiftInt) returns (self: PlaybackSession)
-  requires (((|((self_in1).plan).parts| <= 9223372036854775807)) && (|(self_in1).completedParts| <= 9223372036854775807))
+method PlaybackSession_start(self_in0: PlaybackSession, nowSeconds: SwiftInt) returns (self: PlaybackSession)
+  requires (((|((self_in0).plan).parts| <= 9223372036854775807)) && (|(self_in0).completedParts| <= 9223372036854775807))
   requires (-9223372036854775808 <= nowSeconds <= 9223372036854775807)
-  requires PlaybackSession_isValid(self_in1)
+  requires PlaybackSession_isValid(self_in0)
   requires (nowSeconds >= 0)
   ensures PlaybackSession_isValid(self)
-  ensures ((!((self_in1).phase == idle())) || ((((self).phase == running()) && ((self).lastClockSeconds == nowSeconds)) && ((self).totalElapsedSeconds == 0)))
-  ensures ((!((self_in1).phase != idle())) || (self == self_in1))
+  ensures ((!((self_in0).phase == idle())) || ((((self).phase == running()) && ((self).lastClockSeconds == nowSeconds)) && ((self).totalElapsedSeconds == 0)))
+  ensures ((!((self_in0).phase != idle())) || (self == self_in0))
 {
-  self := self_in1;
-  var tmp2: PlaybackPhase := (self).phase;
-  var tmp3: PlaybackPhase := idle();
-  if (tmp2 != tmp3) {
+  self := self_in0;
+  var tmp1: PlaybackPhase := (self).phase;
+  var tmp2: PlaybackPhase := idle();
+  if (tmp1 != tmp2) {
     return;
   } else {
   }
-  var tmp4: PlaybackPhase := running();
-  self := (self).(phase := tmp4);
+  var tmp3: PlaybackPhase := running();
+  self := (self).(phase := tmp3);
   self := (self).(lastClockSeconds := nowSeconds);
 }
 
 // Swift: tick
-method PlaybackSession_tick(self_in1: PlaybackSession, nowSeconds: SwiftInt) returns (self: PlaybackSession, res0: SwiftArray<PlaybackAlert>)
-  requires (((|((self_in1).plan).parts| <= 9223372036854775807)) && (|(self_in1).completedParts| <= 9223372036854775807))
+method PlaybackSession_tick(self_in0: PlaybackSession, nowSeconds: SwiftInt) returns (self: PlaybackSession, res0: SwiftArray<PlaybackAlert>)
+  requires (((|((self_in0).plan).parts| <= 9223372036854775807)) && (|(self_in0).completedParts| <= 9223372036854775807))
   requires (-9223372036854775808 <= nowSeconds <= 9223372036854775807)
-  requires PlaybackSession_isValid(self_in1)
+  requires PlaybackSession_isValid(self_in0)
   requires (nowSeconds >= 0)
   ensures (|res0| <= 9223372036854775807)
   ensures PlaybackSession_isValid(self)
-  ensures ((self).plan == (self_in1).plan)
-  ensures ((self).phase == (self_in1).phase)
-  ensures ((self).activePartIndex == (self_in1).activePartIndex)
-  ensures ((self).completedParts == (self_in1).completedParts)
-  ensures ((self).completedPlannedSeconds == (self_in1).completedPlannedSeconds)
-  ensures ((self).completedActualSeconds == (self_in1).completedActualSeconds)
-  ensures ((self).totalElapsedSeconds >= (self_in1).totalElapsedSeconds)
+  ensures ((self).plan == (self_in0).plan)
+  ensures ((self).phase == (self_in0).phase)
+  ensures ((self).activePartIndex == (self_in0).activePartIndex)
+  ensures ((self).completedParts == (self_in0).completedParts)
+  ensures ((self).completedPlannedSeconds == (self_in0).completedPlannedSeconds)
+  ensures ((self).completedActualSeconds == (self_in0).completedActualSeconds)
+  ensures ((self).totalElapsedSeconds >= (self_in0).totalElapsedSeconds)
   ensures (|res0| <= 2)
-  ensures ((!((self_in1).phase != running())) || ((self == self_in1) && (|res0| == 0)))
-  ensures ((!(self_in1).firedPartWrapUp) || ((self).firedPartWrapUp && (forall i2: int {:nowarn} :: 0 <= i2 < |res0| ==> (!PlaybackSession_isPartWrapUpAlert((res0)[i2])))))
-  ensures ((!(self_in1).firedPartOvertime) || ((self).firedPartOvertime && (forall i2: int {:nowarn} :: 0 <= i2 < |res0| ==> (!PlaybackSession_isPartOvertimeAlert((res0)[i2])))))
-  ensures ((!(self_in1).firedTalkWrapUp) || ((self).firedTalkWrapUp && (forall i2: int {:nowarn} :: 0 <= i2 < |res0| ==> (!PlaybackSession_isTalkWrapUpAlert((res0)[i2])))))
-  ensures ((!(self_in1).firedTalkOvertime) || ((self).firedTalkOvertime && (forall i2: int {:nowarn} :: 0 <= i2 < |res0| ==> (!PlaybackSession_isTalkOvertimeAlert((res0)[i2])))))
+  ensures ((!((self_in0).phase != running())) || ((self == self_in0) && (|res0| == 0)))
+  ensures ((!(self_in0).firedPartWrapUp) || ((self).firedPartWrapUp && (forall i0: int {:nowarn} :: 0 <= i0 < |res0| ==> (!PlaybackSession_isPartWrapUpAlert((res0)[i0])))))
+  ensures ((!(self_in0).firedPartOvertime) || ((self).firedPartOvertime && (forall i0: int {:nowarn} :: 0 <= i0 < |res0| ==> (!PlaybackSession_isPartOvertimeAlert((res0)[i0])))))
+  ensures ((!(self_in0).firedTalkWrapUp) || ((self).firedTalkWrapUp && (forall i0: int {:nowarn} :: 0 <= i0 < |res0| ==> (!PlaybackSession_isTalkWrapUpAlert((res0)[i0])))))
+  ensures ((!(self_in0).firedTalkOvertime) || ((self).firedTalkOvertime && (forall i0: int {:nowarn} :: 0 <= i0 < |res0| ==> (!PlaybackSession_isTalkOvertimeAlert((res0)[i0])))))
 {
-  self := self_in1;
-  var tmp2: PlaybackPhase := (self).phase;
-  var tmp3: PlaybackPhase := running();
-  if (tmp2 != tmp3) {
-    var tmp4: SwiftArray<PlaybackAlert> := [];
-    res0 := tmp4;
+  self := self_in0;
+  var tmp1: PlaybackPhase := (self).phase;
+  var tmp2: PlaybackPhase := running();
+  if (tmp1 != tmp2) {
+    var tmp3: SwiftArray<PlaybackAlert> := [];
+    res0 := tmp3;
     return;
   } else {
   }
-  var tmp5: SwiftInt := (self).lastClockSeconds;
-  var tmp6: SwiftInt;
-  if (nowSeconds > tmp5) {
-    var tmp7: SwiftInt := (self).lastClockSeconds;
-    var tmp8: int := (nowSeconds - tmp7);
+  var tmp4: SwiftInt := (self).lastClockSeconds;
+  var tmp5: SwiftInt;
+  if (nowSeconds > tmp4) {
+    var tmp6: SwiftInt := (self).lastClockSeconds;
+    var tmp7: int := (nowSeconds - tmp6);
+    assert -9223372036854775808 <= tmp7 <= 9223372036854775807;
+    tmp5 := tmp7;
+  } else {
+    var tmp8: int := 0;
     assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
-    tmp6 := tmp8;
-  } else {
-    var tmp9: int := 0;
-    assert -9223372036854775808 <= tmp9 <= 9223372036854775807;
-    tmp6 := tmp9;
+    tmp5 := tmp8;
   }
-  var rawDelta: SwiftInt := tmp6;
-  var tmp10: int := 86400;
-  assert -9223372036854775808 <= tmp10 <= 9223372036854775807;
-  var tmp11: SwiftInt := (self).totalElapsedSeconds;
-  var tmp12: int := (tmp10 - tmp11);
-  assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
-  var remainingCapacity: SwiftInt := tmp12;
-  var tmp13: SwiftInt;
+  var rawDelta: SwiftInt := tmp5;
+  var tmp9: int := 86400;
+  assert -9223372036854775808 <= tmp9 <= 9223372036854775807;
+  var tmp10: SwiftInt := (self).totalElapsedSeconds;
+  var tmp11: int := (tmp9 - tmp10);
+  assert -9223372036854775808 <= tmp11 <= 9223372036854775807;
+  var remainingCapacity: SwiftInt := tmp11;
+  var tmp12: SwiftInt;
   if (rawDelta < remainingCapacity) {
-    tmp13 := rawDelta;
+    tmp12 := rawDelta;
   } else {
-    tmp13 := remainingCapacity;
+    tmp12 := remainingCapacity;
   }
-  var delta: SwiftInt := tmp13;
-  var tmp14: SwiftInt := (self).currentPartElapsedSeconds;
-  var tmp15: int := (tmp14 + delta);
-  assert -9223372036854775808 <= tmp15 <= 9223372036854775807;
-  self := (self).(currentPartElapsedSeconds := tmp15);
-  var tmp16: SwiftInt := (self).totalElapsedSeconds;
-  var tmp17: int := (tmp16 + delta);
-  assert -9223372036854775808 <= tmp17 <= 9223372036854775807;
-  self := (self).(totalElapsedSeconds := tmp17);
-  var tmp18: SwiftInt := (self).lastClockSeconds;
-  if (nowSeconds > tmp18) {
+  var delta: SwiftInt := tmp12;
+  var tmp13: SwiftInt := (self).currentPartElapsedSeconds;
+  var tmp14: int := (tmp13 + delta);
+  assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
+  self := (self).(currentPartElapsedSeconds := tmp14);
+  var tmp15: SwiftInt := (self).totalElapsedSeconds;
+  var tmp16: int := (tmp15 + delta);
+  assert -9223372036854775808 <= tmp16 <= 9223372036854775807;
+  self := (self).(totalElapsedSeconds := tmp16);
+  var tmp17: SwiftInt := (self).lastClockSeconds;
+  if (nowSeconds > tmp17) {
     self := (self).(lastClockSeconds := nowSeconds);
   } else {
   }
-  var tmp19: SwiftArray<PlaybackAlert> := [];
-  var alerts: SwiftArray<PlaybackAlert> := tmp19;
-  var tmp20: TalkPlan := (self).plan;
-  var tmp21: SwiftArray<TalkPart> := (tmp20).parts;
-  var tmp22: SwiftInt := (self).activePartIndex;
-  assert 0 <= tmp22 < |tmp21|;
-  var tmp23: TalkPart := tmp21[tmp22];
-  var part: TalkPart := tmp23;
-  var tmp24: TalkPlan := (self).plan;
-  var tmp25: SwiftArray<TalkPart> := (tmp24).parts;
-  var tmp26: int := |tmp25|;
-  assert -9223372036854775808 <= tmp26 <= 9223372036854775807;
-  var tmp27: SwiftInt := (self).activePartIndex;
-  var tmp28: int := (tmp26 - tmp27);
-  assert -9223372036854775808 <= tmp28 <= 9223372036854775807;
-  var remainingCount: SwiftInt := tmp28;
-  var tmp29: SwiftInt := (part).plannedSeconds;
-  var tmp30: SwiftInt := PlaybackSession_completedDriftSeconds(self);
-  var tmp31: SwiftInt := (self).currentPartBonusSeconds;
-  var tmp32: TalkPlan := (self).plan;
-  var tmp33: PacingMode := (tmp32).pacingMode;
-  var tmp34: SwiftInt := PacingEngine_effectivePartBudget(tmp29, tmp30, remainingCount, true, tmp31, tmp33);
-  var budget: SwiftInt := tmp34;
-  var tmp35: SwiftInt := (self).currentPartElapsedSeconds;
-  var tmp36: SwiftInt := (part).warnBeforeSeconds;
-  var tmp37: PartPaceStatus := PacingEngine_partPaceStatus(tmp35, budget, tmp36);
-  var status: PartPaceStatus := tmp37;
-  var tmp38: PartPaceStatus := overtime();
-  if (status == tmp38) {
-    var tmp39: bool := (self).firedPartOvertime;
-    if (!tmp39) {
+  var tmp18: SwiftArray<PlaybackAlert> := [];
+  var alerts: SwiftArray<PlaybackAlert> := tmp18;
+  var tmp19: TalkPlan := (self).plan;
+  var tmp20: SwiftArray<TalkPart> := (tmp19).parts;
+  var tmp21: SwiftInt := (self).activePartIndex;
+  assert 0 <= tmp21 < |tmp20|;
+  var tmp22: TalkPart := tmp20[tmp21];
+  var part: TalkPart := tmp22;
+  var tmp23: TalkPlan := (self).plan;
+  var tmp24: SwiftArray<TalkPart> := (tmp23).parts;
+  var tmp25: int := |tmp24|;
+  assert -9223372036854775808 <= tmp25 <= 9223372036854775807;
+  var tmp26: SwiftInt := (self).activePartIndex;
+  var tmp27: int := (tmp25 - tmp26);
+  assert -9223372036854775808 <= tmp27 <= 9223372036854775807;
+  var remainingCount: SwiftInt := tmp27;
+  var tmp28: SwiftInt := (part).plannedSeconds;
+  var tmp29: SwiftInt := PlaybackSession_completedDriftSeconds(self);
+  var tmp30: SwiftInt := (self).currentPartBonusSeconds;
+  var tmp31: TalkPlan := (self).plan;
+  var tmp32: PacingMode := (tmp31).pacingMode;
+  var tmp33: SwiftInt := PacingEngine_effectivePartBudget(tmp28, tmp29, remainingCount, true, tmp30, tmp32);
+  var budget: SwiftInt := tmp33;
+  var tmp34: SwiftInt := (self).currentPartElapsedSeconds;
+  var tmp35: SwiftInt := (part).warnBeforeSeconds;
+  var tmp36: PartPaceStatus := PacingEngine_partPaceStatus(tmp34, budget, tmp35);
+  var status: PartPaceStatus := tmp36;
+  var tmp37: PartPaceStatus := overtime();
+  if (status == tmp37) {
+    var tmp38: bool := (self).firedPartOvertime;
+    if (!tmp38) {
       self := (self).(firedPartOvertime := true);
       self := (self).(firedPartWrapUp := true);
-      var tmp40: SwiftUUID := (part).id;
-      var tmp41: SwiftInt := (self).currentPartElapsedSeconds;
-      var tmp42: int := (tmp41 - budget);
-      assert -9223372036854775808 <= tmp42 <= 9223372036854775807;
-      var tmp43: PlaybackAlert := partOvertime(tmp40, tmp42);
+      var tmp39: SwiftUUID := (part).id;
+      var tmp40: SwiftInt := (self).currentPartElapsedSeconds;
+      var tmp41: int := (tmp40 - budget);
+      assert -9223372036854775808 <= tmp41 <= 9223372036854775807;
+      var tmp42: PlaybackAlert := partOvertime(tmp39, tmp41);
       assert |alerts| < 9223372036854775807;
-      alerts := alerts + [tmp43];
+      alerts := alerts + [tmp42];
     } else {
     }
   } else {
-    var tmp44: PartPaceStatus := wrapUp();
-    if (status == tmp44) {
-      var tmp45: bool := (self).firedPartWrapUp;
-      if (!tmp45) {
+    var tmp43: PartPaceStatus := wrapUp();
+    if (status == tmp43) {
+      var tmp44: bool := (self).firedPartWrapUp;
+      if (!tmp44) {
         self := (self).(firedPartWrapUp := true);
-        var tmp46: SwiftUUID := (part).id;
-        var tmp47: SwiftInt := (self).currentPartElapsedSeconds;
-        var tmp48: int := (budget - tmp47);
-        assert -9223372036854775808 <= tmp48 <= 9223372036854775807;
-        var tmp49: PlaybackAlert := partWrapUp(tmp46, tmp48);
+        var tmp45: SwiftUUID := (part).id;
+        var tmp46: SwiftInt := (self).currentPartElapsedSeconds;
+        var tmp47: int := (budget - tmp46);
+        assert -9223372036854775808 <= tmp47 <= 9223372036854775807;
+        var tmp48: PlaybackAlert := partWrapUp(tmp45, tmp47);
         assert |alerts| < 9223372036854775807;
-        alerts := alerts + [tmp49];
+        alerts := alerts + [tmp48];
       } else {
       }
     } else {
     }
   }
-  var tmp50: SwiftInt := (self).totalElapsedSeconds;
-  var tmp51: SwiftInt := (self).totalPlannedSeconds;
-  if (tmp50 >= tmp51) {
-    var tmp52: bool := (self).firedTalkOvertime;
-    if (!tmp52) {
+  var tmp49: SwiftInt := (self).totalElapsedSeconds;
+  var tmp50: SwiftInt := (self).totalPlannedSeconds;
+  if (tmp49 >= tmp50) {
+    var tmp51: bool := (self).firedTalkOvertime;
+    if (!tmp51) {
       self := (self).(firedTalkOvertime := true);
       self := (self).(firedTalkWrapUp := true);
-      var tmp53: SwiftInt := (self).totalElapsedSeconds;
-      var tmp54: SwiftInt := (self).totalPlannedSeconds;
-      var tmp55: int := (tmp53 - tmp54);
-      assert -9223372036854775808 <= tmp55 <= 9223372036854775807;
-      var tmp56: PlaybackAlert := talkOvertime(tmp55);
+      var tmp52: SwiftInt := (self).totalElapsedSeconds;
+      var tmp53: SwiftInt := (self).totalPlannedSeconds;
+      var tmp54: int := (tmp52 - tmp53);
+      assert -9223372036854775808 <= tmp54 <= 9223372036854775807;
+      var tmp55: PlaybackAlert := talkOvertime(tmp54);
       assert |alerts| < 9223372036854775807;
-      alerts := alerts + [tmp56];
+      alerts := alerts + [tmp55];
     } else {
     }
   } else {
-    var tmp57: SwiftInt := (self).talkWarnBeforeSeconds;
-    var tmp58: int := 0;
-    assert -9223372036854775808 <= tmp58 <= 9223372036854775807;
-    var tmp59: bool := (tmp57 > tmp58);
-    if tmp59 {
-      var tmp60: SwiftInt := (self).totalElapsedSeconds;
-      var tmp61: SwiftInt := (self).totalPlannedSeconds;
-      var tmp62: SwiftInt := (self).talkWarnBeforeSeconds;
-      var tmp63: int := (tmp61 - tmp62);
-      assert -9223372036854775808 <= tmp63 <= 9223372036854775807;
-      tmp59 := (tmp60 >= tmp63);
+    var tmp56: SwiftInt := (self).talkWarnBeforeSeconds;
+    var tmp57: int := 0;
+    assert -9223372036854775808 <= tmp57 <= 9223372036854775807;
+    var tmp58: bool := (tmp56 > tmp57);
+    if tmp58 {
+      var tmp59: SwiftInt := (self).totalElapsedSeconds;
+      var tmp60: SwiftInt := (self).totalPlannedSeconds;
+      var tmp61: SwiftInt := (self).talkWarnBeforeSeconds;
+      var tmp62: int := (tmp60 - tmp61);
+      assert -9223372036854775808 <= tmp62 <= 9223372036854775807;
+      tmp58 := (tmp59 >= tmp62);
     }
-    if tmp59 {
-      var tmp64: bool := (self).firedTalkWrapUp;
-      if (!tmp64) {
+    if tmp58 {
+      var tmp63: bool := (self).firedTalkWrapUp;
+      if (!tmp63) {
         self := (self).(firedTalkWrapUp := true);
-        var tmp65: SwiftInt := (self).totalPlannedSeconds;
-        var tmp66: SwiftInt := (self).totalElapsedSeconds;
-        var tmp67: int := (tmp65 - tmp66);
-        assert -9223372036854775808 <= tmp67 <= 9223372036854775807;
-        var tmp68: PlaybackAlert := talkWrapUp(tmp67);
+        var tmp64: SwiftInt := (self).totalPlannedSeconds;
+        var tmp65: SwiftInt := (self).totalElapsedSeconds;
+        var tmp66: int := (tmp64 - tmp65);
+        assert -9223372036854775808 <= tmp66 <= 9223372036854775807;
+        var tmp67: PlaybackAlert := talkWrapUp(tmp66);
         assert |alerts| < 9223372036854775807;
-        alerts := alerts + [tmp68];
+        alerts := alerts + [tmp67];
       } else {
       }
     } else {
@@ -720,55 +720,55 @@ method PlaybackSession_tick(self_in1: PlaybackSession, nowSeconds: SwiftInt) ret
 }
 
 // Swift: pause
-method PlaybackSession_pause(self_in1: PlaybackSession, nowSeconds: SwiftInt) returns (self: PlaybackSession, res0: SwiftArray<PlaybackAlert>)
-  requires (((|((self_in1).plan).parts| <= 9223372036854775807)) && (|(self_in1).completedParts| <= 9223372036854775807))
+method PlaybackSession_pause(self_in0: PlaybackSession, nowSeconds: SwiftInt) returns (self: PlaybackSession, res0: SwiftArray<PlaybackAlert>)
+  requires (((|((self_in0).plan).parts| <= 9223372036854775807)) && (|(self_in0).completedParts| <= 9223372036854775807))
   requires (-9223372036854775808 <= nowSeconds <= 9223372036854775807)
-  requires PlaybackSession_isValid(self_in1)
+  requires PlaybackSession_isValid(self_in0)
   requires (nowSeconds >= 0)
   ensures (|res0| <= 9223372036854775807)
   ensures PlaybackSession_isValid(self)
-  ensures ((!((self_in1).phase == running())) || ((self).phase == paused()))
-  ensures ((!((self_in1).phase != running())) || ((self == self_in1) && (|res0| == 0)))
+  ensures ((!((self_in0).phase == running())) || ((self).phase == paused()))
+  ensures ((!((self_in0).phase != running())) || ((self == self_in0) && (|res0| == 0)))
 {
-  self := self_in1;
-  var tmp2: PlaybackPhase := (self).phase;
-  var tmp3: PlaybackPhase := running();
-  if (tmp2 != tmp3) {
-    var tmp4: SwiftArray<PlaybackAlert> := [];
-    res0 := tmp4;
+  self := self_in0;
+  var tmp1: PlaybackPhase := (self).phase;
+  var tmp2: PlaybackPhase := running();
+  if (tmp1 != tmp2) {
+    var tmp3: SwiftArray<PlaybackAlert> := [];
+    res0 := tmp3;
     return;
   } else {
   }
-  var tmp5: PlaybackSession, alerts: SwiftArray<PlaybackAlert> := PlaybackSession_tick(self, nowSeconds);
-  self := tmp5;
-  var tmp6: PlaybackPhase := paused();
-  self := (self).(phase := tmp6);
+  var tmp4: PlaybackSession, alerts: SwiftArray<PlaybackAlert> := PlaybackSession_tick(self, nowSeconds);
+  self := tmp4;
+  var tmp5: PlaybackPhase := paused();
+  self := (self).(phase := tmp5);
   res0 := alerts;
   return;
   assert false;
 }
 
 // Swift: resume
-method PlaybackSession_resume(self_in1: PlaybackSession, nowSeconds: SwiftInt) returns (self: PlaybackSession)
-  requires (((|((self_in1).plan).parts| <= 9223372036854775807)) && (|(self_in1).completedParts| <= 9223372036854775807))
+method PlaybackSession_resume(self_in0: PlaybackSession, nowSeconds: SwiftInt) returns (self: PlaybackSession)
+  requires (((|((self_in0).plan).parts| <= 9223372036854775807)) && (|(self_in0).completedParts| <= 9223372036854775807))
   requires (-9223372036854775808 <= nowSeconds <= 9223372036854775807)
-  requires PlaybackSession_isValid(self_in1)
+  requires PlaybackSession_isValid(self_in0)
   requires (nowSeconds >= 0)
   ensures PlaybackSession_isValid(self)
-  ensures ((self).totalElapsedSeconds == (self_in1).totalElapsedSeconds)
-  ensures ((self).currentPartElapsedSeconds == (self_in1).currentPartElapsedSeconds)
-  ensures ((!((self_in1).phase == paused())) || (((self).phase == running()) && ((self).lastClockSeconds == nowSeconds)))
-  ensures ((!((self_in1).phase != paused())) || (self == self_in1))
+  ensures ((self).totalElapsedSeconds == (self_in0).totalElapsedSeconds)
+  ensures ((self).currentPartElapsedSeconds == (self_in0).currentPartElapsedSeconds)
+  ensures ((!((self_in0).phase == paused())) || (((self).phase == running()) && ((self).lastClockSeconds == nowSeconds)))
+  ensures ((!((self_in0).phase != paused())) || (self == self_in0))
 {
-  self := self_in1;
-  var tmp2: PlaybackPhase := (self).phase;
-  var tmp3: PlaybackPhase := paused();
-  if (tmp2 != tmp3) {
+  self := self_in0;
+  var tmp1: PlaybackPhase := (self).phase;
+  var tmp2: PlaybackPhase := paused();
+  if (tmp1 != tmp2) {
     return;
   } else {
   }
-  var tmp4: PlaybackPhase := running();
-  self := (self).(phase := tmp4);
+  var tmp3: PlaybackPhase := running();
+  self := (self).(phase := tmp3);
   self := (self).(lastClockSeconds := nowSeconds);
 }
 
@@ -813,159 +813,159 @@ method PlaybackSession_makeCompletedRecord(part: TalkPart, budget: SwiftInt, act
 }
 
 // Swift: commitActivePart
-method PlaybackSession_commitActivePart(self_in1: PlaybackSession, forceFinish: bool) returns (self: PlaybackSession, res0: Option<PlaybackAlert>)
-  requires (((|((self_in1).plan).parts| <= 9223372036854775807)) && (|(self_in1).completedParts| <= 9223372036854775807))
-  requires PlaybackSession_isValid(self_in1)
-  requires (((self_in1).phase == running()) || ((self_in1).phase == paused()))
+method PlaybackSession_commitActivePart(self_in0: PlaybackSession, forceFinish: bool) returns (self: PlaybackSession, res0: Option<PlaybackAlert>)
+  requires (((|((self_in0).plan).parts| <= 9223372036854775807)) && (|(self_in0).completedParts| <= 9223372036854775807))
+  requires PlaybackSession_isValid(self_in0)
+  requires (((self_in0).phase == running()) || ((self_in0).phase == paused()))
   ensures PlaybackSession_isValid(self)
-  ensures ((self).plan == (self_in1).plan)
-  ensures ((self).totalElapsedSeconds == (self_in1).totalElapsedSeconds)
-  ensures (|(self).completedParts| == ((|(self_in1).completedParts| as int) + (1 as int)))
+  ensures ((self).plan == (self_in0).plan)
+  ensures ((self).totalElapsedSeconds == (self_in0).totalElapsedSeconds)
+  ensures (|(self).completedParts| == ((|(self_in0).completedParts| as int) + (1 as int)))
   ensures ((self).currentPartElapsedSeconds == 0)
   ensures ((!forceFinish) || (((self).phase == finished()) && ((self).completedActualSeconds == (self).totalElapsedSeconds)))
-  ensures ((!((!forceFinish) && ((((self_in1).activePartIndex as int) + (1 as int)) < |((self_in1).plan).parts|))) || (((self).activePartIndex == (((self_in1).activePartIndex as int) + (1 as int))) && ((self).phase == (self_in1).phase)))
-  ensures ((!((!forceFinish) && ((((self_in1).activePartIndex as int) + (1 as int)) == |((self_in1).plan).parts|))) || (((self).activePartIndex == |((self_in1).plan).parts|) && ((self).phase == finished())))
+  ensures ((!((!forceFinish) && ((((self_in0).activePartIndex as int) + (1 as int)) < |((self_in0).plan).parts|))) || (((self).activePartIndex == (((self_in0).activePartIndex as int) + (1 as int))) && ((self).phase == (self_in0).phase)))
+  ensures ((!((!forceFinish) && ((((self_in0).activePartIndex as int) + (1 as int)) == |((self_in0).plan).parts|))) || (((self).activePartIndex == |((self_in0).plan).parts|) && ((self).phase == finished())))
 {
-  self := self_in1;
-  var tmp2: TalkPlan := (self).plan;
-  var tmp3: SwiftArray<TalkPart> := (tmp2).parts;
-  var tmp4: SwiftInt := (self).activePartIndex;
-  assert 0 <= tmp4 < |tmp3|;
-  var tmp5: TalkPart := tmp3[tmp4];
-  var part: TalkPart := tmp5;
-  var tmp6: TalkPlan := (self).plan;
-  var tmp7: SwiftArray<TalkPart> := (tmp6).parts;
-  var tmp8: int := |tmp7|;
-  assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
-  var tmp9: SwiftInt := (self).activePartIndex;
-  var tmp10: int := (tmp8 - tmp9);
-  assert -9223372036854775808 <= tmp10 <= 9223372036854775807;
-  var remainingCount: SwiftInt := tmp10;
-  var tmp11: SwiftInt := (part).plannedSeconds;
-  var tmp12: SwiftInt := PlaybackSession_completedDriftSeconds(self);
-  var tmp13: SwiftInt := (self).currentPartBonusSeconds;
-  var tmp14: TalkPlan := (self).plan;
-  var tmp15: PacingMode := (tmp14).pacingMode;
-  var tmp16: SwiftInt := PacingEngine_effectivePartBudget(tmp11, tmp12, remainingCount, true, tmp13, tmp15);
-  var budget: SwiftInt := tmp16;
-  var tmp17: SwiftInt := (self).currentPartElapsedSeconds;
-  var actual: SwiftInt := tmp17;
-  var tmp18: (CompletedPartRecord, Option<PlaybackAlert>) := PlaybackSession_makeCompletedRecord(part, budget, actual);
-  var built: (CompletedPartRecord, Option<PlaybackAlert>) := tmp18;
-  var tmp19: CompletedPartRecord := (built).0;
-  var record: CompletedPartRecord := tmp19;
-  var tmp20: Option<PlaybackAlert> := (built).1;
-  var underTimeAlert: Option<PlaybackAlert> := tmp20;
-  var tmp21: SwiftArray<CompletedPartRecord> := (self).completedParts;
-  var nextCompleted: SwiftArray<CompletedPartRecord> := tmp21;
+  self := self_in0;
+  var tmp1: TalkPlan := (self).plan;
+  var tmp2: SwiftArray<TalkPart> := (tmp1).parts;
+  var tmp3: SwiftInt := (self).activePartIndex;
+  assert 0 <= tmp3 < |tmp2|;
+  var tmp4: TalkPart := tmp2[tmp3];
+  var part: TalkPart := tmp4;
+  var tmp5: TalkPlan := (self).plan;
+  var tmp6: SwiftArray<TalkPart> := (tmp5).parts;
+  var tmp7: int := |tmp6|;
+  assert -9223372036854775808 <= tmp7 <= 9223372036854775807;
+  var tmp8: SwiftInt := (self).activePartIndex;
+  var tmp9: int := (tmp7 - tmp8);
+  assert -9223372036854775808 <= tmp9 <= 9223372036854775807;
+  var remainingCount: SwiftInt := tmp9;
+  var tmp10: SwiftInt := (part).plannedSeconds;
+  var tmp11: SwiftInt := PlaybackSession_completedDriftSeconds(self);
+  var tmp12: SwiftInt := (self).currentPartBonusSeconds;
+  var tmp13: TalkPlan := (self).plan;
+  var tmp14: PacingMode := (tmp13).pacingMode;
+  var tmp15: SwiftInt := PacingEngine_effectivePartBudget(tmp10, tmp11, remainingCount, true, tmp12, tmp14);
+  var budget: SwiftInt := tmp15;
+  var tmp16: SwiftInt := (self).currentPartElapsedSeconds;
+  var actual: SwiftInt := tmp16;
+  var tmp17: (CompletedPartRecord, Option<PlaybackAlert>) := PlaybackSession_makeCompletedRecord(part, budget, actual);
+  var built: (CompletedPartRecord, Option<PlaybackAlert>) := tmp17;
+  var tmp18: CompletedPartRecord := (built).0;
+  var record: CompletedPartRecord := tmp18;
+  var tmp19: Option<PlaybackAlert> := (built).1;
+  var underTimeAlert: Option<PlaybackAlert> := tmp19;
+  var tmp20: SwiftArray<CompletedPartRecord> := (self).completedParts;
+  var nextCompleted: SwiftArray<CompletedPartRecord> := tmp20;
   assert |nextCompleted| < 9223372036854775807;
   nextCompleted := nextCompleted + [record];
   assert (nextCompleted[0..((|nextCompleted| as int) - (1 as int))] == (self).completedParts);
   assert (PlaybackSession_sumCompletedActual(nextCompleted) == (((self).completedActualSeconds as int) + (actual as int)));
   assert (PlaybackSession_sumCompletedPlanned(nextCompleted) == (((self).completedPlannedSeconds as int) + ((part).plannedSeconds as int)));
-  assert (forall i22: int {:nowarn} :: 0 <= i22 < |nextCompleted| ==> CompletedPartRecord_isValid((nextCompleted)[i22]));
-  var tmp22: SwiftInt := (self).completedPlannedSeconds;
-  var tmp23: SwiftInt := (part).plannedSeconds;
-  var tmp24: int := (tmp22 + tmp23);
-  assert -9223372036854775808 <= tmp24 <= 9223372036854775807;
-  var nextCompletedPlanned: SwiftInt := tmp24;
-  var tmp25: SwiftInt := (self).completedActualSeconds;
-  var tmp26: int := (tmp25 + actual);
-  assert -9223372036854775808 <= tmp26 <= 9223372036854775807;
-  var nextCompletedActual: SwiftInt := tmp26;
-  var tmp27: SwiftInt;
+  assert (forall i0: int {:nowarn} :: 0 <= i0 < |nextCompleted| ==> CompletedPartRecord_isValid((nextCompleted)[i0]));
+  var tmp21: SwiftInt := (self).completedPlannedSeconds;
+  var tmp22: SwiftInt := (part).plannedSeconds;
+  var tmp23: int := (tmp21 + tmp22);
+  assert -9223372036854775808 <= tmp23 <= 9223372036854775807;
+  var nextCompletedPlanned: SwiftInt := tmp23;
+  var tmp24: SwiftInt := (self).completedActualSeconds;
+  var tmp25: int := (tmp24 + actual);
+  assert -9223372036854775808 <= tmp25 <= 9223372036854775807;
+  var nextCompletedActual: SwiftInt := tmp25;
+  var tmp26: SwiftInt;
   if forceFinish {
+    var tmp27: SwiftInt := (self).activePartIndex;
+    tmp26 := tmp27;
+  } else {
     var tmp28: SwiftInt := (self).activePartIndex;
-    tmp27 := tmp28;
-  } else {
-    var tmp29: SwiftInt := (self).activePartIndex;
-    var tmp30: int := 1;
+    var tmp29: int := 1;
+    assert -9223372036854775808 <= tmp29 <= 9223372036854775807;
+    var tmp30: int := (tmp28 + tmp29);
     assert -9223372036854775808 <= tmp30 <= 9223372036854775807;
-    var tmp31: int := (tmp29 + tmp30);
-    assert -9223372036854775808 <= tmp31 <= 9223372036854775807;
-    tmp27 := tmp31;
+    tmp26 := tmp30;
   }
-  var nextIndex: SwiftInt := tmp27;
-  var tmp32: bool := forceFinish;
-  if !tmp32 {
-    var tmp33: TalkPlan := (self).plan;
-    var tmp34: SwiftArray<TalkPart> := (tmp33).parts;
-    var tmp35: int := |tmp34|;
-    assert -9223372036854775808 <= tmp35 <= 9223372036854775807;
-    tmp32 := (nextIndex == tmp35);
+  var nextIndex: SwiftInt := tmp26;
+  var tmp31: bool := forceFinish;
+  if !tmp31 {
+    var tmp32: TalkPlan := (self).plan;
+    var tmp33: SwiftArray<TalkPart> := (tmp32).parts;
+    var tmp34: int := |tmp33|;
+    assert -9223372036854775808 <= tmp34 <= 9223372036854775807;
+    tmp31 := (nextIndex == tmp34);
   }
-  var tmp36: PlaybackPhase;
-  if tmp32 {
-    var tmp37: PlaybackPhase := finished();
-    tmp36 := tmp37;
+  var tmp35: PlaybackPhase;
+  if tmp31 {
+    var tmp36: PlaybackPhase := finished();
+    tmp35 := tmp36;
   } else {
-    var tmp38: PlaybackPhase := (self).phase;
-    tmp36 := tmp38;
+    var tmp37: PlaybackPhase := (self).phase;
+    tmp35 := tmp37;
   }
-  var nextPhase: PlaybackPhase := tmp36;
-  var tmp39: TalkPlan := (self).plan;
-  var tmp40: SwiftInt := (self).totalPlannedSeconds;
-  var tmp41: SwiftInt := (self).talkWarnBeforeSeconds;
+  var nextPhase: PlaybackPhase := tmp35;
+  var tmp38: TalkPlan := (self).plan;
+  var tmp39: SwiftInt := (self).totalPlannedSeconds;
+  var tmp40: SwiftInt := (self).talkWarnBeforeSeconds;
+  var tmp41: int := 0;
+  assert -9223372036854775808 <= tmp41 <= 9223372036854775807;
   var tmp42: int := 0;
   assert -9223372036854775808 <= tmp42 <= 9223372036854775807;
-  var tmp43: int := 0;
-  assert -9223372036854775808 <= tmp43 <= 9223372036854775807;
-  var tmp44: SwiftInt := (self).totalElapsedSeconds;
-  var tmp45: SwiftInt := (self).lastClockSeconds;
-  var tmp46: bool := (self).firedTalkWrapUp;
-  var tmp47: bool := (self).firedTalkOvertime;
-  var tmp48: PlaybackSession := MakePlaybackSession(tmp39, tmp40, tmp41, nextPhase, nextIndex, nextCompleted, nextCompletedPlanned, nextCompletedActual, tmp42, tmp43, tmp44, tmp45, false, false, tmp46, tmp47);
-  self := tmp48;
+  var tmp43: SwiftInt := (self).totalElapsedSeconds;
+  var tmp44: SwiftInt := (self).lastClockSeconds;
+  var tmp45: bool := (self).firedTalkWrapUp;
+  var tmp46: bool := (self).firedTalkOvertime;
+  var tmp47: PlaybackSession := MakePlaybackSession(tmp38, tmp39, tmp40, nextPhase, nextIndex, nextCompleted, nextCompletedPlanned, nextCompletedActual, tmp41, tmp42, tmp43, tmp44, false, false, tmp45, tmp46);
+  self := tmp47;
   res0 := underTimeAlert;
   return;
   assert false;
 }
 
 // Swift: advancePart
-method PlaybackSession_advancePart(self_in1: PlaybackSession, nowSeconds: SwiftInt) returns (self: PlaybackSession, res0: SwiftArray<PlaybackAlert>)
-  requires (((|((self_in1).plan).parts| <= 9223372036854775807)) && (|(self_in1).completedParts| <= 9223372036854775807))
+method PlaybackSession_advancePart(self_in0: PlaybackSession, nowSeconds: SwiftInt) returns (self: PlaybackSession, res0: SwiftArray<PlaybackAlert>)
+  requires (((|((self_in0).plan).parts| <= 9223372036854775807)) && (|(self_in0).completedParts| <= 9223372036854775807))
   requires (-9223372036854775808 <= nowSeconds <= 9223372036854775807)
-  requires PlaybackSession_isValid(self_in1)
+  requires PlaybackSession_isValid(self_in0)
   requires (nowSeconds >= 0)
   ensures (|res0| <= 9223372036854775807)
   ensures PlaybackSession_isValid(self)
-  ensures ((self).plan == (self_in1).plan)
-  ensures ((self).totalElapsedSeconds >= (self_in1).totalElapsedSeconds)
-  ensures ((!(((self_in1).phase == running()) || ((self_in1).phase == paused()))) || ((|(self).completedParts| == ((|(self_in1).completedParts| as int) + (1 as int))) && ((self).currentPartElapsedSeconds == 0)))
-  ensures ((!((((self_in1).phase == running()) || ((self_in1).phase == paused())) && ((((self_in1).activePartIndex as int) + (1 as int)) < |((self_in1).plan).parts|))) || (((self).activePartIndex == (((self_in1).activePartIndex as int) + (1 as int))) && ((self).phase == (self_in1).phase)))
-  ensures ((!((((self_in1).phase == running()) || ((self_in1).phase == paused())) && ((((self_in1).activePartIndex as int) + (1 as int)) == |((self_in1).plan).parts|))) || (((self).activePartIndex == |((self_in1).plan).parts|) && ((self).phase == finished())))
-  ensures ((!(((self_in1).phase != running()) && ((self_in1).phase != paused()))) || ((self == self_in1) && (|res0| == 0)))
+  ensures ((self).plan == (self_in0).plan)
+  ensures ((self).totalElapsedSeconds >= (self_in0).totalElapsedSeconds)
+  ensures ((!(((self_in0).phase == running()) || ((self_in0).phase == paused()))) || ((|(self).completedParts| == ((|(self_in0).completedParts| as int) + (1 as int))) && ((self).currentPartElapsedSeconds == 0)))
+  ensures ((!((((self_in0).phase == running()) || ((self_in0).phase == paused())) && ((((self_in0).activePartIndex as int) + (1 as int)) < |((self_in0).plan).parts|))) || (((self).activePartIndex == (((self_in0).activePartIndex as int) + (1 as int))) && ((self).phase == (self_in0).phase)))
+  ensures ((!((((self_in0).phase == running()) || ((self_in0).phase == paused())) && ((((self_in0).activePartIndex as int) + (1 as int)) == |((self_in0).plan).parts|))) || (((self).activePartIndex == |((self_in0).plan).parts|) && ((self).phase == finished())))
+  ensures ((!(((self_in0).phase != running()) && ((self_in0).phase != paused()))) || ((self == self_in0) && (|res0| == 0)))
 {
-  self := self_in1;
-  var tmp2: PlaybackPhase := (self).phase;
-  var tmp3: PlaybackPhase := running();
-  var tmp4: bool := (tmp2 != tmp3);
-  if tmp4 {
-    var tmp5: PlaybackPhase := (self).phase;
-    var tmp6: PlaybackPhase := paused();
-    tmp4 := (tmp5 != tmp6);
+  self := self_in0;
+  var tmp1: PlaybackPhase := (self).phase;
+  var tmp2: PlaybackPhase := running();
+  var tmp3: bool := (tmp1 != tmp2);
+  if tmp3 {
+    var tmp4: PlaybackPhase := (self).phase;
+    var tmp5: PlaybackPhase := paused();
+    tmp3 := (tmp4 != tmp5);
   }
-  if tmp4 {
-    var tmp7: SwiftArray<PlaybackAlert> := [];
-    res0 := tmp7;
+  if tmp3 {
+    var tmp6: SwiftArray<PlaybackAlert> := [];
+    res0 := tmp6;
     return;
   } else {
   }
-  var tmp8: SwiftArray<PlaybackAlert> := [];
-  var alerts: SwiftArray<PlaybackAlert> := tmp8;
-  var tmp9: PlaybackPhase := (self).phase;
-  var tmp10: PlaybackPhase := running();
-  if (tmp9 == tmp10) {
-    var tmp11: PlaybackSession, v: SwiftArray<PlaybackAlert> := PlaybackSession_tick(self, nowSeconds);
-    self := tmp11;
+  var tmp7: SwiftArray<PlaybackAlert> := [];
+  var alerts: SwiftArray<PlaybackAlert> := tmp7;
+  var tmp8: PlaybackPhase := (self).phase;
+  var tmp9: PlaybackPhase := running();
+  if (tmp8 == tmp9) {
+    var tmp10: PlaybackSession, v: SwiftArray<PlaybackAlert> := PlaybackSession_tick(self, nowSeconds);
+    self := tmp10;
     alerts := v;
   } else {
   }
-  var tmp12: PlaybackSession, underTimeAlert: Option<PlaybackAlert> := PlaybackSession_commitActivePart(self, false);
-  self := tmp12;
-  var tmp13: Option<PlaybackAlert> := underTimeAlert;
-  if tmp13.Some? {
-    var alert: PlaybackAlert := tmp13.value;
+  var tmp11: PlaybackSession, underTimeAlert: Option<PlaybackAlert> := PlaybackSession_commitActivePart(self, false);
+  self := tmp11;
+  var tmp12: Option<PlaybackAlert> := underTimeAlert;
+  if tmp12.Some? {
+    var alert: PlaybackAlert := tmp12.value;
     assert |alerts| < 9223372036854775807;
     alerts := alerts + [alert];
   } else {
@@ -976,234 +976,234 @@ method PlaybackSession_advancePart(self_in1: PlaybackSession, nowSeconds: SwiftI
 }
 
 // Swift: rewindPart
-method PlaybackSession_rewindPart(self_in1: PlaybackSession, nowSeconds: SwiftInt) returns (self: PlaybackSession)
-  requires (((|((self_in1).plan).parts| <= 9223372036854775807)) && (|(self_in1).completedParts| <= 9223372036854775807))
+method PlaybackSession_rewindPart(self_in0: PlaybackSession, nowSeconds: SwiftInt) returns (self: PlaybackSession)
+  requires (((|((self_in0).plan).parts| <= 9223372036854775807)) && (|(self_in0).completedParts| <= 9223372036854775807))
   requires (-9223372036854775808 <= nowSeconds <= 9223372036854775807)
-  requires PlaybackSession_isValid(self_in1)
+  requires PlaybackSession_isValid(self_in0)
   requires (nowSeconds >= 0)
   ensures PlaybackSession_isValid(self)
-  ensures ((self).totalElapsedSeconds >= (self_in1).totalElapsedSeconds)
-  ensures ((!((((self_in1).phase == running()) || ((self_in1).phase == paused())) && ((self_in1).activePartIndex > 0))) || (((self).activePartIndex == (((self_in1).activePartIndex as int) - (1 as int))) && (|(self).completedParts| == ((|(self_in1).completedParts| as int) - (1 as int)))))
+  ensures ((self).totalElapsedSeconds >= (self_in0).totalElapsedSeconds)
+  ensures ((!((((self_in0).phase == running()) || ((self_in0).phase == paused())) && ((self_in0).activePartIndex > 0))) || (((self).activePartIndex == (((self_in0).activePartIndex as int) - (1 as int))) && (|(self).completedParts| == ((|(self_in0).completedParts| as int) - (1 as int)))))
 {
-  self := self_in1;
-  var tmp2: PlaybackPhase := (self).phase;
-  var tmp3: PlaybackPhase := running();
-  var tmp4: bool := (tmp2 != tmp3);
-  if tmp4 {
-    var tmp5: PlaybackPhase := (self).phase;
-    var tmp6: PlaybackPhase := paused();
-    tmp4 := (tmp5 != tmp6);
+  self := self_in0;
+  var tmp1: PlaybackPhase := (self).phase;
+  var tmp2: PlaybackPhase := running();
+  var tmp3: bool := (tmp1 != tmp2);
+  if tmp3 {
+    var tmp4: PlaybackPhase := (self).phase;
+    var tmp5: PlaybackPhase := paused();
+    tmp3 := (tmp4 != tmp5);
   }
-  var tmp7: bool := tmp4;
-  if !tmp7 {
-    var tmp8: SwiftInt := (self).activePartIndex;
-    var tmp9: int := 0;
-    assert -9223372036854775808 <= tmp9 <= 9223372036854775807;
-    tmp7 := (tmp8 <= tmp9);
+  var tmp6: bool := tmp3;
+  if !tmp6 {
+    var tmp7: SwiftInt := (self).activePartIndex;
+    var tmp8: int := 0;
+    assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
+    tmp6 := (tmp7 <= tmp8);
   }
-  if tmp7 {
+  if tmp6 {
     return;
   } else {
   }
-  var tmp10: PlaybackPhase := (self).phase;
-  var tmp11: PlaybackPhase := running();
-  if (tmp10 == tmp11) {
-    var tmp12: PlaybackSession, v: SwiftArray<PlaybackAlert> := PlaybackSession_tick(self, nowSeconds);
-    self := tmp12;
+  var tmp9: PlaybackPhase := (self).phase;
+  var tmp10: PlaybackPhase := running();
+  if (tmp9 == tmp10) {
+    var tmp11: PlaybackSession, v: SwiftArray<PlaybackAlert> := PlaybackSession_tick(self, nowSeconds);
+    self := tmp11;
   } else {
   }
-  var tmp13: SwiftArray<CompletedPartRecord> := (self).completedParts;
-  var oldCompleted: SwiftArray<CompletedPartRecord> := tmp13;
-  var tmp14: int := 0;
+  var tmp12: SwiftArray<CompletedPartRecord> := (self).completedParts;
+  var oldCompleted: SwiftArray<CompletedPartRecord> := tmp12;
+  var tmp13: int := 0;
+  assert -9223372036854775808 <= tmp13 <= 9223372036854775807;
+  var tmp14: int := |oldCompleted|;
   assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
-  var tmp15: int := |oldCompleted|;
+  var tmp15: int := 1;
   assert -9223372036854775808 <= tmp15 <= 9223372036854775807;
-  var tmp16: int := 1;
+  var tmp16: int := (tmp14 - tmp15);
   assert -9223372036854775808 <= tmp16 <= 9223372036854775807;
-  var tmp17: int := (tmp15 - tmp16);
-  assert -9223372036854775808 <= tmp17 <= 9223372036854775807;
-  assert 0 <= tmp14 && tmp14 <= tmp17 && tmp17 <= |oldCompleted|;
-  var tmp18: SwiftArray<CompletedPartRecord> := oldCompleted[tmp14..tmp17];
-  var prefix: SwiftArray<CompletedPartRecord> := tmp18;
-  var tmp19: int := |oldCompleted|;
+  assert 0 <= tmp13 && tmp13 <= tmp16 && tmp16 <= |oldCompleted|;
+  var tmp17: SwiftArray<CompletedPartRecord> := oldCompleted[tmp13..tmp16];
+  var prefix: SwiftArray<CompletedPartRecord> := tmp17;
+  var tmp18: int := |oldCompleted|;
+  assert -9223372036854775808 <= tmp18 <= 9223372036854775807;
+  var tmp19: int := 1;
   assert -9223372036854775808 <= tmp19 <= 9223372036854775807;
-  var tmp20: int := 1;
+  var tmp20: int := (tmp18 - tmp19);
   assert -9223372036854775808 <= tmp20 <= 9223372036854775807;
-  var tmp21: int := (tmp19 - tmp20);
-  assert -9223372036854775808 <= tmp21 <= 9223372036854775807;
-  assert 0 <= tmp21 < |oldCompleted|;
-  var tmp22: CompletedPartRecord := oldCompleted[tmp21];
-  var previous: CompletedPartRecord := tmp22;
+  assert 0 <= tmp20 < |oldCompleted|;
+  var tmp21: CompletedPartRecord := oldCompleted[tmp20];
+  var previous: CompletedPartRecord := tmp21;
   assert (PlaybackSession_sumCompletedActual(oldCompleted) == ((PlaybackSession_sumCompletedActual(prefix) as int) + ((previous).actualSeconds as int)));
   assert (PlaybackSession_sumCompletedPlanned(oldCompleted) == ((PlaybackSession_sumCompletedPlanned(prefix) as int) + ((previous).plannedSeconds as int)));
-  var tmp23: SwiftInt := PlaybackSession_sumCompletedActual(prefix);
-  var prefixActual: SwiftInt := tmp23;
-  var tmp24: SwiftInt := PlaybackSession_sumCompletedPlanned(prefix);
-  var prefixPlanned: SwiftInt := tmp24;
+  var tmp22: SwiftInt := PlaybackSession_sumCompletedActual(prefix);
+  var prefixActual: SwiftInt := tmp22;
+  var tmp23: SwiftInt := PlaybackSession_sumCompletedPlanned(prefix);
+  var prefixPlanned: SwiftInt := tmp23;
   assert ((prefixActual >= 0) && (prefixPlanned >= 0));
   assert (prefixPlanned <= ((|prefix| as int) * (14400 as int)));
   self := (self).(completedParts := prefix);
-  var tmp25: SwiftInt := (self).activePartIndex;
-  var tmp26: int := 1;
+  var tmp24: SwiftInt := (self).activePartIndex;
+  var tmp25: int := 1;
+  assert -9223372036854775808 <= tmp25 <= 9223372036854775807;
+  var tmp26: int := (tmp24 - tmp25);
   assert -9223372036854775808 <= tmp26 <= 9223372036854775807;
-  var tmp27: int := (tmp25 - tmp26);
-  assert -9223372036854775808 <= tmp27 <= 9223372036854775807;
-  self := (self).(activePartIndex := tmp27);
+  self := (self).(activePartIndex := tmp26);
   self := (self).(completedPlannedSeconds := prefixPlanned);
   self := (self).(completedActualSeconds := prefixActual);
-  var tmp28: SwiftInt := (previous).actualSeconds;
-  var tmp29: SwiftInt := (self).currentPartElapsedSeconds;
-  var tmp30: int := (tmp28 + tmp29);
+  var tmp27: SwiftInt := (previous).actualSeconds;
+  var tmp28: SwiftInt := (self).currentPartElapsedSeconds;
+  var tmp29: int := (tmp27 + tmp28);
+  assert -9223372036854775808 <= tmp29 <= 9223372036854775807;
+  self := (self).(currentPartElapsedSeconds := tmp29);
+  var tmp30: int := 0;
   assert -9223372036854775808 <= tmp30 <= 9223372036854775807;
-  self := (self).(currentPartElapsedSeconds := tmp30);
-  var tmp31: int := 0;
-  assert -9223372036854775808 <= tmp31 <= 9223372036854775807;
-  self := (self).(currentPartBonusSeconds := tmp31);
-  var tmp32: TalkPlan := (self).plan;
-  var tmp33: SwiftArray<TalkPart> := (tmp32).parts;
-  var tmp34: SwiftInt := (self).activePartIndex;
-  assert 0 <= tmp34 < |tmp33|;
-  var tmp35: TalkPart := tmp33[tmp34];
-  var part: TalkPart := tmp35;
-  var tmp36: TalkPlan := (self).plan;
-  var tmp37: SwiftArray<TalkPart> := (tmp36).parts;
-  var tmp38: int := |tmp37|;
-  assert -9223372036854775808 <= tmp38 <= 9223372036854775807;
-  var tmp39: SwiftInt := (self).activePartIndex;
-  var tmp40: int := (tmp38 - tmp39);
-  assert -9223372036854775808 <= tmp40 <= 9223372036854775807;
-  var remainingCount: SwiftInt := tmp40;
-  var tmp41: SwiftInt := (part).plannedSeconds;
-  var tmp42: SwiftInt := PlaybackSession_completedDriftSeconds(self);
-  var tmp43: int := 0;
-  assert -9223372036854775808 <= tmp43 <= 9223372036854775807;
-  var tmp44: TalkPlan := (self).plan;
-  var tmp45: PacingMode := (tmp44).pacingMode;
-  var tmp46: SwiftInt := PacingEngine_effectivePartBudget(tmp41, tmp42, remainingCount, true, tmp43, tmp45);
-  var budget: SwiftInt := tmp46;
-  var tmp47: SwiftInt := (self).currentPartElapsedSeconds;
-  var tmp48: SwiftInt := (part).warnBeforeSeconds;
-  var tmp49: PartPaceStatus := PacingEngine_partPaceStatus(tmp47, budget, tmp48);
-  var status: PartPaceStatus := tmp49;
-  var tmp50: PartPaceStatus := overtime();
-  self := (self).(firedPartOvertime := (status == tmp50));
-  var tmp51: PartPaceStatus := wrapUp();
-  var tmp52: bool := (status == tmp51);
-  if !tmp52 {
-    var tmp53: PartPaceStatus := overtime();
-    tmp52 := (status == tmp53);
+  self := (self).(currentPartBonusSeconds := tmp30);
+  var tmp31: TalkPlan := (self).plan;
+  var tmp32: SwiftArray<TalkPart> := (tmp31).parts;
+  var tmp33: SwiftInt := (self).activePartIndex;
+  assert 0 <= tmp33 < |tmp32|;
+  var tmp34: TalkPart := tmp32[tmp33];
+  var part: TalkPart := tmp34;
+  var tmp35: TalkPlan := (self).plan;
+  var tmp36: SwiftArray<TalkPart> := (tmp35).parts;
+  var tmp37: int := |tmp36|;
+  assert -9223372036854775808 <= tmp37 <= 9223372036854775807;
+  var tmp38: SwiftInt := (self).activePartIndex;
+  var tmp39: int := (tmp37 - tmp38);
+  assert -9223372036854775808 <= tmp39 <= 9223372036854775807;
+  var remainingCount: SwiftInt := tmp39;
+  var tmp40: SwiftInt := (part).plannedSeconds;
+  var tmp41: SwiftInt := PlaybackSession_completedDriftSeconds(self);
+  var tmp42: int := 0;
+  assert -9223372036854775808 <= tmp42 <= 9223372036854775807;
+  var tmp43: TalkPlan := (self).plan;
+  var tmp44: PacingMode := (tmp43).pacingMode;
+  var tmp45: SwiftInt := PacingEngine_effectivePartBudget(tmp40, tmp41, remainingCount, true, tmp42, tmp44);
+  var budget: SwiftInt := tmp45;
+  var tmp46: SwiftInt := (self).currentPartElapsedSeconds;
+  var tmp47: SwiftInt := (part).warnBeforeSeconds;
+  var tmp48: PartPaceStatus := PacingEngine_partPaceStatus(tmp46, budget, tmp47);
+  var status: PartPaceStatus := tmp48;
+  var tmp49: PartPaceStatus := overtime();
+  self := (self).(firedPartOvertime := (status == tmp49));
+  var tmp50: PartPaceStatus := wrapUp();
+  var tmp51: bool := (status == tmp50);
+  if !tmp51 {
+    var tmp52: PartPaceStatus := overtime();
+    tmp51 := (status == tmp52);
   }
-  self := (self).(firedPartWrapUp := tmp52);
+  self := (self).(firedPartWrapUp := tmp51);
 }
 
 // Swift: extendCurrentPart
-method PlaybackSession_extendCurrentPart(self_in1: PlaybackSession, extraSeconds: SwiftInt) returns (self: PlaybackSession)
-  requires (((|((self_in1).plan).parts| <= 9223372036854775807)) && (|(self_in1).completedParts| <= 9223372036854775807))
+method PlaybackSession_extendCurrentPart(self_in0: PlaybackSession, extraSeconds: SwiftInt) returns (self: PlaybackSession)
+  requires (((|((self_in0).plan).parts| <= 9223372036854775807)) && (|(self_in0).completedParts| <= 9223372036854775807))
   requires (-9223372036854775808 <= extraSeconds <= 9223372036854775807)
-  requires PlaybackSession_isValid(self_in1)
+  requires PlaybackSession_isValid(self_in0)
   requires ((extraSeconds > 0) && (extraSeconds <= 3600))
   ensures PlaybackSession_isValid(self)
-  ensures ((self).totalElapsedSeconds == (self_in1).totalElapsedSeconds)
+  ensures ((self).totalElapsedSeconds == (self_in0).totalElapsedSeconds)
 {
-  self := self_in1;
-  var tmp2: PlaybackPhase := (self).phase;
-  var tmp3: PlaybackPhase := running();
-  var tmp4: bool := (tmp2 != tmp3);
-  if tmp4 {
-    var tmp5: PlaybackPhase := (self).phase;
-    var tmp6: PlaybackPhase := paused();
-    tmp4 := (tmp5 != tmp6);
+  self := self_in0;
+  var tmp1: PlaybackPhase := (self).phase;
+  var tmp2: PlaybackPhase := running();
+  var tmp3: bool := (tmp1 != tmp2);
+  if tmp3 {
+    var tmp4: PlaybackPhase := (self).phase;
+    var tmp5: PlaybackPhase := paused();
+    tmp3 := (tmp4 != tmp5);
   }
-  if tmp4 {
+  if tmp3 {
     return;
   } else {
   }
-  var tmp7: int := 3600;
-  assert -9223372036854775808 <= tmp7 <= 9223372036854775807;
-  var tmp8: SwiftInt := (self).currentPartBonusSeconds;
-  var tmp9: int := (tmp7 - tmp8);
-  assert -9223372036854775808 <= tmp9 <= 9223372036854775807;
-  var remainingBonusRoom: SwiftInt := tmp9;
-  var tmp10: SwiftInt;
+  var tmp6: int := 3600;
+  assert -9223372036854775808 <= tmp6 <= 9223372036854775807;
+  var tmp7: SwiftInt := (self).currentPartBonusSeconds;
+  var tmp8: int := (tmp6 - tmp7);
+  assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
+  var remainingBonusRoom: SwiftInt := tmp8;
+  var tmp9: SwiftInt;
   if (extraSeconds < remainingBonusRoom) {
-    tmp10 := extraSeconds;
+    tmp9 := extraSeconds;
   } else {
-    tmp10 := remainingBonusRoom;
+    tmp9 := remainingBonusRoom;
   }
-  var added: SwiftInt := tmp10;
-  var tmp11: SwiftInt := (self).currentPartBonusSeconds;
-  var tmp12: int := (tmp11 + added);
-  assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
-  self := (self).(currentPartBonusSeconds := tmp12);
-  var tmp13: TalkPlan := (self).plan;
-  var tmp14: SwiftArray<TalkPart> := (tmp13).parts;
-  var tmp15: SwiftInt := (self).activePartIndex;
-  assert 0 <= tmp15 < |tmp14|;
-  var tmp16: TalkPart := tmp14[tmp15];
-  var part: TalkPart := tmp16;
-  var tmp17: TalkPlan := (self).plan;
-  var tmp18: SwiftArray<TalkPart> := (tmp17).parts;
-  var tmp19: int := |tmp18|;
-  assert -9223372036854775808 <= tmp19 <= 9223372036854775807;
-  var tmp20: SwiftInt := (self).activePartIndex;
-  var tmp21: int := (tmp19 - tmp20);
-  assert -9223372036854775808 <= tmp21 <= 9223372036854775807;
-  var remainingCount: SwiftInt := tmp21;
-  var tmp22: SwiftInt := (part).plannedSeconds;
-  var tmp23: SwiftInt := PlaybackSession_completedDriftSeconds(self);
-  var tmp24: SwiftInt := (self).currentPartBonusSeconds;
-  var tmp25: TalkPlan := (self).plan;
-  var tmp26: PacingMode := (tmp25).pacingMode;
-  var tmp27: SwiftInt := PacingEngine_effectivePartBudget(tmp22, tmp23, remainingCount, true, tmp24, tmp26);
-  var newBudget: SwiftInt := tmp27;
-  var tmp28: SwiftInt := (self).currentPartElapsedSeconds;
-  if (tmp28 < newBudget) {
+  var added: SwiftInt := tmp9;
+  var tmp10: SwiftInt := (self).currentPartBonusSeconds;
+  var tmp11: int := (tmp10 + added);
+  assert -9223372036854775808 <= tmp11 <= 9223372036854775807;
+  self := (self).(currentPartBonusSeconds := tmp11);
+  var tmp12: TalkPlan := (self).plan;
+  var tmp13: SwiftArray<TalkPart> := (tmp12).parts;
+  var tmp14: SwiftInt := (self).activePartIndex;
+  assert 0 <= tmp14 < |tmp13|;
+  var tmp15: TalkPart := tmp13[tmp14];
+  var part: TalkPart := tmp15;
+  var tmp16: TalkPlan := (self).plan;
+  var tmp17: SwiftArray<TalkPart> := (tmp16).parts;
+  var tmp18: int := |tmp17|;
+  assert -9223372036854775808 <= tmp18 <= 9223372036854775807;
+  var tmp19: SwiftInt := (self).activePartIndex;
+  var tmp20: int := (tmp18 - tmp19);
+  assert -9223372036854775808 <= tmp20 <= 9223372036854775807;
+  var remainingCount: SwiftInt := tmp20;
+  var tmp21: SwiftInt := (part).plannedSeconds;
+  var tmp22: SwiftInt := PlaybackSession_completedDriftSeconds(self);
+  var tmp23: SwiftInt := (self).currentPartBonusSeconds;
+  var tmp24: TalkPlan := (self).plan;
+  var tmp25: PacingMode := (tmp24).pacingMode;
+  var tmp26: SwiftInt := PacingEngine_effectivePartBudget(tmp21, tmp22, remainingCount, true, tmp23, tmp25);
+  var newBudget: SwiftInt := tmp26;
+  var tmp27: SwiftInt := (self).currentPartElapsedSeconds;
+  if (tmp27 < newBudget) {
     self := (self).(firedPartOvertime := false);
   } else {
   }
 }
 
 // Swift: finishEarly
-method PlaybackSession_finishEarly(self_in1: PlaybackSession, nowSeconds: SwiftInt) returns (self: PlaybackSession, res0: SwiftArray<PlaybackAlert>)
-  requires (((|((self_in1).plan).parts| <= 9223372036854775807)) && (|(self_in1).completedParts| <= 9223372036854775807))
+method PlaybackSession_finishEarly(self_in0: PlaybackSession, nowSeconds: SwiftInt) returns (self: PlaybackSession, res0: SwiftArray<PlaybackAlert>)
+  requires (((|((self_in0).plan).parts| <= 9223372036854775807)) && (|(self_in0).completedParts| <= 9223372036854775807))
   requires (-9223372036854775808 <= nowSeconds <= 9223372036854775807)
-  requires PlaybackSession_isValid(self_in1)
+  requires PlaybackSession_isValid(self_in0)
   requires (nowSeconds >= 0)
   ensures (|res0| <= 9223372036854775807)
   ensures PlaybackSession_isValid(self)
-  ensures ((!(((self_in1).phase == running()) || ((self_in1).phase == paused()))) || ((((self).phase == finished()) && ((self).currentPartElapsedSeconds == 0)) && ((self).completedActualSeconds == (self).totalElapsedSeconds)))
-  ensures ((!(((self_in1).phase != running()) && ((self_in1).phase != paused()))) || ((self == self_in1) && (|res0| == 0)))
+  ensures ((!(((self_in0).phase == running()) || ((self_in0).phase == paused()))) || ((((self).phase == finished()) && ((self).currentPartElapsedSeconds == 0)) && ((self).completedActualSeconds == (self).totalElapsedSeconds)))
+  ensures ((!(((self_in0).phase != running()) && ((self_in0).phase != paused()))) || ((self == self_in0) && (|res0| == 0)))
 {
-  self := self_in1;
-  var tmp2: PlaybackPhase := (self).phase;
-  var tmp3: PlaybackPhase := running();
-  var tmp4: bool := (tmp2 != tmp3);
-  if tmp4 {
-    var tmp5: PlaybackPhase := (self).phase;
-    var tmp6: PlaybackPhase := paused();
-    tmp4 := (tmp5 != tmp6);
+  self := self_in0;
+  var tmp1: PlaybackPhase := (self).phase;
+  var tmp2: PlaybackPhase := running();
+  var tmp3: bool := (tmp1 != tmp2);
+  if tmp3 {
+    var tmp4: PlaybackPhase := (self).phase;
+    var tmp5: PlaybackPhase := paused();
+    tmp3 := (tmp4 != tmp5);
   }
-  if tmp4 {
-    var tmp7: SwiftArray<PlaybackAlert> := [];
-    res0 := tmp7;
+  if tmp3 {
+    var tmp6: SwiftArray<PlaybackAlert> := [];
+    res0 := tmp6;
     return;
   } else {
   }
-  var tmp8: SwiftArray<PlaybackAlert> := [];
-  var alerts: SwiftArray<PlaybackAlert> := tmp8;
-  var tmp9: PlaybackPhase := (self).phase;
-  var tmp10: PlaybackPhase := running();
-  if (tmp9 == tmp10) {
-    var tmp11: PlaybackSession, v: SwiftArray<PlaybackAlert> := PlaybackSession_tick(self, nowSeconds);
-    self := tmp11;
+  var tmp7: SwiftArray<PlaybackAlert> := [];
+  var alerts: SwiftArray<PlaybackAlert> := tmp7;
+  var tmp8: PlaybackPhase := (self).phase;
+  var tmp9: PlaybackPhase := running();
+  if (tmp8 == tmp9) {
+    var tmp10: PlaybackSession, v: SwiftArray<PlaybackAlert> := PlaybackSession_tick(self, nowSeconds);
+    self := tmp10;
     alerts := v;
   } else {
   }
-  var tmp12: PlaybackSession, underTimeAlert: Option<PlaybackAlert> := PlaybackSession_commitActivePart(self, true);
-  self := tmp12;
-  var tmp13: Option<PlaybackAlert> := underTimeAlert;
-  if tmp13.Some? {
-    var alert: PlaybackAlert := tmp13.value;
+  var tmp11: PlaybackSession, underTimeAlert: Option<PlaybackAlert> := PlaybackSession_commitActivePart(self, true);
+  self := tmp11;
+  var tmp12: Option<PlaybackAlert> := underTimeAlert;
+  if tmp12.Some? {
+    var alert: PlaybackAlert := tmp12.value;
     assert |alerts| < 9223372036854775807;
     alerts := alerts + [alert];
   } else {
@@ -1214,38 +1214,38 @@ method PlaybackSession_finishEarly(self_in1: PlaybackSession, nowSeconds: SwiftI
 }
 
 // Swift: reset
-method PlaybackSession_reset(self_in1: PlaybackSession) returns (self: PlaybackSession)
-  requires (((|((self_in1).plan).parts| <= 9223372036854775807)) && (|(self_in1).completedParts| <= 9223372036854775807))
-  requires PlaybackSession_isValid(self_in1)
+method PlaybackSession_reset(self_in0: PlaybackSession) returns (self: PlaybackSession)
+  requires (((|((self_in0).plan).parts| <= 9223372036854775807)) && (|(self_in0).completedParts| <= 9223372036854775807))
+  requires PlaybackSession_isValid(self_in0)
   ensures PlaybackSession_isValid(self)
   ensures ((((self).phase == idle()) && ((self).totalElapsedSeconds == 0)) && (|(self).completedParts| == 0))
 {
-  self := self_in1;
-  var tmp2: PlaybackPhase := idle();
-  self := (self).(phase := tmp2);
-  var tmp3: int := 0;
-  assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
-  self := (self).(activePartIndex := tmp3);
-  var tmp4: SwiftArray<CompletedPartRecord> := [];
-  self := (self).(completedParts := tmp4);
+  self := self_in0;
+  var tmp1: PlaybackPhase := idle();
+  self := (self).(phase := tmp1);
+  var tmp2: int := 0;
+  assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
+  self := (self).(activePartIndex := tmp2);
+  var tmp3: SwiftArray<CompletedPartRecord> := [];
+  self := (self).(completedParts := tmp3);
+  var tmp4: int := 0;
+  assert -9223372036854775808 <= tmp4 <= 9223372036854775807;
+  self := (self).(completedPlannedSeconds := tmp4);
   var tmp5: int := 0;
   assert -9223372036854775808 <= tmp5 <= 9223372036854775807;
-  self := (self).(completedPlannedSeconds := tmp5);
+  self := (self).(completedActualSeconds := tmp5);
   var tmp6: int := 0;
   assert -9223372036854775808 <= tmp6 <= 9223372036854775807;
-  self := (self).(completedActualSeconds := tmp6);
+  self := (self).(currentPartElapsedSeconds := tmp6);
   var tmp7: int := 0;
   assert -9223372036854775808 <= tmp7 <= 9223372036854775807;
-  self := (self).(currentPartElapsedSeconds := tmp7);
+  self := (self).(currentPartBonusSeconds := tmp7);
   var tmp8: int := 0;
   assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
-  self := (self).(currentPartBonusSeconds := tmp8);
+  self := (self).(totalElapsedSeconds := tmp8);
   var tmp9: int := 0;
   assert -9223372036854775808 <= tmp9 <= 9223372036854775807;
-  self := (self).(totalElapsedSeconds := tmp9);
-  var tmp10: int := 0;
-  assert -9223372036854775808 <= tmp10 <= 9223372036854775807;
-  self := (self).(lastClockSeconds := tmp10);
+  self := (self).(lastClockSeconds := tmp9);
   self := (self).(firedPartWrapUp := false);
   self := (self).(firedPartOvertime := false);
   self := (self).(firedTalkWrapUp := false);
@@ -1256,7 +1256,7 @@ method PlaybackSession_reset(self_in1: PlaybackSession) returns (self: PlaybackS
 function PlaybackSession_isValid(self: PlaybackSession): bool
   requires (((|((self).plan).parts| <= 9223372036854775807)) && (|(self).completedParts| <= 9223372036854775807))
 {
-  (var basicBounds1 := ((((((((((((((((((((TalkPlan_isValid((self).plan) && (|(self).completedParts| <= |((self).plan).parts|)) && (forall i1: int {:nowarn} :: 0 <= i1 < |(self).completedParts| ==> CompletedPartRecord_isValid(((self).completedParts)[i1]))) && ((self).totalPlannedSeconds >= ((|((self).plan).parts| as int) * (1 as int)))) && ((self).totalPlannedSeconds <= ((|((self).plan).parts| as int) * (14400 as int)))) && ((self).talkWarnBeforeSeconds >= 0)) && ((self).talkWarnBeforeSeconds <= (self).totalPlannedSeconds)) && ((self).completedPlannedSeconds >= 0)) && ((self).completedPlannedSeconds <= ((|(self).completedParts| as int) * (14400 as int)))) && ((self).completedPlannedSeconds == PlaybackSession_sumCompletedPlanned((self).completedParts))) && ((self).completedActualSeconds >= 0)) && ((self).completedActualSeconds <= 86400)) && ((self).completedActualSeconds == PlaybackSession_sumCompletedActual((self).completedParts))) && ((self).currentPartElapsedSeconds >= 0)) && ((self).currentPartElapsedSeconds <= 86400)) && ((self).currentPartBonusSeconds >= 0)) && ((self).currentPartBonusSeconds <= 3600)) && ((self).totalElapsedSeconds >= 0)) && ((self).totalElapsedSeconds <= 86400)) && ((self).lastClockSeconds >= 0)) && ((((self).completedActualSeconds as int) + ((self).currentPartElapsedSeconds as int)) == (self).totalElapsedSeconds)); (match (self).phase { case idle() => (basicBounds1 && ((((((((((((self).activePartIndex == 0) && (|(self).completedParts| == 0)) && ((self).completedPlannedSeconds == 0)) && ((self).completedActualSeconds == 0)) && ((self).currentPartElapsedSeconds == 0)) && ((self).currentPartBonusSeconds == 0)) && ((self).totalElapsedSeconds == 0)) && (!(self).firedPartWrapUp)) && (!(self).firedPartOvertime)) && (!(self).firedTalkWrapUp)) && (!(self).firedTalkOvertime))) case running() => (basicBounds1 && ((((self).activePartIndex >= 0) && ((self).activePartIndex < |((self).plan).parts|)) && (|(self).completedParts| == (self).activePartIndex))) case paused() => (basicBounds1 && ((((self).activePartIndex >= 0) && ((self).activePartIndex < |((self).plan).parts|)) && (|(self).completedParts| == (self).activePartIndex))) case finished() => (basicBounds1 && (((((self).activePartIndex >= 0) && ((self).activePartIndex <= |((self).plan).parts|)) && ((self).currentPartElapsedSeconds == 0)) && ((self).completedActualSeconds == (self).totalElapsedSeconds))) }))
+  (var basicBounds0 := ((((((((((((((((((((TalkPlan_isValid((self).plan) && (|(self).completedParts| <= |((self).plan).parts|)) && (forall i0: int {:nowarn} :: 0 <= i0 < |(self).completedParts| ==> CompletedPartRecord_isValid(((self).completedParts)[i0]))) && ((self).totalPlannedSeconds >= ((|((self).plan).parts| as int) * (1 as int)))) && ((self).totalPlannedSeconds <= ((|((self).plan).parts| as int) * (14400 as int)))) && ((self).talkWarnBeforeSeconds >= 0)) && ((self).talkWarnBeforeSeconds <= (self).totalPlannedSeconds)) && ((self).completedPlannedSeconds >= 0)) && ((self).completedPlannedSeconds <= ((|(self).completedParts| as int) * (14400 as int)))) && ((self).completedPlannedSeconds == PlaybackSession_sumCompletedPlanned((self).completedParts))) && ((self).completedActualSeconds >= 0)) && ((self).completedActualSeconds <= 86400)) && ((self).completedActualSeconds == PlaybackSession_sumCompletedActual((self).completedParts))) && ((self).currentPartElapsedSeconds >= 0)) && ((self).currentPartElapsedSeconds <= 86400)) && ((self).currentPartBonusSeconds >= 0)) && ((self).currentPartBonusSeconds <= 3600)) && ((self).totalElapsedSeconds >= 0)) && ((self).totalElapsedSeconds <= 86400)) && ((self).lastClockSeconds >= 0)) && ((((self).completedActualSeconds as int) + ((self).currentPartElapsedSeconds as int)) == (self).totalElapsedSeconds)); (match (self).phase { case idle() => (basicBounds0 && ((((((((((((self).activePartIndex == 0) && (|(self).completedParts| == 0)) && ((self).completedPlannedSeconds == 0)) && ((self).completedActualSeconds == 0)) && ((self).currentPartElapsedSeconds == 0)) && ((self).currentPartBonusSeconds == 0)) && ((self).totalElapsedSeconds == 0)) && (!(self).firedPartWrapUp)) && (!(self).firedPartOvertime)) && (!(self).firedTalkWrapUp)) && (!(self).firedTalkOvertime))) case running() => (basicBounds0 && ((((self).activePartIndex >= 0) && ((self).activePartIndex < |((self).plan).parts|)) && (|(self).completedParts| == (self).activePartIndex))) case paused() => (basicBounds0 && ((((self).activePartIndex >= 0) && ((self).activePartIndex < |((self).plan).parts|)) && (|(self).completedParts| == (self).activePartIndex))) case finished() => (basicBounds0 && (((((self).activePartIndex >= 0) && ((self).activePartIndex <= |((self).plan).parts|)) && ((self).currentPartElapsedSeconds == 0)) && ((self).completedActualSeconds == (self).totalElapsedSeconds))) }))
 }
 by method {
   var tmp1: TalkPlan := (self).plan;
@@ -1275,311 +1275,311 @@ by method {
   var tmp9: bool := tmp3;
   if tmp9 {
     var tmp10: SwiftArray<CompletedPartRecord> := (self).completedParts;
-    forall i11: int {:nowarn} | 0 <= i11 < |tmp10| ensures true {
-      var x12: CompletedPartRecord := (tmp10)[i11];
-      var tmp13: bool := CompletedPartRecord_isValid(x12);
+    forall i0: int {:nowarn} | 0 <= i0 < |tmp10| ensures true {
+      var x0: CompletedPartRecord := (tmp10)[i0];
+      var tmp11: bool := CompletedPartRecord_isValid(x0);
     }
-    var tmp14: bool := (forall i14: int {:nowarn} :: 0 <= i14 < |tmp10| ==> CompletedPartRecord_isValid((tmp10)[i14]));
-    tmp9 := tmp14;
+    var tmp12: bool := (forall i1: int {:nowarn} :: 0 <= i1 < |tmp10| ==> CompletedPartRecord_isValid((tmp10)[i1]));
+    tmp9 := tmp12;
   }
-  var tmp15: bool := tmp9;
-  if tmp15 {
-    var tmp16: SwiftInt := (self).totalPlannedSeconds;
-    var tmp17: TalkPlan := (self).plan;
-    var tmp18: SwiftArray<TalkPart> := (tmp17).parts;
-    var tmp19: int := |tmp18|;
+  var tmp13: bool := tmp9;
+  if tmp13 {
+    var tmp14: SwiftInt := (self).totalPlannedSeconds;
+    var tmp15: TalkPlan := (self).plan;
+    var tmp16: SwiftArray<TalkPart> := (tmp15).parts;
+    var tmp17: int := |tmp16|;
+    assert -9223372036854775808 <= tmp17 <= 9223372036854775807;
+    var tmp18: int := 1;
+    assert -9223372036854775808 <= tmp18 <= 9223372036854775807;
+    var tmp19: int := (tmp17 * tmp18);
     assert -9223372036854775808 <= tmp19 <= 9223372036854775807;
-    var tmp20: int := 1;
-    assert -9223372036854775808 <= tmp20 <= 9223372036854775807;
-    var tmp21: int := (tmp19 * tmp20);
-    assert -9223372036854775808 <= tmp21 <= 9223372036854775807;
-    tmp15 := (tmp16 >= tmp21);
+    tmp13 := (tmp14 >= tmp19);
   }
-  var tmp22: bool := tmp15;
-  if tmp22 {
-    var tmp23: SwiftInt := (self).totalPlannedSeconds;
-    var tmp24: TalkPlan := (self).plan;
-    var tmp25: SwiftArray<TalkPart> := (tmp24).parts;
-    var tmp26: int := |tmp25|;
+  var tmp20: bool := tmp13;
+  if tmp20 {
+    var tmp21: SwiftInt := (self).totalPlannedSeconds;
+    var tmp22: TalkPlan := (self).plan;
+    var tmp23: SwiftArray<TalkPart> := (tmp22).parts;
+    var tmp24: int := |tmp23|;
+    assert -9223372036854775808 <= tmp24 <= 9223372036854775807;
+    var tmp25: int := 14400;
+    assert -9223372036854775808 <= tmp25 <= 9223372036854775807;
+    var tmp26: int := (tmp24 * tmp25);
     assert -9223372036854775808 <= tmp26 <= 9223372036854775807;
-    var tmp27: int := 14400;
-    assert -9223372036854775808 <= tmp27 <= 9223372036854775807;
-    var tmp28: int := (tmp26 * tmp27);
-    assert -9223372036854775808 <= tmp28 <= 9223372036854775807;
-    tmp22 := (tmp23 <= tmp28);
+    tmp20 := (tmp21 <= tmp26);
   }
-  var tmp29: bool := tmp22;
-  if tmp29 {
-    var tmp30: SwiftInt := (self).talkWarnBeforeSeconds;
-    var tmp31: int := 0;
-    assert -9223372036854775808 <= tmp31 <= 9223372036854775807;
-    tmp29 := (tmp30 >= tmp31);
+  var tmp27: bool := tmp20;
+  if tmp27 {
+    var tmp28: SwiftInt := (self).talkWarnBeforeSeconds;
+    var tmp29: int := 0;
+    assert -9223372036854775808 <= tmp29 <= 9223372036854775807;
+    tmp27 := (tmp28 >= tmp29);
   }
-  var tmp32: bool := tmp29;
-  if tmp32 {
-    var tmp33: SwiftInt := (self).talkWarnBeforeSeconds;
-    var tmp34: SwiftInt := (self).totalPlannedSeconds;
-    tmp32 := (tmp33 <= tmp34);
+  var tmp30: bool := tmp27;
+  if tmp30 {
+    var tmp31: SwiftInt := (self).talkWarnBeforeSeconds;
+    var tmp32: SwiftInt := (self).totalPlannedSeconds;
+    tmp30 := (tmp31 <= tmp32);
   }
-  var tmp35: bool := tmp32;
-  if tmp35 {
-    var tmp36: SwiftInt := (self).completedPlannedSeconds;
-    var tmp37: int := 0;
-    assert -9223372036854775808 <= tmp37 <= 9223372036854775807;
-    tmp35 := (tmp36 >= tmp37);
+  var tmp33: bool := tmp30;
+  if tmp33 {
+    var tmp34: SwiftInt := (self).completedPlannedSeconds;
+    var tmp35: int := 0;
+    assert -9223372036854775808 <= tmp35 <= 9223372036854775807;
+    tmp33 := (tmp34 >= tmp35);
   }
-  var tmp38: bool := tmp35;
-  if tmp38 {
-    var tmp39: SwiftInt := (self).completedPlannedSeconds;
-    var tmp40: SwiftArray<CompletedPartRecord> := (self).completedParts;
-    var tmp41: int := |tmp40|;
+  var tmp36: bool := tmp33;
+  if tmp36 {
+    var tmp37: SwiftInt := (self).completedPlannedSeconds;
+    var tmp38: SwiftArray<CompletedPartRecord> := (self).completedParts;
+    var tmp39: int := |tmp38|;
+    assert -9223372036854775808 <= tmp39 <= 9223372036854775807;
+    var tmp40: int := 14400;
+    assert -9223372036854775808 <= tmp40 <= 9223372036854775807;
+    var tmp41: int := (tmp39 * tmp40);
     assert -9223372036854775808 <= tmp41 <= 9223372036854775807;
-    var tmp42: int := 14400;
-    assert -9223372036854775808 <= tmp42 <= 9223372036854775807;
-    var tmp43: int := (tmp41 * tmp42);
-    assert -9223372036854775808 <= tmp43 <= 9223372036854775807;
-    tmp38 := (tmp39 <= tmp43);
+    tmp36 := (tmp37 <= tmp41);
   }
-  var tmp44: bool := tmp38;
-  if tmp44 {
-    var tmp45: SwiftInt := (self).completedPlannedSeconds;
-    var tmp46: SwiftArray<CompletedPartRecord> := (self).completedParts;
-    var tmp47: SwiftInt := PlaybackSession_sumCompletedPlanned(tmp46);
-    tmp44 := (tmp45 == tmp47);
+  var tmp42: bool := tmp36;
+  if tmp42 {
+    var tmp43: SwiftInt := (self).completedPlannedSeconds;
+    var tmp44: SwiftArray<CompletedPartRecord> := (self).completedParts;
+    var tmp45: SwiftInt := PlaybackSession_sumCompletedPlanned(tmp44);
+    tmp42 := (tmp43 == tmp45);
   }
-  var tmp48: bool := tmp44;
-  if tmp48 {
-    var tmp49: SwiftInt := (self).completedActualSeconds;
-    var tmp50: int := 0;
-    assert -9223372036854775808 <= tmp50 <= 9223372036854775807;
-    tmp48 := (tmp49 >= tmp50);
+  var tmp46: bool := tmp42;
+  if tmp46 {
+    var tmp47: SwiftInt := (self).completedActualSeconds;
+    var tmp48: int := 0;
+    assert -9223372036854775808 <= tmp48 <= 9223372036854775807;
+    tmp46 := (tmp47 >= tmp48);
   }
-  var tmp51: bool := tmp48;
-  if tmp51 {
-    var tmp52: SwiftInt := (self).completedActualSeconds;
-    var tmp53: int := 86400;
-    assert -9223372036854775808 <= tmp53 <= 9223372036854775807;
-    tmp51 := (tmp52 <= tmp53);
+  var tmp49: bool := tmp46;
+  if tmp49 {
+    var tmp50: SwiftInt := (self).completedActualSeconds;
+    var tmp51: int := 86400;
+    assert -9223372036854775808 <= tmp51 <= 9223372036854775807;
+    tmp49 := (tmp50 <= tmp51);
   }
-  var tmp54: bool := tmp51;
-  if tmp54 {
-    var tmp55: SwiftInt := (self).completedActualSeconds;
-    var tmp56: SwiftArray<CompletedPartRecord> := (self).completedParts;
-    var tmp57: SwiftInt := PlaybackSession_sumCompletedActual(tmp56);
-    tmp54 := (tmp55 == tmp57);
+  var tmp52: bool := tmp49;
+  if tmp52 {
+    var tmp53: SwiftInt := (self).completedActualSeconds;
+    var tmp54: SwiftArray<CompletedPartRecord> := (self).completedParts;
+    var tmp55: SwiftInt := PlaybackSession_sumCompletedActual(tmp54);
+    tmp52 := (tmp53 == tmp55);
   }
-  var tmp58: bool := tmp54;
-  if tmp58 {
-    var tmp59: SwiftInt := (self).currentPartElapsedSeconds;
-    var tmp60: int := 0;
-    assert -9223372036854775808 <= tmp60 <= 9223372036854775807;
-    tmp58 := (tmp59 >= tmp60);
+  var tmp56: bool := tmp52;
+  if tmp56 {
+    var tmp57: SwiftInt := (self).currentPartElapsedSeconds;
+    var tmp58: int := 0;
+    assert -9223372036854775808 <= tmp58 <= 9223372036854775807;
+    tmp56 := (tmp57 >= tmp58);
   }
-  var tmp61: bool := tmp58;
-  if tmp61 {
-    var tmp62: SwiftInt := (self).currentPartElapsedSeconds;
-    var tmp63: int := 86400;
-    assert -9223372036854775808 <= tmp63 <= 9223372036854775807;
-    tmp61 := (tmp62 <= tmp63);
+  var tmp59: bool := tmp56;
+  if tmp59 {
+    var tmp60: SwiftInt := (self).currentPartElapsedSeconds;
+    var tmp61: int := 86400;
+    assert -9223372036854775808 <= tmp61 <= 9223372036854775807;
+    tmp59 := (tmp60 <= tmp61);
   }
-  var tmp64: bool := tmp61;
-  if tmp64 {
-    var tmp65: SwiftInt := (self).currentPartBonusSeconds;
-    var tmp66: int := 0;
-    assert -9223372036854775808 <= tmp66 <= 9223372036854775807;
-    tmp64 := (tmp65 >= tmp66);
+  var tmp62: bool := tmp59;
+  if tmp62 {
+    var tmp63: SwiftInt := (self).currentPartBonusSeconds;
+    var tmp64: int := 0;
+    assert -9223372036854775808 <= tmp64 <= 9223372036854775807;
+    tmp62 := (tmp63 >= tmp64);
   }
-  var tmp67: bool := tmp64;
-  if tmp67 {
-    var tmp68: SwiftInt := (self).currentPartBonusSeconds;
-    var tmp69: int := 3600;
-    assert -9223372036854775808 <= tmp69 <= 9223372036854775807;
-    tmp67 := (tmp68 <= tmp69);
+  var tmp65: bool := tmp62;
+  if tmp65 {
+    var tmp66: SwiftInt := (self).currentPartBonusSeconds;
+    var tmp67: int := 3600;
+    assert -9223372036854775808 <= tmp67 <= 9223372036854775807;
+    tmp65 := (tmp66 <= tmp67);
   }
-  var tmp70: bool := tmp67;
-  if tmp70 {
-    var tmp71: SwiftInt := (self).totalElapsedSeconds;
-    var tmp72: int := 0;
-    assert -9223372036854775808 <= tmp72 <= 9223372036854775807;
-    tmp70 := (tmp71 >= tmp72);
+  var tmp68: bool := tmp65;
+  if tmp68 {
+    var tmp69: SwiftInt := (self).totalElapsedSeconds;
+    var tmp70: int := 0;
+    assert -9223372036854775808 <= tmp70 <= 9223372036854775807;
+    tmp68 := (tmp69 >= tmp70);
   }
-  var tmp73: bool := tmp70;
-  if tmp73 {
-    var tmp74: SwiftInt := (self).totalElapsedSeconds;
-    var tmp75: int := 86400;
-    assert -9223372036854775808 <= tmp75 <= 9223372036854775807;
-    tmp73 := (tmp74 <= tmp75);
+  var tmp71: bool := tmp68;
+  if tmp71 {
+    var tmp72: SwiftInt := (self).totalElapsedSeconds;
+    var tmp73: int := 86400;
+    assert -9223372036854775808 <= tmp73 <= 9223372036854775807;
+    tmp71 := (tmp72 <= tmp73);
   }
-  var tmp76: bool := tmp73;
-  if tmp76 {
-    var tmp77: SwiftInt := (self).lastClockSeconds;
-    var tmp78: int := 0;
-    assert -9223372036854775808 <= tmp78 <= 9223372036854775807;
-    tmp76 := (tmp77 >= tmp78);
+  var tmp74: bool := tmp71;
+  if tmp74 {
+    var tmp75: SwiftInt := (self).lastClockSeconds;
+    var tmp76: int := 0;
+    assert -9223372036854775808 <= tmp76 <= 9223372036854775807;
+    tmp74 := (tmp75 >= tmp76);
   }
-  var tmp79: bool := tmp76;
-  if tmp79 {
-    var tmp80: SwiftInt := (self).completedActualSeconds;
-    var tmp81: SwiftInt := (self).currentPartElapsedSeconds;
-    var tmp82: int := (tmp80 + tmp81);
-    assert -9223372036854775808 <= tmp82 <= 9223372036854775807;
-    var tmp83: SwiftInt := (self).totalElapsedSeconds;
-    tmp79 := (tmp82 == tmp83);
+  var tmp77: bool := tmp74;
+  if tmp77 {
+    var tmp78: SwiftInt := (self).completedActualSeconds;
+    var tmp79: SwiftInt := (self).currentPartElapsedSeconds;
+    var tmp80: int := (tmp78 + tmp79);
+    assert -9223372036854775808 <= tmp80 <= 9223372036854775807;
+    var tmp81: SwiftInt := (self).totalElapsedSeconds;
+    tmp77 := (tmp80 == tmp81);
   }
-  var basicBounds: bool := tmp79;
+  var basicBounds: bool := tmp77;
   var phaseInvariant: bool;
-  var tmp84: PlaybackPhase := (self).phase;
-  match tmp84 {
+  var tmp82: PlaybackPhase := (self).phase;
+  match tmp82 {
     case idle() => {
-      var tmp85: SwiftInt := (self).activePartIndex;
-      var tmp86: int := 0;
-      assert -9223372036854775808 <= tmp86 <= 9223372036854775807;
-      var tmp87: bool := (tmp85 == tmp86);
-      if tmp87 {
-        var tmp88: SwiftArray<CompletedPartRecord> := (self).completedParts;
-        var tmp89: int := |tmp88|;
-        assert -9223372036854775808 <= tmp89 <= 9223372036854775807;
-        var tmp90: int := 0;
-        assert -9223372036854775808 <= tmp90 <= 9223372036854775807;
-        tmp87 := (tmp89 == tmp90);
+      var tmp83: SwiftInt := (self).activePartIndex;
+      var tmp84: int := 0;
+      assert -9223372036854775808 <= tmp84 <= 9223372036854775807;
+      var tmp85: bool := (tmp83 == tmp84);
+      if tmp85 {
+        var tmp86: SwiftArray<CompletedPartRecord> := (self).completedParts;
+        var tmp87: int := |tmp86|;
+        assert -9223372036854775808 <= tmp87 <= 9223372036854775807;
+        var tmp88: int := 0;
+        assert -9223372036854775808 <= tmp88 <= 9223372036854775807;
+        tmp85 := (tmp87 == tmp88);
       }
-      var tmp91: bool := tmp87;
-      if tmp91 {
-        var tmp92: SwiftInt := (self).completedPlannedSeconds;
-        var tmp93: int := 0;
-        assert -9223372036854775808 <= tmp93 <= 9223372036854775807;
-        tmp91 := (tmp92 == tmp93);
+      var tmp89: bool := tmp85;
+      if tmp89 {
+        var tmp90: SwiftInt := (self).completedPlannedSeconds;
+        var tmp91: int := 0;
+        assert -9223372036854775808 <= tmp91 <= 9223372036854775807;
+        tmp89 := (tmp90 == tmp91);
       }
-      var tmp94: bool := tmp91;
-      if tmp94 {
-        var tmp95: SwiftInt := (self).completedActualSeconds;
-        var tmp96: int := 0;
-        assert -9223372036854775808 <= tmp96 <= 9223372036854775807;
-        tmp94 := (tmp95 == tmp96);
+      var tmp92: bool := tmp89;
+      if tmp92 {
+        var tmp93: SwiftInt := (self).completedActualSeconds;
+        var tmp94: int := 0;
+        assert -9223372036854775808 <= tmp94 <= 9223372036854775807;
+        tmp92 := (tmp93 == tmp94);
       }
-      var tmp97: bool := tmp94;
-      if tmp97 {
-        var tmp98: SwiftInt := (self).currentPartElapsedSeconds;
-        var tmp99: int := 0;
-        assert -9223372036854775808 <= tmp99 <= 9223372036854775807;
-        tmp97 := (tmp98 == tmp99);
+      var tmp95: bool := tmp92;
+      if tmp95 {
+        var tmp96: SwiftInt := (self).currentPartElapsedSeconds;
+        var tmp97: int := 0;
+        assert -9223372036854775808 <= tmp97 <= 9223372036854775807;
+        tmp95 := (tmp96 == tmp97);
       }
-      var tmp100: bool := tmp97;
-      if tmp100 {
-        var tmp101: SwiftInt := (self).currentPartBonusSeconds;
-        var tmp102: int := 0;
-        assert -9223372036854775808 <= tmp102 <= 9223372036854775807;
-        tmp100 := (tmp101 == tmp102);
+      var tmp98: bool := tmp95;
+      if tmp98 {
+        var tmp99: SwiftInt := (self).currentPartBonusSeconds;
+        var tmp100: int := 0;
+        assert -9223372036854775808 <= tmp100 <= 9223372036854775807;
+        tmp98 := (tmp99 == tmp100);
       }
-      var tmp103: bool := tmp100;
-      if tmp103 {
-        var tmp104: SwiftInt := (self).totalElapsedSeconds;
-        var tmp105: int := 0;
-        assert -9223372036854775808 <= tmp105 <= 9223372036854775807;
-        tmp103 := (tmp104 == tmp105);
+      var tmp101: bool := tmp98;
+      if tmp101 {
+        var tmp102: SwiftInt := (self).totalElapsedSeconds;
+        var tmp103: int := 0;
+        assert -9223372036854775808 <= tmp103 <= 9223372036854775807;
+        tmp101 := (tmp102 == tmp103);
       }
-      var tmp106: bool := tmp103;
+      var tmp104: bool := tmp101;
+      if tmp104 {
+        var tmp105: bool := (self).firedPartWrapUp;
+        tmp104 := (!tmp105);
+      }
+      var tmp106: bool := tmp104;
       if tmp106 {
-        var tmp107: bool := (self).firedPartWrapUp;
+        var tmp107: bool := (self).firedPartOvertime;
         tmp106 := (!tmp107);
       }
       var tmp108: bool := tmp106;
       if tmp108 {
-        var tmp109: bool := (self).firedPartOvertime;
+        var tmp109: bool := (self).firedTalkWrapUp;
         tmp108 := (!tmp109);
       }
       var tmp110: bool := tmp108;
       if tmp110 {
-        var tmp111: bool := (self).firedTalkWrapUp;
+        var tmp111: bool := (self).firedTalkOvertime;
         tmp110 := (!tmp111);
       }
-      var tmp112: bool := tmp110;
-      if tmp112 {
-        var tmp113: bool := (self).firedTalkOvertime;
-        tmp112 := (!tmp113);
-      }
-      phaseInvariant := tmp112;
+      phaseInvariant := tmp110;
     }
     case running() => {
-      var tmp114: SwiftInt := (self).activePartIndex;
-      var tmp115: int := 0;
-      assert -9223372036854775808 <= tmp115 <= 9223372036854775807;
-      var tmp116: bool := (tmp114 >= tmp115);
-      if tmp116 {
-        var tmp117: SwiftInt := (self).activePartIndex;
-        var tmp118: TalkPlan := (self).plan;
-        var tmp119: SwiftArray<TalkPart> := (tmp118).parts;
-        var tmp120: int := |tmp119|;
-        assert -9223372036854775808 <= tmp120 <= 9223372036854775807;
-        tmp116 := (tmp117 < tmp120);
+      var tmp112: SwiftInt := (self).activePartIndex;
+      var tmp113: int := 0;
+      assert -9223372036854775808 <= tmp113 <= 9223372036854775807;
+      var tmp114: bool := (tmp112 >= tmp113);
+      if tmp114 {
+        var tmp115: SwiftInt := (self).activePartIndex;
+        var tmp116: TalkPlan := (self).plan;
+        var tmp117: SwiftArray<TalkPart> := (tmp116).parts;
+        var tmp118: int := |tmp117|;
+        assert -9223372036854775808 <= tmp118 <= 9223372036854775807;
+        tmp114 := (tmp115 < tmp118);
       }
-      var tmp121: bool := tmp116;
-      if tmp121 {
-        var tmp122: SwiftArray<CompletedPartRecord> := (self).completedParts;
-        var tmp123: int := |tmp122|;
-        assert -9223372036854775808 <= tmp123 <= 9223372036854775807;
-        var tmp124: SwiftInt := (self).activePartIndex;
-        tmp121 := (tmp123 == tmp124);
+      var tmp119: bool := tmp114;
+      if tmp119 {
+        var tmp120: SwiftArray<CompletedPartRecord> := (self).completedParts;
+        var tmp121: int := |tmp120|;
+        assert -9223372036854775808 <= tmp121 <= 9223372036854775807;
+        var tmp122: SwiftInt := (self).activePartIndex;
+        tmp119 := (tmp121 == tmp122);
       }
-      phaseInvariant := tmp121;
+      phaseInvariant := tmp119;
     }
     case paused() => {
-      var tmp125: SwiftInt := (self).activePartIndex;
-      var tmp126: int := 0;
-      assert -9223372036854775808 <= tmp126 <= 9223372036854775807;
-      var tmp127: bool := (tmp125 >= tmp126);
-      if tmp127 {
-        var tmp128: SwiftInt := (self).activePartIndex;
-        var tmp129: TalkPlan := (self).plan;
-        var tmp130: SwiftArray<TalkPart> := (tmp129).parts;
-        var tmp131: int := |tmp130|;
-        assert -9223372036854775808 <= tmp131 <= 9223372036854775807;
-        tmp127 := (tmp128 < tmp131);
+      var tmp123: SwiftInt := (self).activePartIndex;
+      var tmp124: int := 0;
+      assert -9223372036854775808 <= tmp124 <= 9223372036854775807;
+      var tmp125: bool := (tmp123 >= tmp124);
+      if tmp125 {
+        var tmp126: SwiftInt := (self).activePartIndex;
+        var tmp127: TalkPlan := (self).plan;
+        var tmp128: SwiftArray<TalkPart> := (tmp127).parts;
+        var tmp129: int := |tmp128|;
+        assert -9223372036854775808 <= tmp129 <= 9223372036854775807;
+        tmp125 := (tmp126 < tmp129);
       }
-      var tmp132: bool := tmp127;
-      if tmp132 {
-        var tmp133: SwiftArray<CompletedPartRecord> := (self).completedParts;
-        var tmp134: int := |tmp133|;
-        assert -9223372036854775808 <= tmp134 <= 9223372036854775807;
-        var tmp135: SwiftInt := (self).activePartIndex;
-        tmp132 := (tmp134 == tmp135);
+      var tmp130: bool := tmp125;
+      if tmp130 {
+        var tmp131: SwiftArray<CompletedPartRecord> := (self).completedParts;
+        var tmp132: int := |tmp131|;
+        assert -9223372036854775808 <= tmp132 <= 9223372036854775807;
+        var tmp133: SwiftInt := (self).activePartIndex;
+        tmp130 := (tmp132 == tmp133);
       }
-      phaseInvariant := tmp132;
+      phaseInvariant := tmp130;
     }
     case finished() => {
-      var tmp136: SwiftInt := (self).activePartIndex;
-      var tmp137: int := 0;
-      assert -9223372036854775808 <= tmp137 <= 9223372036854775807;
-      var tmp138: bool := (tmp136 >= tmp137);
-      if tmp138 {
-        var tmp139: SwiftInt := (self).activePartIndex;
-        var tmp140: TalkPlan := (self).plan;
-        var tmp141: SwiftArray<TalkPart> := (tmp140).parts;
-        var tmp142: int := |tmp141|;
-        assert -9223372036854775808 <= tmp142 <= 9223372036854775807;
-        tmp138 := (tmp139 <= tmp142);
+      var tmp134: SwiftInt := (self).activePartIndex;
+      var tmp135: int := 0;
+      assert -9223372036854775808 <= tmp135 <= 9223372036854775807;
+      var tmp136: bool := (tmp134 >= tmp135);
+      if tmp136 {
+        var tmp137: SwiftInt := (self).activePartIndex;
+        var tmp138: TalkPlan := (self).plan;
+        var tmp139: SwiftArray<TalkPart> := (tmp138).parts;
+        var tmp140: int := |tmp139|;
+        assert -9223372036854775808 <= tmp140 <= 9223372036854775807;
+        tmp136 := (tmp137 <= tmp140);
       }
-      var tmp143: bool := tmp138;
-      if tmp143 {
-        var tmp144: SwiftInt := (self).currentPartElapsedSeconds;
-        var tmp145: int := 0;
-        assert -9223372036854775808 <= tmp145 <= 9223372036854775807;
-        tmp143 := (tmp144 == tmp145);
+      var tmp141: bool := tmp136;
+      if tmp141 {
+        var tmp142: SwiftInt := (self).currentPartElapsedSeconds;
+        var tmp143: int := 0;
+        assert -9223372036854775808 <= tmp143 <= 9223372036854775807;
+        tmp141 := (tmp142 == tmp143);
       }
-      var tmp146: bool := tmp143;
-      if tmp146 {
-        var tmp147: SwiftInt := (self).completedActualSeconds;
-        var tmp148: SwiftInt := (self).totalElapsedSeconds;
-        tmp146 := (tmp147 == tmp148);
+      var tmp144: bool := tmp141;
+      if tmp144 {
+        var tmp145: SwiftInt := (self).completedActualSeconds;
+        var tmp146: SwiftInt := (self).totalElapsedSeconds;
+        tmp144 := (tmp145 == tmp146);
       }
-      phaseInvariant := tmp146;
+      phaseInvariant := tmp144;
     }
   }
-  var tmp149: bool := basicBounds;
-  if tmp149 {
-    tmp149 := phaseInvariant;
+  var tmp147: bool := basicBounds;
+  if tmp147 {
+    tmp147 := phaseInvariant;
   }
-  return tmp149;
+  return tmp147;
   assert false;
 }
 

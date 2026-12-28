@@ -101,9 +101,9 @@ predicate TextSequenceContains(values: seq<SwiftText>, target: SwiftText)
 type SwiftUInt8 = value: int | 0 <= value <= 255 witness 0
 function AsUInt8(value: int): SwiftUInt8 requires 0 <= value <= 255 { value }
 
-datatype Literal = MakeLiteral(variable: int, positive: bool)
-
 datatype ClauseStatus = satisfied | conflict | unit(value0: Literal) | unresolved
+
+datatype Literal = MakeLiteral(variable: int, positive: bool)
 
 datatype SatResult = sat(value0: map<int, bool>) | unsat
 

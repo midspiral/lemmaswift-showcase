@@ -10,7 +10,7 @@ function {:opaque} PacingEngine_rolloverAdjustment(completedDriftSeconds: SwiftI
   requires (completedDriftSeconds <= 86400)
   ensures (-9223372036854775808 <= PacingEngine_rolloverAdjustment(completedDriftSeconds, remainingPartCount, isCurrentPart) <= 9223372036854775807)
 {
-  (var delta1 := (-(completedDriftSeconds as int)); (var quotient2 := JSTruncDiv(delta1, remainingPartCount); (if isCurrentPart then ((quotient2 as int) + (((delta1 as int) - (((quotient2 as int) * (remainingPartCount as int)) as int)) as int)) else quotient2)))
+  (var delta0 := (-(completedDriftSeconds as int)); (var quotient0 := JSTruncDiv(delta0, remainingPartCount); (if isCurrentPart then ((quotient0 as int) + (((delta0 as int) - (((quotient0 as int) * (remainingPartCount as int)) as int)) as int)) else quotient0)))
 }
 by method {
   reveal PacingEngine_rolloverAdjustment();
@@ -53,7 +53,7 @@ function {:opaque} PacingEngine_effectivePartBudget(plannedSeconds: SwiftInt, co
   ensures (PacingEngine_effectivePartBudget(plannedSeconds, completedDriftSeconds, remainingPartCount, isCurrentPart, bonusSeconds, mode) >= 1)
   ensures (PacingEngine_effectivePartBudget(plannedSeconds, completedDriftSeconds, remainingPartCount, isCurrentPart, bonusSeconds, mode) <= ((((100 as int) * (14400 as int)) as int) + (3600 as int)))
 {
-  (var appliedBonus1 := (if isCurrentPart then bonusSeconds else 0); (match mode { case fixed() => ((plannedSeconds as int) + (appliedBonus1 as int)) case rollover() => (var maxBudget2 := ((100 as int) * (14400 as int)); (var adjustment3 := PacingEngine_rolloverAdjustment(completedDriftSeconds, remainingPartCount, isCurrentPart); (if (adjustment3 > maxBudget2) then ((maxBudget2 as int) + (appliedBonus1 as int)) else (if (adjustment3 < (-(maxBudget2 as int))) then ((1 as int) + (appliedBonus1 as int)) else (var raw4 := ((plannedSeconds as int) + (adjustment3 as int)); (var floored5 := (if (raw4 >= 1) then raw4 else 1); (((if (floored5 <= maxBudget2) then floored5 else maxBudget2) as int) + (appliedBonus1 as int)))))))) }))
+  (var appliedBonus0 := (if isCurrentPart then bonusSeconds else 0); (match mode { case fixed() => ((plannedSeconds as int) + (appliedBonus0 as int)) case rollover() => (var maxBudget0 := ((100 as int) * (14400 as int)); (var adjustment0 := PacingEngine_rolloverAdjustment(completedDriftSeconds, remainingPartCount, isCurrentPart); (if (adjustment0 > maxBudget0) then ((maxBudget0 as int) + (appliedBonus0 as int)) else (if (adjustment0 < (-(maxBudget0 as int))) then ((1 as int) + (appliedBonus0 as int)) else (var raw0 := ((plannedSeconds as int) + (adjustment0 as int)); (var floored0 := (if (raw0 >= 1) then raw0 else 1); (((if (floored0 <= maxBudget0) then floored0 else maxBudget0) as int) + (appliedBonus0 as int)))))))) }))
 }
 by method {
   reveal PacingEngine_effectivePartBudget();

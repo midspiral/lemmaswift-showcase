@@ -124,7 +124,7 @@ lemma {:fuel CheckedArith_mulNonNeg, 1} CheckedMulNonNegExact(a: SwiftInt, b: Sw
 
 lemma {:fuel CheckedArith_mulNonNeg, 0} CheckedMulExactAndOverflowComplete(a: SwiftInt, b: SwiftInt)
   ensures -9223372036854775807 <= (a as int) * (b as int) <= 9223372036854775807 ==>
-    CheckedArith_mul(a, b) == number(((a as int) * (b as int)) as SwiftInt)
+    CheckedArith_mul(a, b) == number0(((a as int) * (b as int)) as SwiftInt)
   ensures ((a as int) * (b as int) < -9223372036854775807 || (a as int) * (b as int) > 9223372036854775807) ==>
     CheckedArith_mul(a, b) == error(overflow)
 {
@@ -284,12 +284,12 @@ lemma {:fuel CellRange_expandFrom, 0} RangeExpansionExactProperties(range: CellR
 
 function EnvGet(env: SwiftMap<CellRef, CellValue>, r: CellRef): CellValue
 {
-  if r in env then env[r] else blank
+  if r in env then env[r] else blank0
 }
 
 function SheetGet(cells: SwiftMap<CellRef, CellContent>, r: CellRef): CellContent
 {
-  if r in cells then cells[r] else blank0
+  if r in cells then cells[r] else blank
 }
 
 lemma EvalAggregateStepFrame(
@@ -315,20 +315,20 @@ lemma EvalAggregateStepFrame(
     assert EnvGet(env2, cells[idx]) == val;
     match val {
       case error(_) =>
-      case number(n) =>
+      case number0(n) =>
         var nextSum := CheckedArith_add(sum0, n);
         match nextSum {
-          case number(s) =>
+          case number0(s) =>
             var nextMin := if hasNum then (if n < minVal then n else minVal) else n;
             var nextMax := if hasNum then (if n > maxVal then n else maxVal) else n;
             EvalAggregateStepFrame(op, cells, idx + 1, env1, env2, s, count0 + 1, nextMin, nextMax, true);
           case error(_) =>
-          case blank =>
-          case text(_) =>
+          case blank0 =>
+          case text0(_) =>
         }
-      case blank =>
+      case blank0 =>
         EvalAggregateStepFrame(op, cells, idx + 1, env1, env2, sum0, count0, minVal, maxVal, hasNum);
-      case text(_) =>
+      case text0(_) =>
         EvalAggregateStepFrame(op, cells, idx + 1, env1, env2, sum0, count0, minVal, maxVal, hasNum);
     }
   }
@@ -376,9 +376,9 @@ lemma EvalContentFrameIndependence(content: CellContent, env1: SwiftMap<CellRef,
   match content {
     case formula(_, expr) =>
       EvalExprFrameIndependence(expr, env1, env2);
-    case blank0 =>
-    case number1(_) =>
-    case text2(_) =>
+    case blank =>
+    case number(_) =>
+    case text(_) =>
     case invalidFormula(_, _) =>
   }
 }

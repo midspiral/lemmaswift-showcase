@@ -69,29 +69,29 @@ function QuietWindow_contains(self: QuietWindow, minuteOfDay0: int): bool
   (if ((self).startMinute == (self).endMinute) then false else (if ((self).startMinute < (self).endMinute) then (((self).startMinute <= minuteOfDay0) && (minuteOfDay0 < (self).endMinute)) else ((minuteOfDay0 >= (self).startMinute) || (minuteOfDay0 < (self).endMinute))))
 }
 by method {
-  var tmp2: int := (self).startMinute;
-  var tmp3: int := (self).endMinute;
-  if (tmp2 == tmp3) {
+  var tmp1: int := (self).startMinute;
+  var tmp2: int := (self).endMinute;
+  if (tmp1 == tmp2) {
     return false;
   } else {
-    var tmp4: int := (self).startMinute;
-    var tmp5: int := (self).endMinute;
-    if (tmp4 < tmp5) {
-      var tmp6: int := (self).startMinute;
-      var tmp7: bool := (tmp6 <= minuteOfDay0);
-      if tmp7 {
-        var tmp8: int := (self).endMinute;
-        tmp7 := (minuteOfDay0 < tmp8);
+    var tmp3: int := (self).startMinute;
+    var tmp4: int := (self).endMinute;
+    if (tmp3 < tmp4) {
+      var tmp5: int := (self).startMinute;
+      var tmp6: bool := (tmp5 <= minuteOfDay0);
+      if tmp6 {
+        var tmp7: int := (self).endMinute;
+        tmp6 := (minuteOfDay0 < tmp7);
       }
-      return tmp7;
+      return tmp6;
     } else {
-      var tmp9: int := (self).startMinute;
-      var tmp10: bool := (minuteOfDay0 >= tmp9);
-      if !tmp10 {
-        var tmp11: int := (self).endMinute;
-        tmp10 := (minuteOfDay0 < tmp11);
+      var tmp8: int := (self).startMinute;
+      var tmp9: bool := (minuteOfDay0 >= tmp8);
+      if !tmp9 {
+        var tmp10: int := (self).endMinute;
+        tmp9 := (minuteOfDay0 < tmp10);
       }
-      return tmp10;
+      return tmp9;
     }
   }
   assert false;

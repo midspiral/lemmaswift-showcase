@@ -31,15 +31,15 @@
         "textProfile" : "opaque"
       },
       "generatedHashes" : {
-        "Rope.dfy" : "ec4549e3d3ccc81a0c71a801efcdc7bc4e11f9254d7df850c2ceec830d564088",
-        "UndoEditor.dfy" : "aa7413f7c250599fc0e3785fba00c8f363b548d2dc63ac93fa51bd2e06510616",
+        "Rope.dfy" : "36465bae8040bca5f6d0c1014614cb230af70a429f56cd9f7c8bd152755c6b27",
+        "UndoEditor.dfy" : "27148c6fbb32b49452578ae40c3b1b1aabd8b97dee0a46c5f6260fb53d043228",
         "__LemmaSwiftSupport.dfy" : "0195d2cf427ffb4225ef4736b4a7e09bdfb5e7adaf804e39a42a9c5e6dae1375"
       },
       "projectHash" : "153110ba6d80de2c06f09d031c4d43e3e75d0a92cdb7e3efc426fc2db024981f",
       "proofHashes" : {
-        "Rope.dfy" : "ec4549e3d3ccc81a0c71a801efcdc7bc4e11f9254d7df850c2ceec830d564088",
+        "Rope.dfy" : "36465bae8040bca5f6d0c1014614cb230af70a429f56cd9f7c8bd152755c6b27",
         "RopeRefinementProofs.dfy" : "6a0c6a415bc9d5c693c1729c678d5fbde7219960201a8fe0f2e2e152ba6739a3",
-        "UndoEditor.dfy" : "aa7413f7c250599fc0e3785fba00c8f363b548d2dc63ac93fa51bd2e06510616",
+        "UndoEditor.dfy" : "27148c6fbb32b49452578ae40c3b1b1aabd8b97dee0a46c5f6260fb53d043228",
         "__LemmaSwiftSupport.dfy" : "0195d2cf427ffb4225ef4736b4a7e09bdfb5e7adaf804e39a42a9c5e6dae1375"
       },
       "sourceHashes" : {

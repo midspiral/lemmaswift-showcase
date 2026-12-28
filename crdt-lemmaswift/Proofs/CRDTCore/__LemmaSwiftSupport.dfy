@@ -101,19 +101,19 @@ predicate TextSequenceContains(values: seq<SwiftText>, target: SwiftText)
 type SwiftUInt8 = value: int | 0 <= value <= 255 witness 0
 function AsUInt8(value: int): SwiftUInt8 requires 0 <= value <= 255 { value }
 
-datatype Timestamp = MakeTimestamp(logical: int, replicaId: int)
-
-datatype ORSet<Element(==)> = MakeORSet(entries: map<Element, set<Timestamp>>, tombstones: set<Timestamp>)
-
-datatype LWWRegister<Value(==)> = MakeLWWRegister(value: Value, timestamp: Timestamp)
+datatype GCounter = MakeGCounter(counts: map<int, int>)
 
 datatype LWWBool = MakeLWWBool(value: bool, timestamp: Timestamp)
 
-datatype GCounter = MakeGCounter(counts: map<int, int>)
+datatype LWWRegister<Value(==)> = MakeLWWRegister(value: Value, timestamp: Timestamp)
+
+datatype ORSet<Element(==)> = MakeORSet(entries: map<Element, set<Timestamp>>, tombstones: set<Timestamp>)
 
 datatype PNCounter = MakePNCounter(positive: GCounter, negative: GCounter)
 
+datatype SyncedLibrary = MakeSyncedLibrary(notes: map<int, SyncedNote>, clock: Timestamp)
+
 datatype SyncedNote = MakeSyncedNote(id: int, text: LWWRegister<SwiftText>, author: LWWRegister<SwiftText>, tags: ORSet<SwiftText>, deleted: LWWBool, views: GCounter)
 
-datatype SyncedLibrary = MakeSyncedLibrary(notes: map<int, SyncedNote>, clock: Timestamp)
+datatype Timestamp = MakeTimestamp(logical: int, replicaId: int)
 

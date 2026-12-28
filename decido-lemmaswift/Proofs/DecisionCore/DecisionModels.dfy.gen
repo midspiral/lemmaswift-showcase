@@ -52,7 +52,7 @@ lemma DecisionFactor_withImportance_ensures(self: DecisionFactor, newImportance:
 // Swift: toggledKind
 function DecisionFactor_toggledKind(self: DecisionFactor): DecisionFactor
 {
-  (var nextKind1 := (if ((self).kind == pro()) then con() else pro()); (match nextKind1 { case pro() => MakeDecisionFactor((self).id, (self).text, (self).notes, nextKind1, (if ((self).importance == dealBreaker()) then must() else (self).importance)) case con() => MakeDecisionFactor((self).id, (self).text, (self).notes, nextKind1, (if ((self).importance == must()) then dealBreaker() else (self).importance)) }))
+  (var nextKind0 := (if ((self).kind == pro()) then con() else pro()); (match nextKind0 { case pro() => MakeDecisionFactor((self).id, (self).text, (self).notes, nextKind0, (if ((self).importance == dealBreaker()) then must() else (self).importance)) case con() => MakeDecisionFactor((self).id, (self).text, (self).notes, nextKind0, (if ((self).importance == must()) then dealBreaker() else (self).importance)) }))
 }
 by method {
   var tmp1: FactorKind := (self).kind;

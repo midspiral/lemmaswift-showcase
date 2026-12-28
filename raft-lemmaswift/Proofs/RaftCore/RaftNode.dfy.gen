@@ -6,7 +6,7 @@ function broadcastPackets(sender: int, clusterSize: int, peer: int, rpc: RPC): s
   requires (((clusterSize >= 0) && (0 <= peer)) && (peer <= clusterSize))
   decreases (clusterSize - peer)
 {
-  (if (peer >= clusterSize) then [] else (var rest1 := broadcastPackets(sender, clusterSize, (peer + 1), rpc); (if (peer == sender) then rest1 else ([MakePacket(sender, peer, rpc)] + rest1))))
+  (if (peer >= clusterSize) then [] else (var rest0 := broadcastPackets(sender, clusterSize, (peer + 1), rpc); (if (peer == sender) then rest0 else ([MakePacket(sender, peer, rpc)] + rest0))))
 }
 by method {
   if (peer >= clusterSize) {
@@ -33,7 +33,7 @@ by method {
 function NodeState_startElection(self: NodeState): (NodeState, seq<Packet>)
   requires (((((self).clusterSize > 0) && (0 <= (self).id)) && ((self).id < (self).clusterSize)) && ((self).currentTerm >= 0))
 {
-  (var nextTerm1 := ((self).currentTerm + 1); (var selfVotes2 := {(self).id}; (MakeNodeState((self).id, (self).clusterSize, nextTerm1, Some((self).id), (if (|selfVotes2| >= NodeState_quorumSize(self)) then leader() else candidate()), selfVotes2, (self).log, (self).commitIndex), broadcastPackets((self).id, (self).clusterSize, 0, requestVote(nextTerm1, (self).id, NodeState_lastLogIndex(self), NodeState_lastLogTerm(self))))))
+  (var nextTerm0 := ((self).currentTerm + 1); (var selfVotes0 := {(self).id}; (MakeNodeState((self).id, (self).clusterSize, nextTerm0, Some((self).id), (if (|selfVotes0| >= NodeState_quorumSize(self)) then leader() else candidate()), selfVotes0, (self).log, (self).commitIndex), broadcastPackets((self).id, (self).clusterSize, 0, requestVote(nextTerm0, (self).id, NodeState_lastLogIndex(self), NodeState_lastLogTerm(self))))))
 }
 by method {
   var tmp1: int := (self).currentTerm;
@@ -81,92 +81,92 @@ by method {
 function NodeState_handleRequestVote(self: NodeState, sender: int, term: int, candidateId: int, candidateLastIndex: int, candidateLastTerm: int): (NodeState, seq<Packet>)
   requires (((((self).clusterSize > 0) && (0 <= (self).id)) && ((self).id < (self).clusterSize)) && ((self).currentTerm >= 0))
 {
-  (if (term < (self).currentTerm) then (self, [MakePacket((self).id, sender, requestVoteReply((self).currentTerm, (self).id, false))]) else (if (term > (self).currentTerm) then (var baseVotedFor2 := None; (var baseRole3 := follower(); (var baseVotes4 := {}; (var tmp5 := baseVotedFor2; if tmp5.Some? then (var grant6 := ((((0 <= candidateId) && (candidateId < (self).clusterSize)) && (tmp5.value == candidateId)) && NodeState_isLogUpToDate(self, candidateLastIndex, candidateLastTerm)); (MakeNodeState((self).id, (self).clusterSize, term, (if grant6 then Some(candidateId) else baseVotedFor2), baseRole3, baseVotes4, (self).log, (self).commitIndex), [MakePacket((self).id, sender, requestVoteReply(term, (self).id, grant6))])) else (var grant6 := ((((0 <= candidateId) && (candidateId < (self).clusterSize)) && true) && NodeState_isLogUpToDate(self, candidateLastIndex, candidateLastTerm)); (MakeNodeState((self).id, (self).clusterSize, term, (if grant6 then Some(candidateId) else baseVotedFor2), baseRole3, baseVotes4, (self).log, (self).commitIndex), [MakePacket((self).id, sender, requestVoteReply(term, (self).id, grant6))])))))) else (var baseTerm2 := (self).currentTerm; (var baseVotedFor3 := (self).votedFor; (var baseRole4 := (self).role; (var baseVotes5 := (self).votesGranted; (var tmp6 := baseVotedFor3; if tmp6.Some? then (var grant7 := ((((0 <= candidateId) && (candidateId < (self).clusterSize)) && (tmp6.value == candidateId)) && NodeState_isLogUpToDate(self, candidateLastIndex, candidateLastTerm)); (MakeNodeState((self).id, (self).clusterSize, baseTerm2, (if grant7 then Some(candidateId) else baseVotedFor3), baseRole4, baseVotes5, (self).log, (self).commitIndex), [MakePacket((self).id, sender, requestVoteReply(baseTerm2, (self).id, grant7))])) else (var grant7 := ((((0 <= candidateId) && (candidateId < (self).clusterSize)) && true) && NodeState_isLogUpToDate(self, candidateLastIndex, candidateLastTerm)); (MakeNodeState((self).id, (self).clusterSize, baseTerm2, (if grant7 then Some(candidateId) else baseVotedFor3), baseRole4, baseVotes5, (self).log, (self).commitIndex), [MakePacket((self).id, sender, requestVoteReply(baseTerm2, (self).id, grant7))])))))))))
+  (if (term < (self).currentTerm) then (self, [MakePacket((self).id, sender, requestVoteReply((self).currentTerm, (self).id, false))]) else (if (term > (self).currentTerm) then (var baseVotedFor0 := None; (var baseRole0 := follower(); (var baseVotes0 := {}; (var tmp1 := baseVotedFor0; if tmp1.Some? then (var grant0 := ((((0 <= candidateId) && (candidateId < (self).clusterSize)) && (tmp1.value == candidateId)) && NodeState_isLogUpToDate(self, candidateLastIndex, candidateLastTerm)); (MakeNodeState((self).id, (self).clusterSize, term, (if grant0 then Some(candidateId) else baseVotedFor0), baseRole0, baseVotes0, (self).log, (self).commitIndex), [MakePacket((self).id, sender, requestVoteReply(term, (self).id, grant0))])) else (var grant0 := ((((0 <= candidateId) && (candidateId < (self).clusterSize)) && true) && NodeState_isLogUpToDate(self, candidateLastIndex, candidateLastTerm)); (MakeNodeState((self).id, (self).clusterSize, term, (if grant0 then Some(candidateId) else baseVotedFor0), baseRole0, baseVotes0, (self).log, (self).commitIndex), [MakePacket((self).id, sender, requestVoteReply(term, (self).id, grant0))])))))) else (var baseTerm0 := (self).currentTerm; (var baseVotedFor0 := (self).votedFor; (var baseRole0 := (self).role; (var baseVotes0 := (self).votesGranted; (var tmp1 := baseVotedFor0; if tmp1.Some? then (var grant0 := ((((0 <= candidateId) && (candidateId < (self).clusterSize)) && (tmp1.value == candidateId)) && NodeState_isLogUpToDate(self, candidateLastIndex, candidateLastTerm)); (MakeNodeState((self).id, (self).clusterSize, baseTerm0, (if grant0 then Some(candidateId) else baseVotedFor0), baseRole0, baseVotes0, (self).log, (self).commitIndex), [MakePacket((self).id, sender, requestVoteReply(baseTerm0, (self).id, grant0))])) else (var grant0 := ((((0 <= candidateId) && (candidateId < (self).clusterSize)) && true) && NodeState_isLogUpToDate(self, candidateLastIndex, candidateLastTerm)); (MakeNodeState((self).id, (self).clusterSize, baseTerm0, (if grant0 then Some(candidateId) else baseVotedFor0), baseRole0, baseVotes0, (self).log, (self).commitIndex), [MakePacket((self).id, sender, requestVoteReply(baseTerm0, (self).id, grant0))])))))))))
 }
 by method {
-  var tmp2: int := (self).currentTerm;
-  if (term < tmp2) {
-    var tmp3: int := (self).id;
-    var tmp4: int := (self).currentTerm;
-    var tmp5: int := (self).id;
-    var tmp6: RPC := requestVoteReply(tmp4, tmp5, false);
-    var tmp7: Packet := MakePacket(tmp3, sender, tmp6);
-    var reply: Packet := tmp7;
-    var tmp8: seq<Packet> := [reply];
-    var tmp9: (NodeState, seq<Packet>) := (self, tmp8);
-    return tmp9;
+  var tmp1: int := (self).currentTerm;
+  if (term < tmp1) {
+    var tmp2: int := (self).id;
+    var tmp3: int := (self).currentTerm;
+    var tmp4: int := (self).id;
+    var tmp5: RPC := requestVoteReply(tmp3, tmp4, false);
+    var tmp6: Packet := MakePacket(tmp2, sender, tmp5);
+    var reply: Packet := tmp6;
+    var tmp7: seq<Packet> := [reply];
+    var tmp8: (NodeState, seq<Packet>) := (self, tmp7);
+    return tmp8;
   } else {
   }
   var baseTerm: int;
   var baseVotedFor: Option<int>;
   var baseRole: Role;
   var baseVotes: set<int>;
-  var tmp10: int := (self).currentTerm;
-  if (term > tmp10) {
+  var tmp9: int := (self).currentTerm;
+  if (term > tmp9) {
     baseTerm := term;
-    var tmp11: Option<int> := None;
-    baseVotedFor := tmp11;
-    var tmp12: Role := follower();
-    baseRole := tmp12;
-    var tmp13: set<int> := {};
-    baseVotes := tmp13;
+    var tmp10: Option<int> := None;
+    baseVotedFor := tmp10;
+    var tmp11: Role := follower();
+    baseRole := tmp11;
+    var tmp12: set<int> := {};
+    baseVotes := tmp12;
   } else {
-    var tmp14: int := (self).currentTerm;
-    baseTerm := tmp14;
-    var tmp15: Option<int> := (self).votedFor;
-    baseVotedFor := tmp15;
-    var tmp16: Role := (self).role;
-    baseRole := tmp16;
-    var tmp17: set<int> := (self).votesGranted;
-    baseVotes := tmp17;
+    var tmp13: int := (self).currentTerm;
+    baseTerm := tmp13;
+    var tmp14: Option<int> := (self).votedFor;
+    baseVotedFor := tmp14;
+    var tmp15: Role := (self).role;
+    baseRole := tmp15;
+    var tmp16: set<int> := (self).votesGranted;
+    baseVotes := tmp16;
   }
   var canVoteForCandidate: bool;
-  var tmp18: Option<int> := baseVotedFor;
-  if tmp18.Some? {
-    var existing: int := tmp18.value;
+  var tmp17: Option<int> := baseVotedFor;
+  if tmp17.Some? {
+    var existing: int := tmp17.value;
     canVoteForCandidate := (existing == candidateId);
   } else {
     canVoteForCandidate := true;
   }
-  var tmp19: int := 0;
-  var tmp20: bool := (tmp19 <= candidateId);
-  if tmp20 {
-    var tmp21: int := (self).clusterSize;
-    tmp20 := (candidateId < tmp21);
+  var tmp18: int := 0;
+  var tmp19: bool := (tmp18 <= candidateId);
+  if tmp19 {
+    var tmp20: int := (self).clusterSize;
+    tmp19 := (candidateId < tmp20);
   }
-  var validCandidate: bool := tmp20;
-  var tmp22: bool := validCandidate;
+  var validCandidate: bool := tmp19;
+  var tmp21: bool := validCandidate;
+  if tmp21 {
+    tmp21 := canVoteForCandidate;
+  }
+  var tmp22: bool := tmp21;
   if tmp22 {
-    tmp22 := canVoteForCandidate;
+    var tmp23: bool := NodeState_isLogUpToDate(self, candidateLastIndex, candidateLastTerm);
+    tmp22 := tmp23;
   }
-  var tmp23: bool := tmp22;
-  if tmp23 {
-    var tmp24: bool := NodeState_isLogUpToDate(self, candidateLastIndex, candidateLastTerm);
-    tmp23 := tmp24;
-  }
-  var grant: bool := tmp23;
-  var tmp25: Option<int>;
+  var grant: bool := tmp22;
+  var tmp24: Option<int>;
   if grant {
-    var tmp26: Option<int> := Some(candidateId);
-    tmp25 := tmp26;
+    var tmp25: Option<int> := Some(candidateId);
+    tmp24 := tmp25;
   } else {
-    tmp25 := baseVotedFor;
+    tmp24 := baseVotedFor;
   }
-  var nextVotedFor: Option<int> := tmp25;
-  var tmp27: int := (self).id;
-  var tmp28: int := (self).clusterSize;
-  var tmp29: seq<LogEntry> := (self).log;
-  var tmp30: int := (self).commitIndex;
-  var tmp31: NodeState := MakeNodeState(tmp27, tmp28, baseTerm, nextVotedFor, baseRole, baseVotes, tmp29, tmp30);
-  var nextState: NodeState := tmp31;
+  var nextVotedFor: Option<int> := tmp24;
+  var tmp26: int := (self).id;
+  var tmp27: int := (self).clusterSize;
+  var tmp28: seq<LogEntry> := (self).log;
+  var tmp29: int := (self).commitIndex;
+  var tmp30: NodeState := MakeNodeState(tmp26, tmp27, baseTerm, nextVotedFor, baseRole, baseVotes, tmp28, tmp29);
+  var nextState: NodeState := tmp30;
+  var tmp31: int := (self).id;
   var tmp32: int := (self).id;
-  var tmp33: int := (self).id;
-  var tmp34: RPC := requestVoteReply(baseTerm, tmp33, grant);
-  var tmp35: Packet := MakePacket(tmp32, sender, tmp34);
-  var reply0: Packet := tmp35;
-  var tmp36: seq<Packet> := [reply0];
-  var tmp37: (NodeState, seq<Packet>) := (nextState, tmp36);
-  return tmp37;
+  var tmp33: RPC := requestVoteReply(baseTerm, tmp32, grant);
+  var tmp34: Packet := MakePacket(tmp31, sender, tmp33);
+  var reply0: Packet := tmp34;
+  var tmp35: seq<Packet> := [reply0];
+  var tmp36: (NodeState, seq<Packet>) := (nextState, tmp35);
+  return tmp36;
   assert false;
 }
 
@@ -174,7 +174,7 @@ by method {
 function NodeState_handleRequestVoteReply(self: NodeState, term: int, voterId: int, granted: bool): (NodeState, seq<Packet>)
   requires (((((self).clusterSize > 0) && (0 <= (self).id)) && ((self).id < (self).clusterSize)) && ((self).currentTerm >= 0))
 {
-  (if (term > (self).currentTerm) then (MakeNodeState((self).id, (self).clusterSize, term, None, follower(), {}, (self).log, (self).commitIndex), []) else (if (((term < (self).currentTerm) || ((self).role != candidate())) || (!granted)) then (self, []) else (if ((voterId < 0) || (voterId >= (self).clusterSize)) then (self, []) else (var nextVotes1 := ((self).votesGranted + {voterId}); (MakeNodeState((self).id, (self).clusterSize, (self).currentTerm, (self).votedFor, (if (|nextVotes1| >= NodeState_quorumSize(self)) then leader() else candidate()), nextVotes1, (self).log, (self).commitIndex), [])))))
+  (if (term > (self).currentTerm) then (MakeNodeState((self).id, (self).clusterSize, term, None, follower(), {}, (self).log, (self).commitIndex), []) else (if (((term < (self).currentTerm) || ((self).role != candidate())) || (!granted)) then (self, []) else (if ((voterId < 0) || (voterId >= (self).clusterSize)) then (self, []) else (var nextVotes0 := ((self).votesGranted + {voterId}); (MakeNodeState((self).id, (self).clusterSize, (self).currentTerm, (self).votedFor, (if (|nextVotes0| >= NodeState_quorumSize(self)) then leader() else candidate()), nextVotes0, (self).log, (self).commitIndex), [])))))
 }
 by method {
   var tmp1: int := (self).currentTerm;
@@ -255,7 +255,7 @@ by method {
 function NodeState_clientAppend(self: NodeState, command: SwiftText): (NodeState, seq<Packet>)
   requires (((((self).clusterSize > 0) && (0 <= (self).id)) && ((self).id < (self).clusterSize)) && ((self).currentTerm >= 0))
 {
-  (if ((self).role != leader()) then (self, []) else (var newEntry1 := MakeLogEntry((self).currentTerm, command); (MakeNodeState((self).id, (self).clusterSize, (self).currentTerm, (self).votedFor, leader(), (self).votesGranted, ((self).log + [newEntry1]), (self).commitIndex), broadcastPackets((self).id, (self).clusterSize, 0, appendEntries((self).currentTerm, (self).id, NodeState_lastLogIndex(self), NodeState_lastLogTerm(self), Some(newEntry1), (self).commitIndex)))))
+  (if ((self).role != leader()) then (self, []) else (var newEntry0 := MakeLogEntry((self).currentTerm, command); (MakeNodeState((self).id, (self).clusterSize, (self).currentTerm, (self).votedFor, leader(), (self).votesGranted, ((self).log + [newEntry0]), (self).commitIndex), broadcastPackets((self).id, (self).clusterSize, 0, appendEntries((self).currentTerm, (self).id, NodeState_lastLogIndex(self), NodeState_lastLogTerm(self), Some(newEntry0), (self).commitIndex)))))
 }
 by method {
   var tmp1: Role := (self).role;
@@ -307,140 +307,140 @@ function NodeState_handleAppendEntries(self: NodeState, sender: int, term: int, 
   requires (((((self).clusterSize > 0) && (0 <= (self).id)) && ((self).id < (self).clusterSize)) && ((self).currentTerm >= 0))
   requires ((0 <= (self).commitIndex) && ((self).commitIndex <= |(self).log|))
 {
-  (if (term < (self).currentTerm) then (self, [MakePacket((self).id, sender, appendEntriesReply((self).currentTerm, (self).id, 0, false))]) else (var nextTerm3 := (if (term > (self).currentTerm) then term else (self).currentTerm); (var nextVotedFor4 := (if (term > (self).currentTerm) then None else (self).votedFor); (var nextVotes5 := (if (term > (self).currentTerm) then {} else (self).votesGranted); (if (!(((prevLogIndex >= 0) && (prevLogIndex <= |(self).log|)) && (NodeState_logTerm(self, prevLogIndex) == prevLogTerm))) then (MakeNodeState((self).id, (self).clusterSize, nextTerm3, nextVotedFor4, follower(), nextVotes5, (self).log, (self).commitIndex), [MakePacket((self).id, sender, appendEntriesReply(nextTerm3, (self).id, 0, false))]) else (var tmp6 := entry; if tmp6.Some? then (var nextLog7 := ((self).log[0..prevLogIndex] + [tmp6.value]); (var boundedCommit8 := (if (leaderCommit <= |nextLog7|) then leaderCommit else |nextLog7|); (if (boundedCommit8 > (self).commitIndex) then (MakeNodeState((self).id, (self).clusterSize, nextTerm3, nextVotedFor4, follower(), nextVotes5, nextLog7, boundedCommit8), [MakePacket((self).id, sender, appendEntriesReply(nextTerm3, (self).id, |nextLog7|, true))]) else (MakeNodeState((self).id, (self).clusterSize, nextTerm3, nextVotedFor4, follower(), nextVotes5, nextLog7, (if ((self).commitIndex <= |nextLog7|) then (self).commitIndex else |nextLog7|)), [MakePacket((self).id, sender, appendEntriesReply(nextTerm3, (self).id, |nextLog7|, true))])))) else (var nextLog7 := (self).log; (var boundedCommit8 := (if (leaderCommit <= |nextLog7|) then leaderCommit else |nextLog7|); (if (boundedCommit8 > (self).commitIndex) then (MakeNodeState((self).id, (self).clusterSize, nextTerm3, nextVotedFor4, follower(), nextVotes5, nextLog7, boundedCommit8), [MakePacket((self).id, sender, appendEntriesReply(nextTerm3, (self).id, |nextLog7|, true))]) else (MakeNodeState((self).id, (self).clusterSize, nextTerm3, nextVotedFor4, follower(), nextVotes5, nextLog7, (if ((self).commitIndex <= |nextLog7|) then (self).commitIndex else |nextLog7|)), [MakePacket((self).id, sender, appendEntriesReply(nextTerm3, (self).id, |nextLog7|, true))]))))))))))
+  (if (term < (self).currentTerm) then (self, [MakePacket((self).id, sender, appendEntriesReply((self).currentTerm, (self).id, 0, false))]) else (var nextTerm0 := (if (term > (self).currentTerm) then term else (self).currentTerm); (var nextVotedFor0 := (if (term > (self).currentTerm) then None else (self).votedFor); (var nextVotes0 := (if (term > (self).currentTerm) then {} else (self).votesGranted); (if (!(((prevLogIndex >= 0) && (prevLogIndex <= |(self).log|)) && (NodeState_logTerm(self, prevLogIndex) == prevLogTerm))) then (MakeNodeState((self).id, (self).clusterSize, nextTerm0, nextVotedFor0, follower(), nextVotes0, (self).log, (self).commitIndex), [MakePacket((self).id, sender, appendEntriesReply(nextTerm0, (self).id, 0, false))]) else (var tmp1 := entry; if tmp1.Some? then (var nextLog0 := ((self).log[0..prevLogIndex] + [tmp1.value]); (var boundedCommit0 := (if (leaderCommit <= |nextLog0|) then leaderCommit else |nextLog0|); (if (boundedCommit0 > (self).commitIndex) then (MakeNodeState((self).id, (self).clusterSize, nextTerm0, nextVotedFor0, follower(), nextVotes0, nextLog0, boundedCommit0), [MakePacket((self).id, sender, appendEntriesReply(nextTerm0, (self).id, |nextLog0|, true))]) else (MakeNodeState((self).id, (self).clusterSize, nextTerm0, nextVotedFor0, follower(), nextVotes0, nextLog0, (if ((self).commitIndex <= |nextLog0|) then (self).commitIndex else |nextLog0|)), [MakePacket((self).id, sender, appendEntriesReply(nextTerm0, (self).id, |nextLog0|, true))])))) else (var nextLog0 := (self).log; (var boundedCommit0 := (if (leaderCommit <= |nextLog0|) then leaderCommit else |nextLog0|); (if (boundedCommit0 > (self).commitIndex) then (MakeNodeState((self).id, (self).clusterSize, nextTerm0, nextVotedFor0, follower(), nextVotes0, nextLog0, boundedCommit0), [MakePacket((self).id, sender, appendEntriesReply(nextTerm0, (self).id, |nextLog0|, true))]) else (MakeNodeState((self).id, (self).clusterSize, nextTerm0, nextVotedFor0, follower(), nextVotes0, nextLog0, (if ((self).commitIndex <= |nextLog0|) then (self).commitIndex else |nextLog0|)), [MakePacket((self).id, sender, appendEntriesReply(nextTerm0, (self).id, |nextLog0|, true))]))))))))))
 }
 by method {
-  var tmp3: int := (self).currentTerm;
-  if (term < tmp3) {
+  var tmp1: int := (self).currentTerm;
+  if (term < tmp1) {
+    var tmp2: int := (self).id;
+    var tmp3: int := (self).currentTerm;
     var tmp4: int := (self).id;
-    var tmp5: int := (self).currentTerm;
-    var tmp6: int := (self).id;
-    var tmp7: int := 0;
-    var tmp8: RPC := appendEntriesReply(tmp5, tmp6, tmp7, false);
-    var tmp9: Packet := MakePacket(tmp4, sender, tmp8);
-    var reply: Packet := tmp9;
-    var tmp10: seq<Packet> := [reply];
-    var tmp11: (NodeState, seq<Packet>) := (self, tmp10);
-    return tmp11;
+    var tmp5: int := 0;
+    var tmp6: RPC := appendEntriesReply(tmp3, tmp4, tmp5, false);
+    var tmp7: Packet := MakePacket(tmp2, sender, tmp6);
+    var reply: Packet := tmp7;
+    var tmp8: seq<Packet> := [reply];
+    var tmp9: (NodeState, seq<Packet>) := (self, tmp8);
+    return tmp9;
   } else {
   }
-  var tmp12: int := (self).currentTerm;
-  var tmp13: int;
-  if (term > tmp12) {
-    tmp13 := term;
+  var tmp10: int := (self).currentTerm;
+  var tmp11: int;
+  if (term > tmp10) {
+    tmp11 := term;
   } else {
-    var tmp14: int := (self).currentTerm;
-    tmp13 := tmp14;
+    var tmp12: int := (self).currentTerm;
+    tmp11 := tmp12;
   }
-  var nextTerm: int := tmp13;
-  var tmp15: int := (self).currentTerm;
-  var tmp16: Option<int>;
-  if (term > tmp15) {
-    var tmp17: Option<int> := None;
-    tmp16 := tmp17;
+  var nextTerm: int := tmp11;
+  var tmp13: int := (self).currentTerm;
+  var tmp14: Option<int>;
+  if (term > tmp13) {
+    var tmp15: Option<int> := None;
+    tmp14 := tmp15;
   } else {
-    var tmp18: Option<int> := (self).votedFor;
-    tmp16 := tmp18;
+    var tmp16: Option<int> := (self).votedFor;
+    tmp14 := tmp16;
   }
-  var nextVotedFor: Option<int> := tmp16;
-  var tmp19: int := (self).currentTerm;
-  var tmp20: set<int>;
-  if (term > tmp19) {
-    var tmp21: set<int> := {};
-    tmp20 := tmp21;
+  var nextVotedFor: Option<int> := tmp14;
+  var tmp17: int := (self).currentTerm;
+  var tmp18: set<int>;
+  if (term > tmp17) {
+    var tmp19: set<int> := {};
+    tmp18 := tmp19;
   } else {
-    var tmp22: set<int> := (self).votesGranted;
-    tmp20 := tmp22;
+    var tmp20: set<int> := (self).votesGranted;
+    tmp18 := tmp20;
   }
-  var nextVotes: set<int> := tmp20;
-  var tmp23: int := 0;
-  var tmp24: bool := (prevLogIndex >= tmp23);
-  if tmp24 {
-    var tmp25: seq<LogEntry> := (self).log;
-    var tmp26: int := |tmp25|;
-    tmp24 := (prevLogIndex <= tmp26);
+  var nextVotes: set<int> := tmp18;
+  var tmp21: int := 0;
+  var tmp22: bool := (prevLogIndex >= tmp21);
+  if tmp22 {
+    var tmp23: seq<LogEntry> := (self).log;
+    var tmp24: int := |tmp23|;
+    tmp22 := (prevLogIndex <= tmp24);
   }
-  var tmp27: bool := tmp24;
-  if tmp27 {
-    var tmp28: int := NodeState_logTerm(self, prevLogIndex);
-    tmp27 := (tmp28 == prevLogTerm);
+  var tmp25: bool := tmp22;
+  if tmp25 {
+    var tmp26: int := NodeState_logTerm(self, prevLogIndex);
+    tmp25 := (tmp26 == prevLogTerm);
   }
-  var prevMatches: bool := tmp27;
+  var prevMatches: bool := tmp25;
   if (!prevMatches) {
-    var tmp29: int := (self).id;
-    var tmp30: int := (self).clusterSize;
-    var tmp31: Role := follower();
-    var tmp32: seq<LogEntry> := (self).log;
-    var tmp33: int := (self).commitIndex;
-    var tmp34: NodeState := MakeNodeState(tmp29, tmp30, nextTerm, nextVotedFor, tmp31, nextVotes, tmp32, tmp33);
-    var stepped: NodeState := tmp34;
-    var tmp35: int := (self).id;
-    var tmp36: int := (self).id;
-    var tmp37: int := 0;
-    var tmp38: RPC := appendEntriesReply(nextTerm, tmp36, tmp37, false);
-    var tmp39: Packet := MakePacket(tmp35, sender, tmp38);
-    var reply0: Packet := tmp39;
-    var tmp40: seq<Packet> := [reply0];
-    var tmp41: (NodeState, seq<Packet>) := (stepped, tmp40);
-    return tmp41;
+    var tmp27: int := (self).id;
+    var tmp28: int := (self).clusterSize;
+    var tmp29: Role := follower();
+    var tmp30: seq<LogEntry> := (self).log;
+    var tmp31: int := (self).commitIndex;
+    var tmp32: NodeState := MakeNodeState(tmp27, tmp28, nextTerm, nextVotedFor, tmp29, nextVotes, tmp30, tmp31);
+    var stepped: NodeState := tmp32;
+    var tmp33: int := (self).id;
+    var tmp34: int := (self).id;
+    var tmp35: int := 0;
+    var tmp36: RPC := appendEntriesReply(nextTerm, tmp34, tmp35, false);
+    var tmp37: Packet := MakePacket(tmp33, sender, tmp36);
+    var reply0: Packet := tmp37;
+    var tmp38: seq<Packet> := [reply0];
+    var tmp39: (NodeState, seq<Packet>) := (stepped, tmp38);
+    return tmp39;
   } else {
   }
   var nextLog: seq<LogEntry>;
-  var tmp42: Option<LogEntry> := entry;
-  if tmp42.Some? {
-    var newEntry: LogEntry := tmp42.value;
-    var tmp43: seq<LogEntry> := (self).log;
-    var tmp44: int := 0;
-    assert 0 <= tmp44 && tmp44 <= prevLogIndex && prevLogIndex <= |tmp43|;
-    var tmp45: seq<LogEntry> := tmp43[tmp44..prevLogIndex];
-    var prefix: seq<LogEntry> := tmp45;
-    var tmp46: seq<LogEntry> := [newEntry];
-    var tmp47: seq<LogEntry> := (prefix + tmp46);
-    nextLog := tmp47;
+  var tmp40: Option<LogEntry> := entry;
+  if tmp40.Some? {
+    var newEntry: LogEntry := tmp40.value;
+    var tmp41: seq<LogEntry> := (self).log;
+    var tmp42: int := 0;
+    assert 0 <= tmp42 && tmp42 <= prevLogIndex && prevLogIndex <= |tmp41|;
+    var tmp43: seq<LogEntry> := tmp41[tmp42..prevLogIndex];
+    var prefix: seq<LogEntry> := tmp43;
+    var tmp44: seq<LogEntry> := [newEntry];
+    var tmp45: seq<LogEntry> := (prefix + tmp44);
+    nextLog := tmp45;
   } else {
-    var tmp48: seq<LogEntry> := (self).log;
-    nextLog := tmp48;
+    var tmp46: seq<LogEntry> := (self).log;
+    nextLog := tmp46;
   }
-  var tmp49: int := |nextLog|;
-  var tmp50: int;
-  if (leaderCommit <= tmp49) {
-    tmp50 := leaderCommit;
+  var tmp47: int := |nextLog|;
+  var tmp48: int;
+  if (leaderCommit <= tmp47) {
+    tmp48 := leaderCommit;
   } else {
-    var tmp51: int := |nextLog|;
-    tmp50 := tmp51;
+    var tmp49: int := |nextLog|;
+    tmp48 := tmp49;
   }
-  var boundedCommit: int := tmp50;
+  var boundedCommit: int := tmp48;
   var nextCommit: int;
-  var tmp52: int := (self).commitIndex;
-  if (boundedCommit > tmp52) {
+  var tmp50: int := (self).commitIndex;
+  if (boundedCommit > tmp50) {
     nextCommit := boundedCommit;
   } else {
-    var tmp53: int := (self).commitIndex;
-    var tmp54: int := |nextLog|;
-    var tmp55: int;
-    if (tmp53 <= tmp54) {
-      var tmp56: int := (self).commitIndex;
-      tmp55 := tmp56;
+    var tmp51: int := (self).commitIndex;
+    var tmp52: int := |nextLog|;
+    var tmp53: int;
+    if (tmp51 <= tmp52) {
+      var tmp54: int := (self).commitIndex;
+      tmp53 := tmp54;
     } else {
-      var tmp57: int := |nextLog|;
-      tmp55 := tmp57;
+      var tmp55: int := |nextLog|;
+      tmp53 := tmp55;
     }
-    nextCommit := tmp55;
+    nextCommit := tmp53;
   }
-  var tmp58: int := (self).id;
-  var tmp59: int := (self).clusterSize;
-  var tmp60: Role := follower();
-  var tmp61: NodeState := MakeNodeState(tmp58, tmp59, nextTerm, nextVotedFor, tmp60, nextVotes, nextLog, nextCommit);
-  var updated: NodeState := tmp61;
-  var tmp62: int := (self).id;
-  var tmp63: int := (self).id;
-  var tmp64: int := |nextLog|;
-  var tmp65: RPC := appendEntriesReply(nextTerm, tmp63, tmp64, true);
-  var tmp66: Packet := MakePacket(tmp62, sender, tmp65);
-  var reply1: Packet := tmp66;
-  var tmp67: seq<Packet> := [reply1];
-  var tmp68: (NodeState, seq<Packet>) := (updated, tmp67);
-  return tmp68;
+  var tmp56: int := (self).id;
+  var tmp57: int := (self).clusterSize;
+  var tmp58: Role := follower();
+  var tmp59: NodeState := MakeNodeState(tmp56, tmp57, nextTerm, nextVotedFor, tmp58, nextVotes, nextLog, nextCommit);
+  var updated: NodeState := tmp59;
+  var tmp60: int := (self).id;
+  var tmp61: int := (self).id;
+  var tmp62: int := |nextLog|;
+  var tmp63: RPC := appendEntriesReply(nextTerm, tmp61, tmp62, true);
+  var tmp64: Packet := MakePacket(tmp60, sender, tmp63);
+  var reply1: Packet := tmp64;
+  var tmp65: seq<Packet> := [reply1];
+  var tmp66: (NodeState, seq<Packet>) := (updated, tmp65);
+  return tmp66;
   assert false;
 }
 
@@ -478,42 +478,42 @@ function NodeState_step(self: NodeState, packet: Packet): (NodeState, seq<Packet
   requires (((((self).clusterSize > 0) && (0 <= (self).id)) && ((self).id < (self).clusterSize)) && ((self).currentTerm >= 0))
   requires ((0 <= (self).commitIndex) && ((self).commitIndex <= |(self).log|))
 {
-  (match (packet).rpc { case requestVote(tmp4, tmp5, tmp6, tmp7) => NodeState_handleRequestVote(self, (packet).from, tmp4, tmp5, tmp6, tmp7) case requestVoteReply(tmp4, tmp5, tmp6) => NodeState_handleRequestVoteReply(self, tmp4, tmp5, tmp6) case appendEntries(tmp4, tmp5, tmp6, tmp7, tmp8, tmp9) => NodeState_handleAppendEntries(self, (packet).from, tmp4, tmp5, tmp6, tmp7, tmp8, tmp9) case appendEntriesReply(tmp4, tmp5, tmp6, tmp7) => NodeState_handleAppendEntriesReply(self, tmp4) })
+  (match (packet).rpc { case requestVote(tmp1, tmp2, tmp3, tmp4) => NodeState_handleRequestVote(self, (packet).from, tmp1, tmp2, tmp3, tmp4) case requestVoteReply(tmp1, tmp2, tmp3) => NodeState_handleRequestVoteReply(self, tmp1, tmp2, tmp3) case appendEntries(tmp1, tmp2, tmp3, tmp4, tmp5, tmp6) => NodeState_handleAppendEntries(self, (packet).from, tmp1, tmp2, tmp3, tmp4, tmp5, tmp6) case appendEntriesReply(tmp1, tmp2, tmp3, tmp4) => NodeState_handleAppendEntriesReply(self, tmp1) })
 }
 by method {
-  var tmp4: RPC := (packet).rpc;
-  match tmp4 {
-    case requestVote(tmp5, tmp6, tmp7, tmp8) => {
-      var term: int := tmp5;
-      var candidateId: int := tmp6;
-      var lastLogIndex: int := tmp7;
-      var lastLogTerm: int := tmp8;
-      var tmp9: int := (packet).from;
-      var tmp10: (NodeState, seq<Packet>) := NodeState_handleRequestVote(self, tmp9, term, candidateId, lastLogIndex, lastLogTerm);
-      return tmp10;
+  var tmp1: RPC := (packet).rpc;
+  match tmp1 {
+    case requestVote(tmp2, tmp3, tmp4, tmp5) => {
+      var term: int := tmp2;
+      var candidateId: int := tmp3;
+      var lastLogIndex: int := tmp4;
+      var lastLogTerm: int := tmp5;
+      var tmp6: int := (packet).from;
+      var tmp7: (NodeState, seq<Packet>) := NodeState_handleRequestVote(self, tmp6, term, candidateId, lastLogIndex, lastLogTerm);
+      return tmp7;
     }
-    case requestVoteReply(tmp11, tmp12, tmp13) => {
-      var term0: int := tmp11;
-      var voterId: int := tmp12;
-      var granted: bool := tmp13;
-      var tmp14: (NodeState, seq<Packet>) := NodeState_handleRequestVoteReply(self, term0, voterId, granted);
-      return tmp14;
+    case requestVoteReply(tmp8, tmp9, tmp10) => {
+      var term0: int := tmp8;
+      var voterId: int := tmp9;
+      var granted: bool := tmp10;
+      var tmp11: (NodeState, seq<Packet>) := NodeState_handleRequestVoteReply(self, term0, voterId, granted);
+      return tmp11;
     }
-    case appendEntries(tmp15, tmp16, tmp17, tmp18, tmp19, tmp20) => {
-      var term1: int := tmp15;
-      var leaderId: int := tmp16;
-      var prevLogIndex: int := tmp17;
-      var prevLogTerm: int := tmp18;
-      var entry: Option<LogEntry> := tmp19;
-      var leaderCommit: int := tmp20;
-      var tmp21: int := (packet).from;
-      var tmp22: (NodeState, seq<Packet>) := NodeState_handleAppendEntries(self, tmp21, term1, leaderId, prevLogIndex, prevLogTerm, entry, leaderCommit);
-      return tmp22;
+    case appendEntries(tmp12, tmp13, tmp14, tmp15, tmp16, tmp17) => {
+      var term1: int := tmp12;
+      var leaderId: int := tmp13;
+      var prevLogIndex: int := tmp14;
+      var prevLogTerm: int := tmp15;
+      var entry: Option<LogEntry> := tmp16;
+      var leaderCommit: int := tmp17;
+      var tmp18: int := (packet).from;
+      var tmp19: (NodeState, seq<Packet>) := NodeState_handleAppendEntries(self, tmp18, term1, leaderId, prevLogIndex, prevLogTerm, entry, leaderCommit);
+      return tmp19;
     }
-    case appendEntriesReply(tmp23, tmp24, tmp25, tmp26) => {
-      var term2: int := tmp23;
-      var tmp27: (NodeState, seq<Packet>) := NodeState_handleAppendEntriesReply(self, term2);
-      return tmp27;
+    case appendEntriesReply(tmp20, tmp21, tmp22, tmp23) => {
+      var term2: int := tmp20;
+      var tmp24: (NodeState, seq<Packet>) := NodeState_handleAppendEntriesReply(self, term2);
+      return tmp24;
     }
   }
   assert false;

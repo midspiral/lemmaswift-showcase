@@ -48,7 +48,7 @@ by method {
 // Swift: makeBranch
 function Rope_makeBranch<Element(==)>(left: Rope<Element>, right: Rope<Element>): Rope<Element>
 {
-  (if Rope_isEmpty(left) then right else (if Rope_isEmpty(right) then left else (var lh1 := Rope_height(left); (var rh2 := Rope_height(right); branch(left, right, Rope_length(left), (Rope_length(left) + Rope_length(right)), (1 + (if (lh1 >= rh2) then lh1 else rh2)))))))
+  (if Rope_isEmpty(left) then right else (if Rope_isEmpty(right) then left else (var lh0 := Rope_height(left); (var rh0 := Rope_height(right); branch(left, right, Rope_length(left), (Rope_length(left) + Rope_length(right)), (1 + (if (lh0 >= rh0) then lh0 else rh0)))))))
 }
 by method {
   var tmp1: bool := Rope_isEmpty(left);
@@ -158,7 +158,7 @@ by method {
 // Swift: balance
 function Rope_balance<Element(==)>(left: Rope<Element>, right: Rope<Element>): Rope<Element>
 {
-  (var diff1 := (Rope_height(left) - Rope_height(right)); (if (diff1 > 1) then (match left { case branch(tmp2, tmp3, tmp4, tmp5, tmp6) => (if (Rope_height(tmp3) > Rope_height(tmp2)) then Rope_rotateRight(Rope_makeBranch(Rope_rotateLeft(left), right)) else Rope_rotateRight(Rope_makeBranch(left, right))) case empty() => Rope_makeBranch(left, right) case leaf(tmp2) => Rope_makeBranch(left, right) }) else (if (diff1 < (-1)) then (match right { case branch(tmp2, tmp3, tmp4, tmp5, tmp6) => (if (Rope_height(tmp2) > Rope_height(tmp3)) then Rope_rotateLeft(Rope_makeBranch(left, Rope_rotateRight(right))) else Rope_rotateLeft(Rope_makeBranch(left, right))) case empty() => Rope_makeBranch(left, right) case leaf(tmp2) => Rope_makeBranch(left, right) }) else Rope_makeBranch(left, right))))
+  (var diff0 := (Rope_height(left) - Rope_height(right)); (if (diff0 > 1) then (match left { case branch(tmp1, tmp2, tmp3, tmp4, tmp5) => (if (Rope_height(tmp2) > Rope_height(tmp1)) then Rope_rotateRight(Rope_makeBranch(Rope_rotateLeft(left), right)) else Rope_rotateRight(Rope_makeBranch(left, right))) case empty() => Rope_makeBranch(left, right) case leaf(tmp1) => Rope_makeBranch(left, right) }) else (if (diff0 < (-1)) then (match right { case branch(tmp1, tmp2, tmp3, tmp4, tmp5) => (if (Rope_height(tmp1) > Rope_height(tmp2)) then Rope_rotateLeft(Rope_makeBranch(left, Rope_rotateRight(right))) else Rope_rotateLeft(Rope_makeBranch(left, right))) case empty() => Rope_makeBranch(left, right) case leaf(tmp1) => Rope_makeBranch(left, right) }) else Rope_makeBranch(left, right))))
 }
 by method {
   var tmp1: int := Rope_height(left);
@@ -233,67 +233,67 @@ by method {
 // Swift: concat
 function Rope_concat<Element(==)>(self: Rope<Element>, other: Rope<Element>): Rope<Element>
 {
-  (if Rope_isEmpty(self) then other else (if Rope_isEmpty(other) then self else (if (Rope_height(self) > (Rope_height(other) + 1)) then (match self { case branch(tmp3, tmp4, tmp5, tmp6, tmp7) => Rope_balance(tmp3, Rope_concat(tmp4, other)) case empty() => Rope_makeBranch(self, other) case leaf(tmp3) => Rope_makeBranch(self, other) }) else (if (Rope_height(other) > (Rope_height(self) + 1)) then (match other { case branch(tmp3, tmp4, tmp5, tmp6, tmp7) => Rope_balance(Rope_concat(self, tmp3), tmp4) case empty() => Rope_makeBranch(self, other) case leaf(tmp3) => Rope_makeBranch(self, other) }) else Rope_makeBranch(self, other)))))
+  (if Rope_isEmpty(self) then other else (if Rope_isEmpty(other) then self else (if (Rope_height(self) > (Rope_height(other) + 1)) then (match self { case branch(tmp1, tmp2, tmp3, tmp4, tmp5) => Rope_balance(tmp1, Rope_concat(tmp2, other)) case empty() => Rope_makeBranch(self, other) case leaf(tmp1) => Rope_makeBranch(self, other) }) else (if (Rope_height(other) > (Rope_height(self) + 1)) then (match other { case branch(tmp1, tmp2, tmp3, tmp4, tmp5) => Rope_balance(Rope_concat(self, tmp1), tmp2) case empty() => Rope_makeBranch(self, other) case leaf(tmp1) => Rope_makeBranch(self, other) }) else Rope_makeBranch(self, other)))))
 }
 by method {
-  var tmp3: bool := Rope_isEmpty(self);
-  if tmp3 {
+  var tmp1: bool := Rope_isEmpty(self);
+  if tmp1 {
     return other;
   } else {
   }
-  var tmp4: bool := Rope_isEmpty(other);
-  if tmp4 {
+  var tmp2: bool := Rope_isEmpty(other);
+  if tmp2 {
     return self;
   } else {
   }
-  var tmp5: int := Rope_height(self);
-  var tmp6: int := Rope_height(other);
-  var tmp7: int := 1;
-  var tmp8: int := (tmp6 + tmp7);
-  if (tmp5 > tmp8) {
+  var tmp3: int := Rope_height(self);
+  var tmp4: int := Rope_height(other);
+  var tmp5: int := 1;
+  var tmp6: int := (tmp4 + tmp5);
+  if (tmp3 > tmp6) {
     match self {
-      case branch(tmp9, tmp10, tmp11, tmp12, tmp13) => {
-        var l: Rope<Element> := tmp9;
-        var r: Rope<Element> := tmp10;
-        var tmp14: Rope<Element> := Rope_concat(r, other);
-        var tmp15: Rope<Element> := Rope_balance(l, tmp14);
-        return tmp15;
+      case branch(tmp7, tmp8, tmp9, tmp10, tmp11) => {
+        var l: Rope<Element> := tmp7;
+        var r: Rope<Element> := tmp8;
+        var tmp12: Rope<Element> := Rope_concat(r, other);
+        var tmp13: Rope<Element> := Rope_balance(l, tmp12);
+        return tmp13;
       }
       case empty() => {
+        var tmp14: Rope<Element> := Rope_makeBranch(self, other);
+        return tmp14;
+      }
+      case leaf(tmp15) => {
         var tmp16: Rope<Element> := Rope_makeBranch(self, other);
         return tmp16;
       }
-      case leaf(tmp17) => {
-        var tmp18: Rope<Element> := Rope_makeBranch(self, other);
-        return tmp18;
-      }
     }
   } else {
-    var tmp19: int := Rope_height(other);
-    var tmp20: int := Rope_height(self);
-    var tmp21: int := 1;
-    var tmp22: int := (tmp20 + tmp21);
-    if (tmp19 > tmp22) {
+    var tmp17: int := Rope_height(other);
+    var tmp18: int := Rope_height(self);
+    var tmp19: int := 1;
+    var tmp20: int := (tmp18 + tmp19);
+    if (tmp17 > tmp20) {
       match other {
-        case branch(tmp23, tmp24, tmp25, tmp26, tmp27) => {
-          var l0: Rope<Element> := tmp23;
-          var r1: Rope<Element> := tmp24;
-          var tmp28: Rope<Element> := Rope_concat(self, l0);
-          var tmp29: Rope<Element> := Rope_balance(tmp28, r1);
-          return tmp29;
+        case branch(tmp21, tmp22, tmp23, tmp24, tmp25) => {
+          var l0: Rope<Element> := tmp21;
+          var r0: Rope<Element> := tmp22;
+          var tmp26: Rope<Element> := Rope_concat(self, l0);
+          var tmp27: Rope<Element> := Rope_balance(tmp26, r0);
+          return tmp27;
         }
         case empty() => {
+          var tmp28: Rope<Element> := Rope_makeBranch(self, other);
+          return tmp28;
+        }
+        case leaf(tmp29) => {
           var tmp30: Rope<Element> := Rope_makeBranch(self, other);
           return tmp30;
         }
-        case leaf(tmp31) => {
-          var tmp32: Rope<Element> := Rope_makeBranch(self, other);
-          return tmp32;
-        }
       }
     } else {
-      var tmp33: Rope<Element> := Rope_makeBranch(self, other);
-      return tmp33;
+      var tmp31: Rope<Element> := Rope_makeBranch(self, other);
+      return tmp31;
     }
   }
   assert false;
@@ -350,74 +350,74 @@ by method {
 function Rope_split<Element(==)>(self: Rope<Element>, index: int): (Rope<Element>, Rope<Element>)
   requires ((Rope_isWellFormed(self) && (0 <= index)) && (index <= Rope_length(self)))
 {
-  (if (index == 0) then (empty(), self) else (if (index == Rope_length(self)) then (self, empty()) else (match self { case empty() => (empty(), empty()) case leaf(tmp2) => (Rope_fromArray(tmp2[0..index]), Rope_fromArray(tmp2[index..|tmp2|])) case branch(tmp2, tmp3, tmp4, tmp5, tmp6) => (if (index < tmp4) then (var v7 := Rope_split(tmp2, index); ((v7).0, Rope_concat((v7).1, tmp3))) else (if (index == tmp4) then (tmp2, tmp3) else (var v7 := Rope_split(tmp3, (index - tmp4)); (Rope_concat(tmp2, (v7).0), (v7).1)))) })))
+  (if (index == 0) then (empty(), self) else (if (index == Rope_length(self)) then (self, empty()) else (match self { case empty() => (empty(), empty()) case leaf(tmp1) => (Rope_fromArray(tmp1[0..index]), Rope_fromArray(tmp1[index..|tmp1|])) case branch(tmp1, tmp2, tmp3, tmp4, tmp5) => (if (index < tmp3) then (var v1 := Rope_split(tmp1, index); ((v1).0, Rope_concat((v1).1, tmp2))) else (if (index == tmp3) then (tmp1, tmp2) else (var v1 := Rope_split(tmp2, (index - tmp3)); (Rope_concat(tmp1, (v1).0), (v1).1)))) })))
 }
 by method {
-  var tmp2: int := 0;
-  if (index == tmp2) {
-    var tmp3: Rope<Element> := empty();
-    var tmp4: (Rope<Element>, Rope<Element>) := (tmp3, self);
-    return tmp4;
+  var tmp1: int := 0;
+  if (index == tmp1) {
+    var tmp2: Rope<Element> := empty();
+    var tmp3: (Rope<Element>, Rope<Element>) := (tmp2, self);
+    return tmp3;
   } else {
   }
-  var tmp5: int := Rope_length(self);
-  if (index == tmp5) {
-    var tmp6: Rope<Element> := empty();
-    var tmp7: (Rope<Element>, Rope<Element>) := (self, tmp6);
-    return tmp7;
+  var tmp4: int := Rope_length(self);
+  if (index == tmp4) {
+    var tmp5: Rope<Element> := empty();
+    var tmp6: (Rope<Element>, Rope<Element>) := (self, tmp5);
+    return tmp6;
   } else {
   }
   match self {
     case empty() => {
+      var tmp7: Rope<Element> := empty();
       var tmp8: Rope<Element> := empty();
-      var tmp9: Rope<Element> := empty();
-      var tmp10: (Rope<Element>, Rope<Element>) := (tmp8, tmp9);
-      return tmp10;
+      var tmp9: (Rope<Element>, Rope<Element>) := (tmp7, tmp8);
+      return tmp9;
     }
-    case leaf(tmp11) => {
-      var elements: seq<Element> := tmp11;
-      var tmp12: int := 0;
-      assert 0 <= tmp12 && tmp12 <= index && index <= |elements|;
-      var tmp13: seq<Element> := elements[tmp12..index];
-      var leftSlice: seq<Element> := tmp13;
-      var tmp14: int := |elements|;
-      assert 0 <= index && index <= tmp14 && tmp14 <= |elements|;
-      var tmp15: seq<Element> := elements[index..tmp14];
-      var rightSlice: seq<Element> := tmp15;
-      var tmp16: Rope<Element> := Rope_fromArray(leftSlice);
-      var tmp17: Rope<Element> := Rope_fromArray(rightSlice);
-      var tmp18: (Rope<Element>, Rope<Element>) := (tmp16, tmp17);
-      return tmp18;
+    case leaf(tmp10) => {
+      var elements: seq<Element> := tmp10;
+      var tmp11: int := 0;
+      assert 0 <= tmp11 && tmp11 <= index && index <= |elements|;
+      var tmp12: seq<Element> := elements[tmp11..index];
+      var leftSlice: seq<Element> := tmp12;
+      var tmp13: int := |elements|;
+      assert 0 <= index && index <= tmp13 && tmp13 <= |elements|;
+      var tmp14: seq<Element> := elements[index..tmp13];
+      var rightSlice: seq<Element> := tmp14;
+      var tmp15: Rope<Element> := Rope_fromArray(leftSlice);
+      var tmp16: Rope<Element> := Rope_fromArray(rightSlice);
+      var tmp17: (Rope<Element>, Rope<Element>) := (tmp15, tmp16);
+      return tmp17;
     }
-    case branch(tmp19, tmp20, tmp21, tmp22, tmp23) => {
-      var left: Rope<Element> := tmp19;
-      var right: Rope<Element> := tmp20;
-      var leftWeight: int := tmp21;
+    case branch(tmp18, tmp19, tmp20, tmp21, tmp22) => {
+      var left: Rope<Element> := tmp18;
+      var right: Rope<Element> := tmp19;
+      var leftWeight: int := tmp20;
       if (index < leftWeight) {
-        var tmp24: (Rope<Element>, Rope<Element>) := Rope_split(left, index);
-        var v: (Rope<Element>, Rope<Element>) := tmp24;
-        var tmp25: Rope<Element> := (v).0;
-        var ll: Rope<Element> := tmp25;
-        var tmp26: Rope<Element> := (v).1;
-        var lr: Rope<Element> := tmp26;
-        var tmp27: Rope<Element> := Rope_concat(lr, right);
-        var tmp28: (Rope<Element>, Rope<Element>) := (ll, tmp27);
-        return tmp28;
+        var tmp23: (Rope<Element>, Rope<Element>) := Rope_split(left, index);
+        var v: (Rope<Element>, Rope<Element>) := tmp23;
+        var tmp24: Rope<Element> := (v).0;
+        var ll: Rope<Element> := tmp24;
+        var tmp25: Rope<Element> := (v).1;
+        var lr: Rope<Element> := tmp25;
+        var tmp26: Rope<Element> := Rope_concat(lr, right);
+        var tmp27: (Rope<Element>, Rope<Element>) := (ll, tmp26);
+        return tmp27;
       } else {
         if (index == leftWeight) {
-          var tmp29: (Rope<Element>, Rope<Element>) := (left, right);
-          return tmp29;
+          var tmp28: (Rope<Element>, Rope<Element>) := (left, right);
+          return tmp28;
         } else {
-          var tmp30: int := (index - leftWeight);
-          var tmp31: (Rope<Element>, Rope<Element>) := Rope_split(right, tmp30);
-          var v0: (Rope<Element>, Rope<Element>) := tmp31;
-          var tmp32: Rope<Element> := (v0).0;
-          var rl: Rope<Element> := tmp32;
-          var tmp33: Rope<Element> := (v0).1;
-          var rr: Rope<Element> := tmp33;
-          var tmp34: Rope<Element> := Rope_concat(left, rl);
-          var tmp35: (Rope<Element>, Rope<Element>) := (tmp34, rr);
-          return tmp35;
+          var tmp29: int := (index - leftWeight);
+          var tmp30: (Rope<Element>, Rope<Element>) := Rope_split(right, tmp29);
+          var v0: (Rope<Element>, Rope<Element>) := tmp30;
+          var tmp31: Rope<Element> := (v0).0;
+          var rl: Rope<Element> := tmp31;
+          var tmp32: Rope<Element> := (v0).1;
+          var rr: Rope<Element> := tmp32;
+          var tmp33: Rope<Element> := Rope_concat(left, rl);
+          var tmp34: (Rope<Element>, Rope<Element>) := (tmp33, rr);
+          return tmp34;
         }
       }
     }
@@ -429,7 +429,7 @@ by method {
 function Rope_insert<Element(==)>(self: Rope<Element>, chunk: seq<Element>, index: int): Rope<Element>
   requires ((Rope_isWellFormed(self) && (0 <= index)) && (index <= Rope_length(self)))
 {
-  (if (|chunk| == 0) then self else (var v1 := Rope_split(self, index); Rope_concat(Rope_concat((v1).0, Rope_fromArray(chunk)), (v1).1)))
+  (if (|chunk| == 0) then self else (var v0 := Rope_split(self, index); Rope_concat(Rope_concat((v0).0, Rope_fromArray(chunk)), (v0).1)))
 }
 by method {
   var tmp1: bool := (|chunk| == 0);
@@ -457,22 +457,22 @@ function Rope_delete<Element(==)>(self: Rope<Element>, start: int, count: int): 
   (if (count == 0) then self else Rope_concat((Rope_split(self, start)).0, (Rope_split(self, (start + count))).1))
 }
 by method {
-  var tmp2: int := 0;
-  if (count == tmp2) {
+  var tmp1: int := 0;
+  if (count == tmp1) {
     return self;
   } else {
   }
-  var tmp3: (Rope<Element>, Rope<Element>) := Rope_split(self, start);
-  var v: (Rope<Element>, Rope<Element>) := tmp3;
-  var tmp4: Rope<Element> := (v).0;
-  var prefix: Rope<Element> := tmp4;
-  var tmp5: int := (start + count);
-  var tmp6: (Rope<Element>, Rope<Element>) := Rope_split(self, tmp5);
-  var v0: (Rope<Element>, Rope<Element>) := tmp6;
-  var tmp7: Rope<Element> := (v0).1;
-  var suffix: Rope<Element> := tmp7;
-  var tmp8: Rope<Element> := Rope_concat(prefix, suffix);
-  return tmp8;
+  var tmp2: (Rope<Element>, Rope<Element>) := Rope_split(self, start);
+  var v: (Rope<Element>, Rope<Element>) := tmp2;
+  var tmp3: Rope<Element> := (v).0;
+  var prefix: Rope<Element> := tmp3;
+  var tmp4: int := (start + count);
+  var tmp5: (Rope<Element>, Rope<Element>) := Rope_split(self, tmp4);
+  var v0: (Rope<Element>, Rope<Element>) := tmp5;
+  var tmp6: Rope<Element> := (v0).1;
+  var suffix: Rope<Element> := tmp6;
+  var tmp7: Rope<Element> := Rope_concat(prefix, suffix);
+  return tmp7;
   assert false;
 }
 
@@ -651,7 +651,7 @@ by method {
 // Swift: isBalanced
 function Rope_isBalanced<Element(==)>(self: Rope<Element>): bool
 {
-  (match self { case empty() => true case leaf(tmp1) => true case branch(tmp1, tmp2, tmp3, tmp4, tmp5) => (var diff6 := (Rope_height(tmp1) - Rope_height(tmp2)); (((((-1) <= diff6) && (diff6 <= 1)) && Rope_isBalanced(tmp1)) && Rope_isBalanced(tmp2))) })
+  (match self { case empty() => true case leaf(tmp1) => true case branch(tmp1, tmp2, tmp3, tmp4, tmp5) => (var diff0 := (Rope_height(tmp1) - Rope_height(tmp2)); (((((-1) <= diff0) && (diff0 <= 1)) && Rope_isBalanced(tmp1)) && Rope_isBalanced(tmp2))) })
 }
 by method {
   match self {

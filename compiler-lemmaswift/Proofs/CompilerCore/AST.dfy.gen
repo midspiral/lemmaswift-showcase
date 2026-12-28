@@ -4,112 +4,112 @@
 // Swift: eval
 function Expr_eval(self: Expr, env: map<SwiftText, int>): int
 {
-  (match self { case literal(tmp10) => tmp10 case variable(tmp10) => (var tmp11 := (if tmp10 in env then Some(env[tmp10]) else None); if tmp11.Some? then tmp11.value else 0) case add(tmp10, tmp11) => (Expr_eval(tmp10, env) + Expr_eval(tmp11, env)) case sub(tmp10, tmp11) => (Expr_eval(tmp10, env) - Expr_eval(tmp11, env)) case mul(tmp10, tmp11) => (Expr_eval(tmp10, env) * Expr_eval(tmp11, env)) case neg(tmp10) => (-Expr_eval(tmp10, env)) case eq(tmp10, tmp11) => (if (Expr_eval(tmp10, env) == Expr_eval(tmp11, env)) then 1 else 0) case lt(tmp10, tmp11) => (if (Expr_eval(tmp10, env) < Expr_eval(tmp11, env)) then 1 else 0) case ifZero(tmp10, tmp11, tmp12) => (if (Expr_eval(tmp10, env) == 0) then Expr_eval(tmp11, env) else Expr_eval(tmp12, env)) case letBind(tmp10, tmp11, tmp12) => Expr_eval(tmp12, env[tmp10 := Expr_eval(tmp11, env)]) })
+  (match self { case literal(tmp1) => tmp1 case variable(tmp1) => (var tmp2 := (if tmp1 in env then Some(env[tmp1]) else None); if tmp2.Some? then tmp2.value else 0) case add(tmp1, tmp2) => (Expr_eval(tmp1, env) + Expr_eval(tmp2, env)) case sub(tmp1, tmp2) => (Expr_eval(tmp1, env) - Expr_eval(tmp2, env)) case mul(tmp1, tmp2) => (Expr_eval(tmp1, env) * Expr_eval(tmp2, env)) case neg(tmp1) => (-Expr_eval(tmp1, env)) case eq(tmp1, tmp2) => (if (Expr_eval(tmp1, env) == Expr_eval(tmp2, env)) then 1 else 0) case lt(tmp1, tmp2) => (if (Expr_eval(tmp1, env) < Expr_eval(tmp2, env)) then 1 else 0) case ifZero(tmp1, tmp2, tmp3) => (if (Expr_eval(tmp1, env) == 0) then Expr_eval(tmp2, env) else Expr_eval(tmp3, env)) case letBind(tmp1, tmp2, tmp3) => Expr_eval(tmp3, env[tmp1 := Expr_eval(tmp2, env)]) })
 }
 by method {
   match self {
-    case literal(tmp10) => {
-      var n: int := tmp10;
+    case literal(tmp1) => {
+      var n: int := tmp1;
       return n;
     }
-    case variable(tmp11) => {
-      var name: SwiftText := tmp11;
-      var tmp12: int;
-      var tmp13: Option<int> := (if name in env then Some(env[name]) else None);
-      var tmp14: Option<int> := tmp13;
-      if tmp14.Some? {
-        var tmp: int := tmp14.value;
-        tmp12 := tmp;
+    case variable(tmp2) => {
+      var name: SwiftText := tmp2;
+      var tmp3: int;
+      var tmp4: Option<int> := (if name in env then Some(env[name]) else None);
+      var tmp5: Option<int> := tmp4;
+      if tmp5.Some? {
+        var tmp: int := tmp5.value;
+        tmp3 := tmp;
       } else {
-        var tmp15: int := 0;
-        tmp12 := tmp15;
+        var tmp6: int := 0;
+        tmp3 := tmp6;
       }
-      return tmp12;
+      return tmp3;
     }
-    case add(tmp16, tmp17) => {
-      var lhs: Expr := tmp16;
-      var rhs: Expr := tmp17;
-      var tmp18: int := Expr_eval(lhs, env);
-      var tmp19: int := Expr_eval(rhs, env);
-      var tmp20: int := (tmp18 + tmp19);
-      return tmp20;
+    case add(tmp7, tmp8) => {
+      var lhs: Expr := tmp7;
+      var rhs: Expr := tmp8;
+      var tmp9: int := Expr_eval(lhs, env);
+      var tmp10: int := Expr_eval(rhs, env);
+      var tmp11: int := (tmp9 + tmp10);
+      return tmp11;
     }
-    case sub(tmp21, tmp22) => {
-      var lhs0: Expr := tmp21;
-      var rhs1: Expr := tmp22;
-      var tmp23: int := Expr_eval(lhs0, env);
-      var tmp24: int := Expr_eval(rhs1, env);
-      var tmp25: int := (tmp23 - tmp24);
-      return tmp25;
+    case sub(tmp12, tmp13) => {
+      var lhs0: Expr := tmp12;
+      var rhs0: Expr := tmp13;
+      var tmp14: int := Expr_eval(lhs0, env);
+      var tmp15: int := Expr_eval(rhs0, env);
+      var tmp16: int := (tmp14 - tmp15);
+      return tmp16;
     }
-    case mul(tmp26, tmp27) => {
-      var lhs2: Expr := tmp26;
-      var rhs3: Expr := tmp27;
-      var tmp28: int := Expr_eval(lhs2, env);
-      var tmp29: int := Expr_eval(rhs3, env);
-      var tmp30: int := (tmp28 * tmp29);
-      return tmp30;
+    case mul(tmp17, tmp18) => {
+      var lhs1: Expr := tmp17;
+      var rhs1: Expr := tmp18;
+      var tmp19: int := Expr_eval(lhs1, env);
+      var tmp20: int := Expr_eval(rhs1, env);
+      var tmp21: int := (tmp19 * tmp20);
+      return tmp21;
     }
-    case neg(tmp31) => {
-      var inner: Expr := tmp31;
-      var tmp32: int := Expr_eval(inner, env);
-      var tmp33: int := (-tmp32);
-      return tmp33;
+    case neg(tmp22) => {
+      var inner: Expr := tmp22;
+      var tmp23: int := Expr_eval(inner, env);
+      var tmp24: int := (-tmp23);
+      return tmp24;
     }
-    case eq(tmp34, tmp35) => {
-      var lhs4: Expr := tmp34;
-      var rhs5: Expr := tmp35;
-      var tmp36: int := Expr_eval(lhs4, env);
-      var tmp37: int := Expr_eval(rhs5, env);
-      var tmp38: int;
-      if (tmp36 == tmp37) {
-        var tmp39: int := 1;
-        tmp38 := tmp39;
+    case eq(tmp25, tmp26) => {
+      var lhs2: Expr := tmp25;
+      var rhs2: Expr := tmp26;
+      var tmp27: int := Expr_eval(lhs2, env);
+      var tmp28: int := Expr_eval(rhs2, env);
+      var tmp29: int;
+      if (tmp27 == tmp28) {
+        var tmp30: int := 1;
+        tmp29 := tmp30;
       } else {
-        var tmp40: int := 0;
-        tmp38 := tmp40;
+        var tmp31: int := 0;
+        tmp29 := tmp31;
       }
-      return tmp38;
+      return tmp29;
     }
-    case lt(tmp41, tmp42) => {
-      var lhs6: Expr := tmp41;
-      var rhs7: Expr := tmp42;
-      var tmp43: int := Expr_eval(lhs6, env);
-      var tmp44: int := Expr_eval(rhs7, env);
-      var tmp45: int;
-      if (tmp43 < tmp44) {
-        var tmp46: int := 1;
-        tmp45 := tmp46;
+    case lt(tmp32, tmp33) => {
+      var lhs3: Expr := tmp32;
+      var rhs3: Expr := tmp33;
+      var tmp34: int := Expr_eval(lhs3, env);
+      var tmp35: int := Expr_eval(rhs3, env);
+      var tmp36: int;
+      if (tmp34 < tmp35) {
+        var tmp37: int := 1;
+        tmp36 := tmp37;
       } else {
-        var tmp47: int := 0;
-        tmp45 := tmp47;
+        var tmp38: int := 0;
+        tmp36 := tmp38;
       }
-      return tmp45;
+      return tmp36;
     }
-    case ifZero(tmp48, tmp49, tmp50) => {
-      var cond: Expr := tmp48;
-      var thenBranch: Expr := tmp49;
-      var elseBranch: Expr := tmp50;
-      var tmp51: int := Expr_eval(cond, env);
-      var tmp52: int := 0;
-      if (tmp51 == tmp52) {
-        var tmp53: int := Expr_eval(thenBranch, env);
-        return tmp53;
+    case ifZero(tmp39, tmp40, tmp41) => {
+      var cond: Expr := tmp39;
+      var thenBranch: Expr := tmp40;
+      var elseBranch: Expr := tmp41;
+      var tmp42: int := Expr_eval(cond, env);
+      var tmp43: int := 0;
+      if (tmp42 == tmp43) {
+        var tmp44: int := Expr_eval(thenBranch, env);
+        return tmp44;
       } else {
-        var tmp54: int := Expr_eval(elseBranch, env);
-        return tmp54;
+        var tmp45: int := Expr_eval(elseBranch, env);
+        return tmp45;
       }
     }
-    case letBind(tmp55, tmp56, tmp57) => {
-      var name8: SwiftText := tmp55;
-      var value: Expr := tmp56;
-      var body: Expr := tmp57;
-      var tmp58: int := Expr_eval(value, env);
-      var v: int := tmp58;
+    case letBind(tmp46, tmp47, tmp48) => {
+      var name0: SwiftText := tmp46;
+      var value: Expr := tmp47;
+      var body: Expr := tmp48;
+      var tmp49: int := Expr_eval(value, env);
+      var v: int := tmp49;
       var nextEnv: map<SwiftText, int> := env;
-      nextEnv := nextEnv[name8 := v];
-      var tmp59: int := Expr_eval(body, nextEnv);
-      return tmp59;
+      nextEnv := nextEnv[name0 := v];
+      var tmp50: int := Expr_eval(body, nextEnv);
+      return tmp50;
     }
   }
   assert false;
@@ -118,2104 +118,2104 @@ by method {
 // Swift: constantFold
 function Expr_constantFold(self: Expr): Expr
 {
-  (match self { case literal(tmp29) => self case variable(tmp29) => self case add(tmp29, tmp30) => (var fl31 := Expr_constantFold(tmp29); (var fr32 := Expr_constantFold(tmp30); (match fl31 { case literal(tmp33) => (match fr32 { case literal(tmp34) => literal((tmp33 + tmp34)) case variable(tmp34) => (if (tmp33 == 0) then fr32 else add(fl31, fr32)) case add(tmp34, tmp35) => (if (tmp33 == 0) then fr32 else add(fl31, fr32)) case sub(tmp34, tmp35) => (if (tmp33 == 0) then fr32 else add(fl31, fr32)) case mul(tmp34, tmp35) => (if (tmp33 == 0) then fr32 else add(fl31, fr32)) case neg(tmp34) => (if (tmp33 == 0) then fr32 else add(fl31, fr32)) case eq(tmp34, tmp35) => (if (tmp33 == 0) then fr32 else add(fl31, fr32)) case lt(tmp34, tmp35) => (if (tmp33 == 0) then fr32 else add(fl31, fr32)) case ifZero(tmp34, tmp35, tmp36) => (if (tmp33 == 0) then fr32 else add(fl31, fr32)) case letBind(tmp34, tmp35, tmp36) => (if (tmp33 == 0) then fr32 else add(fl31, fr32)) }) case variable(tmp33) => (match fr32 { case literal(tmp34) => (if (tmp34 == 0) then fl31 else add(fl31, fr32)) case variable(tmp34) => add(fl31, fr32) case add(tmp34, tmp35) => add(fl31, fr32) case sub(tmp34, tmp35) => add(fl31, fr32) case mul(tmp34, tmp35) => add(fl31, fr32) case neg(tmp34) => add(fl31, fr32) case eq(tmp34, tmp35) => add(fl31, fr32) case lt(tmp34, tmp35) => add(fl31, fr32) case ifZero(tmp34, tmp35, tmp36) => add(fl31, fr32) case letBind(tmp34, tmp35, tmp36) => add(fl31, fr32) }) case add(tmp33, tmp34) => (match fr32 { case literal(tmp35) => (if (tmp35 == 0) then fl31 else add(fl31, fr32)) case variable(tmp35) => add(fl31, fr32) case add(tmp35, tmp36) => add(fl31, fr32) case sub(tmp35, tmp36) => add(fl31, fr32) case mul(tmp35, tmp36) => add(fl31, fr32) case neg(tmp35) => add(fl31, fr32) case eq(tmp35, tmp36) => add(fl31, fr32) case lt(tmp35, tmp36) => add(fl31, fr32) case ifZero(tmp35, tmp36, tmp37) => add(fl31, fr32) case letBind(tmp35, tmp36, tmp37) => add(fl31, fr32) }) case sub(tmp33, tmp34) => (match fr32 { case literal(tmp35) => (if (tmp35 == 0) then fl31 else add(fl31, fr32)) case variable(tmp35) => add(fl31, fr32) case add(tmp35, tmp36) => add(fl31, fr32) case sub(tmp35, tmp36) => add(fl31, fr32) case mul(tmp35, tmp36) => add(fl31, fr32) case neg(tmp35) => add(fl31, fr32) case eq(tmp35, tmp36) => add(fl31, fr32) case lt(tmp35, tmp36) => add(fl31, fr32) case ifZero(tmp35, tmp36, tmp37) => add(fl31, fr32) case letBind(tmp35, tmp36, tmp37) => add(fl31, fr32) }) case mul(tmp33, tmp34) => (match fr32 { case literal(tmp35) => (if (tmp35 == 0) then fl31 else add(fl31, fr32)) case variable(tmp35) => add(fl31, fr32) case add(tmp35, tmp36) => add(fl31, fr32) case sub(tmp35, tmp36) => add(fl31, fr32) case mul(tmp35, tmp36) => add(fl31, fr32) case neg(tmp35) => add(fl31, fr32) case eq(tmp35, tmp36) => add(fl31, fr32) case lt(tmp35, tmp36) => add(fl31, fr32) case ifZero(tmp35, tmp36, tmp37) => add(fl31, fr32) case letBind(tmp35, tmp36, tmp37) => add(fl31, fr32) }) case neg(tmp33) => (match fr32 { case literal(tmp34) => (if (tmp34 == 0) then fl31 else add(fl31, fr32)) case variable(tmp34) => add(fl31, fr32) case add(tmp34, tmp35) => add(fl31, fr32) case sub(tmp34, tmp35) => add(fl31, fr32) case mul(tmp34, tmp35) => add(fl31, fr32) case neg(tmp34) => add(fl31, fr32) case eq(tmp34, tmp35) => add(fl31, fr32) case lt(tmp34, tmp35) => add(fl31, fr32) case ifZero(tmp34, tmp35, tmp36) => add(fl31, fr32) case letBind(tmp34, tmp35, tmp36) => add(fl31, fr32) }) case eq(tmp33, tmp34) => (match fr32 { case literal(tmp35) => (if (tmp35 == 0) then fl31 else add(fl31, fr32)) case variable(tmp35) => add(fl31, fr32) case add(tmp35, tmp36) => add(fl31, fr32) case sub(tmp35, tmp36) => add(fl31, fr32) case mul(tmp35, tmp36) => add(fl31, fr32) case neg(tmp35) => add(fl31, fr32) case eq(tmp35, tmp36) => add(fl31, fr32) case lt(tmp35, tmp36) => add(fl31, fr32) case ifZero(tmp35, tmp36, tmp37) => add(fl31, fr32) case letBind(tmp35, tmp36, tmp37) => add(fl31, fr32) }) case lt(tmp33, tmp34) => (match fr32 { case literal(tmp35) => (if (tmp35 == 0) then fl31 else add(fl31, fr32)) case variable(tmp35) => add(fl31, fr32) case add(tmp35, tmp36) => add(fl31, fr32) case sub(tmp35, tmp36) => add(fl31, fr32) case mul(tmp35, tmp36) => add(fl31, fr32) case neg(tmp35) => add(fl31, fr32) case eq(tmp35, tmp36) => add(fl31, fr32) case lt(tmp35, tmp36) => add(fl31, fr32) case ifZero(tmp35, tmp36, tmp37) => add(fl31, fr32) case letBind(tmp35, tmp36, tmp37) => add(fl31, fr32) }) case ifZero(tmp33, tmp34, tmp35) => (match fr32 { case literal(tmp36) => (if (tmp36 == 0) then fl31 else add(fl31, fr32)) case variable(tmp36) => add(fl31, fr32) case add(tmp36, tmp37) => add(fl31, fr32) case sub(tmp36, tmp37) => add(fl31, fr32) case mul(tmp36, tmp37) => add(fl31, fr32) case neg(tmp36) => add(fl31, fr32) case eq(tmp36, tmp37) => add(fl31, fr32) case lt(tmp36, tmp37) => add(fl31, fr32) case ifZero(tmp36, tmp37, tmp38) => add(fl31, fr32) case letBind(tmp36, tmp37, tmp38) => add(fl31, fr32) }) case letBind(tmp33, tmp34, tmp35) => (match fr32 { case literal(tmp36) => (if (tmp36 == 0) then fl31 else add(fl31, fr32)) case variable(tmp36) => add(fl31, fr32) case add(tmp36, tmp37) => add(fl31, fr32) case sub(tmp36, tmp37) => add(fl31, fr32) case mul(tmp36, tmp37) => add(fl31, fr32) case neg(tmp36) => add(fl31, fr32) case eq(tmp36, tmp37) => add(fl31, fr32) case lt(tmp36, tmp37) => add(fl31, fr32) case ifZero(tmp36, tmp37, tmp38) => add(fl31, fr32) case letBind(tmp36, tmp37, tmp38) => add(fl31, fr32) }) }))) case sub(tmp29, tmp30) => (var fl31 := Expr_constantFold(tmp29); (var fr32 := Expr_constantFold(tmp30); (match fl31 { case literal(tmp33) => (match fr32 { case literal(tmp34) => literal((tmp33 - tmp34)) case variable(tmp34) => sub(fl31, fr32) case add(tmp34, tmp35) => sub(fl31, fr32) case sub(tmp34, tmp35) => sub(fl31, fr32) case mul(tmp34, tmp35) => sub(fl31, fr32) case neg(tmp34) => sub(fl31, fr32) case eq(tmp34, tmp35) => sub(fl31, fr32) case lt(tmp34, tmp35) => sub(fl31, fr32) case ifZero(tmp34, tmp35, tmp36) => sub(fl31, fr32) case letBind(tmp34, tmp35, tmp36) => sub(fl31, fr32) }) case variable(tmp33) => (match fr32 { case literal(tmp34) => (if (tmp34 == 0) then fl31 else sub(fl31, fr32)) case variable(tmp34) => sub(fl31, fr32) case add(tmp34, tmp35) => sub(fl31, fr32) case sub(tmp34, tmp35) => sub(fl31, fr32) case mul(tmp34, tmp35) => sub(fl31, fr32) case neg(tmp34) => sub(fl31, fr32) case eq(tmp34, tmp35) => sub(fl31, fr32) case lt(tmp34, tmp35) => sub(fl31, fr32) case ifZero(tmp34, tmp35, tmp36) => sub(fl31, fr32) case letBind(tmp34, tmp35, tmp36) => sub(fl31, fr32) }) case add(tmp33, tmp34) => (match fr32 { case literal(tmp35) => (if (tmp35 == 0) then fl31 else sub(fl31, fr32)) case variable(tmp35) => sub(fl31, fr32) case add(tmp35, tmp36) => sub(fl31, fr32) case sub(tmp35, tmp36) => sub(fl31, fr32) case mul(tmp35, tmp36) => sub(fl31, fr32) case neg(tmp35) => sub(fl31, fr32) case eq(tmp35, tmp36) => sub(fl31, fr32) case lt(tmp35, tmp36) => sub(fl31, fr32) case ifZero(tmp35, tmp36, tmp37) => sub(fl31, fr32) case letBind(tmp35, tmp36, tmp37) => sub(fl31, fr32) }) case sub(tmp33, tmp34) => (match fr32 { case literal(tmp35) => (if (tmp35 == 0) then fl31 else sub(fl31, fr32)) case variable(tmp35) => sub(fl31, fr32) case add(tmp35, tmp36) => sub(fl31, fr32) case sub(tmp35, tmp36) => sub(fl31, fr32) case mul(tmp35, tmp36) => sub(fl31, fr32) case neg(tmp35) => sub(fl31, fr32) case eq(tmp35, tmp36) => sub(fl31, fr32) case lt(tmp35, tmp36) => sub(fl31, fr32) case ifZero(tmp35, tmp36, tmp37) => sub(fl31, fr32) case letBind(tmp35, tmp36, tmp37) => sub(fl31, fr32) }) case mul(tmp33, tmp34) => (match fr32 { case literal(tmp35) => (if (tmp35 == 0) then fl31 else sub(fl31, fr32)) case variable(tmp35) => sub(fl31, fr32) case add(tmp35, tmp36) => sub(fl31, fr32) case sub(tmp35, tmp36) => sub(fl31, fr32) case mul(tmp35, tmp36) => sub(fl31, fr32) case neg(tmp35) => sub(fl31, fr32) case eq(tmp35, tmp36) => sub(fl31, fr32) case lt(tmp35, tmp36) => sub(fl31, fr32) case ifZero(tmp35, tmp36, tmp37) => sub(fl31, fr32) case letBind(tmp35, tmp36, tmp37) => sub(fl31, fr32) }) case neg(tmp33) => (match fr32 { case literal(tmp34) => (if (tmp34 == 0) then fl31 else sub(fl31, fr32)) case variable(tmp34) => sub(fl31, fr32) case add(tmp34, tmp35) => sub(fl31, fr32) case sub(tmp34, tmp35) => sub(fl31, fr32) case mul(tmp34, tmp35) => sub(fl31, fr32) case neg(tmp34) => sub(fl31, fr32) case eq(tmp34, tmp35) => sub(fl31, fr32) case lt(tmp34, tmp35) => sub(fl31, fr32) case ifZero(tmp34, tmp35, tmp36) => sub(fl31, fr32) case letBind(tmp34, tmp35, tmp36) => sub(fl31, fr32) }) case eq(tmp33, tmp34) => (match fr32 { case literal(tmp35) => (if (tmp35 == 0) then fl31 else sub(fl31, fr32)) case variable(tmp35) => sub(fl31, fr32) case add(tmp35, tmp36) => sub(fl31, fr32) case sub(tmp35, tmp36) => sub(fl31, fr32) case mul(tmp35, tmp36) => sub(fl31, fr32) case neg(tmp35) => sub(fl31, fr32) case eq(tmp35, tmp36) => sub(fl31, fr32) case lt(tmp35, tmp36) => sub(fl31, fr32) case ifZero(tmp35, tmp36, tmp37) => sub(fl31, fr32) case letBind(tmp35, tmp36, tmp37) => sub(fl31, fr32) }) case lt(tmp33, tmp34) => (match fr32 { case literal(tmp35) => (if (tmp35 == 0) then fl31 else sub(fl31, fr32)) case variable(tmp35) => sub(fl31, fr32) case add(tmp35, tmp36) => sub(fl31, fr32) case sub(tmp35, tmp36) => sub(fl31, fr32) case mul(tmp35, tmp36) => sub(fl31, fr32) case neg(tmp35) => sub(fl31, fr32) case eq(tmp35, tmp36) => sub(fl31, fr32) case lt(tmp35, tmp36) => sub(fl31, fr32) case ifZero(tmp35, tmp36, tmp37) => sub(fl31, fr32) case letBind(tmp35, tmp36, tmp37) => sub(fl31, fr32) }) case ifZero(tmp33, tmp34, tmp35) => (match fr32 { case literal(tmp36) => (if (tmp36 == 0) then fl31 else sub(fl31, fr32)) case variable(tmp36) => sub(fl31, fr32) case add(tmp36, tmp37) => sub(fl31, fr32) case sub(tmp36, tmp37) => sub(fl31, fr32) case mul(tmp36, tmp37) => sub(fl31, fr32) case neg(tmp36) => sub(fl31, fr32) case eq(tmp36, tmp37) => sub(fl31, fr32) case lt(tmp36, tmp37) => sub(fl31, fr32) case ifZero(tmp36, tmp37, tmp38) => sub(fl31, fr32) case letBind(tmp36, tmp37, tmp38) => sub(fl31, fr32) }) case letBind(tmp33, tmp34, tmp35) => (match fr32 { case literal(tmp36) => (if (tmp36 == 0) then fl31 else sub(fl31, fr32)) case variable(tmp36) => sub(fl31, fr32) case add(tmp36, tmp37) => sub(fl31, fr32) case sub(tmp36, tmp37) => sub(fl31, fr32) case mul(tmp36, tmp37) => sub(fl31, fr32) case neg(tmp36) => sub(fl31, fr32) case eq(tmp36, tmp37) => sub(fl31, fr32) case lt(tmp36, tmp37) => sub(fl31, fr32) case ifZero(tmp36, tmp37, tmp38) => sub(fl31, fr32) case letBind(tmp36, tmp37, tmp38) => sub(fl31, fr32) }) }))) case mul(tmp29, tmp30) => (var fl31 := Expr_constantFold(tmp29); (var fr32 := Expr_constantFold(tmp30); (match fl31 { case literal(tmp33) => (if (tmp33 == 0) then literal(0) else (match fr32 { case literal(tmp34) => literal((tmp33 * tmp34)) case variable(tmp34) => (if (tmp33 == 1) then fr32 else mul(fl31, fr32)) case add(tmp34, tmp35) => (if (tmp33 == 1) then fr32 else mul(fl31, fr32)) case sub(tmp34, tmp35) => (if (tmp33 == 1) then fr32 else mul(fl31, fr32)) case mul(tmp34, tmp35) => (if (tmp33 == 1) then fr32 else mul(fl31, fr32)) case neg(tmp34) => (if (tmp33 == 1) then fr32 else mul(fl31, fr32)) case eq(tmp34, tmp35) => (if (tmp33 == 1) then fr32 else mul(fl31, fr32)) case lt(tmp34, tmp35) => (if (tmp33 == 1) then fr32 else mul(fl31, fr32)) case ifZero(tmp34, tmp35, tmp36) => (if (tmp33 == 1) then fr32 else mul(fl31, fr32)) case letBind(tmp34, tmp35, tmp36) => (if (tmp33 == 1) then fr32 else mul(fl31, fr32)) })) case variable(tmp33) => (match fr32 { case literal(tmp34) => (if (tmp34 == 0) then literal(0) else (if (tmp34 == 1) then fl31 else mul(fl31, fr32))) case variable(tmp34) => mul(fl31, fr32) case add(tmp34, tmp35) => mul(fl31, fr32) case sub(tmp34, tmp35) => mul(fl31, fr32) case mul(tmp34, tmp35) => mul(fl31, fr32) case neg(tmp34) => mul(fl31, fr32) case eq(tmp34, tmp35) => mul(fl31, fr32) case lt(tmp34, tmp35) => mul(fl31, fr32) case ifZero(tmp34, tmp35, tmp36) => mul(fl31, fr32) case letBind(tmp34, tmp35, tmp36) => mul(fl31, fr32) }) case add(tmp33, tmp34) => (match fr32 { case literal(tmp35) => (if (tmp35 == 0) then literal(0) else (if (tmp35 == 1) then fl31 else mul(fl31, fr32))) case variable(tmp35) => mul(fl31, fr32) case add(tmp35, tmp36) => mul(fl31, fr32) case sub(tmp35, tmp36) => mul(fl31, fr32) case mul(tmp35, tmp36) => mul(fl31, fr32) case neg(tmp35) => mul(fl31, fr32) case eq(tmp35, tmp36) => mul(fl31, fr32) case lt(tmp35, tmp36) => mul(fl31, fr32) case ifZero(tmp35, tmp36, tmp37) => mul(fl31, fr32) case letBind(tmp35, tmp36, tmp37) => mul(fl31, fr32) }) case sub(tmp33, tmp34) => (match fr32 { case literal(tmp35) => (if (tmp35 == 0) then literal(0) else (if (tmp35 == 1) then fl31 else mul(fl31, fr32))) case variable(tmp35) => mul(fl31, fr32) case add(tmp35, tmp36) => mul(fl31, fr32) case sub(tmp35, tmp36) => mul(fl31, fr32) case mul(tmp35, tmp36) => mul(fl31, fr32) case neg(tmp35) => mul(fl31, fr32) case eq(tmp35, tmp36) => mul(fl31, fr32) case lt(tmp35, tmp36) => mul(fl31, fr32) case ifZero(tmp35, tmp36, tmp37) => mul(fl31, fr32) case letBind(tmp35, tmp36, tmp37) => mul(fl31, fr32) }) case mul(tmp33, tmp34) => (match fr32 { case literal(tmp35) => (if (tmp35 == 0) then literal(0) else (if (tmp35 == 1) then fl31 else mul(fl31, fr32))) case variable(tmp35) => mul(fl31, fr32) case add(tmp35, tmp36) => mul(fl31, fr32) case sub(tmp35, tmp36) => mul(fl31, fr32) case mul(tmp35, tmp36) => mul(fl31, fr32) case neg(tmp35) => mul(fl31, fr32) case eq(tmp35, tmp36) => mul(fl31, fr32) case lt(tmp35, tmp36) => mul(fl31, fr32) case ifZero(tmp35, tmp36, tmp37) => mul(fl31, fr32) case letBind(tmp35, tmp36, tmp37) => mul(fl31, fr32) }) case neg(tmp33) => (match fr32 { case literal(tmp34) => (if (tmp34 == 0) then literal(0) else (if (tmp34 == 1) then fl31 else mul(fl31, fr32))) case variable(tmp34) => mul(fl31, fr32) case add(tmp34, tmp35) => mul(fl31, fr32) case sub(tmp34, tmp35) => mul(fl31, fr32) case mul(tmp34, tmp35) => mul(fl31, fr32) case neg(tmp34) => mul(fl31, fr32) case eq(tmp34, tmp35) => mul(fl31, fr32) case lt(tmp34, tmp35) => mul(fl31, fr32) case ifZero(tmp34, tmp35, tmp36) => mul(fl31, fr32) case letBind(tmp34, tmp35, tmp36) => mul(fl31, fr32) }) case eq(tmp33, tmp34) => (match fr32 { case literal(tmp35) => (if (tmp35 == 0) then literal(0) else (if (tmp35 == 1) then fl31 else mul(fl31, fr32))) case variable(tmp35) => mul(fl31, fr32) case add(tmp35, tmp36) => mul(fl31, fr32) case sub(tmp35, tmp36) => mul(fl31, fr32) case mul(tmp35, tmp36) => mul(fl31, fr32) case neg(tmp35) => mul(fl31, fr32) case eq(tmp35, tmp36) => mul(fl31, fr32) case lt(tmp35, tmp36) => mul(fl31, fr32) case ifZero(tmp35, tmp36, tmp37) => mul(fl31, fr32) case letBind(tmp35, tmp36, tmp37) => mul(fl31, fr32) }) case lt(tmp33, tmp34) => (match fr32 { case literal(tmp35) => (if (tmp35 == 0) then literal(0) else (if (tmp35 == 1) then fl31 else mul(fl31, fr32))) case variable(tmp35) => mul(fl31, fr32) case add(tmp35, tmp36) => mul(fl31, fr32) case sub(tmp35, tmp36) => mul(fl31, fr32) case mul(tmp35, tmp36) => mul(fl31, fr32) case neg(tmp35) => mul(fl31, fr32) case eq(tmp35, tmp36) => mul(fl31, fr32) case lt(tmp35, tmp36) => mul(fl31, fr32) case ifZero(tmp35, tmp36, tmp37) => mul(fl31, fr32) case letBind(tmp35, tmp36, tmp37) => mul(fl31, fr32) }) case ifZero(tmp33, tmp34, tmp35) => (match fr32 { case literal(tmp36) => (if (tmp36 == 0) then literal(0) else (if (tmp36 == 1) then fl31 else mul(fl31, fr32))) case variable(tmp36) => mul(fl31, fr32) case add(tmp36, tmp37) => mul(fl31, fr32) case sub(tmp36, tmp37) => mul(fl31, fr32) case mul(tmp36, tmp37) => mul(fl31, fr32) case neg(tmp36) => mul(fl31, fr32) case eq(tmp36, tmp37) => mul(fl31, fr32) case lt(tmp36, tmp37) => mul(fl31, fr32) case ifZero(tmp36, tmp37, tmp38) => mul(fl31, fr32) case letBind(tmp36, tmp37, tmp38) => mul(fl31, fr32) }) case letBind(tmp33, tmp34, tmp35) => (match fr32 { case literal(tmp36) => (if (tmp36 == 0) then literal(0) else (if (tmp36 == 1) then fl31 else mul(fl31, fr32))) case variable(tmp36) => mul(fl31, fr32) case add(tmp36, tmp37) => mul(fl31, fr32) case sub(tmp36, tmp37) => mul(fl31, fr32) case mul(tmp36, tmp37) => mul(fl31, fr32) case neg(tmp36) => mul(fl31, fr32) case eq(tmp36, tmp37) => mul(fl31, fr32) case lt(tmp36, tmp37) => mul(fl31, fr32) case ifZero(tmp36, tmp37, tmp38) => mul(fl31, fr32) case letBind(tmp36, tmp37, tmp38) => mul(fl31, fr32) }) }))) case neg(tmp29) => (var fi30 := Expr_constantFold(tmp29); (match fi30 { case literal(tmp31) => literal((-tmp31)) case neg(tmp31) => tmp31 case variable(tmp31) => neg(fi30) case add(tmp31, tmp32) => neg(fi30) case sub(tmp31, tmp32) => neg(fi30) case mul(tmp31, tmp32) => neg(fi30) case eq(tmp31, tmp32) => neg(fi30) case lt(tmp31, tmp32) => neg(fi30) case ifZero(tmp31, tmp32, tmp33) => neg(fi30) case letBind(tmp31, tmp32, tmp33) => neg(fi30) })) case eq(tmp29, tmp30) => (var fl31 := Expr_constantFold(tmp29); (var fr32 := Expr_constantFold(tmp30); (match fl31 { case literal(tmp33) => (match fr32 { case literal(tmp34) => literal((if (tmp33 == tmp34) then 1 else 0)) case variable(tmp34) => eq(fl31, fr32) case add(tmp34, tmp35) => eq(fl31, fr32) case sub(tmp34, tmp35) => eq(fl31, fr32) case mul(tmp34, tmp35) => eq(fl31, fr32) case neg(tmp34) => eq(fl31, fr32) case eq(tmp34, tmp35) => eq(fl31, fr32) case lt(tmp34, tmp35) => eq(fl31, fr32) case ifZero(tmp34, tmp35, tmp36) => eq(fl31, fr32) case letBind(tmp34, tmp35, tmp36) => eq(fl31, fr32) }) case variable(tmp33) => eq(fl31, fr32) case add(tmp33, tmp34) => eq(fl31, fr32) case sub(tmp33, tmp34) => eq(fl31, fr32) case mul(tmp33, tmp34) => eq(fl31, fr32) case neg(tmp33) => eq(fl31, fr32) case eq(tmp33, tmp34) => eq(fl31, fr32) case lt(tmp33, tmp34) => eq(fl31, fr32) case ifZero(tmp33, tmp34, tmp35) => eq(fl31, fr32) case letBind(tmp33, tmp34, tmp35) => eq(fl31, fr32) }))) case lt(tmp29, tmp30) => (var fl31 := Expr_constantFold(tmp29); (var fr32 := Expr_constantFold(tmp30); (match fl31 { case literal(tmp33) => (match fr32 { case literal(tmp34) => literal((if (tmp33 < tmp34) then 1 else 0)) case variable(tmp34) => lt(fl31, fr32) case add(tmp34, tmp35) => lt(fl31, fr32) case sub(tmp34, tmp35) => lt(fl31, fr32) case mul(tmp34, tmp35) => lt(fl31, fr32) case neg(tmp34) => lt(fl31, fr32) case eq(tmp34, tmp35) => lt(fl31, fr32) case lt(tmp34, tmp35) => lt(fl31, fr32) case ifZero(tmp34, tmp35, tmp36) => lt(fl31, fr32) case letBind(tmp34, tmp35, tmp36) => lt(fl31, fr32) }) case variable(tmp33) => lt(fl31, fr32) case add(tmp33, tmp34) => lt(fl31, fr32) case sub(tmp33, tmp34) => lt(fl31, fr32) case mul(tmp33, tmp34) => lt(fl31, fr32) case neg(tmp33) => lt(fl31, fr32) case eq(tmp33, tmp34) => lt(fl31, fr32) case lt(tmp33, tmp34) => lt(fl31, fr32) case ifZero(tmp33, tmp34, tmp35) => lt(fl31, fr32) case letBind(tmp33, tmp34, tmp35) => lt(fl31, fr32) }))) case ifZero(tmp29, tmp30, tmp31) => (var fc32 := Expr_constantFold(tmp29); (var ft33 := Expr_constantFold(tmp30); (var fe34 := Expr_constantFold(tmp31); (match fc32 { case literal(tmp35) => (if (tmp35 == 0) then ft33 else fe34) case variable(tmp35) => ifZero(fc32, ft33, fe34) case add(tmp35, tmp36) => ifZero(fc32, ft33, fe34) case sub(tmp35, tmp36) => ifZero(fc32, ft33, fe34) case mul(tmp35, tmp36) => ifZero(fc32, ft33, fe34) case neg(tmp35) => ifZero(fc32, ft33, fe34) case eq(tmp35, tmp36) => ifZero(fc32, ft33, fe34) case lt(tmp35, tmp36) => ifZero(fc32, ft33, fe34) case ifZero(tmp35, tmp36, tmp37) => ifZero(fc32, ft33, fe34) case letBind(tmp35, tmp36, tmp37) => ifZero(fc32, ft33, fe34) })))) case letBind(tmp29, tmp30, tmp31) => letBind(tmp29, Expr_constantFold(tmp30), Expr_constantFold(tmp31)) })
+  (match self { case literal(tmp1) => self case variable(tmp1) => self case add(tmp1, tmp2) => (var fl4 := Expr_constantFold(tmp1); (var fr4 := Expr_constantFold(tmp2); (match fl4 { case literal(tmp3) => (match fr4 { case literal(tmp4) => literal((tmp3 + tmp4)) case variable(tmp4) => (if (tmp3 == 0) then fr4 else add(fl4, fr4)) case add(tmp4, tmp5) => (if (tmp3 == 0) then fr4 else add(fl4, fr4)) case sub(tmp4, tmp5) => (if (tmp3 == 0) then fr4 else add(fl4, fr4)) case mul(tmp4, tmp5) => (if (tmp3 == 0) then fr4 else add(fl4, fr4)) case neg(tmp4) => (if (tmp3 == 0) then fr4 else add(fl4, fr4)) case eq(tmp4, tmp5) => (if (tmp3 == 0) then fr4 else add(fl4, fr4)) case lt(tmp4, tmp5) => (if (tmp3 == 0) then fr4 else add(fl4, fr4)) case ifZero(tmp4, tmp5, tmp6) => (if (tmp3 == 0) then fr4 else add(fl4, fr4)) case letBind(tmp4, tmp5, tmp6) => (if (tmp3 == 0) then fr4 else add(fl4, fr4)) }) case variable(tmp3) => (match fr4 { case literal(tmp4) => (if (tmp4 == 0) then fl4 else add(fl4, fr4)) case variable(tmp4) => add(fl4, fr4) case add(tmp4, tmp5) => add(fl4, fr4) case sub(tmp4, tmp5) => add(fl4, fr4) case mul(tmp4, tmp5) => add(fl4, fr4) case neg(tmp4) => add(fl4, fr4) case eq(tmp4, tmp5) => add(fl4, fr4) case lt(tmp4, tmp5) => add(fl4, fr4) case ifZero(tmp4, tmp5, tmp6) => add(fl4, fr4) case letBind(tmp4, tmp5, tmp6) => add(fl4, fr4) }) case add(tmp3, tmp4) => (match fr4 { case literal(tmp5) => (if (tmp5 == 0) then fl4 else add(fl4, fr4)) case variable(tmp5) => add(fl4, fr4) case add(tmp5, tmp6) => add(fl4, fr4) case sub(tmp5, tmp6) => add(fl4, fr4) case mul(tmp5, tmp6) => add(fl4, fr4) case neg(tmp5) => add(fl4, fr4) case eq(tmp5, tmp6) => add(fl4, fr4) case lt(tmp5, tmp6) => add(fl4, fr4) case ifZero(tmp5, tmp6, tmp7) => add(fl4, fr4) case letBind(tmp5, tmp6, tmp7) => add(fl4, fr4) }) case sub(tmp3, tmp4) => (match fr4 { case literal(tmp5) => (if (tmp5 == 0) then fl4 else add(fl4, fr4)) case variable(tmp5) => add(fl4, fr4) case add(tmp5, tmp6) => add(fl4, fr4) case sub(tmp5, tmp6) => add(fl4, fr4) case mul(tmp5, tmp6) => add(fl4, fr4) case neg(tmp5) => add(fl4, fr4) case eq(tmp5, tmp6) => add(fl4, fr4) case lt(tmp5, tmp6) => add(fl4, fr4) case ifZero(tmp5, tmp6, tmp7) => add(fl4, fr4) case letBind(tmp5, tmp6, tmp7) => add(fl4, fr4) }) case mul(tmp3, tmp4) => (match fr4 { case literal(tmp5) => (if (tmp5 == 0) then fl4 else add(fl4, fr4)) case variable(tmp5) => add(fl4, fr4) case add(tmp5, tmp6) => add(fl4, fr4) case sub(tmp5, tmp6) => add(fl4, fr4) case mul(tmp5, tmp6) => add(fl4, fr4) case neg(tmp5) => add(fl4, fr4) case eq(tmp5, tmp6) => add(fl4, fr4) case lt(tmp5, tmp6) => add(fl4, fr4) case ifZero(tmp5, tmp6, tmp7) => add(fl4, fr4) case letBind(tmp5, tmp6, tmp7) => add(fl4, fr4) }) case neg(tmp3) => (match fr4 { case literal(tmp4) => (if (tmp4 == 0) then fl4 else add(fl4, fr4)) case variable(tmp4) => add(fl4, fr4) case add(tmp4, tmp5) => add(fl4, fr4) case sub(tmp4, tmp5) => add(fl4, fr4) case mul(tmp4, tmp5) => add(fl4, fr4) case neg(tmp4) => add(fl4, fr4) case eq(tmp4, tmp5) => add(fl4, fr4) case lt(tmp4, tmp5) => add(fl4, fr4) case ifZero(tmp4, tmp5, tmp6) => add(fl4, fr4) case letBind(tmp4, tmp5, tmp6) => add(fl4, fr4) }) case eq(tmp3, tmp4) => (match fr4 { case literal(tmp5) => (if (tmp5 == 0) then fl4 else add(fl4, fr4)) case variable(tmp5) => add(fl4, fr4) case add(tmp5, tmp6) => add(fl4, fr4) case sub(tmp5, tmp6) => add(fl4, fr4) case mul(tmp5, tmp6) => add(fl4, fr4) case neg(tmp5) => add(fl4, fr4) case eq(tmp5, tmp6) => add(fl4, fr4) case lt(tmp5, tmp6) => add(fl4, fr4) case ifZero(tmp5, tmp6, tmp7) => add(fl4, fr4) case letBind(tmp5, tmp6, tmp7) => add(fl4, fr4) }) case lt(tmp3, tmp4) => (match fr4 { case literal(tmp5) => (if (tmp5 == 0) then fl4 else add(fl4, fr4)) case variable(tmp5) => add(fl4, fr4) case add(tmp5, tmp6) => add(fl4, fr4) case sub(tmp5, tmp6) => add(fl4, fr4) case mul(tmp5, tmp6) => add(fl4, fr4) case neg(tmp5) => add(fl4, fr4) case eq(tmp5, tmp6) => add(fl4, fr4) case lt(tmp5, tmp6) => add(fl4, fr4) case ifZero(tmp5, tmp6, tmp7) => add(fl4, fr4) case letBind(tmp5, tmp6, tmp7) => add(fl4, fr4) }) case ifZero(tmp3, tmp4, tmp5) => (match fr4 { case literal(tmp6) => (if (tmp6 == 0) then fl4 else add(fl4, fr4)) case variable(tmp6) => add(fl4, fr4) case add(tmp6, tmp7) => add(fl4, fr4) case sub(tmp6, tmp7) => add(fl4, fr4) case mul(tmp6, tmp7) => add(fl4, fr4) case neg(tmp6) => add(fl4, fr4) case eq(tmp6, tmp7) => add(fl4, fr4) case lt(tmp6, tmp7) => add(fl4, fr4) case ifZero(tmp6, tmp7, tmp8) => add(fl4, fr4) case letBind(tmp6, tmp7, tmp8) => add(fl4, fr4) }) case letBind(tmp3, tmp4, tmp5) => (match fr4 { case literal(tmp6) => (if (tmp6 == 0) then fl4 else add(fl4, fr4)) case variable(tmp6) => add(fl4, fr4) case add(tmp6, tmp7) => add(fl4, fr4) case sub(tmp6, tmp7) => add(fl4, fr4) case mul(tmp6, tmp7) => add(fl4, fr4) case neg(tmp6) => add(fl4, fr4) case eq(tmp6, tmp7) => add(fl4, fr4) case lt(tmp6, tmp7) => add(fl4, fr4) case ifZero(tmp6, tmp7, tmp8) => add(fl4, fr4) case letBind(tmp6, tmp7, tmp8) => add(fl4, fr4) }) }))) case sub(tmp1, tmp2) => (var fl4 := Expr_constantFold(tmp1); (var fr4 := Expr_constantFold(tmp2); (match fl4 { case literal(tmp3) => (match fr4 { case literal(tmp4) => literal((tmp3 - tmp4)) case variable(tmp4) => sub(fl4, fr4) case add(tmp4, tmp5) => sub(fl4, fr4) case sub(tmp4, tmp5) => sub(fl4, fr4) case mul(tmp4, tmp5) => sub(fl4, fr4) case neg(tmp4) => sub(fl4, fr4) case eq(tmp4, tmp5) => sub(fl4, fr4) case lt(tmp4, tmp5) => sub(fl4, fr4) case ifZero(tmp4, tmp5, tmp6) => sub(fl4, fr4) case letBind(tmp4, tmp5, tmp6) => sub(fl4, fr4) }) case variable(tmp3) => (match fr4 { case literal(tmp4) => (if (tmp4 == 0) then fl4 else sub(fl4, fr4)) case variable(tmp4) => sub(fl4, fr4) case add(tmp4, tmp5) => sub(fl4, fr4) case sub(tmp4, tmp5) => sub(fl4, fr4) case mul(tmp4, tmp5) => sub(fl4, fr4) case neg(tmp4) => sub(fl4, fr4) case eq(tmp4, tmp5) => sub(fl4, fr4) case lt(tmp4, tmp5) => sub(fl4, fr4) case ifZero(tmp4, tmp5, tmp6) => sub(fl4, fr4) case letBind(tmp4, tmp5, tmp6) => sub(fl4, fr4) }) case add(tmp3, tmp4) => (match fr4 { case literal(tmp5) => (if (tmp5 == 0) then fl4 else sub(fl4, fr4)) case variable(tmp5) => sub(fl4, fr4) case add(tmp5, tmp6) => sub(fl4, fr4) case sub(tmp5, tmp6) => sub(fl4, fr4) case mul(tmp5, tmp6) => sub(fl4, fr4) case neg(tmp5) => sub(fl4, fr4) case eq(tmp5, tmp6) => sub(fl4, fr4) case lt(tmp5, tmp6) => sub(fl4, fr4) case ifZero(tmp5, tmp6, tmp7) => sub(fl4, fr4) case letBind(tmp5, tmp6, tmp7) => sub(fl4, fr4) }) case sub(tmp3, tmp4) => (match fr4 { case literal(tmp5) => (if (tmp5 == 0) then fl4 else sub(fl4, fr4)) case variable(tmp5) => sub(fl4, fr4) case add(tmp5, tmp6) => sub(fl4, fr4) case sub(tmp5, tmp6) => sub(fl4, fr4) case mul(tmp5, tmp6) => sub(fl4, fr4) case neg(tmp5) => sub(fl4, fr4) case eq(tmp5, tmp6) => sub(fl4, fr4) case lt(tmp5, tmp6) => sub(fl4, fr4) case ifZero(tmp5, tmp6, tmp7) => sub(fl4, fr4) case letBind(tmp5, tmp6, tmp7) => sub(fl4, fr4) }) case mul(tmp3, tmp4) => (match fr4 { case literal(tmp5) => (if (tmp5 == 0) then fl4 else sub(fl4, fr4)) case variable(tmp5) => sub(fl4, fr4) case add(tmp5, tmp6) => sub(fl4, fr4) case sub(tmp5, tmp6) => sub(fl4, fr4) case mul(tmp5, tmp6) => sub(fl4, fr4) case neg(tmp5) => sub(fl4, fr4) case eq(tmp5, tmp6) => sub(fl4, fr4) case lt(tmp5, tmp6) => sub(fl4, fr4) case ifZero(tmp5, tmp6, tmp7) => sub(fl4, fr4) case letBind(tmp5, tmp6, tmp7) => sub(fl4, fr4) }) case neg(tmp3) => (match fr4 { case literal(tmp4) => (if (tmp4 == 0) then fl4 else sub(fl4, fr4)) case variable(tmp4) => sub(fl4, fr4) case add(tmp4, tmp5) => sub(fl4, fr4) case sub(tmp4, tmp5) => sub(fl4, fr4) case mul(tmp4, tmp5) => sub(fl4, fr4) case neg(tmp4) => sub(fl4, fr4) case eq(tmp4, tmp5) => sub(fl4, fr4) case lt(tmp4, tmp5) => sub(fl4, fr4) case ifZero(tmp4, tmp5, tmp6) => sub(fl4, fr4) case letBind(tmp4, tmp5, tmp6) => sub(fl4, fr4) }) case eq(tmp3, tmp4) => (match fr4 { case literal(tmp5) => (if (tmp5 == 0) then fl4 else sub(fl4, fr4)) case variable(tmp5) => sub(fl4, fr4) case add(tmp5, tmp6) => sub(fl4, fr4) case sub(tmp5, tmp6) => sub(fl4, fr4) case mul(tmp5, tmp6) => sub(fl4, fr4) case neg(tmp5) => sub(fl4, fr4) case eq(tmp5, tmp6) => sub(fl4, fr4) case lt(tmp5, tmp6) => sub(fl4, fr4) case ifZero(tmp5, tmp6, tmp7) => sub(fl4, fr4) case letBind(tmp5, tmp6, tmp7) => sub(fl4, fr4) }) case lt(tmp3, tmp4) => (match fr4 { case literal(tmp5) => (if (tmp5 == 0) then fl4 else sub(fl4, fr4)) case variable(tmp5) => sub(fl4, fr4) case add(tmp5, tmp6) => sub(fl4, fr4) case sub(tmp5, tmp6) => sub(fl4, fr4) case mul(tmp5, tmp6) => sub(fl4, fr4) case neg(tmp5) => sub(fl4, fr4) case eq(tmp5, tmp6) => sub(fl4, fr4) case lt(tmp5, tmp6) => sub(fl4, fr4) case ifZero(tmp5, tmp6, tmp7) => sub(fl4, fr4) case letBind(tmp5, tmp6, tmp7) => sub(fl4, fr4) }) case ifZero(tmp3, tmp4, tmp5) => (match fr4 { case literal(tmp6) => (if (tmp6 == 0) then fl4 else sub(fl4, fr4)) case variable(tmp6) => sub(fl4, fr4) case add(tmp6, tmp7) => sub(fl4, fr4) case sub(tmp6, tmp7) => sub(fl4, fr4) case mul(tmp6, tmp7) => sub(fl4, fr4) case neg(tmp6) => sub(fl4, fr4) case eq(tmp6, tmp7) => sub(fl4, fr4) case lt(tmp6, tmp7) => sub(fl4, fr4) case ifZero(tmp6, tmp7, tmp8) => sub(fl4, fr4) case letBind(tmp6, tmp7, tmp8) => sub(fl4, fr4) }) case letBind(tmp3, tmp4, tmp5) => (match fr4 { case literal(tmp6) => (if (tmp6 == 0) then fl4 else sub(fl4, fr4)) case variable(tmp6) => sub(fl4, fr4) case add(tmp6, tmp7) => sub(fl4, fr4) case sub(tmp6, tmp7) => sub(fl4, fr4) case mul(tmp6, tmp7) => sub(fl4, fr4) case neg(tmp6) => sub(fl4, fr4) case eq(tmp6, tmp7) => sub(fl4, fr4) case lt(tmp6, tmp7) => sub(fl4, fr4) case ifZero(tmp6, tmp7, tmp8) => sub(fl4, fr4) case letBind(tmp6, tmp7, tmp8) => sub(fl4, fr4) }) }))) case mul(tmp1, tmp2) => (var fl4 := Expr_constantFold(tmp1); (var fr4 := Expr_constantFold(tmp2); (match fl4 { case literal(tmp3) => (if (tmp3 == 0) then literal(0) else (match fr4 { case literal(tmp4) => literal((tmp3 * tmp4)) case variable(tmp4) => (if (tmp3 == 1) then fr4 else mul(fl4, fr4)) case add(tmp4, tmp5) => (if (tmp3 == 1) then fr4 else mul(fl4, fr4)) case sub(tmp4, tmp5) => (if (tmp3 == 1) then fr4 else mul(fl4, fr4)) case mul(tmp4, tmp5) => (if (tmp3 == 1) then fr4 else mul(fl4, fr4)) case neg(tmp4) => (if (tmp3 == 1) then fr4 else mul(fl4, fr4)) case eq(tmp4, tmp5) => (if (tmp3 == 1) then fr4 else mul(fl4, fr4)) case lt(tmp4, tmp5) => (if (tmp3 == 1) then fr4 else mul(fl4, fr4)) case ifZero(tmp4, tmp5, tmp6) => (if (tmp3 == 1) then fr4 else mul(fl4, fr4)) case letBind(tmp4, tmp5, tmp6) => (if (tmp3 == 1) then fr4 else mul(fl4, fr4)) })) case variable(tmp3) => (match fr4 { case literal(tmp4) => (if (tmp4 == 0) then literal(0) else (if (tmp4 == 1) then fl4 else mul(fl4, fr4))) case variable(tmp4) => mul(fl4, fr4) case add(tmp4, tmp5) => mul(fl4, fr4) case sub(tmp4, tmp5) => mul(fl4, fr4) case mul(tmp4, tmp5) => mul(fl4, fr4) case neg(tmp4) => mul(fl4, fr4) case eq(tmp4, tmp5) => mul(fl4, fr4) case lt(tmp4, tmp5) => mul(fl4, fr4) case ifZero(tmp4, tmp5, tmp6) => mul(fl4, fr4) case letBind(tmp4, tmp5, tmp6) => mul(fl4, fr4) }) case add(tmp3, tmp4) => (match fr4 { case literal(tmp5) => (if (tmp5 == 0) then literal(0) else (if (tmp5 == 1) then fl4 else mul(fl4, fr4))) case variable(tmp5) => mul(fl4, fr4) case add(tmp5, tmp6) => mul(fl4, fr4) case sub(tmp5, tmp6) => mul(fl4, fr4) case mul(tmp5, tmp6) => mul(fl4, fr4) case neg(tmp5) => mul(fl4, fr4) case eq(tmp5, tmp6) => mul(fl4, fr4) case lt(tmp5, tmp6) => mul(fl4, fr4) case ifZero(tmp5, tmp6, tmp7) => mul(fl4, fr4) case letBind(tmp5, tmp6, tmp7) => mul(fl4, fr4) }) case sub(tmp3, tmp4) => (match fr4 { case literal(tmp5) => (if (tmp5 == 0) then literal(0) else (if (tmp5 == 1) then fl4 else mul(fl4, fr4))) case variable(tmp5) => mul(fl4, fr4) case add(tmp5, tmp6) => mul(fl4, fr4) case sub(tmp5, tmp6) => mul(fl4, fr4) case mul(tmp5, tmp6) => mul(fl4, fr4) case neg(tmp5) => mul(fl4, fr4) case eq(tmp5, tmp6) => mul(fl4, fr4) case lt(tmp5, tmp6) => mul(fl4, fr4) case ifZero(tmp5, tmp6, tmp7) => mul(fl4, fr4) case letBind(tmp5, tmp6, tmp7) => mul(fl4, fr4) }) case mul(tmp3, tmp4) => (match fr4 { case literal(tmp5) => (if (tmp5 == 0) then literal(0) else (if (tmp5 == 1) then fl4 else mul(fl4, fr4))) case variable(tmp5) => mul(fl4, fr4) case add(tmp5, tmp6) => mul(fl4, fr4) case sub(tmp5, tmp6) => mul(fl4, fr4) case mul(tmp5, tmp6) => mul(fl4, fr4) case neg(tmp5) => mul(fl4, fr4) case eq(tmp5, tmp6) => mul(fl4, fr4) case lt(tmp5, tmp6) => mul(fl4, fr4) case ifZero(tmp5, tmp6, tmp7) => mul(fl4, fr4) case letBind(tmp5, tmp6, tmp7) => mul(fl4, fr4) }) case neg(tmp3) => (match fr4 { case literal(tmp4) => (if (tmp4 == 0) then literal(0) else (if (tmp4 == 1) then fl4 else mul(fl4, fr4))) case variable(tmp4) => mul(fl4, fr4) case add(tmp4, tmp5) => mul(fl4, fr4) case sub(tmp4, tmp5) => mul(fl4, fr4) case mul(tmp4, tmp5) => mul(fl4, fr4) case neg(tmp4) => mul(fl4, fr4) case eq(tmp4, tmp5) => mul(fl4, fr4) case lt(tmp4, tmp5) => mul(fl4, fr4) case ifZero(tmp4, tmp5, tmp6) => mul(fl4, fr4) case letBind(tmp4, tmp5, tmp6) => mul(fl4, fr4) }) case eq(tmp3, tmp4) => (match fr4 { case literal(tmp5) => (if (tmp5 == 0) then literal(0) else (if (tmp5 == 1) then fl4 else mul(fl4, fr4))) case variable(tmp5) => mul(fl4, fr4) case add(tmp5, tmp6) => mul(fl4, fr4) case sub(tmp5, tmp6) => mul(fl4, fr4) case mul(tmp5, tmp6) => mul(fl4, fr4) case neg(tmp5) => mul(fl4, fr4) case eq(tmp5, tmp6) => mul(fl4, fr4) case lt(tmp5, tmp6) => mul(fl4, fr4) case ifZero(tmp5, tmp6, tmp7) => mul(fl4, fr4) case letBind(tmp5, tmp6, tmp7) => mul(fl4, fr4) }) case lt(tmp3, tmp4) => (match fr4 { case literal(tmp5) => (if (tmp5 == 0) then literal(0) else (if (tmp5 == 1) then fl4 else mul(fl4, fr4))) case variable(tmp5) => mul(fl4, fr4) case add(tmp5, tmp6) => mul(fl4, fr4) case sub(tmp5, tmp6) => mul(fl4, fr4) case mul(tmp5, tmp6) => mul(fl4, fr4) case neg(tmp5) => mul(fl4, fr4) case eq(tmp5, tmp6) => mul(fl4, fr4) case lt(tmp5, tmp6) => mul(fl4, fr4) case ifZero(tmp5, tmp6, tmp7) => mul(fl4, fr4) case letBind(tmp5, tmp6, tmp7) => mul(fl4, fr4) }) case ifZero(tmp3, tmp4, tmp5) => (match fr4 { case literal(tmp6) => (if (tmp6 == 0) then literal(0) else (if (tmp6 == 1) then fl4 else mul(fl4, fr4))) case variable(tmp6) => mul(fl4, fr4) case add(tmp6, tmp7) => mul(fl4, fr4) case sub(tmp6, tmp7) => mul(fl4, fr4) case mul(tmp6, tmp7) => mul(fl4, fr4) case neg(tmp6) => mul(fl4, fr4) case eq(tmp6, tmp7) => mul(fl4, fr4) case lt(tmp6, tmp7) => mul(fl4, fr4) case ifZero(tmp6, tmp7, tmp8) => mul(fl4, fr4) case letBind(tmp6, tmp7, tmp8) => mul(fl4, fr4) }) case letBind(tmp3, tmp4, tmp5) => (match fr4 { case literal(tmp6) => (if (tmp6 == 0) then literal(0) else (if (tmp6 == 1) then fl4 else mul(fl4, fr4))) case variable(tmp6) => mul(fl4, fr4) case add(tmp6, tmp7) => mul(fl4, fr4) case sub(tmp6, tmp7) => mul(fl4, fr4) case mul(tmp6, tmp7) => mul(fl4, fr4) case neg(tmp6) => mul(fl4, fr4) case eq(tmp6, tmp7) => mul(fl4, fr4) case lt(tmp6, tmp7) => mul(fl4, fr4) case ifZero(tmp6, tmp7, tmp8) => mul(fl4, fr4) case letBind(tmp6, tmp7, tmp8) => mul(fl4, fr4) }) }))) case neg(tmp1) => (var fi0 := Expr_constantFold(tmp1); (match fi0 { case literal(tmp2) => literal((-tmp2)) case neg(tmp2) => tmp2 case variable(tmp2) => neg(fi0) case add(tmp2, tmp3) => neg(fi0) case sub(tmp2, tmp3) => neg(fi0) case mul(tmp2, tmp3) => neg(fi0) case eq(tmp2, tmp3) => neg(fi0) case lt(tmp2, tmp3) => neg(fi0) case ifZero(tmp2, tmp3, tmp4) => neg(fi0) case letBind(tmp2, tmp3, tmp4) => neg(fi0) })) case eq(tmp1, tmp2) => (var fl4 := Expr_constantFold(tmp1); (var fr4 := Expr_constantFold(tmp2); (match fl4 { case literal(tmp3) => (match fr4 { case literal(tmp4) => literal((if (tmp3 == tmp4) then 1 else 0)) case variable(tmp4) => eq(fl4, fr4) case add(tmp4, tmp5) => eq(fl4, fr4) case sub(tmp4, tmp5) => eq(fl4, fr4) case mul(tmp4, tmp5) => eq(fl4, fr4) case neg(tmp4) => eq(fl4, fr4) case eq(tmp4, tmp5) => eq(fl4, fr4) case lt(tmp4, tmp5) => eq(fl4, fr4) case ifZero(tmp4, tmp5, tmp6) => eq(fl4, fr4) case letBind(tmp4, tmp5, tmp6) => eq(fl4, fr4) }) case variable(tmp3) => eq(fl4, fr4) case add(tmp3, tmp4) => eq(fl4, fr4) case sub(tmp3, tmp4) => eq(fl4, fr4) case mul(tmp3, tmp4) => eq(fl4, fr4) case neg(tmp3) => eq(fl4, fr4) case eq(tmp3, tmp4) => eq(fl4, fr4) case lt(tmp3, tmp4) => eq(fl4, fr4) case ifZero(tmp3, tmp4, tmp5) => eq(fl4, fr4) case letBind(tmp3, tmp4, tmp5) => eq(fl4, fr4) }))) case lt(tmp1, tmp2) => (var fl4 := Expr_constantFold(tmp1); (var fr4 := Expr_constantFold(tmp2); (match fl4 { case literal(tmp3) => (match fr4 { case literal(tmp4) => literal((if (tmp3 < tmp4) then 1 else 0)) case variable(tmp4) => lt(fl4, fr4) case add(tmp4, tmp5) => lt(fl4, fr4) case sub(tmp4, tmp5) => lt(fl4, fr4) case mul(tmp4, tmp5) => lt(fl4, fr4) case neg(tmp4) => lt(fl4, fr4) case eq(tmp4, tmp5) => lt(fl4, fr4) case lt(tmp4, tmp5) => lt(fl4, fr4) case ifZero(tmp4, tmp5, tmp6) => lt(fl4, fr4) case letBind(tmp4, tmp5, tmp6) => lt(fl4, fr4) }) case variable(tmp3) => lt(fl4, fr4) case add(tmp3, tmp4) => lt(fl4, fr4) case sub(tmp3, tmp4) => lt(fl4, fr4) case mul(tmp3, tmp4) => lt(fl4, fr4) case neg(tmp3) => lt(fl4, fr4) case eq(tmp3, tmp4) => lt(fl4, fr4) case lt(tmp3, tmp4) => lt(fl4, fr4) case ifZero(tmp3, tmp4, tmp5) => lt(fl4, fr4) case letBind(tmp3, tmp4, tmp5) => lt(fl4, fr4) }))) case ifZero(tmp1, tmp2, tmp3) => (var fc0 := Expr_constantFold(tmp1); (var ft0 := Expr_constantFold(tmp2); (var fe0 := Expr_constantFold(tmp3); (match fc0 { case literal(tmp4) => (if (tmp4 == 0) then ft0 else fe0) case variable(tmp4) => ifZero(fc0, ft0, fe0) case add(tmp4, tmp5) => ifZero(fc0, ft0, fe0) case sub(tmp4, tmp5) => ifZero(fc0, ft0, fe0) case mul(tmp4, tmp5) => ifZero(fc0, ft0, fe0) case neg(tmp4) => ifZero(fc0, ft0, fe0) case eq(tmp4, tmp5) => ifZero(fc0, ft0, fe0) case lt(tmp4, tmp5) => ifZero(fc0, ft0, fe0) case ifZero(tmp4, tmp5, tmp6) => ifZero(fc0, ft0, fe0) case letBind(tmp4, tmp5, tmp6) => ifZero(fc0, ft0, fe0) })))) case letBind(tmp1, tmp2, tmp3) => letBind(tmp1, Expr_constantFold(tmp2), Expr_constantFold(tmp3)) })
 }
 by method {
   match self {
-    case literal(tmp29) => {
+    case literal(tmp1) => {
       return self;
     }
-    case variable(tmp30) => {
+    case variable(tmp2) => {
       return self;
     }
-    case add(tmp31, tmp32) => {
-      var lhs: Expr := tmp31;
-      var rhs: Expr := tmp32;
-      var tmp33: Expr := Expr_constantFold(lhs);
-      var fl: Expr := tmp33;
-      var tmp34: Expr := Expr_constantFold(rhs);
-      var fr: Expr := tmp34;
+    case add(tmp3, tmp4) => {
+      var lhs: Expr := tmp3;
+      var rhs: Expr := tmp4;
+      var tmp5: Expr := Expr_constantFold(lhs);
+      var fl: Expr := tmp5;
+      var tmp6: Expr := Expr_constantFold(rhs);
+      var fr: Expr := tmp6;
       match fl {
-        case literal(tmp35) => {
-          var a: int := tmp35;
+        case literal(tmp7) => {
+          var a: int := tmp7;
           match fr {
-            case literal(tmp36) => {
-              var b: int := tmp36;
-              var tmp37: int := (a + b);
-              var tmp38: Expr := literal(tmp37);
-              return tmp38;
+            case literal(tmp8) => {
+              var b: int := tmp8;
+              var tmp9: int := (a + b);
+              var tmp10: Expr := literal(tmp9);
+              return tmp10;
             }
-            case variable(tmp39) => {
-              var tmp40: int := 0;
-              var tmp41: Expr;
-              if (a == tmp40) {
-                tmp41 := fr;
+            case variable(tmp11) => {
+              var tmp12: int := 0;
+              var tmp13: Expr;
+              if (a == tmp12) {
+                tmp13 := fr;
               } else {
-                var tmp42: Expr := add(fl, fr);
-                tmp41 := tmp42;
+                var tmp14: Expr := add(fl, fr);
+                tmp13 := tmp14;
               }
-              return tmp41;
+              return tmp13;
             }
-            case add(tmp43, tmp44) => {
-              var tmp45: int := 0;
-              var tmp46: Expr;
-              if (a == tmp45) {
-                tmp46 := fr;
+            case add(tmp15, tmp16) => {
+              var tmp17: int := 0;
+              var tmp18: Expr;
+              if (a == tmp17) {
+                tmp18 := fr;
               } else {
-                var tmp47: Expr := add(fl, fr);
-                tmp46 := tmp47;
+                var tmp19: Expr := add(fl, fr);
+                tmp18 := tmp19;
               }
-              return tmp46;
+              return tmp18;
             }
-            case sub(tmp48, tmp49) => {
-              var tmp50: int := 0;
-              var tmp51: Expr;
-              if (a == tmp50) {
-                tmp51 := fr;
+            case sub(tmp20, tmp21) => {
+              var tmp22: int := 0;
+              var tmp23: Expr;
+              if (a == tmp22) {
+                tmp23 := fr;
               } else {
-                var tmp52: Expr := add(fl, fr);
-                tmp51 := tmp52;
+                var tmp24: Expr := add(fl, fr);
+                tmp23 := tmp24;
               }
-              return tmp51;
+              return tmp23;
             }
-            case mul(tmp53, tmp54) => {
-              var tmp55: int := 0;
-              var tmp56: Expr;
-              if (a == tmp55) {
-                tmp56 := fr;
+            case mul(tmp25, tmp26) => {
+              var tmp27: int := 0;
+              var tmp28: Expr;
+              if (a == tmp27) {
+                tmp28 := fr;
               } else {
-                var tmp57: Expr := add(fl, fr);
-                tmp56 := tmp57;
+                var tmp29: Expr := add(fl, fr);
+                tmp28 := tmp29;
               }
-              return tmp56;
+              return tmp28;
             }
-            case neg(tmp58) => {
-              var tmp59: int := 0;
-              var tmp60: Expr;
-              if (a == tmp59) {
-                tmp60 := fr;
+            case neg(tmp30) => {
+              var tmp31: int := 0;
+              var tmp32: Expr;
+              if (a == tmp31) {
+                tmp32 := fr;
               } else {
-                var tmp61: Expr := add(fl, fr);
-                tmp60 := tmp61;
+                var tmp33: Expr := add(fl, fr);
+                tmp32 := tmp33;
               }
-              return tmp60;
+              return tmp32;
             }
-            case eq(tmp62, tmp63) => {
-              var tmp64: int := 0;
-              var tmp65: Expr;
-              if (a == tmp64) {
-                tmp65 := fr;
+            case eq(tmp34, tmp35) => {
+              var tmp36: int := 0;
+              var tmp37: Expr;
+              if (a == tmp36) {
+                tmp37 := fr;
               } else {
-                var tmp66: Expr := add(fl, fr);
-                tmp65 := tmp66;
+                var tmp38: Expr := add(fl, fr);
+                tmp37 := tmp38;
               }
-              return tmp65;
+              return tmp37;
             }
-            case lt(tmp67, tmp68) => {
-              var tmp69: int := 0;
-              var tmp70: Expr;
-              if (a == tmp69) {
-                tmp70 := fr;
+            case lt(tmp39, tmp40) => {
+              var tmp41: int := 0;
+              var tmp42: Expr;
+              if (a == tmp41) {
+                tmp42 := fr;
               } else {
-                var tmp71: Expr := add(fl, fr);
-                tmp70 := tmp71;
+                var tmp43: Expr := add(fl, fr);
+                tmp42 := tmp43;
               }
-              return tmp70;
+              return tmp42;
             }
-            case ifZero(tmp72, tmp73, tmp74) => {
-              var tmp75: int := 0;
-              var tmp76: Expr;
-              if (a == tmp75) {
-                tmp76 := fr;
+            case ifZero(tmp44, tmp45, tmp46) => {
+              var tmp47: int := 0;
+              var tmp48: Expr;
+              if (a == tmp47) {
+                tmp48 := fr;
               } else {
-                var tmp77: Expr := add(fl, fr);
-                tmp76 := tmp77;
+                var tmp49: Expr := add(fl, fr);
+                tmp48 := tmp49;
               }
-              return tmp76;
+              return tmp48;
             }
-            case letBind(tmp78, tmp79, tmp80) => {
-              var tmp81: int := 0;
-              var tmp82: Expr;
-              if (a == tmp81) {
-                tmp82 := fr;
+            case letBind(tmp50, tmp51, tmp52) => {
+              var tmp53: int := 0;
+              var tmp54: Expr;
+              if (a == tmp53) {
+                tmp54 := fr;
               } else {
-                var tmp83: Expr := add(fl, fr);
-                tmp82 := tmp83;
+                var tmp55: Expr := add(fl, fr);
+                tmp54 := tmp55;
               }
-              return tmp82;
+              return tmp54;
             }
           }
         }
-        case variable(tmp84) => {
+        case variable(tmp56) => {
           match fr {
-            case literal(tmp85) => {
-              var b0: int := tmp85;
-              var tmp86: int := 0;
-              var tmp87: Expr;
-              if (b0 == tmp86) {
-                tmp87 := fl;
+            case literal(tmp57) => {
+              var b0: int := tmp57;
+              var tmp58: int := 0;
+              var tmp59: Expr;
+              if (b0 == tmp58) {
+                tmp59 := fl;
               } else {
-                var tmp88: Expr := add(fl, fr);
-                tmp87 := tmp88;
+                var tmp60: Expr := add(fl, fr);
+                tmp59 := tmp60;
               }
+              return tmp59;
+            }
+            case variable(tmp61) => {
+              var tmp62: Expr := add(fl, fr);
+              return tmp62;
+            }
+            case add(tmp63, tmp64) => {
+              var tmp65: Expr := add(fl, fr);
+              return tmp65;
+            }
+            case sub(tmp66, tmp67) => {
+              var tmp68: Expr := add(fl, fr);
+              return tmp68;
+            }
+            case mul(tmp69, tmp70) => {
+              var tmp71: Expr := add(fl, fr);
+              return tmp71;
+            }
+            case neg(tmp72) => {
+              var tmp73: Expr := add(fl, fr);
+              return tmp73;
+            }
+            case eq(tmp74, tmp75) => {
+              var tmp76: Expr := add(fl, fr);
+              return tmp76;
+            }
+            case lt(tmp77, tmp78) => {
+              var tmp79: Expr := add(fl, fr);
+              return tmp79;
+            }
+            case ifZero(tmp80, tmp81, tmp82) => {
+              var tmp83: Expr := add(fl, fr);
+              return tmp83;
+            }
+            case letBind(tmp84, tmp85, tmp86) => {
+              var tmp87: Expr := add(fl, fr);
               return tmp87;
             }
-            case variable(tmp89) => {
-              var tmp90: Expr := add(fl, fr);
-              return tmp90;
+          }
+        }
+        case add(tmp88, tmp89) => {
+          match fr {
+            case literal(tmp90) => {
+              var b0: int := tmp90;
+              var tmp91: int := 0;
+              var tmp92: Expr;
+              if (b0 == tmp91) {
+                tmp92 := fl;
+              } else {
+                var tmp93: Expr := add(fl, fr);
+                tmp92 := tmp93;
+              }
+              return tmp92;
             }
-            case add(tmp91, tmp92) => {
-              var tmp93: Expr := add(fl, fr);
-              return tmp93;
+            case variable(tmp94) => {
+              var tmp95: Expr := add(fl, fr);
+              return tmp95;
             }
-            case sub(tmp94, tmp95) => {
-              var tmp96: Expr := add(fl, fr);
-              return tmp96;
+            case add(tmp96, tmp97) => {
+              var tmp98: Expr := add(fl, fr);
+              return tmp98;
             }
-            case mul(tmp97, tmp98) => {
-              var tmp99: Expr := add(fl, fr);
-              return tmp99;
-            }
-            case neg(tmp100) => {
+            case sub(tmp99, tmp100) => {
               var tmp101: Expr := add(fl, fr);
               return tmp101;
             }
-            case eq(tmp102, tmp103) => {
+            case mul(tmp102, tmp103) => {
               var tmp104: Expr := add(fl, fr);
               return tmp104;
             }
-            case lt(tmp105, tmp106) => {
-              var tmp107: Expr := add(fl, fr);
-              return tmp107;
+            case neg(tmp105) => {
+              var tmp106: Expr := add(fl, fr);
+              return tmp106;
             }
-            case ifZero(tmp108, tmp109, tmp110) => {
-              var tmp111: Expr := add(fl, fr);
-              return tmp111;
+            case eq(tmp107, tmp108) => {
+              var tmp109: Expr := add(fl, fr);
+              return tmp109;
             }
-            case letBind(tmp112, tmp113, tmp114) => {
-              var tmp115: Expr := add(fl, fr);
-              return tmp115;
+            case lt(tmp110, tmp111) => {
+              var tmp112: Expr := add(fl, fr);
+              return tmp112;
+            }
+            case ifZero(tmp113, tmp114, tmp115) => {
+              var tmp116: Expr := add(fl, fr);
+              return tmp116;
+            }
+            case letBind(tmp117, tmp118, tmp119) => {
+              var tmp120: Expr := add(fl, fr);
+              return tmp120;
             }
           }
         }
-        case add(tmp116, tmp117) => {
+        case sub(tmp121, tmp122) => {
           match fr {
-            case literal(tmp118) => {
-              var b0: int := tmp118;
-              var tmp119: int := 0;
-              var tmp120: Expr;
-              if (b0 == tmp119) {
-                tmp120 := fl;
+            case literal(tmp123) => {
+              var b0: int := tmp123;
+              var tmp124: int := 0;
+              var tmp125: Expr;
+              if (b0 == tmp124) {
+                tmp125 := fl;
               } else {
-                var tmp121: Expr := add(fl, fr);
-                tmp120 := tmp121;
+                var tmp126: Expr := add(fl, fr);
+                tmp125 := tmp126;
               }
-              return tmp120;
+              return tmp125;
             }
-            case variable(tmp122) => {
-              var tmp123: Expr := add(fl, fr);
-              return tmp123;
+            case variable(tmp127) => {
+              var tmp128: Expr := add(fl, fr);
+              return tmp128;
             }
-            case add(tmp124, tmp125) => {
-              var tmp126: Expr := add(fl, fr);
-              return tmp126;
+            case add(tmp129, tmp130) => {
+              var tmp131: Expr := add(fl, fr);
+              return tmp131;
             }
-            case sub(tmp127, tmp128) => {
-              var tmp129: Expr := add(fl, fr);
-              return tmp129;
-            }
-            case mul(tmp130, tmp131) => {
-              var tmp132: Expr := add(fl, fr);
-              return tmp132;
-            }
-            case neg(tmp133) => {
+            case sub(tmp132, tmp133) => {
               var tmp134: Expr := add(fl, fr);
               return tmp134;
             }
-            case eq(tmp135, tmp136) => {
+            case mul(tmp135, tmp136) => {
               var tmp137: Expr := add(fl, fr);
               return tmp137;
             }
-            case lt(tmp138, tmp139) => {
-              var tmp140: Expr := add(fl, fr);
-              return tmp140;
+            case neg(tmp138) => {
+              var tmp139: Expr := add(fl, fr);
+              return tmp139;
             }
-            case ifZero(tmp141, tmp142, tmp143) => {
-              var tmp144: Expr := add(fl, fr);
-              return tmp144;
+            case eq(tmp140, tmp141) => {
+              var tmp142: Expr := add(fl, fr);
+              return tmp142;
             }
-            case letBind(tmp145, tmp146, tmp147) => {
-              var tmp148: Expr := add(fl, fr);
-              return tmp148;
+            case lt(tmp143, tmp144) => {
+              var tmp145: Expr := add(fl, fr);
+              return tmp145;
+            }
+            case ifZero(tmp146, tmp147, tmp148) => {
+              var tmp149: Expr := add(fl, fr);
+              return tmp149;
+            }
+            case letBind(tmp150, tmp151, tmp152) => {
+              var tmp153: Expr := add(fl, fr);
+              return tmp153;
             }
           }
         }
-        case sub(tmp149, tmp150) => {
+        case mul(tmp154, tmp155) => {
           match fr {
-            case literal(tmp151) => {
-              var b0: int := tmp151;
-              var tmp152: int := 0;
-              var tmp153: Expr;
-              if (b0 == tmp152) {
-                tmp153 := fl;
+            case literal(tmp156) => {
+              var b0: int := tmp156;
+              var tmp157: int := 0;
+              var tmp158: Expr;
+              if (b0 == tmp157) {
+                tmp158 := fl;
               } else {
-                var tmp154: Expr := add(fl, fr);
-                tmp153 := tmp154;
+                var tmp159: Expr := add(fl, fr);
+                tmp158 := tmp159;
               }
-              return tmp153;
+              return tmp158;
             }
-            case variable(tmp155) => {
-              var tmp156: Expr := add(fl, fr);
-              return tmp156;
+            case variable(tmp160) => {
+              var tmp161: Expr := add(fl, fr);
+              return tmp161;
             }
-            case add(tmp157, tmp158) => {
-              var tmp159: Expr := add(fl, fr);
-              return tmp159;
+            case add(tmp162, tmp163) => {
+              var tmp164: Expr := add(fl, fr);
+              return tmp164;
             }
-            case sub(tmp160, tmp161) => {
-              var tmp162: Expr := add(fl, fr);
-              return tmp162;
-            }
-            case mul(tmp163, tmp164) => {
-              var tmp165: Expr := add(fl, fr);
-              return tmp165;
-            }
-            case neg(tmp166) => {
+            case sub(tmp165, tmp166) => {
               var tmp167: Expr := add(fl, fr);
               return tmp167;
             }
-            case eq(tmp168, tmp169) => {
+            case mul(tmp168, tmp169) => {
               var tmp170: Expr := add(fl, fr);
               return tmp170;
             }
-            case lt(tmp171, tmp172) => {
-              var tmp173: Expr := add(fl, fr);
-              return tmp173;
+            case neg(tmp171) => {
+              var tmp172: Expr := add(fl, fr);
+              return tmp172;
             }
-            case ifZero(tmp174, tmp175, tmp176) => {
-              var tmp177: Expr := add(fl, fr);
-              return tmp177;
+            case eq(tmp173, tmp174) => {
+              var tmp175: Expr := add(fl, fr);
+              return tmp175;
             }
-            case letBind(tmp178, tmp179, tmp180) => {
-              var tmp181: Expr := add(fl, fr);
-              return tmp181;
+            case lt(tmp176, tmp177) => {
+              var tmp178: Expr := add(fl, fr);
+              return tmp178;
+            }
+            case ifZero(tmp179, tmp180, tmp181) => {
+              var tmp182: Expr := add(fl, fr);
+              return tmp182;
+            }
+            case letBind(tmp183, tmp184, tmp185) => {
+              var tmp186: Expr := add(fl, fr);
+              return tmp186;
             }
           }
         }
-        case mul(tmp182, tmp183) => {
+        case neg(tmp187) => {
           match fr {
-            case literal(tmp184) => {
-              var b0: int := tmp184;
-              var tmp185: int := 0;
-              var tmp186: Expr;
-              if (b0 == tmp185) {
-                tmp186 := fl;
+            case literal(tmp188) => {
+              var b0: int := tmp188;
+              var tmp189: int := 0;
+              var tmp190: Expr;
+              if (b0 == tmp189) {
+                tmp190 := fl;
               } else {
-                var tmp187: Expr := add(fl, fr);
-                tmp186 := tmp187;
+                var tmp191: Expr := add(fl, fr);
+                tmp190 := tmp191;
               }
-              return tmp186;
+              return tmp190;
             }
-            case variable(tmp188) => {
-              var tmp189: Expr := add(fl, fr);
-              return tmp189;
+            case variable(tmp192) => {
+              var tmp193: Expr := add(fl, fr);
+              return tmp193;
             }
-            case add(tmp190, tmp191) => {
-              var tmp192: Expr := add(fl, fr);
-              return tmp192;
+            case add(tmp194, tmp195) => {
+              var tmp196: Expr := add(fl, fr);
+              return tmp196;
             }
-            case sub(tmp193, tmp194) => {
-              var tmp195: Expr := add(fl, fr);
-              return tmp195;
+            case sub(tmp197, tmp198) => {
+              var tmp199: Expr := add(fl, fr);
+              return tmp199;
             }
-            case mul(tmp196, tmp197) => {
-              var tmp198: Expr := add(fl, fr);
-              return tmp198;
+            case mul(tmp200, tmp201) => {
+              var tmp202: Expr := add(fl, fr);
+              return tmp202;
             }
-            case neg(tmp199) => {
-              var tmp200: Expr := add(fl, fr);
-              return tmp200;
+            case neg(tmp203) => {
+              var tmp204: Expr := add(fl, fr);
+              return tmp204;
             }
-            case eq(tmp201, tmp202) => {
-              var tmp203: Expr := add(fl, fr);
-              return tmp203;
+            case eq(tmp205, tmp206) => {
+              var tmp207: Expr := add(fl, fr);
+              return tmp207;
             }
-            case lt(tmp204, tmp205) => {
-              var tmp206: Expr := add(fl, fr);
-              return tmp206;
-            }
-            case ifZero(tmp207, tmp208, tmp209) => {
+            case lt(tmp208, tmp209) => {
               var tmp210: Expr := add(fl, fr);
               return tmp210;
             }
-            case letBind(tmp211, tmp212, tmp213) => {
+            case ifZero(tmp211, tmp212, tmp213) => {
               var tmp214: Expr := add(fl, fr);
               return tmp214;
             }
-          }
-        }
-        case neg(tmp215) => {
-          match fr {
-            case literal(tmp216) => {
-              var b0: int := tmp216;
-              var tmp217: int := 0;
-              var tmp218: Expr;
-              if (b0 == tmp217) {
-                tmp218 := fl;
-              } else {
-                var tmp219: Expr := add(fl, fr);
-                tmp218 := tmp219;
-              }
+            case letBind(tmp215, tmp216, tmp217) => {
+              var tmp218: Expr := add(fl, fr);
               return tmp218;
             }
-            case variable(tmp220) => {
-              var tmp221: Expr := add(fl, fr);
-              return tmp221;
+          }
+        }
+        case eq(tmp219, tmp220) => {
+          match fr {
+            case literal(tmp221) => {
+              var b0: int := tmp221;
+              var tmp222: int := 0;
+              var tmp223: Expr;
+              if (b0 == tmp222) {
+                tmp223 := fl;
+              } else {
+                var tmp224: Expr := add(fl, fr);
+                tmp223 := tmp224;
+              }
+              return tmp223;
             }
-            case add(tmp222, tmp223) => {
-              var tmp224: Expr := add(fl, fr);
-              return tmp224;
+            case variable(tmp225) => {
+              var tmp226: Expr := add(fl, fr);
+              return tmp226;
             }
-            case sub(tmp225, tmp226) => {
-              var tmp227: Expr := add(fl, fr);
-              return tmp227;
+            case add(tmp227, tmp228) => {
+              var tmp229: Expr := add(fl, fr);
+              return tmp229;
             }
-            case mul(tmp228, tmp229) => {
-              var tmp230: Expr := add(fl, fr);
-              return tmp230;
-            }
-            case neg(tmp231) => {
+            case sub(tmp230, tmp231) => {
               var tmp232: Expr := add(fl, fr);
               return tmp232;
             }
-            case eq(tmp233, tmp234) => {
+            case mul(tmp233, tmp234) => {
               var tmp235: Expr := add(fl, fr);
               return tmp235;
             }
-            case lt(tmp236, tmp237) => {
-              var tmp238: Expr := add(fl, fr);
-              return tmp238;
+            case neg(tmp236) => {
+              var tmp237: Expr := add(fl, fr);
+              return tmp237;
             }
-            case ifZero(tmp239, tmp240, tmp241) => {
-              var tmp242: Expr := add(fl, fr);
-              return tmp242;
+            case eq(tmp238, tmp239) => {
+              var tmp240: Expr := add(fl, fr);
+              return tmp240;
             }
-            case letBind(tmp243, tmp244, tmp245) => {
-              var tmp246: Expr := add(fl, fr);
-              return tmp246;
+            case lt(tmp241, tmp242) => {
+              var tmp243: Expr := add(fl, fr);
+              return tmp243;
+            }
+            case ifZero(tmp244, tmp245, tmp246) => {
+              var tmp247: Expr := add(fl, fr);
+              return tmp247;
+            }
+            case letBind(tmp248, tmp249, tmp250) => {
+              var tmp251: Expr := add(fl, fr);
+              return tmp251;
             }
           }
         }
-        case eq(tmp247, tmp248) => {
+        case lt(tmp252, tmp253) => {
           match fr {
-            case literal(tmp249) => {
-              var b0: int := tmp249;
-              var tmp250: int := 0;
-              var tmp251: Expr;
-              if (b0 == tmp250) {
-                tmp251 := fl;
+            case literal(tmp254) => {
+              var b0: int := tmp254;
+              var tmp255: int := 0;
+              var tmp256: Expr;
+              if (b0 == tmp255) {
+                tmp256 := fl;
               } else {
-                var tmp252: Expr := add(fl, fr);
-                tmp251 := tmp252;
+                var tmp257: Expr := add(fl, fr);
+                tmp256 := tmp257;
               }
-              return tmp251;
+              return tmp256;
             }
-            case variable(tmp253) => {
-              var tmp254: Expr := add(fl, fr);
-              return tmp254;
+            case variable(tmp258) => {
+              var tmp259: Expr := add(fl, fr);
+              return tmp259;
             }
-            case add(tmp255, tmp256) => {
-              var tmp257: Expr := add(fl, fr);
-              return tmp257;
+            case add(tmp260, tmp261) => {
+              var tmp262: Expr := add(fl, fr);
+              return tmp262;
             }
-            case sub(tmp258, tmp259) => {
-              var tmp260: Expr := add(fl, fr);
-              return tmp260;
-            }
-            case mul(tmp261, tmp262) => {
-              var tmp263: Expr := add(fl, fr);
-              return tmp263;
-            }
-            case neg(tmp264) => {
+            case sub(tmp263, tmp264) => {
               var tmp265: Expr := add(fl, fr);
               return tmp265;
             }
-            case eq(tmp266, tmp267) => {
+            case mul(tmp266, tmp267) => {
               var tmp268: Expr := add(fl, fr);
               return tmp268;
             }
-            case lt(tmp269, tmp270) => {
-              var tmp271: Expr := add(fl, fr);
-              return tmp271;
+            case neg(tmp269) => {
+              var tmp270: Expr := add(fl, fr);
+              return tmp270;
             }
-            case ifZero(tmp272, tmp273, tmp274) => {
-              var tmp275: Expr := add(fl, fr);
-              return tmp275;
+            case eq(tmp271, tmp272) => {
+              var tmp273: Expr := add(fl, fr);
+              return tmp273;
             }
-            case letBind(tmp276, tmp277, tmp278) => {
-              var tmp279: Expr := add(fl, fr);
-              return tmp279;
+            case lt(tmp274, tmp275) => {
+              var tmp276: Expr := add(fl, fr);
+              return tmp276;
+            }
+            case ifZero(tmp277, tmp278, tmp279) => {
+              var tmp280: Expr := add(fl, fr);
+              return tmp280;
+            }
+            case letBind(tmp281, tmp282, tmp283) => {
+              var tmp284: Expr := add(fl, fr);
+              return tmp284;
             }
           }
         }
-        case lt(tmp280, tmp281) => {
+        case ifZero(tmp285, tmp286, tmp287) => {
           match fr {
-            case literal(tmp282) => {
-              var b0: int := tmp282;
-              var tmp283: int := 0;
-              var tmp284: Expr;
-              if (b0 == tmp283) {
-                tmp284 := fl;
+            case literal(tmp288) => {
+              var b0: int := tmp288;
+              var tmp289: int := 0;
+              var tmp290: Expr;
+              if (b0 == tmp289) {
+                tmp290 := fl;
               } else {
-                var tmp285: Expr := add(fl, fr);
-                tmp284 := tmp285;
+                var tmp291: Expr := add(fl, fr);
+                tmp290 := tmp291;
               }
-              return tmp284;
-            }
-            case variable(tmp286) => {
-              var tmp287: Expr := add(fl, fr);
-              return tmp287;
-            }
-            case add(tmp288, tmp289) => {
-              var tmp290: Expr := add(fl, fr);
               return tmp290;
             }
-            case sub(tmp291, tmp292) => {
+            case variable(tmp292) => {
               var tmp293: Expr := add(fl, fr);
               return tmp293;
             }
-            case mul(tmp294, tmp295) => {
+            case add(tmp294, tmp295) => {
               var tmp296: Expr := add(fl, fr);
               return tmp296;
             }
-            case neg(tmp297) => {
-              var tmp298: Expr := add(fl, fr);
-              return tmp298;
+            case sub(tmp297, tmp298) => {
+              var tmp299: Expr := add(fl, fr);
+              return tmp299;
             }
-            case eq(tmp299, tmp300) => {
-              var tmp301: Expr := add(fl, fr);
-              return tmp301;
+            case mul(tmp300, tmp301) => {
+              var tmp302: Expr := add(fl, fr);
+              return tmp302;
             }
-            case lt(tmp302, tmp303) => {
+            case neg(tmp303) => {
               var tmp304: Expr := add(fl, fr);
               return tmp304;
             }
-            case ifZero(tmp305, tmp306, tmp307) => {
-              var tmp308: Expr := add(fl, fr);
-              return tmp308;
+            case eq(tmp305, tmp306) => {
+              var tmp307: Expr := add(fl, fr);
+              return tmp307;
             }
-            case letBind(tmp309, tmp310, tmp311) => {
-              var tmp312: Expr := add(fl, fr);
-              return tmp312;
+            case lt(tmp308, tmp309) => {
+              var tmp310: Expr := add(fl, fr);
+              return tmp310;
+            }
+            case ifZero(tmp311, tmp312, tmp313) => {
+              var tmp314: Expr := add(fl, fr);
+              return tmp314;
+            }
+            case letBind(tmp315, tmp316, tmp317) => {
+              var tmp318: Expr := add(fl, fr);
+              return tmp318;
             }
           }
         }
-        case ifZero(tmp313, tmp314, tmp315) => {
+        case letBind(tmp319, tmp320, tmp321) => {
           match fr {
-            case literal(tmp316) => {
-              var b0: int := tmp316;
-              var tmp317: int := 0;
-              var tmp318: Expr;
-              if (b0 == tmp317) {
-                tmp318 := fl;
+            case literal(tmp322) => {
+              var b0: int := tmp322;
+              var tmp323: int := 0;
+              var tmp324: Expr;
+              if (b0 == tmp323) {
+                tmp324 := fl;
               } else {
-                var tmp319: Expr := add(fl, fr);
-                tmp318 := tmp319;
+                var tmp325: Expr := add(fl, fr);
+                tmp324 := tmp325;
               }
-              return tmp318;
-            }
-            case variable(tmp320) => {
-              var tmp321: Expr := add(fl, fr);
-              return tmp321;
-            }
-            case add(tmp322, tmp323) => {
-              var tmp324: Expr := add(fl, fr);
               return tmp324;
             }
-            case sub(tmp325, tmp326) => {
+            case variable(tmp326) => {
               var tmp327: Expr := add(fl, fr);
               return tmp327;
             }
-            case mul(tmp328, tmp329) => {
+            case add(tmp328, tmp329) => {
               var tmp330: Expr := add(fl, fr);
               return tmp330;
             }
-            case neg(tmp331) => {
-              var tmp332: Expr := add(fl, fr);
-              return tmp332;
+            case sub(tmp331, tmp332) => {
+              var tmp333: Expr := add(fl, fr);
+              return tmp333;
             }
-            case eq(tmp333, tmp334) => {
-              var tmp335: Expr := add(fl, fr);
-              return tmp335;
+            case mul(tmp334, tmp335) => {
+              var tmp336: Expr := add(fl, fr);
+              return tmp336;
             }
-            case lt(tmp336, tmp337) => {
+            case neg(tmp337) => {
               var tmp338: Expr := add(fl, fr);
               return tmp338;
             }
-            case ifZero(tmp339, tmp340, tmp341) => {
-              var tmp342: Expr := add(fl, fr);
-              return tmp342;
+            case eq(tmp339, tmp340) => {
+              var tmp341: Expr := add(fl, fr);
+              return tmp341;
             }
-            case letBind(tmp343, tmp344, tmp345) => {
-              var tmp346: Expr := add(fl, fr);
-              return tmp346;
+            case lt(tmp342, tmp343) => {
+              var tmp344: Expr := add(fl, fr);
+              return tmp344;
             }
-          }
-        }
-        case letBind(tmp347, tmp348, tmp349) => {
-          match fr {
-            case literal(tmp350) => {
-              var b0: int := tmp350;
-              var tmp351: int := 0;
-              var tmp352: Expr;
-              if (b0 == tmp351) {
-                tmp352 := fl;
-              } else {
-                var tmp353: Expr := add(fl, fr);
-                tmp352 := tmp353;
-              }
+            case ifZero(tmp345, tmp346, tmp347) => {
+              var tmp348: Expr := add(fl, fr);
+              return tmp348;
+            }
+            case letBind(tmp349, tmp350, tmp351) => {
+              var tmp352: Expr := add(fl, fr);
               return tmp352;
             }
-            case variable(tmp354) => {
-              var tmp355: Expr := add(fl, fr);
-              return tmp355;
+          }
+        }
+      }
+    }
+    case sub(tmp353, tmp354) => {
+      var lhs0: Expr := tmp353;
+      var rhs0: Expr := tmp354;
+      var tmp355: Expr := Expr_constantFold(lhs0);
+      var fl0: Expr := tmp355;
+      var tmp356: Expr := Expr_constantFold(rhs0);
+      var fr0: Expr := tmp356;
+      match fl0 {
+        case literal(tmp357) => {
+          var a0: int := tmp357;
+          match fr0 {
+            case literal(tmp358) => {
+              var b1: int := tmp358;
+              var tmp359: int := (a0 - b1);
+              var tmp360: Expr := literal(tmp359);
+              return tmp360;
             }
-            case add(tmp356, tmp357) => {
-              var tmp358: Expr := add(fl, fr);
-              return tmp358;
+            case variable(tmp361) => {
+              var tmp362: Expr := sub(fl0, fr0);
+              return tmp362;
             }
-            case sub(tmp359, tmp360) => {
-              var tmp361: Expr := add(fl, fr);
-              return tmp361;
+            case add(tmp363, tmp364) => {
+              var tmp365: Expr := sub(fl0, fr0);
+              return tmp365;
             }
-            case mul(tmp362, tmp363) => {
-              var tmp364: Expr := add(fl, fr);
-              return tmp364;
+            case sub(tmp366, tmp367) => {
+              var tmp368: Expr := sub(fl0, fr0);
+              return tmp368;
             }
-            case neg(tmp365) => {
-              var tmp366: Expr := add(fl, fr);
-              return tmp366;
+            case mul(tmp369, tmp370) => {
+              var tmp371: Expr := sub(fl0, fr0);
+              return tmp371;
             }
-            case eq(tmp367, tmp368) => {
-              var tmp369: Expr := add(fl, fr);
-              return tmp369;
+            case neg(tmp372) => {
+              var tmp373: Expr := sub(fl0, fr0);
+              return tmp373;
             }
-            case lt(tmp370, tmp371) => {
-              var tmp372: Expr := add(fl, fr);
-              return tmp372;
-            }
-            case ifZero(tmp373, tmp374, tmp375) => {
-              var tmp376: Expr := add(fl, fr);
+            case eq(tmp374, tmp375) => {
+              var tmp376: Expr := sub(fl0, fr0);
               return tmp376;
             }
-            case letBind(tmp377, tmp378, tmp379) => {
-              var tmp380: Expr := add(fl, fr);
-              return tmp380;
+            case lt(tmp377, tmp378) => {
+              var tmp379: Expr := sub(fl0, fr0);
+              return tmp379;
+            }
+            case ifZero(tmp380, tmp381, tmp382) => {
+              var tmp383: Expr := sub(fl0, fr0);
+              return tmp383;
+            }
+            case letBind(tmp384, tmp385, tmp386) => {
+              var tmp387: Expr := sub(fl0, fr0);
+              return tmp387;
             }
           }
         }
-      }
-    }
-    case sub(tmp381, tmp382) => {
-      var lhs1: Expr := tmp381;
-      var rhs2: Expr := tmp382;
-      var tmp383: Expr := Expr_constantFold(lhs1);
-      var fl3: Expr := tmp383;
-      var tmp384: Expr := Expr_constantFold(rhs2);
-      var fr4: Expr := tmp384;
-      match fl3 {
-        case literal(tmp385) => {
-          var a5: int := tmp385;
-          match fr4 {
-            case literal(tmp386) => {
-              var b6: int := tmp386;
-              var tmp387: int := (a5 - b6);
-              var tmp388: Expr := literal(tmp387);
-              return tmp388;
+        case variable(tmp388) => {
+          match fr0 {
+            case literal(tmp389) => {
+              var b2: int := tmp389;
+              var tmp390: int := 0;
+              var tmp391: Expr;
+              if (b2 == tmp390) {
+                tmp391 := fl0;
+              } else {
+                var tmp392: Expr := sub(fl0, fr0);
+                tmp391 := tmp392;
+              }
+              return tmp391;
             }
-            case variable(tmp389) => {
-              var tmp390: Expr := sub(fl3, fr4);
-              return tmp390;
+            case variable(tmp393) => {
+              var tmp394: Expr := sub(fl0, fr0);
+              return tmp394;
             }
-            case add(tmp391, tmp392) => {
-              var tmp393: Expr := sub(fl3, fr4);
-              return tmp393;
+            case add(tmp395, tmp396) => {
+              var tmp397: Expr := sub(fl0, fr0);
+              return tmp397;
             }
-            case sub(tmp394, tmp395) => {
-              var tmp396: Expr := sub(fl3, fr4);
-              return tmp396;
+            case sub(tmp398, tmp399) => {
+              var tmp400: Expr := sub(fl0, fr0);
+              return tmp400;
             }
-            case mul(tmp397, tmp398) => {
-              var tmp399: Expr := sub(fl3, fr4);
-              return tmp399;
+            case mul(tmp401, tmp402) => {
+              var tmp403: Expr := sub(fl0, fr0);
+              return tmp403;
             }
-            case neg(tmp400) => {
-              var tmp401: Expr := sub(fl3, fr4);
-              return tmp401;
+            case neg(tmp404) => {
+              var tmp405: Expr := sub(fl0, fr0);
+              return tmp405;
             }
-            case eq(tmp402, tmp403) => {
-              var tmp404: Expr := sub(fl3, fr4);
-              return tmp404;
+            case eq(tmp406, tmp407) => {
+              var tmp408: Expr := sub(fl0, fr0);
+              return tmp408;
             }
-            case lt(tmp405, tmp406) => {
-              var tmp407: Expr := sub(fl3, fr4);
-              return tmp407;
-            }
-            case ifZero(tmp408, tmp409, tmp410) => {
-              var tmp411: Expr := sub(fl3, fr4);
+            case lt(tmp409, tmp410) => {
+              var tmp411: Expr := sub(fl0, fr0);
               return tmp411;
             }
-            case letBind(tmp412, tmp413, tmp414) => {
-              var tmp415: Expr := sub(fl3, fr4);
+            case ifZero(tmp412, tmp413, tmp414) => {
+              var tmp415: Expr := sub(fl0, fr0);
               return tmp415;
             }
-          }
-        }
-        case variable(tmp416) => {
-          match fr4 {
-            case literal(tmp417) => {
-              var b7: int := tmp417;
-              var tmp418: int := 0;
-              var tmp419: Expr;
-              if (b7 == tmp418) {
-                tmp419 := fl3;
-              } else {
-                var tmp420: Expr := sub(fl3, fr4);
-                tmp419 := tmp420;
-              }
+            case letBind(tmp416, tmp417, tmp418) => {
+              var tmp419: Expr := sub(fl0, fr0);
               return tmp419;
             }
-            case variable(tmp421) => {
-              var tmp422: Expr := sub(fl3, fr4);
-              return tmp422;
+          }
+        }
+        case add(tmp420, tmp421) => {
+          match fr0 {
+            case literal(tmp422) => {
+              var b2: int := tmp422;
+              var tmp423: int := 0;
+              var tmp424: Expr;
+              if (b2 == tmp423) {
+                tmp424 := fl0;
+              } else {
+                var tmp425: Expr := sub(fl0, fr0);
+                tmp424 := tmp425;
+              }
+              return tmp424;
             }
-            case add(tmp423, tmp424) => {
-              var tmp425: Expr := sub(fl3, fr4);
-              return tmp425;
+            case variable(tmp426) => {
+              var tmp427: Expr := sub(fl0, fr0);
+              return tmp427;
             }
-            case sub(tmp426, tmp427) => {
-              var tmp428: Expr := sub(fl3, fr4);
-              return tmp428;
+            case add(tmp428, tmp429) => {
+              var tmp430: Expr := sub(fl0, fr0);
+              return tmp430;
             }
-            case mul(tmp429, tmp430) => {
-              var tmp431: Expr := sub(fl3, fr4);
-              return tmp431;
-            }
-            case neg(tmp432) => {
-              var tmp433: Expr := sub(fl3, fr4);
+            case sub(tmp431, tmp432) => {
+              var tmp433: Expr := sub(fl0, fr0);
               return tmp433;
             }
-            case eq(tmp434, tmp435) => {
-              var tmp436: Expr := sub(fl3, fr4);
+            case mul(tmp434, tmp435) => {
+              var tmp436: Expr := sub(fl0, fr0);
               return tmp436;
             }
-            case lt(tmp437, tmp438) => {
-              var tmp439: Expr := sub(fl3, fr4);
-              return tmp439;
+            case neg(tmp437) => {
+              var tmp438: Expr := sub(fl0, fr0);
+              return tmp438;
             }
-            case ifZero(tmp440, tmp441, tmp442) => {
-              var tmp443: Expr := sub(fl3, fr4);
-              return tmp443;
+            case eq(tmp439, tmp440) => {
+              var tmp441: Expr := sub(fl0, fr0);
+              return tmp441;
             }
-            case letBind(tmp444, tmp445, tmp446) => {
-              var tmp447: Expr := sub(fl3, fr4);
-              return tmp447;
+            case lt(tmp442, tmp443) => {
+              var tmp444: Expr := sub(fl0, fr0);
+              return tmp444;
             }
-          }
-        }
-        case add(tmp448, tmp449) => {
-          match fr4 {
-            case literal(tmp450) => {
-              var b7: int := tmp450;
-              var tmp451: int := 0;
-              var tmp452: Expr;
-              if (b7 == tmp451) {
-                tmp452 := fl3;
-              } else {
-                var tmp453: Expr := sub(fl3, fr4);
-                tmp452 := tmp453;
-              }
+            case ifZero(tmp445, tmp446, tmp447) => {
+              var tmp448: Expr := sub(fl0, fr0);
+              return tmp448;
+            }
+            case letBind(tmp449, tmp450, tmp451) => {
+              var tmp452: Expr := sub(fl0, fr0);
               return tmp452;
             }
-            case variable(tmp454) => {
-              var tmp455: Expr := sub(fl3, fr4);
-              return tmp455;
+          }
+        }
+        case sub(tmp453, tmp454) => {
+          match fr0 {
+            case literal(tmp455) => {
+              var b2: int := tmp455;
+              var tmp456: int := 0;
+              var tmp457: Expr;
+              if (b2 == tmp456) {
+                tmp457 := fl0;
+              } else {
+                var tmp458: Expr := sub(fl0, fr0);
+                tmp457 := tmp458;
+              }
+              return tmp457;
             }
-            case add(tmp456, tmp457) => {
-              var tmp458: Expr := sub(fl3, fr4);
-              return tmp458;
+            case variable(tmp459) => {
+              var tmp460: Expr := sub(fl0, fr0);
+              return tmp460;
             }
-            case sub(tmp459, tmp460) => {
-              var tmp461: Expr := sub(fl3, fr4);
-              return tmp461;
+            case add(tmp461, tmp462) => {
+              var tmp463: Expr := sub(fl0, fr0);
+              return tmp463;
             }
-            case mul(tmp462, tmp463) => {
-              var tmp464: Expr := sub(fl3, fr4);
-              return tmp464;
-            }
-            case neg(tmp465) => {
-              var tmp466: Expr := sub(fl3, fr4);
+            case sub(tmp464, tmp465) => {
+              var tmp466: Expr := sub(fl0, fr0);
               return tmp466;
             }
-            case eq(tmp467, tmp468) => {
-              var tmp469: Expr := sub(fl3, fr4);
+            case mul(tmp467, tmp468) => {
+              var tmp469: Expr := sub(fl0, fr0);
               return tmp469;
             }
-            case lt(tmp470, tmp471) => {
-              var tmp472: Expr := sub(fl3, fr4);
-              return tmp472;
+            case neg(tmp470) => {
+              var tmp471: Expr := sub(fl0, fr0);
+              return tmp471;
             }
-            case ifZero(tmp473, tmp474, tmp475) => {
-              var tmp476: Expr := sub(fl3, fr4);
-              return tmp476;
+            case eq(tmp472, tmp473) => {
+              var tmp474: Expr := sub(fl0, fr0);
+              return tmp474;
             }
-            case letBind(tmp477, tmp478, tmp479) => {
-              var tmp480: Expr := sub(fl3, fr4);
-              return tmp480;
+            case lt(tmp475, tmp476) => {
+              var tmp477: Expr := sub(fl0, fr0);
+              return tmp477;
             }
-          }
-        }
-        case sub(tmp481, tmp482) => {
-          match fr4 {
-            case literal(tmp483) => {
-              var b7: int := tmp483;
-              var tmp484: int := 0;
-              var tmp485: Expr;
-              if (b7 == tmp484) {
-                tmp485 := fl3;
-              } else {
-                var tmp486: Expr := sub(fl3, fr4);
-                tmp485 := tmp486;
-              }
+            case ifZero(tmp478, tmp479, tmp480) => {
+              var tmp481: Expr := sub(fl0, fr0);
+              return tmp481;
+            }
+            case letBind(tmp482, tmp483, tmp484) => {
+              var tmp485: Expr := sub(fl0, fr0);
               return tmp485;
             }
-            case variable(tmp487) => {
-              var tmp488: Expr := sub(fl3, fr4);
-              return tmp488;
+          }
+        }
+        case mul(tmp486, tmp487) => {
+          match fr0 {
+            case literal(tmp488) => {
+              var b2: int := tmp488;
+              var tmp489: int := 0;
+              var tmp490: Expr;
+              if (b2 == tmp489) {
+                tmp490 := fl0;
+              } else {
+                var tmp491: Expr := sub(fl0, fr0);
+                tmp490 := tmp491;
+              }
+              return tmp490;
             }
-            case add(tmp489, tmp490) => {
-              var tmp491: Expr := sub(fl3, fr4);
-              return tmp491;
+            case variable(tmp492) => {
+              var tmp493: Expr := sub(fl0, fr0);
+              return tmp493;
             }
-            case sub(tmp492, tmp493) => {
-              var tmp494: Expr := sub(fl3, fr4);
-              return tmp494;
+            case add(tmp494, tmp495) => {
+              var tmp496: Expr := sub(fl0, fr0);
+              return tmp496;
             }
-            case mul(tmp495, tmp496) => {
-              var tmp497: Expr := sub(fl3, fr4);
-              return tmp497;
-            }
-            case neg(tmp498) => {
-              var tmp499: Expr := sub(fl3, fr4);
+            case sub(tmp497, tmp498) => {
+              var tmp499: Expr := sub(fl0, fr0);
               return tmp499;
             }
-            case eq(tmp500, tmp501) => {
-              var tmp502: Expr := sub(fl3, fr4);
+            case mul(tmp500, tmp501) => {
+              var tmp502: Expr := sub(fl0, fr0);
               return tmp502;
             }
-            case lt(tmp503, tmp504) => {
-              var tmp505: Expr := sub(fl3, fr4);
-              return tmp505;
+            case neg(tmp503) => {
+              var tmp504: Expr := sub(fl0, fr0);
+              return tmp504;
             }
-            case ifZero(tmp506, tmp507, tmp508) => {
-              var tmp509: Expr := sub(fl3, fr4);
-              return tmp509;
+            case eq(tmp505, tmp506) => {
+              var tmp507: Expr := sub(fl0, fr0);
+              return tmp507;
             }
-            case letBind(tmp510, tmp511, tmp512) => {
-              var tmp513: Expr := sub(fl3, fr4);
-              return tmp513;
+            case lt(tmp508, tmp509) => {
+              var tmp510: Expr := sub(fl0, fr0);
+              return tmp510;
             }
-          }
-        }
-        case mul(tmp514, tmp515) => {
-          match fr4 {
-            case literal(tmp516) => {
-              var b7: int := tmp516;
-              var tmp517: int := 0;
-              var tmp518: Expr;
-              if (b7 == tmp517) {
-                tmp518 := fl3;
-              } else {
-                var tmp519: Expr := sub(fl3, fr4);
-                tmp518 := tmp519;
-              }
+            case ifZero(tmp511, tmp512, tmp513) => {
+              var tmp514: Expr := sub(fl0, fr0);
+              return tmp514;
+            }
+            case letBind(tmp515, tmp516, tmp517) => {
+              var tmp518: Expr := sub(fl0, fr0);
               return tmp518;
             }
-            case variable(tmp520) => {
-              var tmp521: Expr := sub(fl3, fr4);
-              return tmp521;
+          }
+        }
+        case neg(tmp519) => {
+          match fr0 {
+            case literal(tmp520) => {
+              var b2: int := tmp520;
+              var tmp521: int := 0;
+              var tmp522: Expr;
+              if (b2 == tmp521) {
+                tmp522 := fl0;
+              } else {
+                var tmp523: Expr := sub(fl0, fr0);
+                tmp522 := tmp523;
+              }
+              return tmp522;
             }
-            case add(tmp522, tmp523) => {
-              var tmp524: Expr := sub(fl3, fr4);
-              return tmp524;
+            case variable(tmp524) => {
+              var tmp525: Expr := sub(fl0, fr0);
+              return tmp525;
             }
-            case sub(tmp525, tmp526) => {
-              var tmp527: Expr := sub(fl3, fr4);
-              return tmp527;
+            case add(tmp526, tmp527) => {
+              var tmp528: Expr := sub(fl0, fr0);
+              return tmp528;
             }
-            case mul(tmp528, tmp529) => {
-              var tmp530: Expr := sub(fl3, fr4);
-              return tmp530;
+            case sub(tmp529, tmp530) => {
+              var tmp531: Expr := sub(fl0, fr0);
+              return tmp531;
             }
-            case neg(tmp531) => {
-              var tmp532: Expr := sub(fl3, fr4);
-              return tmp532;
+            case mul(tmp532, tmp533) => {
+              var tmp534: Expr := sub(fl0, fr0);
+              return tmp534;
             }
-            case eq(tmp533, tmp534) => {
-              var tmp535: Expr := sub(fl3, fr4);
-              return tmp535;
+            case neg(tmp535) => {
+              var tmp536: Expr := sub(fl0, fr0);
+              return tmp536;
             }
-            case lt(tmp536, tmp537) => {
-              var tmp538: Expr := sub(fl3, fr4);
-              return tmp538;
+            case eq(tmp537, tmp538) => {
+              var tmp539: Expr := sub(fl0, fr0);
+              return tmp539;
             }
-            case ifZero(tmp539, tmp540, tmp541) => {
-              var tmp542: Expr := sub(fl3, fr4);
+            case lt(tmp540, tmp541) => {
+              var tmp542: Expr := sub(fl0, fr0);
               return tmp542;
             }
-            case letBind(tmp543, tmp544, tmp545) => {
-              var tmp546: Expr := sub(fl3, fr4);
+            case ifZero(tmp543, tmp544, tmp545) => {
+              var tmp546: Expr := sub(fl0, fr0);
               return tmp546;
             }
-          }
-        }
-        case neg(tmp547) => {
-          match fr4 {
-            case literal(tmp548) => {
-              var b7: int := tmp548;
-              var tmp549: int := 0;
-              var tmp550: Expr;
-              if (b7 == tmp549) {
-                tmp550 := fl3;
-              } else {
-                var tmp551: Expr := sub(fl3, fr4);
-                tmp550 := tmp551;
-              }
+            case letBind(tmp547, tmp548, tmp549) => {
+              var tmp550: Expr := sub(fl0, fr0);
               return tmp550;
             }
-            case variable(tmp552) => {
-              var tmp553: Expr := sub(fl3, fr4);
-              return tmp553;
+          }
+        }
+        case eq(tmp551, tmp552) => {
+          match fr0 {
+            case literal(tmp553) => {
+              var b2: int := tmp553;
+              var tmp554: int := 0;
+              var tmp555: Expr;
+              if (b2 == tmp554) {
+                tmp555 := fl0;
+              } else {
+                var tmp556: Expr := sub(fl0, fr0);
+                tmp555 := tmp556;
+              }
+              return tmp555;
             }
-            case add(tmp554, tmp555) => {
-              var tmp556: Expr := sub(fl3, fr4);
-              return tmp556;
+            case variable(tmp557) => {
+              var tmp558: Expr := sub(fl0, fr0);
+              return tmp558;
             }
-            case sub(tmp557, tmp558) => {
-              var tmp559: Expr := sub(fl3, fr4);
-              return tmp559;
+            case add(tmp559, tmp560) => {
+              var tmp561: Expr := sub(fl0, fr0);
+              return tmp561;
             }
-            case mul(tmp560, tmp561) => {
-              var tmp562: Expr := sub(fl3, fr4);
-              return tmp562;
-            }
-            case neg(tmp563) => {
-              var tmp564: Expr := sub(fl3, fr4);
+            case sub(tmp562, tmp563) => {
+              var tmp564: Expr := sub(fl0, fr0);
               return tmp564;
             }
-            case eq(tmp565, tmp566) => {
-              var tmp567: Expr := sub(fl3, fr4);
+            case mul(tmp565, tmp566) => {
+              var tmp567: Expr := sub(fl0, fr0);
               return tmp567;
             }
-            case lt(tmp568, tmp569) => {
-              var tmp570: Expr := sub(fl3, fr4);
-              return tmp570;
+            case neg(tmp568) => {
+              var tmp569: Expr := sub(fl0, fr0);
+              return tmp569;
             }
-            case ifZero(tmp571, tmp572, tmp573) => {
-              var tmp574: Expr := sub(fl3, fr4);
-              return tmp574;
+            case eq(tmp570, tmp571) => {
+              var tmp572: Expr := sub(fl0, fr0);
+              return tmp572;
             }
-            case letBind(tmp575, tmp576, tmp577) => {
-              var tmp578: Expr := sub(fl3, fr4);
-              return tmp578;
+            case lt(tmp573, tmp574) => {
+              var tmp575: Expr := sub(fl0, fr0);
+              return tmp575;
             }
-          }
-        }
-        case eq(tmp579, tmp580) => {
-          match fr4 {
-            case literal(tmp581) => {
-              var b7: int := tmp581;
-              var tmp582: int := 0;
-              var tmp583: Expr;
-              if (b7 == tmp582) {
-                tmp583 := fl3;
-              } else {
-                var tmp584: Expr := sub(fl3, fr4);
-                tmp583 := tmp584;
-              }
+            case ifZero(tmp576, tmp577, tmp578) => {
+              var tmp579: Expr := sub(fl0, fr0);
+              return tmp579;
+            }
+            case letBind(tmp580, tmp581, tmp582) => {
+              var tmp583: Expr := sub(fl0, fr0);
               return tmp583;
             }
-            case variable(tmp585) => {
-              var tmp586: Expr := sub(fl3, fr4);
-              return tmp586;
+          }
+        }
+        case lt(tmp584, tmp585) => {
+          match fr0 {
+            case literal(tmp586) => {
+              var b2: int := tmp586;
+              var tmp587: int := 0;
+              var tmp588: Expr;
+              if (b2 == tmp587) {
+                tmp588 := fl0;
+              } else {
+                var tmp589: Expr := sub(fl0, fr0);
+                tmp588 := tmp589;
+              }
+              return tmp588;
             }
-            case add(tmp587, tmp588) => {
-              var tmp589: Expr := sub(fl3, fr4);
-              return tmp589;
+            case variable(tmp590) => {
+              var tmp591: Expr := sub(fl0, fr0);
+              return tmp591;
             }
-            case sub(tmp590, tmp591) => {
-              var tmp592: Expr := sub(fl3, fr4);
-              return tmp592;
+            case add(tmp592, tmp593) => {
+              var tmp594: Expr := sub(fl0, fr0);
+              return tmp594;
             }
-            case mul(tmp593, tmp594) => {
-              var tmp595: Expr := sub(fl3, fr4);
-              return tmp595;
-            }
-            case neg(tmp596) => {
-              var tmp597: Expr := sub(fl3, fr4);
+            case sub(tmp595, tmp596) => {
+              var tmp597: Expr := sub(fl0, fr0);
               return tmp597;
             }
-            case eq(tmp598, tmp599) => {
-              var tmp600: Expr := sub(fl3, fr4);
+            case mul(tmp598, tmp599) => {
+              var tmp600: Expr := sub(fl0, fr0);
               return tmp600;
             }
-            case lt(tmp601, tmp602) => {
-              var tmp603: Expr := sub(fl3, fr4);
-              return tmp603;
+            case neg(tmp601) => {
+              var tmp602: Expr := sub(fl0, fr0);
+              return tmp602;
             }
-            case ifZero(tmp604, tmp605, tmp606) => {
-              var tmp607: Expr := sub(fl3, fr4);
-              return tmp607;
+            case eq(tmp603, tmp604) => {
+              var tmp605: Expr := sub(fl0, fr0);
+              return tmp605;
             }
-            case letBind(tmp608, tmp609, tmp610) => {
-              var tmp611: Expr := sub(fl3, fr4);
-              return tmp611;
+            case lt(tmp606, tmp607) => {
+              var tmp608: Expr := sub(fl0, fr0);
+              return tmp608;
             }
-          }
-        }
-        case lt(tmp612, tmp613) => {
-          match fr4 {
-            case literal(tmp614) => {
-              var b7: int := tmp614;
-              var tmp615: int := 0;
-              var tmp616: Expr;
-              if (b7 == tmp615) {
-                tmp616 := fl3;
-              } else {
-                var tmp617: Expr := sub(fl3, fr4);
-                tmp616 := tmp617;
-              }
+            case ifZero(tmp609, tmp610, tmp611) => {
+              var tmp612: Expr := sub(fl0, fr0);
+              return tmp612;
+            }
+            case letBind(tmp613, tmp614, tmp615) => {
+              var tmp616: Expr := sub(fl0, fr0);
               return tmp616;
             }
-            case variable(tmp618) => {
-              var tmp619: Expr := sub(fl3, fr4);
-              return tmp619;
-            }
-            case add(tmp620, tmp621) => {
-              var tmp622: Expr := sub(fl3, fr4);
+          }
+        }
+        case ifZero(tmp617, tmp618, tmp619) => {
+          match fr0 {
+            case literal(tmp620) => {
+              var b2: int := tmp620;
+              var tmp621: int := 0;
+              var tmp622: Expr;
+              if (b2 == tmp621) {
+                tmp622 := fl0;
+              } else {
+                var tmp623: Expr := sub(fl0, fr0);
+                tmp622 := tmp623;
+              }
               return tmp622;
             }
-            case sub(tmp623, tmp624) => {
-              var tmp625: Expr := sub(fl3, fr4);
+            case variable(tmp624) => {
+              var tmp625: Expr := sub(fl0, fr0);
               return tmp625;
             }
-            case mul(tmp626, tmp627) => {
-              var tmp628: Expr := sub(fl3, fr4);
+            case add(tmp626, tmp627) => {
+              var tmp628: Expr := sub(fl0, fr0);
               return tmp628;
             }
-            case neg(tmp629) => {
-              var tmp630: Expr := sub(fl3, fr4);
-              return tmp630;
+            case sub(tmp629, tmp630) => {
+              var tmp631: Expr := sub(fl0, fr0);
+              return tmp631;
             }
-            case eq(tmp631, tmp632) => {
-              var tmp633: Expr := sub(fl3, fr4);
-              return tmp633;
+            case mul(tmp632, tmp633) => {
+              var tmp634: Expr := sub(fl0, fr0);
+              return tmp634;
             }
-            case lt(tmp634, tmp635) => {
-              var tmp636: Expr := sub(fl3, fr4);
+            case neg(tmp635) => {
+              var tmp636: Expr := sub(fl0, fr0);
               return tmp636;
             }
-            case ifZero(tmp637, tmp638, tmp639) => {
-              var tmp640: Expr := sub(fl3, fr4);
-              return tmp640;
+            case eq(tmp637, tmp638) => {
+              var tmp639: Expr := sub(fl0, fr0);
+              return tmp639;
             }
-            case letBind(tmp641, tmp642, tmp643) => {
-              var tmp644: Expr := sub(fl3, fr4);
-              return tmp644;
+            case lt(tmp640, tmp641) => {
+              var tmp642: Expr := sub(fl0, fr0);
+              return tmp642;
             }
-          }
-        }
-        case ifZero(tmp645, tmp646, tmp647) => {
-          match fr4 {
-            case literal(tmp648) => {
-              var b7: int := tmp648;
-              var tmp649: int := 0;
-              var tmp650: Expr;
-              if (b7 == tmp649) {
-                tmp650 := fl3;
-              } else {
-                var tmp651: Expr := sub(fl3, fr4);
-                tmp650 := tmp651;
-              }
+            case ifZero(tmp643, tmp644, tmp645) => {
+              var tmp646: Expr := sub(fl0, fr0);
+              return tmp646;
+            }
+            case letBind(tmp647, tmp648, tmp649) => {
+              var tmp650: Expr := sub(fl0, fr0);
               return tmp650;
             }
-            case variable(tmp652) => {
-              var tmp653: Expr := sub(fl3, fr4);
-              return tmp653;
-            }
-            case add(tmp654, tmp655) => {
-              var tmp656: Expr := sub(fl3, fr4);
+          }
+        }
+        case letBind(tmp651, tmp652, tmp653) => {
+          match fr0 {
+            case literal(tmp654) => {
+              var b2: int := tmp654;
+              var tmp655: int := 0;
+              var tmp656: Expr;
+              if (b2 == tmp655) {
+                tmp656 := fl0;
+              } else {
+                var tmp657: Expr := sub(fl0, fr0);
+                tmp656 := tmp657;
+              }
               return tmp656;
             }
-            case sub(tmp657, tmp658) => {
-              var tmp659: Expr := sub(fl3, fr4);
+            case variable(tmp658) => {
+              var tmp659: Expr := sub(fl0, fr0);
               return tmp659;
             }
-            case mul(tmp660, tmp661) => {
-              var tmp662: Expr := sub(fl3, fr4);
+            case add(tmp660, tmp661) => {
+              var tmp662: Expr := sub(fl0, fr0);
               return tmp662;
             }
-            case neg(tmp663) => {
-              var tmp664: Expr := sub(fl3, fr4);
-              return tmp664;
+            case sub(tmp663, tmp664) => {
+              var tmp665: Expr := sub(fl0, fr0);
+              return tmp665;
             }
-            case eq(tmp665, tmp666) => {
-              var tmp667: Expr := sub(fl3, fr4);
-              return tmp667;
+            case mul(tmp666, tmp667) => {
+              var tmp668: Expr := sub(fl0, fr0);
+              return tmp668;
             }
-            case lt(tmp668, tmp669) => {
-              var tmp670: Expr := sub(fl3, fr4);
+            case neg(tmp669) => {
+              var tmp670: Expr := sub(fl0, fr0);
               return tmp670;
             }
-            case ifZero(tmp671, tmp672, tmp673) => {
-              var tmp674: Expr := sub(fl3, fr4);
-              return tmp674;
+            case eq(tmp671, tmp672) => {
+              var tmp673: Expr := sub(fl0, fr0);
+              return tmp673;
             }
-            case letBind(tmp675, tmp676, tmp677) => {
-              var tmp678: Expr := sub(fl3, fr4);
-              return tmp678;
+            case lt(tmp674, tmp675) => {
+              var tmp676: Expr := sub(fl0, fr0);
+              return tmp676;
             }
-          }
-        }
-        case letBind(tmp679, tmp680, tmp681) => {
-          match fr4 {
-            case literal(tmp682) => {
-              var b7: int := tmp682;
-              var tmp683: int := 0;
-              var tmp684: Expr;
-              if (b7 == tmp683) {
-                tmp684 := fl3;
-              } else {
-                var tmp685: Expr := sub(fl3, fr4);
-                tmp684 := tmp685;
-              }
+            case ifZero(tmp677, tmp678, tmp679) => {
+              var tmp680: Expr := sub(fl0, fr0);
+              return tmp680;
+            }
+            case letBind(tmp681, tmp682, tmp683) => {
+              var tmp684: Expr := sub(fl0, fr0);
               return tmp684;
             }
-            case variable(tmp686) => {
-              var tmp687: Expr := sub(fl3, fr4);
-              return tmp687;
+          }
+        }
+      }
+    }
+    case mul(tmp685, tmp686) => {
+      var lhs1: Expr := tmp685;
+      var rhs1: Expr := tmp686;
+      var tmp687: Expr := Expr_constantFold(lhs1);
+      var fl1: Expr := tmp687;
+      var tmp688: Expr := Expr_constantFold(rhs1);
+      var fr1: Expr := tmp688;
+      match fl1 {
+        case literal(tmp689) => {
+          var a1: int := tmp689;
+          var tmp690: int := 0;
+          if (a1 == tmp690) {
+            var tmp691: int := 0;
+            var tmp692: Expr := literal(tmp691);
+            return tmp692;
+          } else {
+          }
+          match fr1 {
+            case literal(tmp693) => {
+              var b3: int := tmp693;
+              var tmp694: int := (a1 * b3);
+              var tmp695: Expr := literal(tmp694);
+              return tmp695;
             }
-            case add(tmp688, tmp689) => {
-              var tmp690: Expr := sub(fl3, fr4);
-              return tmp690;
-            }
-            case sub(tmp691, tmp692) => {
-              var tmp693: Expr := sub(fl3, fr4);
-              return tmp693;
-            }
-            case mul(tmp694, tmp695) => {
-              var tmp696: Expr := sub(fl3, fr4);
-              return tmp696;
-            }
-            case neg(tmp697) => {
-              var tmp698: Expr := sub(fl3, fr4);
+            case variable(tmp696) => {
+              var tmp697: int := 1;
+              var tmp698: Expr;
+              if (a1 == tmp697) {
+                tmp698 := fr1;
+              } else {
+                var tmp699: Expr := mul(fl1, fr1);
+                tmp698 := tmp699;
+              }
               return tmp698;
             }
-            case eq(tmp699, tmp700) => {
-              var tmp701: Expr := sub(fl3, fr4);
-              return tmp701;
+            case add(tmp700, tmp701) => {
+              var tmp702: int := 1;
+              var tmp703: Expr;
+              if (a1 == tmp702) {
+                tmp703 := fr1;
+              } else {
+                var tmp704: Expr := mul(fl1, fr1);
+                tmp703 := tmp704;
+              }
+              return tmp703;
             }
-            case lt(tmp702, tmp703) => {
-              var tmp704: Expr := sub(fl3, fr4);
-              return tmp704;
-            }
-            case ifZero(tmp705, tmp706, tmp707) => {
-              var tmp708: Expr := sub(fl3, fr4);
+            case sub(tmp705, tmp706) => {
+              var tmp707: int := 1;
+              var tmp708: Expr;
+              if (a1 == tmp707) {
+                tmp708 := fr1;
+              } else {
+                var tmp709: Expr := mul(fl1, fr1);
+                tmp708 := tmp709;
+              }
               return tmp708;
             }
-            case letBind(tmp709, tmp710, tmp711) => {
-              var tmp712: Expr := sub(fl3, fr4);
-              return tmp712;
+            case mul(tmp710, tmp711) => {
+              var tmp712: int := 1;
+              var tmp713: Expr;
+              if (a1 == tmp712) {
+                tmp713 := fr1;
+              } else {
+                var tmp714: Expr := mul(fl1, fr1);
+                tmp713 := tmp714;
+              }
+              return tmp713;
+            }
+            case neg(tmp715) => {
+              var tmp716: int := 1;
+              var tmp717: Expr;
+              if (a1 == tmp716) {
+                tmp717 := fr1;
+              } else {
+                var tmp718: Expr := mul(fl1, fr1);
+                tmp717 := tmp718;
+              }
+              return tmp717;
+            }
+            case eq(tmp719, tmp720) => {
+              var tmp721: int := 1;
+              var tmp722: Expr;
+              if (a1 == tmp721) {
+                tmp722 := fr1;
+              } else {
+                var tmp723: Expr := mul(fl1, fr1);
+                tmp722 := tmp723;
+              }
+              return tmp722;
+            }
+            case lt(tmp724, tmp725) => {
+              var tmp726: int := 1;
+              var tmp727: Expr;
+              if (a1 == tmp726) {
+                tmp727 := fr1;
+              } else {
+                var tmp728: Expr := mul(fl1, fr1);
+                tmp727 := tmp728;
+              }
+              return tmp727;
+            }
+            case ifZero(tmp729, tmp730, tmp731) => {
+              var tmp732: int := 1;
+              var tmp733: Expr;
+              if (a1 == tmp732) {
+                tmp733 := fr1;
+              } else {
+                var tmp734: Expr := mul(fl1, fr1);
+                tmp733 := tmp734;
+              }
+              return tmp733;
+            }
+            case letBind(tmp735, tmp736, tmp737) => {
+              var tmp738: int := 1;
+              var tmp739: Expr;
+              if (a1 == tmp738) {
+                tmp739 := fr1;
+              } else {
+                var tmp740: Expr := mul(fl1, fr1);
+                tmp739 := tmp740;
+              }
+              return tmp739;
             }
           }
         }
-      }
-    }
-    case mul(tmp713, tmp714) => {
-      var lhs8: Expr := tmp713;
-      var rhs9: Expr := tmp714;
-      var tmp715: Expr := Expr_constantFold(lhs8);
-      var fl10: Expr := tmp715;
-      var tmp716: Expr := Expr_constantFold(rhs9);
-      var fr11: Expr := tmp716;
-      match fl10 {
-        case literal(tmp717) => {
-          var a12: int := tmp717;
-          var tmp718: int := 0;
-          if (a12 == tmp718) {
-            var tmp719: int := 0;
-            var tmp720: Expr := literal(tmp719);
-            return tmp720;
-          } else {
-          }
-          match fr11 {
-            case literal(tmp721) => {
-              var b13: int := tmp721;
-              var tmp722: int := (a12 * b13);
-              var tmp723: Expr := literal(tmp722);
-              return tmp723;
-            }
-            case variable(tmp724) => {
-              var tmp725: int := 1;
-              var tmp726: Expr;
-              if (a12 == tmp725) {
-                tmp726 := fr11;
+        case variable(tmp741) => {
+          match fr1 {
+            case literal(tmp742) => {
+              var b4: int := tmp742;
+              var tmp743: int := 0;
+              if (b4 == tmp743) {
+                var tmp744: int := 0;
+                var tmp745: Expr := literal(tmp744);
+                return tmp745;
               } else {
-                var tmp727: Expr := mul(fl10, fr11);
-                tmp726 := tmp727;
               }
-              return tmp726;
-            }
-            case add(tmp728, tmp729) => {
-              var tmp730: int := 1;
-              var tmp731: Expr;
-              if (a12 == tmp730) {
-                tmp731 := fr11;
+              var tmp746: int := 1;
+              var tmp747: Expr;
+              if (b4 == tmp746) {
+                tmp747 := fl1;
               } else {
-                var tmp732: Expr := mul(fl10, fr11);
-                tmp731 := tmp732;
+                var tmp748: Expr := mul(fl1, fr1);
+                tmp747 := tmp748;
               }
-              return tmp731;
+              return tmp747;
             }
-            case sub(tmp733, tmp734) => {
-              var tmp735: int := 1;
-              var tmp736: Expr;
-              if (a12 == tmp735) {
-                tmp736 := fr11;
-              } else {
-                var tmp737: Expr := mul(fl10, fr11);
-                tmp736 := tmp737;
-              }
-              return tmp736;
-            }
-            case mul(tmp738, tmp739) => {
-              var tmp740: int := 1;
-              var tmp741: Expr;
-              if (a12 == tmp740) {
-                tmp741 := fr11;
-              } else {
-                var tmp742: Expr := mul(fl10, fr11);
-                tmp741 := tmp742;
-              }
-              return tmp741;
-            }
-            case neg(tmp743) => {
-              var tmp744: int := 1;
-              var tmp745: Expr;
-              if (a12 == tmp744) {
-                tmp745 := fr11;
-              } else {
-                var tmp746: Expr := mul(fl10, fr11);
-                tmp745 := tmp746;
-              }
-              return tmp745;
-            }
-            case eq(tmp747, tmp748) => {
-              var tmp749: int := 1;
-              var tmp750: Expr;
-              if (a12 == tmp749) {
-                tmp750 := fr11;
-              } else {
-                var tmp751: Expr := mul(fl10, fr11);
-                tmp750 := tmp751;
-              }
+            case variable(tmp749) => {
+              var tmp750: Expr := mul(fl1, fr1);
               return tmp750;
             }
-            case lt(tmp752, tmp753) => {
-              var tmp754: int := 1;
-              var tmp755: Expr;
-              if (a12 == tmp754) {
-                tmp755 := fr11;
-              } else {
-                var tmp756: Expr := mul(fl10, fr11);
-                tmp755 := tmp756;
-              }
-              return tmp755;
+            case add(tmp751, tmp752) => {
+              var tmp753: Expr := mul(fl1, fr1);
+              return tmp753;
             }
-            case ifZero(tmp757, tmp758, tmp759) => {
-              var tmp760: int := 1;
-              var tmp761: Expr;
-              if (a12 == tmp760) {
-                tmp761 := fr11;
-              } else {
-                var tmp762: Expr := mul(fl10, fr11);
-                tmp761 := tmp762;
-              }
+            case sub(tmp754, tmp755) => {
+              var tmp756: Expr := mul(fl1, fr1);
+              return tmp756;
+            }
+            case mul(tmp757, tmp758) => {
+              var tmp759: Expr := mul(fl1, fr1);
+              return tmp759;
+            }
+            case neg(tmp760) => {
+              var tmp761: Expr := mul(fl1, fr1);
               return tmp761;
             }
-            case letBind(tmp763, tmp764, tmp765) => {
-              var tmp766: int := 1;
-              var tmp767: Expr;
-              if (a12 == tmp766) {
-                tmp767 := fr11;
-              } else {
-                var tmp768: Expr := mul(fl10, fr11);
-                tmp767 := tmp768;
-              }
+            case eq(tmp762, tmp763) => {
+              var tmp764: Expr := mul(fl1, fr1);
+              return tmp764;
+            }
+            case lt(tmp765, tmp766) => {
+              var tmp767: Expr := mul(fl1, fr1);
               return tmp767;
             }
-          }
-        }
-        case variable(tmp769) => {
-          match fr11 {
-            case literal(tmp770) => {
-              var b14: int := tmp770;
-              var tmp771: int := 0;
-              if (b14 == tmp771) {
-                var tmp772: int := 0;
-                var tmp773: Expr := literal(tmp772);
-                return tmp773;
-              } else {
-              }
-              var tmp774: int := 1;
-              var tmp775: Expr;
-              if (b14 == tmp774) {
-                tmp775 := fl10;
-              } else {
-                var tmp776: Expr := mul(fl10, fr11);
-                tmp775 := tmp776;
-              }
+            case ifZero(tmp768, tmp769, tmp770) => {
+              var tmp771: Expr := mul(fl1, fr1);
+              return tmp771;
+            }
+            case letBind(tmp772, tmp773, tmp774) => {
+              var tmp775: Expr := mul(fl1, fr1);
               return tmp775;
             }
-            case variable(tmp777) => {
-              var tmp778: Expr := mul(fl10, fr11);
-              return tmp778;
+          }
+        }
+        case add(tmp776, tmp777) => {
+          match fr1 {
+            case literal(tmp778) => {
+              var b4: int := tmp778;
+              var tmp779: int := 0;
+              if (b4 == tmp779) {
+                var tmp780: int := 0;
+                var tmp781: Expr := literal(tmp780);
+                return tmp781;
+              } else {
+              }
+              var tmp782: int := 1;
+              var tmp783: Expr;
+              if (b4 == tmp782) {
+                tmp783 := fl1;
+              } else {
+                var tmp784: Expr := mul(fl1, fr1);
+                tmp783 := tmp784;
+              }
+              return tmp783;
             }
-            case add(tmp779, tmp780) => {
-              var tmp781: Expr := mul(fl10, fr11);
-              return tmp781;
+            case variable(tmp785) => {
+              var tmp786: Expr := mul(fl1, fr1);
+              return tmp786;
             }
-            case sub(tmp782, tmp783) => {
-              var tmp784: Expr := mul(fl10, fr11);
-              return tmp784;
-            }
-            case mul(tmp785, tmp786) => {
-              var tmp787: Expr := mul(fl10, fr11);
-              return tmp787;
-            }
-            case neg(tmp788) => {
-              var tmp789: Expr := mul(fl10, fr11);
+            case add(tmp787, tmp788) => {
+              var tmp789: Expr := mul(fl1, fr1);
               return tmp789;
             }
-            case eq(tmp790, tmp791) => {
-              var tmp792: Expr := mul(fl10, fr11);
+            case sub(tmp790, tmp791) => {
+              var tmp792: Expr := mul(fl1, fr1);
               return tmp792;
             }
-            case lt(tmp793, tmp794) => {
-              var tmp795: Expr := mul(fl10, fr11);
+            case mul(tmp793, tmp794) => {
+              var tmp795: Expr := mul(fl1, fr1);
               return tmp795;
             }
-            case ifZero(tmp796, tmp797, tmp798) => {
-              var tmp799: Expr := mul(fl10, fr11);
-              return tmp799;
+            case neg(tmp796) => {
+              var tmp797: Expr := mul(fl1, fr1);
+              return tmp797;
             }
-            case letBind(tmp800, tmp801, tmp802) => {
-              var tmp803: Expr := mul(fl10, fr11);
+            case eq(tmp798, tmp799) => {
+              var tmp800: Expr := mul(fl1, fr1);
+              return tmp800;
+            }
+            case lt(tmp801, tmp802) => {
+              var tmp803: Expr := mul(fl1, fr1);
               return tmp803;
             }
-          }
-        }
-        case add(tmp804, tmp805) => {
-          match fr11 {
-            case literal(tmp806) => {
-              var b14: int := tmp806;
-              var tmp807: int := 0;
-              if (b14 == tmp807) {
-                var tmp808: int := 0;
-                var tmp809: Expr := literal(tmp808);
-                return tmp809;
-              } else {
-              }
-              var tmp810: int := 1;
-              var tmp811: Expr;
-              if (b14 == tmp810) {
-                tmp811 := fl10;
-              } else {
-                var tmp812: Expr := mul(fl10, fr11);
-                tmp811 := tmp812;
-              }
+            case ifZero(tmp804, tmp805, tmp806) => {
+              var tmp807: Expr := mul(fl1, fr1);
+              return tmp807;
+            }
+            case letBind(tmp808, tmp809, tmp810) => {
+              var tmp811: Expr := mul(fl1, fr1);
               return tmp811;
             }
-            case variable(tmp813) => {
-              var tmp814: Expr := mul(fl10, fr11);
-              return tmp814;
+          }
+        }
+        case sub(tmp812, tmp813) => {
+          match fr1 {
+            case literal(tmp814) => {
+              var b4: int := tmp814;
+              var tmp815: int := 0;
+              if (b4 == tmp815) {
+                var tmp816: int := 0;
+                var tmp817: Expr := literal(tmp816);
+                return tmp817;
+              } else {
+              }
+              var tmp818: int := 1;
+              var tmp819: Expr;
+              if (b4 == tmp818) {
+                tmp819 := fl1;
+              } else {
+                var tmp820: Expr := mul(fl1, fr1);
+                tmp819 := tmp820;
+              }
+              return tmp819;
             }
-            case add(tmp815, tmp816) => {
-              var tmp817: Expr := mul(fl10, fr11);
-              return tmp817;
+            case variable(tmp821) => {
+              var tmp822: Expr := mul(fl1, fr1);
+              return tmp822;
             }
-            case sub(tmp818, tmp819) => {
-              var tmp820: Expr := mul(fl10, fr11);
-              return tmp820;
-            }
-            case mul(tmp821, tmp822) => {
-              var tmp823: Expr := mul(fl10, fr11);
-              return tmp823;
-            }
-            case neg(tmp824) => {
-              var tmp825: Expr := mul(fl10, fr11);
+            case add(tmp823, tmp824) => {
+              var tmp825: Expr := mul(fl1, fr1);
               return tmp825;
             }
-            case eq(tmp826, tmp827) => {
-              var tmp828: Expr := mul(fl10, fr11);
+            case sub(tmp826, tmp827) => {
+              var tmp828: Expr := mul(fl1, fr1);
               return tmp828;
             }
-            case lt(tmp829, tmp830) => {
-              var tmp831: Expr := mul(fl10, fr11);
+            case mul(tmp829, tmp830) => {
+              var tmp831: Expr := mul(fl1, fr1);
               return tmp831;
             }
-            case ifZero(tmp832, tmp833, tmp834) => {
-              var tmp835: Expr := mul(fl10, fr11);
-              return tmp835;
+            case neg(tmp832) => {
+              var tmp833: Expr := mul(fl1, fr1);
+              return tmp833;
             }
-            case letBind(tmp836, tmp837, tmp838) => {
-              var tmp839: Expr := mul(fl10, fr11);
+            case eq(tmp834, tmp835) => {
+              var tmp836: Expr := mul(fl1, fr1);
+              return tmp836;
+            }
+            case lt(tmp837, tmp838) => {
+              var tmp839: Expr := mul(fl1, fr1);
               return tmp839;
             }
-          }
-        }
-        case sub(tmp840, tmp841) => {
-          match fr11 {
-            case literal(tmp842) => {
-              var b14: int := tmp842;
-              var tmp843: int := 0;
-              if (b14 == tmp843) {
-                var tmp844: int := 0;
-                var tmp845: Expr := literal(tmp844);
-                return tmp845;
-              } else {
-              }
-              var tmp846: int := 1;
-              var tmp847: Expr;
-              if (b14 == tmp846) {
-                tmp847 := fl10;
-              } else {
-                var tmp848: Expr := mul(fl10, fr11);
-                tmp847 := tmp848;
-              }
+            case ifZero(tmp840, tmp841, tmp842) => {
+              var tmp843: Expr := mul(fl1, fr1);
+              return tmp843;
+            }
+            case letBind(tmp844, tmp845, tmp846) => {
+              var tmp847: Expr := mul(fl1, fr1);
               return tmp847;
             }
-            case variable(tmp849) => {
-              var tmp850: Expr := mul(fl10, fr11);
-              return tmp850;
+          }
+        }
+        case mul(tmp848, tmp849) => {
+          match fr1 {
+            case literal(tmp850) => {
+              var b4: int := tmp850;
+              var tmp851: int := 0;
+              if (b4 == tmp851) {
+                var tmp852: int := 0;
+                var tmp853: Expr := literal(tmp852);
+                return tmp853;
+              } else {
+              }
+              var tmp854: int := 1;
+              var tmp855: Expr;
+              if (b4 == tmp854) {
+                tmp855 := fl1;
+              } else {
+                var tmp856: Expr := mul(fl1, fr1);
+                tmp855 := tmp856;
+              }
+              return tmp855;
             }
-            case add(tmp851, tmp852) => {
-              var tmp853: Expr := mul(fl10, fr11);
-              return tmp853;
+            case variable(tmp857) => {
+              var tmp858: Expr := mul(fl1, fr1);
+              return tmp858;
             }
-            case sub(tmp854, tmp855) => {
-              var tmp856: Expr := mul(fl10, fr11);
-              return tmp856;
-            }
-            case mul(tmp857, tmp858) => {
-              var tmp859: Expr := mul(fl10, fr11);
-              return tmp859;
-            }
-            case neg(tmp860) => {
-              var tmp861: Expr := mul(fl10, fr11);
+            case add(tmp859, tmp860) => {
+              var tmp861: Expr := mul(fl1, fr1);
               return tmp861;
             }
-            case eq(tmp862, tmp863) => {
-              var tmp864: Expr := mul(fl10, fr11);
+            case sub(tmp862, tmp863) => {
+              var tmp864: Expr := mul(fl1, fr1);
               return tmp864;
             }
-            case lt(tmp865, tmp866) => {
-              var tmp867: Expr := mul(fl10, fr11);
+            case mul(tmp865, tmp866) => {
+              var tmp867: Expr := mul(fl1, fr1);
               return tmp867;
             }
-            case ifZero(tmp868, tmp869, tmp870) => {
-              var tmp871: Expr := mul(fl10, fr11);
-              return tmp871;
+            case neg(tmp868) => {
+              var tmp869: Expr := mul(fl1, fr1);
+              return tmp869;
             }
-            case letBind(tmp872, tmp873, tmp874) => {
-              var tmp875: Expr := mul(fl10, fr11);
+            case eq(tmp870, tmp871) => {
+              var tmp872: Expr := mul(fl1, fr1);
+              return tmp872;
+            }
+            case lt(tmp873, tmp874) => {
+              var tmp875: Expr := mul(fl1, fr1);
               return tmp875;
             }
-          }
-        }
-        case mul(tmp876, tmp877) => {
-          match fr11 {
-            case literal(tmp878) => {
-              var b14: int := tmp878;
-              var tmp879: int := 0;
-              if (b14 == tmp879) {
-                var tmp880: int := 0;
-                var tmp881: Expr := literal(tmp880);
-                return tmp881;
-              } else {
-              }
-              var tmp882: int := 1;
-              var tmp883: Expr;
-              if (b14 == tmp882) {
-                tmp883 := fl10;
-              } else {
-                var tmp884: Expr := mul(fl10, fr11);
-                tmp883 := tmp884;
-              }
+            case ifZero(tmp876, tmp877, tmp878) => {
+              var tmp879: Expr := mul(fl1, fr1);
+              return tmp879;
+            }
+            case letBind(tmp880, tmp881, tmp882) => {
+              var tmp883: Expr := mul(fl1, fr1);
               return tmp883;
             }
-            case variable(tmp885) => {
-              var tmp886: Expr := mul(fl10, fr11);
-              return tmp886;
+          }
+        }
+        case neg(tmp884) => {
+          match fr1 {
+            case literal(tmp885) => {
+              var b4: int := tmp885;
+              var tmp886: int := 0;
+              if (b4 == tmp886) {
+                var tmp887: int := 0;
+                var tmp888: Expr := literal(tmp887);
+                return tmp888;
+              } else {
+              }
+              var tmp889: int := 1;
+              var tmp890: Expr;
+              if (b4 == tmp889) {
+                tmp890 := fl1;
+              } else {
+                var tmp891: Expr := mul(fl1, fr1);
+                tmp890 := tmp891;
+              }
+              return tmp890;
             }
-            case add(tmp887, tmp888) => {
-              var tmp889: Expr := mul(fl10, fr11);
-              return tmp889;
+            case variable(tmp892) => {
+              var tmp893: Expr := mul(fl1, fr1);
+              return tmp893;
             }
-            case sub(tmp890, tmp891) => {
-              var tmp892: Expr := mul(fl10, fr11);
-              return tmp892;
+            case add(tmp894, tmp895) => {
+              var tmp896: Expr := mul(fl1, fr1);
+              return tmp896;
             }
-            case mul(tmp893, tmp894) => {
-              var tmp895: Expr := mul(fl10, fr11);
-              return tmp895;
+            case sub(tmp897, tmp898) => {
+              var tmp899: Expr := mul(fl1, fr1);
+              return tmp899;
             }
-            case neg(tmp896) => {
-              var tmp897: Expr := mul(fl10, fr11);
-              return tmp897;
+            case mul(tmp900, tmp901) => {
+              var tmp902: Expr := mul(fl1, fr1);
+              return tmp902;
             }
-            case eq(tmp898, tmp899) => {
-              var tmp900: Expr := mul(fl10, fr11);
-              return tmp900;
+            case neg(tmp903) => {
+              var tmp904: Expr := mul(fl1, fr1);
+              return tmp904;
             }
-            case lt(tmp901, tmp902) => {
-              var tmp903: Expr := mul(fl10, fr11);
-              return tmp903;
-            }
-            case ifZero(tmp904, tmp905, tmp906) => {
-              var tmp907: Expr := mul(fl10, fr11);
+            case eq(tmp905, tmp906) => {
+              var tmp907: Expr := mul(fl1, fr1);
               return tmp907;
             }
-            case letBind(tmp908, tmp909, tmp910) => {
-              var tmp911: Expr := mul(fl10, fr11);
-              return tmp911;
+            case lt(tmp908, tmp909) => {
+              var tmp910: Expr := mul(fl1, fr1);
+              return tmp910;
             }
-          }
-        }
-        case neg(tmp912) => {
-          match fr11 {
-            case literal(tmp913) => {
-              var b14: int := tmp913;
-              var tmp914: int := 0;
-              if (b14 == tmp914) {
-                var tmp915: int := 0;
-                var tmp916: Expr := literal(tmp915);
-                return tmp916;
-              } else {
-              }
-              var tmp917: int := 1;
-              var tmp918: Expr;
-              if (b14 == tmp917) {
-                tmp918 := fl10;
-              } else {
-                var tmp919: Expr := mul(fl10, fr11);
-                tmp918 := tmp919;
-              }
+            case ifZero(tmp911, tmp912, tmp913) => {
+              var tmp914: Expr := mul(fl1, fr1);
+              return tmp914;
+            }
+            case letBind(tmp915, tmp916, tmp917) => {
+              var tmp918: Expr := mul(fl1, fr1);
               return tmp918;
             }
-            case variable(tmp920) => {
-              var tmp921: Expr := mul(fl10, fr11);
-              return tmp921;
+          }
+        }
+        case eq(tmp919, tmp920) => {
+          match fr1 {
+            case literal(tmp921) => {
+              var b4: int := tmp921;
+              var tmp922: int := 0;
+              if (b4 == tmp922) {
+                var tmp923: int := 0;
+                var tmp924: Expr := literal(tmp923);
+                return tmp924;
+              } else {
+              }
+              var tmp925: int := 1;
+              var tmp926: Expr;
+              if (b4 == tmp925) {
+                tmp926 := fl1;
+              } else {
+                var tmp927: Expr := mul(fl1, fr1);
+                tmp926 := tmp927;
+              }
+              return tmp926;
             }
-            case add(tmp922, tmp923) => {
-              var tmp924: Expr := mul(fl10, fr11);
-              return tmp924;
+            case variable(tmp928) => {
+              var tmp929: Expr := mul(fl1, fr1);
+              return tmp929;
             }
-            case sub(tmp925, tmp926) => {
-              var tmp927: Expr := mul(fl10, fr11);
-              return tmp927;
-            }
-            case mul(tmp928, tmp929) => {
-              var tmp930: Expr := mul(fl10, fr11);
-              return tmp930;
-            }
-            case neg(tmp931) => {
-              var tmp932: Expr := mul(fl10, fr11);
+            case add(tmp930, tmp931) => {
+              var tmp932: Expr := mul(fl1, fr1);
               return tmp932;
             }
-            case eq(tmp933, tmp934) => {
-              var tmp935: Expr := mul(fl10, fr11);
+            case sub(tmp933, tmp934) => {
+              var tmp935: Expr := mul(fl1, fr1);
               return tmp935;
             }
-            case lt(tmp936, tmp937) => {
-              var tmp938: Expr := mul(fl10, fr11);
+            case mul(tmp936, tmp937) => {
+              var tmp938: Expr := mul(fl1, fr1);
               return tmp938;
             }
-            case ifZero(tmp939, tmp940, tmp941) => {
-              var tmp942: Expr := mul(fl10, fr11);
-              return tmp942;
+            case neg(tmp939) => {
+              var tmp940: Expr := mul(fl1, fr1);
+              return tmp940;
             }
-            case letBind(tmp943, tmp944, tmp945) => {
-              var tmp946: Expr := mul(fl10, fr11);
+            case eq(tmp941, tmp942) => {
+              var tmp943: Expr := mul(fl1, fr1);
+              return tmp943;
+            }
+            case lt(tmp944, tmp945) => {
+              var tmp946: Expr := mul(fl1, fr1);
               return tmp946;
             }
-          }
-        }
-        case eq(tmp947, tmp948) => {
-          match fr11 {
-            case literal(tmp949) => {
-              var b14: int := tmp949;
-              var tmp950: int := 0;
-              if (b14 == tmp950) {
-                var tmp951: int := 0;
-                var tmp952: Expr := literal(tmp951);
-                return tmp952;
-              } else {
-              }
-              var tmp953: int := 1;
-              var tmp954: Expr;
-              if (b14 == tmp953) {
-                tmp954 := fl10;
-              } else {
-                var tmp955: Expr := mul(fl10, fr11);
-                tmp954 := tmp955;
-              }
+            case ifZero(tmp947, tmp948, tmp949) => {
+              var tmp950: Expr := mul(fl1, fr1);
+              return tmp950;
+            }
+            case letBind(tmp951, tmp952, tmp953) => {
+              var tmp954: Expr := mul(fl1, fr1);
               return tmp954;
             }
-            case variable(tmp956) => {
-              var tmp957: Expr := mul(fl10, fr11);
-              return tmp957;
+          }
+        }
+        case lt(tmp955, tmp956) => {
+          match fr1 {
+            case literal(tmp957) => {
+              var b4: int := tmp957;
+              var tmp958: int := 0;
+              if (b4 == tmp958) {
+                var tmp959: int := 0;
+                var tmp960: Expr := literal(tmp959);
+                return tmp960;
+              } else {
+              }
+              var tmp961: int := 1;
+              var tmp962: Expr;
+              if (b4 == tmp961) {
+                tmp962 := fl1;
+              } else {
+                var tmp963: Expr := mul(fl1, fr1);
+                tmp962 := tmp963;
+              }
+              return tmp962;
             }
-            case add(tmp958, tmp959) => {
-              var tmp960: Expr := mul(fl10, fr11);
-              return tmp960;
+            case variable(tmp964) => {
+              var tmp965: Expr := mul(fl1, fr1);
+              return tmp965;
             }
-            case sub(tmp961, tmp962) => {
-              var tmp963: Expr := mul(fl10, fr11);
-              return tmp963;
-            }
-            case mul(tmp964, tmp965) => {
-              var tmp966: Expr := mul(fl10, fr11);
-              return tmp966;
-            }
-            case neg(tmp967) => {
-              var tmp968: Expr := mul(fl10, fr11);
+            case add(tmp966, tmp967) => {
+              var tmp968: Expr := mul(fl1, fr1);
               return tmp968;
             }
-            case eq(tmp969, tmp970) => {
-              var tmp971: Expr := mul(fl10, fr11);
+            case sub(tmp969, tmp970) => {
+              var tmp971: Expr := mul(fl1, fr1);
               return tmp971;
             }
-            case lt(tmp972, tmp973) => {
-              var tmp974: Expr := mul(fl10, fr11);
+            case mul(tmp972, tmp973) => {
+              var tmp974: Expr := mul(fl1, fr1);
               return tmp974;
             }
-            case ifZero(tmp975, tmp976, tmp977) => {
-              var tmp978: Expr := mul(fl10, fr11);
-              return tmp978;
+            case neg(tmp975) => {
+              var tmp976: Expr := mul(fl1, fr1);
+              return tmp976;
             }
-            case letBind(tmp979, tmp980, tmp981) => {
-              var tmp982: Expr := mul(fl10, fr11);
+            case eq(tmp977, tmp978) => {
+              var tmp979: Expr := mul(fl1, fr1);
+              return tmp979;
+            }
+            case lt(tmp980, tmp981) => {
+              var tmp982: Expr := mul(fl1, fr1);
               return tmp982;
             }
-          }
-        }
-        case lt(tmp983, tmp984) => {
-          match fr11 {
-            case literal(tmp985) => {
-              var b14: int := tmp985;
-              var tmp986: int := 0;
-              if (b14 == tmp986) {
-                var tmp987: int := 0;
-                var tmp988: Expr := literal(tmp987);
-                return tmp988;
-              } else {
-              }
-              var tmp989: int := 1;
-              var tmp990: Expr;
-              if (b14 == tmp989) {
-                tmp990 := fl10;
-              } else {
-                var tmp991: Expr := mul(fl10, fr11);
-                tmp990 := tmp991;
-              }
+            case ifZero(tmp983, tmp984, tmp985) => {
+              var tmp986: Expr := mul(fl1, fr1);
+              return tmp986;
+            }
+            case letBind(tmp987, tmp988, tmp989) => {
+              var tmp990: Expr := mul(fl1, fr1);
               return tmp990;
             }
-            case variable(tmp992) => {
-              var tmp993: Expr := mul(fl10, fr11);
-              return tmp993;
-            }
-            case add(tmp994, tmp995) => {
-              var tmp996: Expr := mul(fl10, fr11);
-              return tmp996;
-            }
-            case sub(tmp997, tmp998) => {
-              var tmp999: Expr := mul(fl10, fr11);
+          }
+        }
+        case ifZero(tmp991, tmp992, tmp993) => {
+          match fr1 {
+            case literal(tmp994) => {
+              var b4: int := tmp994;
+              var tmp995: int := 0;
+              if (b4 == tmp995) {
+                var tmp996: int := 0;
+                var tmp997: Expr := literal(tmp996);
+                return tmp997;
+              } else {
+              }
+              var tmp998: int := 1;
+              var tmp999: Expr;
+              if (b4 == tmp998) {
+                tmp999 := fl1;
+              } else {
+                var tmp1000: Expr := mul(fl1, fr1);
+                tmp999 := tmp1000;
+              }
               return tmp999;
             }
-            case mul(tmp1000, tmp1001) => {
-              var tmp1002: Expr := mul(fl10, fr11);
+            case variable(tmp1001) => {
+              var tmp1002: Expr := mul(fl1, fr1);
               return tmp1002;
             }
-            case neg(tmp1003) => {
-              var tmp1004: Expr := mul(fl10, fr11);
-              return tmp1004;
+            case add(tmp1003, tmp1004) => {
+              var tmp1005: Expr := mul(fl1, fr1);
+              return tmp1005;
             }
-            case eq(tmp1005, tmp1006) => {
-              var tmp1007: Expr := mul(fl10, fr11);
-              return tmp1007;
+            case sub(tmp1006, tmp1007) => {
+              var tmp1008: Expr := mul(fl1, fr1);
+              return tmp1008;
             }
-            case lt(tmp1008, tmp1009) => {
-              var tmp1010: Expr := mul(fl10, fr11);
-              return tmp1010;
+            case mul(tmp1009, tmp1010) => {
+              var tmp1011: Expr := mul(fl1, fr1);
+              return tmp1011;
             }
-            case ifZero(tmp1011, tmp1012, tmp1013) => {
-              var tmp1014: Expr := mul(fl10, fr11);
-              return tmp1014;
+            case neg(tmp1012) => {
+              var tmp1013: Expr := mul(fl1, fr1);
+              return tmp1013;
             }
-            case letBind(tmp1015, tmp1016, tmp1017) => {
-              var tmp1018: Expr := mul(fl10, fr11);
-              return tmp1018;
+            case eq(tmp1014, tmp1015) => {
+              var tmp1016: Expr := mul(fl1, fr1);
+              return tmp1016;
             }
-          }
-        }
-        case ifZero(tmp1019, tmp1020, tmp1021) => {
-          match fr11 {
-            case literal(tmp1022) => {
-              var b14: int := tmp1022;
-              var tmp1023: int := 0;
-              if (b14 == tmp1023) {
-                var tmp1024: int := 0;
-                var tmp1025: Expr := literal(tmp1024);
-                return tmp1025;
-              } else {
-              }
-              var tmp1026: int := 1;
-              var tmp1027: Expr;
-              if (b14 == tmp1026) {
-                tmp1027 := fl10;
-              } else {
-                var tmp1028: Expr := mul(fl10, fr11);
-                tmp1027 := tmp1028;
-              }
+            case lt(tmp1017, tmp1018) => {
+              var tmp1019: Expr := mul(fl1, fr1);
+              return tmp1019;
+            }
+            case ifZero(tmp1020, tmp1021, tmp1022) => {
+              var tmp1023: Expr := mul(fl1, fr1);
+              return tmp1023;
+            }
+            case letBind(tmp1024, tmp1025, tmp1026) => {
+              var tmp1027: Expr := mul(fl1, fr1);
               return tmp1027;
             }
-            case variable(tmp1029) => {
-              var tmp1030: Expr := mul(fl10, fr11);
-              return tmp1030;
-            }
-            case add(tmp1031, tmp1032) => {
-              var tmp1033: Expr := mul(fl10, fr11);
-              return tmp1033;
-            }
-            case sub(tmp1034, tmp1035) => {
-              var tmp1036: Expr := mul(fl10, fr11);
+          }
+        }
+        case letBind(tmp1028, tmp1029, tmp1030) => {
+          match fr1 {
+            case literal(tmp1031) => {
+              var b4: int := tmp1031;
+              var tmp1032: int := 0;
+              if (b4 == tmp1032) {
+                var tmp1033: int := 0;
+                var tmp1034: Expr := literal(tmp1033);
+                return tmp1034;
+              } else {
+              }
+              var tmp1035: int := 1;
+              var tmp1036: Expr;
+              if (b4 == tmp1035) {
+                tmp1036 := fl1;
+              } else {
+                var tmp1037: Expr := mul(fl1, fr1);
+                tmp1036 := tmp1037;
+              }
               return tmp1036;
             }
-            case mul(tmp1037, tmp1038) => {
-              var tmp1039: Expr := mul(fl10, fr11);
+            case variable(tmp1038) => {
+              var tmp1039: Expr := mul(fl1, fr1);
               return tmp1039;
             }
-            case neg(tmp1040) => {
-              var tmp1041: Expr := mul(fl10, fr11);
-              return tmp1041;
+            case add(tmp1040, tmp1041) => {
+              var tmp1042: Expr := mul(fl1, fr1);
+              return tmp1042;
             }
-            case eq(tmp1042, tmp1043) => {
-              var tmp1044: Expr := mul(fl10, fr11);
-              return tmp1044;
+            case sub(tmp1043, tmp1044) => {
+              var tmp1045: Expr := mul(fl1, fr1);
+              return tmp1045;
             }
-            case lt(tmp1045, tmp1046) => {
-              var tmp1047: Expr := mul(fl10, fr11);
-              return tmp1047;
+            case mul(tmp1046, tmp1047) => {
+              var tmp1048: Expr := mul(fl1, fr1);
+              return tmp1048;
             }
-            case ifZero(tmp1048, tmp1049, tmp1050) => {
-              var tmp1051: Expr := mul(fl10, fr11);
-              return tmp1051;
+            case neg(tmp1049) => {
+              var tmp1050: Expr := mul(fl1, fr1);
+              return tmp1050;
             }
-            case letBind(tmp1052, tmp1053, tmp1054) => {
-              var tmp1055: Expr := mul(fl10, fr11);
-              return tmp1055;
+            case eq(tmp1051, tmp1052) => {
+              var tmp1053: Expr := mul(fl1, fr1);
+              return tmp1053;
             }
-          }
-        }
-        case letBind(tmp1056, tmp1057, tmp1058) => {
-          match fr11 {
-            case literal(tmp1059) => {
-              var b14: int := tmp1059;
-              var tmp1060: int := 0;
-              if (b14 == tmp1060) {
-                var tmp1061: int := 0;
-                var tmp1062: Expr := literal(tmp1061);
-                return tmp1062;
-              } else {
-              }
-              var tmp1063: int := 1;
-              var tmp1064: Expr;
-              if (b14 == tmp1063) {
-                tmp1064 := fl10;
-              } else {
-                var tmp1065: Expr := mul(fl10, fr11);
-                tmp1064 := tmp1065;
-              }
+            case lt(tmp1054, tmp1055) => {
+              var tmp1056: Expr := mul(fl1, fr1);
+              return tmp1056;
+            }
+            case ifZero(tmp1057, tmp1058, tmp1059) => {
+              var tmp1060: Expr := mul(fl1, fr1);
+              return tmp1060;
+            }
+            case letBind(tmp1061, tmp1062, tmp1063) => {
+              var tmp1064: Expr := mul(fl1, fr1);
               return tmp1064;
             }
-            case variable(tmp1066) => {
-              var tmp1067: Expr := mul(fl10, fr11);
-              return tmp1067;
-            }
-            case add(tmp1068, tmp1069) => {
-              var tmp1070: Expr := mul(fl10, fr11);
-              return tmp1070;
-            }
-            case sub(tmp1071, tmp1072) => {
-              var tmp1073: Expr := mul(fl10, fr11);
-              return tmp1073;
-            }
-            case mul(tmp1074, tmp1075) => {
-              var tmp1076: Expr := mul(fl10, fr11);
-              return tmp1076;
-            }
-            case neg(tmp1077) => {
-              var tmp1078: Expr := mul(fl10, fr11);
-              return tmp1078;
-            }
-            case eq(tmp1079, tmp1080) => {
-              var tmp1081: Expr := mul(fl10, fr11);
-              return tmp1081;
-            }
-            case lt(tmp1082, tmp1083) => {
-              var tmp1084: Expr := mul(fl10, fr11);
-              return tmp1084;
-            }
-            case ifZero(tmp1085, tmp1086, tmp1087) => {
-              var tmp1088: Expr := mul(fl10, fr11);
-              return tmp1088;
-            }
-            case letBind(tmp1089, tmp1090, tmp1091) => {
-              var tmp1092: Expr := mul(fl10, fr11);
-              return tmp1092;
-            }
           }
         }
       }
     }
-    case neg(tmp1093) => {
-      var inner: Expr := tmp1093;
-      var tmp1094: Expr := Expr_constantFold(inner);
-      var fi: Expr := tmp1094;
+    case neg(tmp1065) => {
+      var inner: Expr := tmp1065;
+      var tmp1066: Expr := Expr_constantFold(inner);
+      var fi: Expr := tmp1066;
       match fi {
-        case literal(tmp1095) => {
-          var a15: int := tmp1095;
-          var tmp1096: int := (-a15);
-          var tmp1097: Expr := literal(tmp1096);
-          return tmp1097;
+        case literal(tmp1067) => {
+          var a2: int := tmp1067;
+          var tmp1068: int := (-a2);
+          var tmp1069: Expr := literal(tmp1068);
+          return tmp1069;
         }
-        case neg(tmp1098) => {
-          var innerInner: Expr := tmp1098;
+        case neg(tmp1070) => {
+          var innerInner: Expr := tmp1070;
           return innerInner;
         }
-        case variable(tmp1099) => {
-          var tmp1100: Expr := neg(fi);
-          return tmp1100;
+        case variable(tmp1071) => {
+          var tmp1072: Expr := neg(fi);
+          return tmp1072;
         }
-        case add(tmp1101, tmp1102) => {
-          var tmp1103: Expr := neg(fi);
-          return tmp1103;
+        case add(tmp1073, tmp1074) => {
+          var tmp1075: Expr := neg(fi);
+          return tmp1075;
         }
-        case sub(tmp1104, tmp1105) => {
-          var tmp1106: Expr := neg(fi);
-          return tmp1106;
+        case sub(tmp1076, tmp1077) => {
+          var tmp1078: Expr := neg(fi);
+          return tmp1078;
         }
-        case mul(tmp1107, tmp1108) => {
-          var tmp1109: Expr := neg(fi);
-          return tmp1109;
+        case mul(tmp1079, tmp1080) => {
+          var tmp1081: Expr := neg(fi);
+          return tmp1081;
         }
-        case eq(tmp1110, tmp1111) => {
-          var tmp1112: Expr := neg(fi);
-          return tmp1112;
+        case eq(tmp1082, tmp1083) => {
+          var tmp1084: Expr := neg(fi);
+          return tmp1084;
         }
-        case lt(tmp1113, tmp1114) => {
-          var tmp1115: Expr := neg(fi);
-          return tmp1115;
+        case lt(tmp1085, tmp1086) => {
+          var tmp1087: Expr := neg(fi);
+          return tmp1087;
         }
-        case ifZero(tmp1116, tmp1117, tmp1118) => {
-          var tmp1119: Expr := neg(fi);
-          return tmp1119;
+        case ifZero(tmp1088, tmp1089, tmp1090) => {
+          var tmp1091: Expr := neg(fi);
+          return tmp1091;
         }
-        case letBind(tmp1120, tmp1121, tmp1122) => {
-          var tmp1123: Expr := neg(fi);
-          return tmp1123;
-        }
-      }
-    }
-    case eq(tmp1124, tmp1125) => {
-      var lhs16: Expr := tmp1124;
-      var rhs17: Expr := tmp1125;
-      var tmp1126: Expr := Expr_constantFold(lhs16);
-      var fl18: Expr := tmp1126;
-      var tmp1127: Expr := Expr_constantFold(rhs17);
-      var fr19: Expr := tmp1127;
-      match fl18 {
-        case literal(tmp1128) => {
-          var a20: int := tmp1128;
-          match fr19 {
-            case literal(tmp1129) => {
-              var b21: int := tmp1129;
-              var tmp1130: int;
-              if (a20 == b21) {
-                var tmp1131: int := 1;
-                tmp1130 := tmp1131;
-              } else {
-                var tmp1132: int := 0;
-                tmp1130 := tmp1132;
-              }
-              var tmp1133: Expr := literal(tmp1130);
-              return tmp1133;
-            }
-            case variable(tmp1134) => {
-              var tmp1135: Expr := eq(fl18, fr19);
-              return tmp1135;
-            }
-            case add(tmp1136, tmp1137) => {
-              var tmp1138: Expr := eq(fl18, fr19);
-              return tmp1138;
-            }
-            case sub(tmp1139, tmp1140) => {
-              var tmp1141: Expr := eq(fl18, fr19);
-              return tmp1141;
-            }
-            case mul(tmp1142, tmp1143) => {
-              var tmp1144: Expr := eq(fl18, fr19);
-              return tmp1144;
-            }
-            case neg(tmp1145) => {
-              var tmp1146: Expr := eq(fl18, fr19);
-              return tmp1146;
-            }
-            case eq(tmp1147, tmp1148) => {
-              var tmp1149: Expr := eq(fl18, fr19);
-              return tmp1149;
-            }
-            case lt(tmp1150, tmp1151) => {
-              var tmp1152: Expr := eq(fl18, fr19);
-              return tmp1152;
-            }
-            case ifZero(tmp1153, tmp1154, tmp1155) => {
-              var tmp1156: Expr := eq(fl18, fr19);
-              return tmp1156;
-            }
-            case letBind(tmp1157, tmp1158, tmp1159) => {
-              var tmp1160: Expr := eq(fl18, fr19);
-              return tmp1160;
-            }
-          }
-        }
-        case variable(tmp1161) => {
-          var tmp1162: Expr := eq(fl18, fr19);
-          return tmp1162;
-        }
-        case add(tmp1163, tmp1164) => {
-          var tmp1165: Expr := eq(fl18, fr19);
-          return tmp1165;
-        }
-        case sub(tmp1166, tmp1167) => {
-          var tmp1168: Expr := eq(fl18, fr19);
-          return tmp1168;
-        }
-        case mul(tmp1169, tmp1170) => {
-          var tmp1171: Expr := eq(fl18, fr19);
-          return tmp1171;
-        }
-        case neg(tmp1172) => {
-          var tmp1173: Expr := eq(fl18, fr19);
-          return tmp1173;
-        }
-        case eq(tmp1174, tmp1175) => {
-          var tmp1176: Expr := eq(fl18, fr19);
-          return tmp1176;
-        }
-        case lt(tmp1177, tmp1178) => {
-          var tmp1179: Expr := eq(fl18, fr19);
-          return tmp1179;
-        }
-        case ifZero(tmp1180, tmp1181, tmp1182) => {
-          var tmp1183: Expr := eq(fl18, fr19);
-          return tmp1183;
-        }
-        case letBind(tmp1184, tmp1185, tmp1186) => {
-          var tmp1187: Expr := eq(fl18, fr19);
-          return tmp1187;
+        case letBind(tmp1092, tmp1093, tmp1094) => {
+          var tmp1095: Expr := neg(fi);
+          return tmp1095;
         }
       }
     }
-    case lt(tmp1188, tmp1189) => {
-      var lhs22: Expr := tmp1188;
-      var rhs23: Expr := tmp1189;
-      var tmp1190: Expr := Expr_constantFold(lhs22);
-      var fl24: Expr := tmp1190;
-      var tmp1191: Expr := Expr_constantFold(rhs23);
-      var fr25: Expr := tmp1191;
-      match fl24 {
-        case literal(tmp1192) => {
-          var a26: int := tmp1192;
-          match fr25 {
-            case literal(tmp1193) => {
-              var b27: int := tmp1193;
-              var tmp1194: int;
-              if (a26 < b27) {
-                var tmp1195: int := 1;
-                tmp1194 := tmp1195;
+    case eq(tmp1096, tmp1097) => {
+      var lhs2: Expr := tmp1096;
+      var rhs2: Expr := tmp1097;
+      var tmp1098: Expr := Expr_constantFold(lhs2);
+      var fl2: Expr := tmp1098;
+      var tmp1099: Expr := Expr_constantFold(rhs2);
+      var fr2: Expr := tmp1099;
+      match fl2 {
+        case literal(tmp1100) => {
+          var a3: int := tmp1100;
+          match fr2 {
+            case literal(tmp1101) => {
+              var b5: int := tmp1101;
+              var tmp1102: int;
+              if (a3 == b5) {
+                var tmp1103: int := 1;
+                tmp1102 := tmp1103;
               } else {
-                var tmp1196: int := 0;
-                tmp1194 := tmp1196;
+                var tmp1104: int := 0;
+                tmp1102 := tmp1104;
               }
-              var tmp1197: Expr := literal(tmp1194);
-              return tmp1197;
+              var tmp1105: Expr := literal(tmp1102);
+              return tmp1105;
             }
-            case variable(tmp1198) => {
-              var tmp1199: Expr := lt(fl24, fr25);
-              return tmp1199;
+            case variable(tmp1106) => {
+              var tmp1107: Expr := eq(fl2, fr2);
+              return tmp1107;
             }
-            case add(tmp1200, tmp1201) => {
-              var tmp1202: Expr := lt(fl24, fr25);
-              return tmp1202;
+            case add(tmp1108, tmp1109) => {
+              var tmp1110: Expr := eq(fl2, fr2);
+              return tmp1110;
             }
-            case sub(tmp1203, tmp1204) => {
-              var tmp1205: Expr := lt(fl24, fr25);
-              return tmp1205;
+            case sub(tmp1111, tmp1112) => {
+              var tmp1113: Expr := eq(fl2, fr2);
+              return tmp1113;
             }
-            case mul(tmp1206, tmp1207) => {
-              var tmp1208: Expr := lt(fl24, fr25);
-              return tmp1208;
+            case mul(tmp1114, tmp1115) => {
+              var tmp1116: Expr := eq(fl2, fr2);
+              return tmp1116;
             }
-            case neg(tmp1209) => {
-              var tmp1210: Expr := lt(fl24, fr25);
-              return tmp1210;
+            case neg(tmp1117) => {
+              var tmp1118: Expr := eq(fl2, fr2);
+              return tmp1118;
             }
-            case eq(tmp1211, tmp1212) => {
-              var tmp1213: Expr := lt(fl24, fr25);
-              return tmp1213;
+            case eq(tmp1119, tmp1120) => {
+              var tmp1121: Expr := eq(fl2, fr2);
+              return tmp1121;
             }
-            case lt(tmp1214, tmp1215) => {
-              var tmp1216: Expr := lt(fl24, fr25);
-              return tmp1216;
+            case lt(tmp1122, tmp1123) => {
+              var tmp1124: Expr := eq(fl2, fr2);
+              return tmp1124;
             }
-            case ifZero(tmp1217, tmp1218, tmp1219) => {
-              var tmp1220: Expr := lt(fl24, fr25);
-              return tmp1220;
+            case ifZero(tmp1125, tmp1126, tmp1127) => {
+              var tmp1128: Expr := eq(fl2, fr2);
+              return tmp1128;
             }
-            case letBind(tmp1221, tmp1222, tmp1223) => {
-              var tmp1224: Expr := lt(fl24, fr25);
-              return tmp1224;
+            case letBind(tmp1129, tmp1130, tmp1131) => {
+              var tmp1132: Expr := eq(fl2, fr2);
+              return tmp1132;
             }
           }
         }
-        case variable(tmp1225) => {
-          var tmp1226: Expr := lt(fl24, fr25);
-          return tmp1226;
+        case variable(tmp1133) => {
+          var tmp1134: Expr := eq(fl2, fr2);
+          return tmp1134;
         }
-        case add(tmp1227, tmp1228) => {
-          var tmp1229: Expr := lt(fl24, fr25);
-          return tmp1229;
+        case add(tmp1135, tmp1136) => {
+          var tmp1137: Expr := eq(fl2, fr2);
+          return tmp1137;
         }
-        case sub(tmp1230, tmp1231) => {
-          var tmp1232: Expr := lt(fl24, fr25);
+        case sub(tmp1138, tmp1139) => {
+          var tmp1140: Expr := eq(fl2, fr2);
+          return tmp1140;
+        }
+        case mul(tmp1141, tmp1142) => {
+          var tmp1143: Expr := eq(fl2, fr2);
+          return tmp1143;
+        }
+        case neg(tmp1144) => {
+          var tmp1145: Expr := eq(fl2, fr2);
+          return tmp1145;
+        }
+        case eq(tmp1146, tmp1147) => {
+          var tmp1148: Expr := eq(fl2, fr2);
+          return tmp1148;
+        }
+        case lt(tmp1149, tmp1150) => {
+          var tmp1151: Expr := eq(fl2, fr2);
+          return tmp1151;
+        }
+        case ifZero(tmp1152, tmp1153, tmp1154) => {
+          var tmp1155: Expr := eq(fl2, fr2);
+          return tmp1155;
+        }
+        case letBind(tmp1156, tmp1157, tmp1158) => {
+          var tmp1159: Expr := eq(fl2, fr2);
+          return tmp1159;
+        }
+      }
+    }
+    case lt(tmp1160, tmp1161) => {
+      var lhs3: Expr := tmp1160;
+      var rhs3: Expr := tmp1161;
+      var tmp1162: Expr := Expr_constantFold(lhs3);
+      var fl3: Expr := tmp1162;
+      var tmp1163: Expr := Expr_constantFold(rhs3);
+      var fr3: Expr := tmp1163;
+      match fl3 {
+        case literal(tmp1164) => {
+          var a4: int := tmp1164;
+          match fr3 {
+            case literal(tmp1165) => {
+              var b6: int := tmp1165;
+              var tmp1166: int;
+              if (a4 < b6) {
+                var tmp1167: int := 1;
+                tmp1166 := tmp1167;
+              } else {
+                var tmp1168: int := 0;
+                tmp1166 := tmp1168;
+              }
+              var tmp1169: Expr := literal(tmp1166);
+              return tmp1169;
+            }
+            case variable(tmp1170) => {
+              var tmp1171: Expr := lt(fl3, fr3);
+              return tmp1171;
+            }
+            case add(tmp1172, tmp1173) => {
+              var tmp1174: Expr := lt(fl3, fr3);
+              return tmp1174;
+            }
+            case sub(tmp1175, tmp1176) => {
+              var tmp1177: Expr := lt(fl3, fr3);
+              return tmp1177;
+            }
+            case mul(tmp1178, tmp1179) => {
+              var tmp1180: Expr := lt(fl3, fr3);
+              return tmp1180;
+            }
+            case neg(tmp1181) => {
+              var tmp1182: Expr := lt(fl3, fr3);
+              return tmp1182;
+            }
+            case eq(tmp1183, tmp1184) => {
+              var tmp1185: Expr := lt(fl3, fr3);
+              return tmp1185;
+            }
+            case lt(tmp1186, tmp1187) => {
+              var tmp1188: Expr := lt(fl3, fr3);
+              return tmp1188;
+            }
+            case ifZero(tmp1189, tmp1190, tmp1191) => {
+              var tmp1192: Expr := lt(fl3, fr3);
+              return tmp1192;
+            }
+            case letBind(tmp1193, tmp1194, tmp1195) => {
+              var tmp1196: Expr := lt(fl3, fr3);
+              return tmp1196;
+            }
+          }
+        }
+        case variable(tmp1197) => {
+          var tmp1198: Expr := lt(fl3, fr3);
+          return tmp1198;
+        }
+        case add(tmp1199, tmp1200) => {
+          var tmp1201: Expr := lt(fl3, fr3);
+          return tmp1201;
+        }
+        case sub(tmp1202, tmp1203) => {
+          var tmp1204: Expr := lt(fl3, fr3);
+          return tmp1204;
+        }
+        case mul(tmp1205, tmp1206) => {
+          var tmp1207: Expr := lt(fl3, fr3);
+          return tmp1207;
+        }
+        case neg(tmp1208) => {
+          var tmp1209: Expr := lt(fl3, fr3);
+          return tmp1209;
+        }
+        case eq(tmp1210, tmp1211) => {
+          var tmp1212: Expr := lt(fl3, fr3);
+          return tmp1212;
+        }
+        case lt(tmp1213, tmp1214) => {
+          var tmp1215: Expr := lt(fl3, fr3);
+          return tmp1215;
+        }
+        case ifZero(tmp1216, tmp1217, tmp1218) => {
+          var tmp1219: Expr := lt(fl3, fr3);
+          return tmp1219;
+        }
+        case letBind(tmp1220, tmp1221, tmp1222) => {
+          var tmp1223: Expr := lt(fl3, fr3);
+          return tmp1223;
+        }
+      }
+    }
+    case ifZero(tmp1224, tmp1225, tmp1226) => {
+      var cond: Expr := tmp1224;
+      var thenBranch: Expr := tmp1225;
+      var elseBranch: Expr := tmp1226;
+      var tmp1227: Expr := Expr_constantFold(cond);
+      var fc: Expr := tmp1227;
+      var tmp1228: Expr := Expr_constantFold(thenBranch);
+      var ft: Expr := tmp1228;
+      var tmp1229: Expr := Expr_constantFold(elseBranch);
+      var fe: Expr := tmp1229;
+      match fc {
+        case literal(tmp1230) => {
+          var n: int := tmp1230;
+          var tmp1231: int := 0;
+          var tmp1232: Expr;
+          if (n == tmp1231) {
+            tmp1232 := ft;
+          } else {
+            tmp1232 := fe;
+          }
           return tmp1232;
         }
-        case mul(tmp1233, tmp1234) => {
-          var tmp1235: Expr := lt(fl24, fr25);
-          return tmp1235;
+        case variable(tmp1233) => {
+          var tmp1234: Expr := ifZero(fc, ft, fe);
+          return tmp1234;
         }
-        case neg(tmp1236) => {
-          var tmp1237: Expr := lt(fl24, fr25);
+        case add(tmp1235, tmp1236) => {
+          var tmp1237: Expr := ifZero(fc, ft, fe);
           return tmp1237;
         }
-        case eq(tmp1238, tmp1239) => {
-          var tmp1240: Expr := lt(fl24, fr25);
+        case sub(tmp1238, tmp1239) => {
+          var tmp1240: Expr := ifZero(fc, ft, fe);
           return tmp1240;
         }
-        case lt(tmp1241, tmp1242) => {
-          var tmp1243: Expr := lt(fl24, fr25);
+        case mul(tmp1241, tmp1242) => {
+          var tmp1243: Expr := ifZero(fc, ft, fe);
           return tmp1243;
         }
-        case ifZero(tmp1244, tmp1245, tmp1246) => {
-          var tmp1247: Expr := lt(fl24, fr25);
-          return tmp1247;
+        case neg(tmp1244) => {
+          var tmp1245: Expr := ifZero(fc, ft, fe);
+          return tmp1245;
         }
-        case letBind(tmp1248, tmp1249, tmp1250) => {
-          var tmp1251: Expr := lt(fl24, fr25);
+        case eq(tmp1246, tmp1247) => {
+          var tmp1248: Expr := ifZero(fc, ft, fe);
+          return tmp1248;
+        }
+        case lt(tmp1249, tmp1250) => {
+          var tmp1251: Expr := ifZero(fc, ft, fe);
           return tmp1251;
         }
-      }
-    }
-    case ifZero(tmp1252, tmp1253, tmp1254) => {
-      var cond: Expr := tmp1252;
-      var thenBranch: Expr := tmp1253;
-      var elseBranch: Expr := tmp1254;
-      var tmp1255: Expr := Expr_constantFold(cond);
-      var fc: Expr := tmp1255;
-      var tmp1256: Expr := Expr_constantFold(thenBranch);
-      var ft: Expr := tmp1256;
-      var tmp1257: Expr := Expr_constantFold(elseBranch);
-      var fe: Expr := tmp1257;
-      match fc {
-        case literal(tmp1258) => {
-          var n: int := tmp1258;
-          var tmp1259: int := 0;
-          var tmp1260: Expr;
-          if (n == tmp1259) {
-            tmp1260 := ft;
-          } else {
-            tmp1260 := fe;
-          }
-          return tmp1260;
+        case ifZero(tmp1252, tmp1253, tmp1254) => {
+          var tmp1255: Expr := ifZero(fc, ft, fe);
+          return tmp1255;
         }
-        case variable(tmp1261) => {
-          var tmp1262: Expr := ifZero(fc, ft, fe);
-          return tmp1262;
-        }
-        case add(tmp1263, tmp1264) => {
-          var tmp1265: Expr := ifZero(fc, ft, fe);
-          return tmp1265;
-        }
-        case sub(tmp1266, tmp1267) => {
-          var tmp1268: Expr := ifZero(fc, ft, fe);
-          return tmp1268;
-        }
-        case mul(tmp1269, tmp1270) => {
-          var tmp1271: Expr := ifZero(fc, ft, fe);
-          return tmp1271;
-        }
-        case neg(tmp1272) => {
-          var tmp1273: Expr := ifZero(fc, ft, fe);
-          return tmp1273;
-        }
-        case eq(tmp1274, tmp1275) => {
-          var tmp1276: Expr := ifZero(fc, ft, fe);
-          return tmp1276;
-        }
-        case lt(tmp1277, tmp1278) => {
-          var tmp1279: Expr := ifZero(fc, ft, fe);
-          return tmp1279;
-        }
-        case ifZero(tmp1280, tmp1281, tmp1282) => {
-          var tmp1283: Expr := ifZero(fc, ft, fe);
-          return tmp1283;
-        }
-        case letBind(tmp1284, tmp1285, tmp1286) => {
-          var tmp1287: Expr := ifZero(fc, ft, fe);
-          return tmp1287;
+        case letBind(tmp1256, tmp1257, tmp1258) => {
+          var tmp1259: Expr := ifZero(fc, ft, fe);
+          return tmp1259;
         }
       }
     }
-    case letBind(tmp1288, tmp1289, tmp1290) => {
-      var name: SwiftText := tmp1288;
-      var value: Expr := tmp1289;
-      var body: Expr := tmp1290;
-      var tmp1291: Expr := Expr_constantFold(value);
-      var tmp1292: Expr := Expr_constantFold(body);
-      var tmp1293: Expr := letBind(name, tmp1291, tmp1292);
-      return tmp1293;
+    case letBind(tmp1260, tmp1261, tmp1262) => {
+      var name: SwiftText := tmp1260;
+      var value: Expr := tmp1261;
+      var body: Expr := tmp1262;
+      var tmp1263: Expr := Expr_constantFold(value);
+      var tmp1264: Expr := Expr_constantFold(body);
+      var tmp1265: Expr := letBind(name, tmp1263, tmp1264);
+      return tmp1265;
     }
   }
   assert false;

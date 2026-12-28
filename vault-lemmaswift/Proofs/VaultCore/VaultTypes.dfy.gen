@@ -84,7 +84,7 @@ lemma VaultTimestamp_latest_ensures(lhs: VaultTimestamp, rhs: VaultTimestamp)
 function VaultTimestamp_deadlineSeconds(self: VaultTimestamp, ttlSeconds: SwiftUInt64): Option<SwiftUInt64>
   requires (0 <= ttlSeconds <= 18446744073709551615)
 {
-  (var sum1 := (var rawVal := ((self).seconds as int) + (ttlSeconds as int); if 0 <= rawVal <= 18446744073709551615 then (rawVal, false) else if rawVal > 18446744073709551615 then (rawVal - 18446744073709551616, true) else (rawVal + 18446744073709551616, true)); (if (sum1).1 then None else Some((sum1).0)))
+  (var sum0 := (var rawVal := ((self).seconds as int) + (ttlSeconds as int); if 0 <= rawVal <= 18446744073709551615 then (rawVal, false) else if rawVal > 18446744073709551615 then (rawVal - 18446744073709551616, true) else (rawVal + 18446744073709551616, true)); (if (sum0).1 then None else Some((sum0).0)))
 }
 by method {
   var tmp1: SwiftUInt64 := (self).seconds;
@@ -220,15 +220,15 @@ lemma isActionAllowed_ensures(role: EnvelopeRole, action: VaultAction)
 function batchAuthorize(roles: SwiftArray<EnvelopeRole>, action: VaultAction): SwiftArray<bool>
   requires (|roles| <= 9223372036854775807)
 {
-  seq(|roles|, i1 requires 0 <= i1 < |roles| => var x2 := (roles)[i1]; isActionAllowed(x2, action))
+  seq(|roles|, i0 requires 0 <= i0 < |roles| => var x0 := (roles)[i0]; isActionAllowed(x0, action))
 }
 by method {
-  forall i1: int {:nowarn} | 0 <= i1 < |roles| ensures true {
-    var x2: EnvelopeRole := (roles)[i1];
-    var tmp3: bool := isActionAllowed(x2, action);
+  forall i0: int {:nowarn} | 0 <= i0 < |roles| ensures true {
+    var x0: EnvelopeRole := (roles)[i0];
+    var tmp1: bool := isActionAllowed(x0, action);
   }
-  var tmp4: SwiftArray<bool> := seq(|roles|, i4 requires 0 <= i4 < |roles| => var x5 := (roles)[i4]; isActionAllowed(x5, action));
-  return tmp4;
+  var tmp2: SwiftArray<bool> := seq(|roles|, i1 requires 0 <= i1 < |roles| => var x1 := (roles)[i1]; isActionAllowed(x1, action));
+  return tmp2;
   assert false;
 }
 
@@ -236,7 +236,7 @@ lemma batchAuthorize_ensures(roles: SwiftArray<EnvelopeRole>, action: VaultActio
   requires (|roles| <= 9223372036854775807)
   ensures (|batchAuthorize(roles, action)| <= 9223372036854775807)
   ensures (|batchAuthorize(roles, action)| == |roles|)
-  ensures (forall q1: int {:nowarn} :: ((!((0 <= q1) && (q1 < |roles|))) || (batchAuthorize(roles, action)[q1] == isActionAllowed(roles[q1], action))))
+  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |roles|))) || (batchAuthorize(roles, action)[q0] == isActionAllowed(roles[q0], action))))
 {
 }
 

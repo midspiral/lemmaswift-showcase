@@ -105,13 +105,13 @@ datatype Account = MakeAccount(id: SwiftInt, owner: SwiftText, available: SwiftI
 
 datatype Ledger = MakeLedger(accounts: SwiftArray<Account>)
 
-datatype Side = buy | sell
-
 datatype LimitOrder = MakeLimitOrder(orderId: SwiftInt, accountIndex: SwiftInt, side: Side, price: SwiftInt, quantity: SwiftInt, timestamp: SwiftInt)
 
-datatype TradeFill = MakeTradeFill(buyOrderId: SwiftInt, sellOrderId: SwiftInt, buyerAccount: SwiftInt, sellerAccount: SwiftInt, price: SwiftInt, quantity: SwiftInt)
-
 datatype OrderBook = MakeOrderBook(bids: SwiftArray<LimitOrder>, asks: SwiftArray<LimitOrder>, trades: SwiftArray<TradeFill>)
+
+datatype Side = buy | sell
+
+datatype TradeFill = MakeTradeFill(buyOrderId: SwiftInt, sellOrderId: SwiftInt, buyerAccount: SwiftInt, sellerAccount: SwiftInt, price: SwiftInt, quantity: SwiftInt)
 
 type SwiftInt = value: int | -9223372036854775808 <= value <= 9223372036854775807 witness 0
 type SwiftArray<T> = value: seq<T> | |value| <= 9223372036854775807 witness []

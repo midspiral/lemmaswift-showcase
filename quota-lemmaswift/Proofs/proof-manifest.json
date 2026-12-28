@@ -27,16 +27,16 @@
         "textProfile" : "asciiNoCR"
       },
       "generatedHashes" : {
-        "BookingEngine.dfy" : "08ea5ab18488e65f667d1fa52dad763264ad091f83d80c35ea2208d6057a815e",
-        "Models.dfy" : "fda63bd9b66bf968c5e4efa993314546ac908fbd377499cd9a133ee4befe8768",
-        "__LemmaSwiftSupport.dfy" : "7a6d56a2e0294c8cae3cd050a34858f6d7cdfad0170eec5b1fe0f9ac40b3b663"
+        "BookingEngine.dfy" : "0e0e78ab54af10551a19d850b236a4a30dc99f8220a30aec1f85eadbb24202d3",
+        "Models.dfy" : "e01d0511f3ef6f554a76a71ad4d177c36b44ecfc65bc7f9c9c714e3aa95671db",
+        "__LemmaSwiftSupport.dfy" : "5a227d2201209d2abd3b2e69cff6d2e6a169019a5c5b0b4600643e0dc3aaa65c"
       },
       "projectHash" : "9859243b11b0fc7d50f30f1cebf96f09dbbff7180e61db391f3dec09fc04165d",
       "proofHashes" : {
-        "BookingEngine.dfy" : "3e915c3dd82cf3c1bb30513d9b667df5daa7a00b2480bed024fda83fa71c4ce7",
+        "BookingEngine.dfy" : "2bd35fa3395d17168e998fdf093da82485ba235dde9e213659b3c5aa9b1f9922",
         "BookingProofs.dfy" : "ff01652cf0d536536bb40cbb33e8151f6eefe3223cd75aab70e0da3121adacb4",
-        "Models.dfy" : "fda63bd9b66bf968c5e4efa993314546ac908fbd377499cd9a133ee4befe8768",
-        "__LemmaSwiftSupport.dfy" : "7a6d56a2e0294c8cae3cd050a34858f6d7cdfad0170eec5b1fe0f9ac40b3b663"
+        "Models.dfy" : "e01d0511f3ef6f554a76a71ad4d177c36b44ecfc65bc7f9c9c714e3aa95671db",
+        "__LemmaSwiftSupport.dfy" : "5a227d2201209d2abd3b2e69cff6d2e6a169019a5c5b0b4600643e0dc3aaa65c"
       },
       "sourceHashes" : {
         "BookingEngine.swift" : "4503dc2be794355b25280f4c4a67e995505997d8b16174b9770e1ed1d3caee25",

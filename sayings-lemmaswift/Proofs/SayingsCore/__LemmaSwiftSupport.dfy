@@ -101,7 +101,13 @@ predicate TextSequenceContains(values: seq<SwiftText>, target: SwiftText)
 type SwiftUInt8 = value: int | 0 <= value <= 255 witness 0
 function AsUInt8(value: int): SwiftUInt8 requires 0 <= value <= 255 { value }
 
-datatype ScheduledReminder = MakeScheduledReminder(id: int, sayingId: int, fireAtMinute: int, windowIndex: int)
+datatype AppAction = addSaying(text: SwiftText, author: SwiftText, tags: set<SwiftText>) | editSaying(id: int, text: SwiftText, author: SwiftText, tags: set<SwiftText>) | toggleArchive(id: int) | deleteSaying(id: int) | updatePolicy(value0: SchedulePolicy) | scheduleNext(nowMinute: int) | planBatch(nowMinute: int, count: int) | markDelivered(reminderId: int, nowMinute: int) | snooze(reminderId: int, delayMinutes: int)
+
+datatype AppEffect = syncNotifications(value0: seq<ScheduledReminder>) | toast(value00: SwiftText)
+
+datatype AppState = MakeAppState(sayings: map<int, Saying>, order: seq<int>, nextSayingId: int, nextReminderId: int, policy: SchedulePolicy, deck: seq<int>, upcoming: seq<ScheduledReminder>, lastShownId: Option<int>, lastScheduledAt: Option<int>, anchorMinute: int, windowIndex: int, rngSeed: int)
+
+datatype CadencePreset = hourly | fewHours | daily | fewDays | weekly
 
 datatype QuietWindow = MakeQuietWindow(startMinute: int, endMinute: int)
 
@@ -109,11 +115,5 @@ datatype Saying = MakeSaying(id: int, text: SwiftText, author: SwiftText, tags: 
 
 datatype SchedulePolicy = MakeSchedulePolicy(intervalMinutes: int, jitterPercent: int, minGapMinutes: int, quietWindow: QuietWindow, activeTags: set<SwiftText>)
 
-datatype AppState = MakeAppState(sayings: map<int, Saying>, order: seq<int>, nextSayingId: int, nextReminderId: int, policy: SchedulePolicy, deck: seq<int>, upcoming: seq<ScheduledReminder>, lastShownId: Option<int>, lastScheduledAt: Option<int>, anchorMinute: int, windowIndex: int, rngSeed: int)
-
-datatype AppAction = addSaying(text: SwiftText, author: SwiftText, tags: set<SwiftText>) | editSaying(id: int, text: SwiftText, author: SwiftText, tags: set<SwiftText>) | toggleArchive(id: int) | deleteSaying(id: int) | updatePolicy(value0: SchedulePolicy) | scheduleNext(nowMinute: int) | planBatch(nowMinute: int, count: int) | markDelivered(reminderId: int, nowMinute: int) | snooze(reminderId: int, delayMinutes: int)
-
-datatype AppEffect = syncNotifications(value0: seq<ScheduledReminder>) | toast(value00: SwiftText)
-
-datatype CadencePreset = hourly | fewHours | daily | fewDays | weekly
+datatype ScheduledReminder = MakeScheduledReminder(id: int, sayingId: int, fireAtMinute: int, windowIndex: int)
 

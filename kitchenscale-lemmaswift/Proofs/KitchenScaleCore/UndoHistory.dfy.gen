@@ -2,115 +2,115 @@
 
 
 // Swift: record
-method UndoHistory_record<State(==)>(self_in1: UndoHistory<State>, next: State) returns (self: UndoHistory<State>)
-  requires ((|(self_in1).past| <= 9223372036854775807) && (|(self_in1).future| <= 9223372036854775807))
+method UndoHistory_record<State(==)>(self_in0: UndoHistory<State>, next: State) returns (self: UndoHistory<State>)
+  requires ((|(self_in0).past| <= 9223372036854775807) && (|(self_in0).future| <= 9223372036854775807))
   ensures ((self).present == next)
   ensures (|(self).future| == 0)
   ensures (!(|(self).past| == 0))
-  ensures ((self).past[((|(self).past| as int) - (1 as int))] == (self_in1).present)
-  ensures ((!(|(self_in1).past| < 10000)) || (|(self).past| == ((|(self_in1).past| as int) + (1 as int))))
+  ensures ((self).past[((|(self).past| as int) - (1 as int))] == (self_in0).present)
+  ensures ((!(|(self_in0).past| < 10000)) || (|(self).past| == ((|(self_in0).past| as int) + (1 as int))))
   ensures (|(self).past| <= 10000)
 {
-  self := self_in1;
-  var tmp2: SwiftArray<State> := (self).past;
-  var tmp3: int := |tmp2|;
+  self := self_in0;
+  var tmp1: SwiftArray<State> := (self).past;
+  var tmp2: int := |tmp1|;
+  assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
+  var tmp3: int := 10000;
   assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
-  var tmp4: int := 10000;
-  assert -9223372036854775808 <= tmp4 <= 9223372036854775807;
-  if (tmp3 >= tmp4) {
+  if (tmp2 >= tmp3) {
+    var tmp4: SwiftArray<State> := (self).past;
     var tmp5: SwiftArray<State> := (self).past;
-    var tmp6: SwiftArray<State> := (self).past;
-    var tmp7: int := |tmp6|;
+    var tmp6: int := |tmp5|;
+    assert -9223372036854775808 <= tmp6 <= 9223372036854775807;
+    var tmp7: int := 9999;
     assert -9223372036854775808 <= tmp7 <= 9223372036854775807;
-    var tmp8: int := 9999;
+    var tmp8: int := (tmp6 - tmp7);
     assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
-    var tmp9: int := (tmp7 - tmp8);
-    assert -9223372036854775808 <= tmp9 <= 9223372036854775807;
-    assert tmp9 >= 0;
-    var tmp10: SwiftArray<State> := DropFirst(tmp5, tmp9);
-    var trimmed: SwiftArray<State> := tmp10;
+    assert tmp8 >= 0;
+    var tmp9: SwiftArray<State> := DropFirst(tmp4, tmp8);
+    var trimmed: SwiftArray<State> := tmp9;
     var updated: SwiftArray<State> := trimmed;
-    var tmp11: State := (self).present;
+    var tmp10: State := (self).present;
     assert |updated| < 9223372036854775807;
-    updated := updated + [tmp11];
+    updated := updated + [tmp10];
     self := (self).(past := updated);
   } else {
-    var tmp12: SwiftArray<State> := (self).past;
-    var tmp13: State := (self).present;
-    var tmp14: SwiftArray<State> := [tmp13];
-    assert |tmp12| + |tmp14| <= 9223372036854775807;
-    var tmp15: SwiftArray<State> := (tmp12 + tmp14);
-    self := (self).(past := tmp15);
+    var tmp11: SwiftArray<State> := (self).past;
+    var tmp12: State := (self).present;
+    var tmp13: SwiftArray<State> := [tmp12];
+    assert |tmp11| + |tmp13| <= 9223372036854775807;
+    var tmp14: SwiftArray<State> := (tmp11 + tmp13);
+    self := (self).(past := tmp14);
   }
   self := (self).(present := next);
-  var tmp16: SwiftArray<State> := [];
-  self := (self).(future := tmp16);
+  var tmp15: SwiftArray<State> := [];
+  self := (self).(future := tmp15);
 }
 
 // Swift: undo
-method UndoHistory_undo<State(==)>(self_in1: UndoHistory<State>) returns (self: UndoHistory<State>, res0: bool)
-  requires ((|(self_in1).past| <= 9223372036854775807) && (|(self_in1).future| <= 9223372036854775807))
-  ensures ((!(!(|(self_in1).past| == 0))) || (((((res0 == true) && ((self).present == (self_in1).past[((|(self_in1).past| as int) - (1 as int))])) && (|(self).past| == ((|(self_in1).past| as int) - (1 as int)))) && (!(|(self).future| == 0))) && ((self).future[((|(self).future| as int) - (1 as int))] == (self_in1).present)))
-  ensures ((!(|(self_in1).past| == 0)) || ((res0 == false) && (self == self_in1)))
+method UndoHistory_undo<State(==)>(self_in0: UndoHistory<State>) returns (self: UndoHistory<State>, res0: bool)
+  requires ((|(self_in0).past| <= 9223372036854775807) && (|(self_in0).future| <= 9223372036854775807))
+  ensures ((!(!(|(self_in0).past| == 0))) || (((((res0 == true) && ((self).present == (self_in0).past[((|(self_in0).past| as int) - (1 as int))])) && (|(self).past| == ((|(self_in0).past| as int) - (1 as int)))) && (!(|(self).future| == 0))) && ((self).future[((|(self).future| as int) - (1 as int))] == (self_in0).present)))
+  ensures ((!(|(self_in0).past| == 0)) || ((res0 == false) && (self == self_in0)))
 {
-  self := self_in1;
-  var tmp2: SwiftArray<State> := (self).past;
-  var tmp3: bool := (|tmp2| == 0);
-  if tmp3 {
+  self := self_in0;
+  var tmp1: SwiftArray<State> := (self).past;
+  var tmp2: bool := (|tmp1| == 0);
+  if tmp2 {
     res0 := false;
     return;
   } else {
   }
+  var tmp3: SwiftArray<State> := (self).past;
   var tmp4: SwiftArray<State> := (self).past;
-  var tmp5: SwiftArray<State> := (self).past;
-  var tmp6: int := |tmp5|;
+  var tmp5: int := |tmp4|;
+  assert -9223372036854775808 <= tmp5 <= 9223372036854775807;
+  var tmp6: int := 1;
   assert -9223372036854775808 <= tmp6 <= 9223372036854775807;
-  var tmp7: int := 1;
+  var tmp7: int := (tmp5 - tmp6);
   assert -9223372036854775808 <= tmp7 <= 9223372036854775807;
-  var tmp8: int := (tmp6 - tmp7);
-  assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
-  assert 0 <= tmp8 < |tmp4|;
-  var tmp9: State := tmp4[tmp8];
-  var previous: State := tmp9;
+  assert 0 <= tmp7 < |tmp3|;
+  var tmp8: State := tmp3[tmp7];
+  var previous: State := tmp8;
+  var tmp9: SwiftArray<State> := (self).past;
   var tmp10: SwiftArray<State> := (self).past;
-  var tmp11: SwiftArray<State> := (self).past;
-  var tmp12: int := |tmp11|;
+  var tmp11: int := |tmp10|;
+  assert -9223372036854775808 <= tmp11 <= 9223372036854775807;
+  var tmp12: int := 1;
   assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
-  var tmp13: int := 1;
+  var tmp13: int := (tmp11 - tmp12);
   assert -9223372036854775808 <= tmp13 <= 9223372036854775807;
-  var tmp14: int := (tmp12 - tmp13);
-  assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
-  assert tmp14 >= 0;
-  var tmp15: SwiftArray<State> := PrefixSeq(tmp10, tmp14);
-  var remainingPast: SwiftArray<State> := tmp15;
-  var tmp16: SwiftArray<State> := (self).future;
-  var tmp17: int := |tmp16|;
+  assert tmp13 >= 0;
+  var tmp14: SwiftArray<State> := PrefixSeq(tmp9, tmp13);
+  var remainingPast: SwiftArray<State> := tmp14;
+  var tmp15: SwiftArray<State> := (self).future;
+  var tmp16: int := |tmp15|;
+  assert -9223372036854775808 <= tmp16 <= 9223372036854775807;
+  var tmp17: int := 10000;
   assert -9223372036854775808 <= tmp17 <= 9223372036854775807;
-  var tmp18: int := 10000;
-  assert -9223372036854775808 <= tmp18 <= 9223372036854775807;
-  if (tmp17 >= tmp18) {
+  if (tmp16 >= tmp17) {
+    var tmp18: SwiftArray<State> := (self).future;
     var tmp19: SwiftArray<State> := (self).future;
-    var tmp20: SwiftArray<State> := (self).future;
-    var tmp21: int := |tmp20|;
+    var tmp20: int := |tmp19|;
+    assert -9223372036854775808 <= tmp20 <= 9223372036854775807;
+    var tmp21: int := 9999;
     assert -9223372036854775808 <= tmp21 <= 9223372036854775807;
-    var tmp22: int := 9999;
+    var tmp22: int := (tmp20 - tmp21);
     assert -9223372036854775808 <= tmp22 <= 9223372036854775807;
-    var tmp23: int := (tmp21 - tmp22);
-    assert -9223372036854775808 <= tmp23 <= 9223372036854775807;
-    assert tmp23 >= 0;
-    var tmp24: SwiftArray<State> := DropFirst(tmp19, tmp23);
-    var trimmedFuture: SwiftArray<State> := tmp24;
-    var tmp25: State := (self).present;
+    assert tmp22 >= 0;
+    var tmp23: SwiftArray<State> := DropFirst(tmp18, tmp22);
+    var trimmedFuture: SwiftArray<State> := tmp23;
+    var tmp24: State := (self).present;
     assert |trimmedFuture| < 9223372036854775807;
-    trimmedFuture := trimmedFuture + [tmp25];
+    trimmedFuture := trimmedFuture + [tmp24];
     self := (self).(future := trimmedFuture);
   } else {
-    var tmp26: SwiftArray<State> := (self).future;
-    var tmp27: State := (self).present;
-    var tmp28: SwiftArray<State> := [tmp27];
-    assert |tmp26| + |tmp28| <= 9223372036854775807;
-    var tmp29: SwiftArray<State> := (tmp26 + tmp28);
-    self := (self).(future := tmp29);
+    var tmp25: SwiftArray<State> := (self).future;
+    var tmp26: State := (self).present;
+    var tmp27: SwiftArray<State> := [tmp26];
+    assert |tmp25| + |tmp27| <= 9223372036854775807;
+    var tmp28: SwiftArray<State> := (tmp25 + tmp27);
+    self := (self).(future := tmp28);
   }
   self := (self).(past := remainingPast);
   self := (self).(present := previous);
@@ -120,69 +120,69 @@ method UndoHistory_undo<State(==)>(self_in1: UndoHistory<State>) returns (self: 
 }
 
 // Swift: redo
-method UndoHistory_redo<State(==)>(self_in1: UndoHistory<State>) returns (self: UndoHistory<State>, res0: bool)
-  requires ((|(self_in1).past| <= 9223372036854775807) && (|(self_in1).future| <= 9223372036854775807))
-  ensures ((!(!(|(self_in1).future| == 0))) || (((((res0 == true) && ((self).present == (self_in1).future[((|(self_in1).future| as int) - (1 as int))])) && (|(self).future| == ((|(self_in1).future| as int) - (1 as int)))) && (!(|(self).past| == 0))) && ((self).past[((|(self).past| as int) - (1 as int))] == (self_in1).present)))
-  ensures ((!(|(self_in1).future| == 0)) || ((res0 == false) && (self == self_in1)))
+method UndoHistory_redo<State(==)>(self_in0: UndoHistory<State>) returns (self: UndoHistory<State>, res0: bool)
+  requires ((|(self_in0).past| <= 9223372036854775807) && (|(self_in0).future| <= 9223372036854775807))
+  ensures ((!(!(|(self_in0).future| == 0))) || (((((res0 == true) && ((self).present == (self_in0).future[((|(self_in0).future| as int) - (1 as int))])) && (|(self).future| == ((|(self_in0).future| as int) - (1 as int)))) && (!(|(self).past| == 0))) && ((self).past[((|(self).past| as int) - (1 as int))] == (self_in0).present)))
+  ensures ((!(|(self_in0).future| == 0)) || ((res0 == false) && (self == self_in0)))
 {
-  self := self_in1;
-  var tmp2: SwiftArray<State> := (self).future;
-  var tmp3: bool := (|tmp2| == 0);
-  if tmp3 {
+  self := self_in0;
+  var tmp1: SwiftArray<State> := (self).future;
+  var tmp2: bool := (|tmp1| == 0);
+  if tmp2 {
     res0 := false;
     return;
   } else {
   }
+  var tmp3: SwiftArray<State> := (self).future;
   var tmp4: SwiftArray<State> := (self).future;
-  var tmp5: SwiftArray<State> := (self).future;
-  var tmp6: int := |tmp5|;
+  var tmp5: int := |tmp4|;
+  assert -9223372036854775808 <= tmp5 <= 9223372036854775807;
+  var tmp6: int := 1;
   assert -9223372036854775808 <= tmp6 <= 9223372036854775807;
-  var tmp7: int := 1;
+  var tmp7: int := (tmp5 - tmp6);
   assert -9223372036854775808 <= tmp7 <= 9223372036854775807;
-  var tmp8: int := (tmp6 - tmp7);
-  assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
-  assert 0 <= tmp8 < |tmp4|;
-  var tmp9: State := tmp4[tmp8];
-  var nextState: State := tmp9;
+  assert 0 <= tmp7 < |tmp3|;
+  var tmp8: State := tmp3[tmp7];
+  var nextState: State := tmp8;
+  var tmp9: SwiftArray<State> := (self).future;
   var tmp10: SwiftArray<State> := (self).future;
-  var tmp11: SwiftArray<State> := (self).future;
-  var tmp12: int := |tmp11|;
+  var tmp11: int := |tmp10|;
+  assert -9223372036854775808 <= tmp11 <= 9223372036854775807;
+  var tmp12: int := 1;
   assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
-  var tmp13: int := 1;
+  var tmp13: int := (tmp11 - tmp12);
   assert -9223372036854775808 <= tmp13 <= 9223372036854775807;
-  var tmp14: int := (tmp12 - tmp13);
-  assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
-  assert tmp14 >= 0;
-  var tmp15: SwiftArray<State> := PrefixSeq(tmp10, tmp14);
-  var remainingFuture: SwiftArray<State> := tmp15;
-  var tmp16: SwiftArray<State> := (self).past;
-  var tmp17: int := |tmp16|;
+  assert tmp13 >= 0;
+  var tmp14: SwiftArray<State> := PrefixSeq(tmp9, tmp13);
+  var remainingFuture: SwiftArray<State> := tmp14;
+  var tmp15: SwiftArray<State> := (self).past;
+  var tmp16: int := |tmp15|;
+  assert -9223372036854775808 <= tmp16 <= 9223372036854775807;
+  var tmp17: int := 10000;
   assert -9223372036854775808 <= tmp17 <= 9223372036854775807;
-  var tmp18: int := 10000;
-  assert -9223372036854775808 <= tmp18 <= 9223372036854775807;
-  if (tmp17 >= tmp18) {
+  if (tmp16 >= tmp17) {
+    var tmp18: SwiftArray<State> := (self).past;
     var tmp19: SwiftArray<State> := (self).past;
-    var tmp20: SwiftArray<State> := (self).past;
-    var tmp21: int := |tmp20|;
+    var tmp20: int := |tmp19|;
+    assert -9223372036854775808 <= tmp20 <= 9223372036854775807;
+    var tmp21: int := 9999;
     assert -9223372036854775808 <= tmp21 <= 9223372036854775807;
-    var tmp22: int := 9999;
+    var tmp22: int := (tmp20 - tmp21);
     assert -9223372036854775808 <= tmp22 <= 9223372036854775807;
-    var tmp23: int := (tmp21 - tmp22);
-    assert -9223372036854775808 <= tmp23 <= 9223372036854775807;
-    assert tmp23 >= 0;
-    var tmp24: SwiftArray<State> := DropFirst(tmp19, tmp23);
-    var trimmedPast: SwiftArray<State> := tmp24;
-    var tmp25: State := (self).present;
+    assert tmp22 >= 0;
+    var tmp23: SwiftArray<State> := DropFirst(tmp18, tmp22);
+    var trimmedPast: SwiftArray<State> := tmp23;
+    var tmp24: State := (self).present;
     assert |trimmedPast| < 9223372036854775807;
-    trimmedPast := trimmedPast + [tmp25];
+    trimmedPast := trimmedPast + [tmp24];
     self := (self).(past := trimmedPast);
   } else {
-    var tmp26: SwiftArray<State> := (self).past;
-    var tmp27: State := (self).present;
-    var tmp28: SwiftArray<State> := [tmp27];
-    assert |tmp26| + |tmp28| <= 9223372036854775807;
-    var tmp29: SwiftArray<State> := (tmp26 + tmp28);
-    self := (self).(past := tmp29);
+    var tmp25: SwiftArray<State> := (self).past;
+    var tmp26: State := (self).present;
+    var tmp27: SwiftArray<State> := [tmp26];
+    assert |tmp25| + |tmp27| <= 9223372036854775807;
+    var tmp28: SwiftArray<State> := (tmp25 + tmp27);
+    self := (self).(past := tmp28);
   }
   self := (self).(future := remainingFuture);
   self := (self).(present := nextState);

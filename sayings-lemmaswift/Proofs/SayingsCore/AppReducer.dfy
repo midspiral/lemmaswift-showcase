@@ -4,47 +4,47 @@
 // Swift: reprojectUpcoming
 function AppState_reprojectUpcoming(upcoming: seq<ScheduledReminder>, quiet: QuietWindow): seq<ScheduledReminder>
   requires QuietWindow_isValid(quiet)
-  requires (forall i1: int {:nowarn} :: 0 <= i1 < |upcoming| ==> (((upcoming)[i1]).fireAtMinute >= 0))
+  requires (forall i0: int {:nowarn} :: 0 <= i0 < |upcoming| ==> (((upcoming)[i0]).fireAtMinute >= 0))
 {
-  seq(|upcoming|, i1 requires 0 <= i1 < |upcoming| => var x2 := (upcoming)[i1]; MakeScheduledReminder((x2).id, (x2).sayingId, projectOutOfQuietHours((x2).fireAtMinute, quiet), (x2).windowIndex))
+  seq(|upcoming|, i0 requires 0 <= i0 < |upcoming| => var x0 := (upcoming)[i0]; MakeScheduledReminder((x0).id, (x0).sayingId, projectOutOfQuietHours((x0).fireAtMinute, quiet), (x0).windowIndex))
 }
 by method {
-  forall i1: int {:nowarn} | 0 <= i1 < |upcoming| ensures true {
-    var x2: ScheduledReminder := (upcoming)[i1];
-    var tmp3: int := (x2).id;
-    var tmp4: int := (x2).sayingId;
-    var tmp5: int := (x2).fireAtMinute;
-    var tmp6: int := projectOutOfQuietHours(tmp5, quiet);
-    var tmp7: int := (x2).windowIndex;
-    var tmp8: ScheduledReminder := MakeScheduledReminder(tmp3, tmp4, tmp6, tmp7);
+  forall i0: int {:nowarn} | 0 <= i0 < |upcoming| ensures true {
+    var x0: ScheduledReminder := (upcoming)[i0];
+    var tmp1: int := (x0).id;
+    var tmp2: int := (x0).sayingId;
+    var tmp3: int := (x0).fireAtMinute;
+    var tmp4: int := projectOutOfQuietHours(tmp3, quiet);
+    var tmp5: int := (x0).windowIndex;
+    var tmp6: ScheduledReminder := MakeScheduledReminder(tmp1, tmp2, tmp4, tmp5);
   }
-  var tmp9: seq<ScheduledReminder> := seq(|upcoming|, i9 requires 0 <= i9 < |upcoming| => var x10 := (upcoming)[i9]; MakeScheduledReminder((x10).id, (x10).sayingId, projectOutOfQuietHours((x10).fireAtMinute, quiet), (x10).windowIndex));
-  return tmp9;
+  var tmp7: seq<ScheduledReminder> := seq(|upcoming|, i1 requires 0 <= i1 < |upcoming| => var x1 := (upcoming)[i1]; MakeScheduledReminder((x1).id, (x1).sayingId, projectOutOfQuietHours((x1).fireAtMinute, quiet), (x1).windowIndex));
+  return tmp7;
   assert false;
 }
 
 // Swift: snoozeUpcoming
 function AppState_snoozeUpcoming(upcoming: seq<ScheduledReminder>, reminderId: int, newFireMinute: int): seq<ScheduledReminder>
 {
-  seq(|upcoming|, i1 requires 0 <= i1 < |upcoming| => var x2 := (upcoming)[i1]; (if ((x2).id == reminderId) then MakeScheduledReminder((x2).id, (x2).sayingId, newFireMinute, (x2).windowIndex) else x2))
+  seq(|upcoming|, i0 requires 0 <= i0 < |upcoming| => var x0 := (upcoming)[i0]; (if ((x0).id == reminderId) then MakeScheduledReminder((x0).id, (x0).sayingId, newFireMinute, (x0).windowIndex) else x0))
 }
 by method {
-  forall i1: int {:nowarn} | 0 <= i1 < |upcoming| ensures true {
-    var x2: ScheduledReminder := (upcoming)[i1];
-    var tmp3: int := (x2).id;
-    var tmp4: ScheduledReminder;
-    if (tmp3 == reminderId) {
-      var tmp5: int := (x2).id;
-      var tmp6: int := (x2).sayingId;
-      var tmp7: int := (x2).windowIndex;
-      var tmp8: ScheduledReminder := MakeScheduledReminder(tmp5, tmp6, newFireMinute, tmp7);
-      tmp4 := tmp8;
+  forall i0: int {:nowarn} | 0 <= i0 < |upcoming| ensures true {
+    var x0: ScheduledReminder := (upcoming)[i0];
+    var tmp1: int := (x0).id;
+    var tmp2: ScheduledReminder;
+    if (tmp1 == reminderId) {
+      var tmp3: int := (x0).id;
+      var tmp4: int := (x0).sayingId;
+      var tmp5: int := (x0).windowIndex;
+      var tmp6: ScheduledReminder := MakeScheduledReminder(tmp3, tmp4, newFireMinute, tmp5);
+      tmp2 := tmp6;
     } else {
-      tmp4 := x2;
+      tmp2 := x0;
     }
   }
-  var tmp9: seq<ScheduledReminder> := seq(|upcoming|, i9 requires 0 <= i9 < |upcoming| => var x10 := (upcoming)[i9]; (if ((x10).id == reminderId) then MakeScheduledReminder((x10).id, (x10).sayingId, newFireMinute, (x10).windowIndex) else x10));
-  return tmp9;
+  var tmp7: seq<ScheduledReminder> := seq(|upcoming|, i1 requires 0 <= i1 < |upcoming| => var x1 := (upcoming)[i1]; (if ((x1).id == reminderId) then MakeScheduledReminder((x1).id, (x1).sayingId, newFireMinute, (x1).windowIndex) else x1));
+  return tmp7;
   assert false;
 }
 
@@ -81,7 +81,7 @@ lemma AppState_initial_ensures(anchorMinute: int, seed: int)
 function AppState_scheduleOne(self: AppState, nowMinute: int): (AppState, Option<ScheduledReminder>)
   requires AppState_isValid(self)
 {
-  (var draw1 := drawNextSaying((self).deck, (self).order, (self).sayings, ((self).policy).activeTags, (self).lastShownId, (self).rngSeed); (var tmp2 := (draw1).0; if tmp2.Some? then (var tmp3 := (self).lastScheduledAt; if tmp3.Some? then (var timing4 := computeWindowFireMinute((self).anchorMinute, (self).windowIndex, (self).policy, Some((if (tmp3.value > nowMinute) then tmp3.value else nowMinute)), (draw1).2); (var reminder5 := MakeScheduledReminder((self).nextReminderId, tmp2.value, (timing4).0, (self).windowIndex); ((((((((self).(deck := (draw1).1)).(upcoming := ((self).upcoming + [reminder5]))).(nextReminderId := ((self).nextReminderId + 1))).(lastShownId := Some(tmp2.value))).(lastScheduledAt := Some((timing4).0))).(windowIndex := ((self).windowIndex + 1))).(rngSeed := (timing4).1), Some(reminder5)))) else (if (nowMinute > 0) then (var timing4 := computeWindowFireMinute((self).anchorMinute, (self).windowIndex, (self).policy, Some(nowMinute), (draw1).2); (var reminder5 := MakeScheduledReminder((self).nextReminderId, tmp2.value, (timing4).0, (self).windowIndex); ((((((((self).(deck := (draw1).1)).(upcoming := ((self).upcoming + [reminder5]))).(nextReminderId := ((self).nextReminderId + 1))).(lastShownId := Some(tmp2.value))).(lastScheduledAt := Some((timing4).0))).(windowIndex := ((self).windowIndex + 1))).(rngSeed := (timing4).1), Some(reminder5)))) else (var timing4 := computeWindowFireMinute((self).anchorMinute, (self).windowIndex, (self).policy, None, (draw1).2); (var reminder5 := MakeScheduledReminder((self).nextReminderId, tmp2.value, (timing4).0, (self).windowIndex); ((((((((self).(deck := (draw1).1)).(upcoming := ((self).upcoming + [reminder5]))).(nextReminderId := ((self).nextReminderId + 1))).(lastShownId := Some(tmp2.value))).(lastScheduledAt := Some((timing4).0))).(windowIndex := ((self).windowIndex + 1))).(rngSeed := (timing4).1), Some(reminder5)))))) else (self, None)))
+  (var draw0 := drawNextSaying((self).deck, (self).order, (self).sayings, ((self).policy).activeTags, (self).lastShownId, (self).rngSeed); (var tmp1 := (draw0).0; if tmp1.Some? then (var tmp2 := (self).lastScheduledAt; if tmp2.Some? then (var timing0 := computeWindowFireMinute((self).anchorMinute, (self).windowIndex, (self).policy, Some((if (tmp2.value > nowMinute) then tmp2.value else nowMinute)), (draw0).2); (var reminder0 := MakeScheduledReminder((self).nextReminderId, tmp1.value, (timing0).0, (self).windowIndex); ((((((((self).(deck := (draw0).1)).(upcoming := ((self).upcoming + [reminder0]))).(nextReminderId := ((self).nextReminderId + 1))).(lastShownId := Some(tmp1.value))).(lastScheduledAt := Some((timing0).0))).(windowIndex := ((self).windowIndex + 1))).(rngSeed := (timing0).1), Some(reminder0)))) else (if (nowMinute > 0) then (var timing0 := computeWindowFireMinute((self).anchorMinute, (self).windowIndex, (self).policy, Some(nowMinute), (draw0).2); (var reminder0 := MakeScheduledReminder((self).nextReminderId, tmp1.value, (timing0).0, (self).windowIndex); ((((((((self).(deck := (draw0).1)).(upcoming := ((self).upcoming + [reminder0]))).(nextReminderId := ((self).nextReminderId + 1))).(lastShownId := Some(tmp1.value))).(lastScheduledAt := Some((timing0).0))).(windowIndex := ((self).windowIndex + 1))).(rngSeed := (timing0).1), Some(reminder0)))) else (var timing0 := computeWindowFireMinute((self).anchorMinute, (self).windowIndex, (self).policy, None, (draw0).2); (var reminder0 := MakeScheduledReminder((self).nextReminderId, tmp1.value, (timing0).0, (self).windowIndex); ((((((((self).(deck := (draw0).1)).(upcoming := ((self).upcoming + [reminder0]))).(nextReminderId := ((self).nextReminderId + 1))).(lastShownId := Some(tmp1.value))).(lastScheduledAt := Some((timing0).0))).(windowIndex := ((self).windowIndex + 1))).(rngSeed := (timing0).1), Some(reminder0)))))) else (self, None)))
 }
 by method {
   var tmp1: seq<int> := (self).deck;
@@ -225,303 +225,303 @@ method AppState_planUpcomingBatch(self: AppState, nowMinute: int, count: int) re
 function AppState_reduce(self: AppState, action: AppAction): (AppState, seq<AppEffect>)
   requires AppState_isValid(self)
 {
-  (match action { case addSaying(tmp21, tmp22, tmp23) => (if (tmp21 == OpaqueText("")) then (self, [toast(OpaqueText("Saying text cannot be empty"))]) else (var id24 := (self).nextSayingId; (var saying25 := MakeSaying(id24, tmp21, tmp22, tmp23, false, 0, None); (var next26 := (((self).(sayings := (self).sayings[id24 := saying25])).(order := ((self).order + [id24]))).(nextSayingId := (id24 + 1)); (if Saying_isEligible(saying25, ((self).policy).activeTags) then ((next26).(deck := ((self).deck + [id24])), [toast(OpaqueText("Saved saying"))]) else (next26, [toast(OpaqueText("Saved saying"))])))))) case editSaying(tmp21, tmp22, tmp23, tmp24) => (if (!(tmp22 == OpaqueText(""))) then (var tmp25 := (if tmp21 in (self).sayings then Some((self).sayings[tmp21]) else None); if tmp25.Some? then (var updatedSayings26 := (self).sayings[tmp21 := (((tmp25.value).(text := tmp22)).(author := tmp23)).(tags := tmp24)]; (((self).(sayings := updatedSayings26)).(deck := pruneDeck((self).deck, updatedSayings26, ((self).policy).activeTags)), [toast(OpaqueText("Updated saying"))])) else (self, [toast(OpaqueText("Unable to edit saying"))])) else (self, [toast(OpaqueText("Unable to edit saying"))])) case toggleArchive(tmp21) => (var tmp22 := (if tmp21 in (self).sayings then Some((self).sayings[tmp21]) else None); if tmp22.Some? then (var updatedSayings23 := (self).sayings[tmp21 := (tmp22.value).(archived := (!(tmp22.value).archived))]; (var next24 := ((self).(sayings := updatedSayings23)).(deck := pruneDeck((self).deck, updatedSayings23, ((self).policy).activeTags)); (next24, [syncNotifications((next24).upcoming)]))) else (self, [toast(OpaqueText("Saying not found"))])) case deleteSaying(tmp21) => (if ((if tmp21 in (self).sayings then Some((self).sayings[tmp21]) else None)).Some? then (var next22 := ((((self).(sayings := ((self).sayings - {tmp21}))).(order := SeqFilter((self).order, (x22: int) => (x22 != tmp21)))).(deck := SeqFilter((self).deck, (x22: int) => (x22 != tmp21)))).(upcoming := SeqFilter((self).upcoming, (x22: ScheduledReminder) => ((x22).sayingId != tmp21))); (if ((next22).lastShownId == Some(tmp21)) then (var next23 := (next22).(lastShownId := None); (next23, [syncNotifications((next23).upcoming)])) else (next22, [syncNotifications((next22).upcoming)]))) else (self, [toast(OpaqueText("Saying not found"))])) case updatePolicy(tmp21) => (if (!SchedulePolicy_isValid(tmp21)) then (self, [toast(OpaqueText("Invalid schedule policy"))]) else (var next22 := (((self).(policy := tmp21)).(deck := pruneDeck((self).deck, (self).sayings, (tmp21).activeTags))).(upcoming := AppState_reprojectUpcoming((self).upcoming, (tmp21).quietWindow)); (next22, [syncNotifications((next22).upcoming)]))) case scheduleNext(tmp21) => (var stepped22 := AppState_scheduleOne(self, tmp21); ((stepped22).0, [syncNotifications(((stepped22).0).upcoming)])) case planBatch(tmp21, tmp22) => (self, [syncNotifications((self).upcoming)]) case markDelivered(tmp21, tmp22) => (var tmp23 := SeqFirst((self).upcoming, (x23: ScheduledReminder) => ((x23).id == tmp21)); if tmp23.Some? then (var next24 := (self).(upcoming := SeqFilter((self).upcoming, (x24: ScheduledReminder) => ((x24).id != tmp21))); (var tmp25 := (if (tmp23.value).sayingId in (self).sayings then Some((self).sayings[(tmp23.value).sayingId]) else None); if tmp25.Some? then (var next26 := (next24).(sayings := (self).sayings[(tmp23.value).sayingId := Saying_recordedDelivery(tmp25.value, tmp22)]); (next26, [syncNotifications((next26).upcoming)])) else (next24, [syncNotifications((next24).upcoming)]))) else (self, [toast(OpaqueText("Reminder not found"))])) case snooze(tmp21, tmp22) => (if (tmp22 > 0) then (var tmp23 := SeqFirst((self).upcoming, (x23: ScheduledReminder) => ((x23).id == tmp21)); if tmp23.Some? then (var next24 := (self).(upcoming := AppState_snoozeUpcoming((self).upcoming, tmp21, projectOutOfQuietHours(((tmp23.value).fireAtMinute + tmp22), ((self).policy).quietWindow))); (next24, [syncNotifications((next24).upcoming)])) else (self, [toast(OpaqueText("Cannot snooze reminder"))])) else (self, [toast(OpaqueText("Cannot snooze reminder"))])) })
+  (match action { case addSaying(tmp1, tmp2, tmp3) => (if (tmp1 == OpaqueText("")) then (self, [toast(OpaqueText("Saying text cannot be empty"))]) else (var id3 := (self).nextSayingId; (var saying1 := MakeSaying(id3, tmp1, tmp2, tmp3, false, 0, None); (var next6 := (((self).(sayings := (self).sayings[id3 := saying1])).(order := ((self).order + [id3]))).(nextSayingId := (id3 + 1)); (if Saying_isEligible(saying1, ((self).policy).activeTags) then ((next6).(deck := ((self).deck + [id3])), [toast(OpaqueText("Saved saying"))]) else (next6, [toast(OpaqueText("Saved saying"))])))))) case editSaying(tmp1, tmp2, tmp3, tmp4) => (if (!(tmp2 == OpaqueText(""))) then (var tmp5 := (if tmp1 in (self).sayings then Some((self).sayings[tmp1]) else None); if tmp5.Some? then (var updatedSayings4 := (self).sayings[tmp1 := (((tmp5.value).(text := tmp2)).(author := tmp3)).(tags := tmp4)]; (((self).(sayings := updatedSayings4)).(deck := pruneDeck((self).deck, updatedSayings4, ((self).policy).activeTags)), [toast(OpaqueText("Updated saying"))])) else (self, [toast(OpaqueText("Unable to edit saying"))])) else (self, [toast(OpaqueText("Unable to edit saying"))])) case toggleArchive(tmp1) => (var tmp2 := (if tmp1 in (self).sayings then Some((self).sayings[tmp1]) else None); if tmp2.Some? then (var updatedSayings4 := (self).sayings[tmp1 := (tmp2.value).(archived := (!(tmp2.value).archived))]; (var next6 := ((self).(sayings := updatedSayings4)).(deck := pruneDeck((self).deck, updatedSayings4, ((self).policy).activeTags)); (next6, [syncNotifications((next6).upcoming)]))) else (self, [toast(OpaqueText("Saying not found"))])) case deleteSaying(tmp1) => (if ((if tmp1 in (self).sayings then Some((self).sayings[tmp1]) else None)).Some? then (var next6 := ((((self).(sayings := ((self).sayings - {tmp1}))).(order := SeqFilter((self).order, (x0: int) => (x0 != tmp1)))).(deck := SeqFilter((self).deck, (x0: int) => (x0 != tmp1)))).(upcoming := SeqFilter((self).upcoming, (x0: ScheduledReminder) => ((x0).sayingId != tmp1))); (if ((next6).lastShownId == Some(tmp1)) then (var next7 := (next6).(lastShownId := None); (next7, [syncNotifications((next7).upcoming)])) else (next6, [syncNotifications((next6).upcoming)]))) else (self, [toast(OpaqueText("Saying not found"))])) case updatePolicy(tmp1) => (if (!SchedulePolicy_isValid(tmp1)) then (self, [toast(OpaqueText("Invalid schedule policy"))]) else (var next6 := (((self).(policy := tmp1)).(deck := pruneDeck((self).deck, (self).sayings, (tmp1).activeTags))).(upcoming := AppState_reprojectUpcoming((self).upcoming, (tmp1).quietWindow)); (next6, [syncNotifications((next6).upcoming)]))) case scheduleNext(tmp1) => (var stepped0 := AppState_scheduleOne(self, tmp1); ((stepped0).0, [syncNotifications(((stepped0).0).upcoming)])) case planBatch(tmp1, tmp2) => (self, [syncNotifications((self).upcoming)]) case markDelivered(tmp1, tmp2) => (var tmp3 := SeqFirst((self).upcoming, (x0: ScheduledReminder) => ((x0).id == tmp1)); if tmp3.Some? then (var next6 := (self).(upcoming := SeqFilter((self).upcoming, (x0: ScheduledReminder) => ((x0).id != tmp1))); (var tmp4 := (if (tmp3.value).sayingId in (self).sayings then Some((self).sayings[(tmp3.value).sayingId]) else None); if tmp4.Some? then (var next7 := (next6).(sayings := (self).sayings[(tmp3.value).sayingId := Saying_recordedDelivery(tmp4.value, tmp2)]); (next7, [syncNotifications((next7).upcoming)])) else (next6, [syncNotifications((next6).upcoming)]))) else (self, [toast(OpaqueText("Reminder not found"))])) case snooze(tmp1, tmp2) => (if (tmp2 > 0) then (var tmp3 := SeqFirst((self).upcoming, (x0: ScheduledReminder) => ((x0).id == tmp1)); if tmp3.Some? then (var next6 := (self).(upcoming := AppState_snoozeUpcoming((self).upcoming, tmp1, projectOutOfQuietHours(((tmp3.value).fireAtMinute + tmp2), ((self).policy).quietWindow))); (next6, [syncNotifications((next6).upcoming)])) else (self, [toast(OpaqueText("Cannot snooze reminder"))])) else (self, [toast(OpaqueText("Cannot snooze reminder"))])) })
 }
 by method {
   match action {
-    case addSaying(tmp21, tmp22, tmp23) => {
-      var text: SwiftText := tmp21;
-      var author: SwiftText := tmp22;
-      var tags: set<SwiftText> := tmp23;
-      var tmp24: bool := (text == OpaqueText(""));
-      if tmp24 {
-        var tmp25: AppEffect := toast(OpaqueText("Saying text cannot be empty"));
-        var tmp26: seq<AppEffect> := [tmp25];
-        var tmp27: (AppState, seq<AppEffect>) := (self, tmp26);
-        return tmp27;
+    case addSaying(tmp1, tmp2, tmp3) => {
+      var text: SwiftText := tmp1;
+      var author: SwiftText := tmp2;
+      var tags: set<SwiftText> := tmp3;
+      var tmp4: bool := (text == OpaqueText(""));
+      if tmp4 {
+        var tmp5: AppEffect := toast(OpaqueText("Saying text cannot be empty"));
+        var tmp6: seq<AppEffect> := [tmp5];
+        var tmp7: (AppState, seq<AppEffect>) := (self, tmp6);
+        return tmp7;
       } else {
       }
-      var tmp28: int := (self).nextSayingId;
-      var id: int := tmp28;
-      var tmp29: int := 0;
-      var tmp30: Option<int> := None;
-      var tmp31: Saying := MakeSaying(id, text, author, tags, false, tmp29, tmp30);
-      var saying: Saying := tmp31;
+      var tmp8: int := (self).nextSayingId;
+      var id: int := tmp8;
+      var tmp9: int := 0;
+      var tmp10: Option<int> := None;
+      var tmp11: Saying := MakeSaying(id, text, author, tags, false, tmp9, tmp10);
+      var saying: Saying := tmp11;
       var next: AppState := self;
-      var tmp32: map<int, Saying> := (self).sayings;
-      var updatedSayings: map<int, Saying> := tmp32;
+      var tmp12: map<int, Saying> := (self).sayings;
+      var updatedSayings: map<int, Saying> := tmp12;
       updatedSayings := updatedSayings[id := saying];
       next := (next).(sayings := updatedSayings);
-      var tmp33: seq<int> := (self).order;
-      var tmp34: seq<int> := [id];
-      var tmp35: seq<int> := (tmp33 + tmp34);
-      next := (next).(order := tmp35);
-      var tmp36: int := 1;
-      var tmp37: int := (id + tmp36);
-      next := (next).(nextSayingId := tmp37);
-      var tmp38: SchedulePolicy := (self).policy;
-      var tmp39: set<SwiftText> := (tmp38).activeTags;
-      var tmp40: bool := Saying_isEligible(saying, tmp39);
-      if tmp40 {
-        var tmp41: seq<int> := (self).deck;
-        var tmp42: seq<int> := [id];
-        var tmp43: seq<int> := (tmp41 + tmp42);
-        next := (next).(deck := tmp43);
+      var tmp13: seq<int> := (self).order;
+      var tmp14: seq<int> := [id];
+      var tmp15: seq<int> := (tmp13 + tmp14);
+      next := (next).(order := tmp15);
+      var tmp16: int := 1;
+      var tmp17: int := (id + tmp16);
+      next := (next).(nextSayingId := tmp17);
+      var tmp18: SchedulePolicy := (self).policy;
+      var tmp19: set<SwiftText> := (tmp18).activeTags;
+      var tmp20: bool := Saying_isEligible(saying, tmp19);
+      if tmp20 {
+        var tmp21: seq<int> := (self).deck;
+        var tmp22: seq<int> := [id];
+        var tmp23: seq<int> := (tmp21 + tmp22);
+        next := (next).(deck := tmp23);
       } else {
       }
-      var tmp44: AppEffect := toast(OpaqueText("Saved saying"));
-      var tmp45: seq<AppEffect> := [tmp44];
-      var tmp46: (AppState, seq<AppEffect>) := (next, tmp45);
-      return tmp46;
+      var tmp24: AppEffect := toast(OpaqueText("Saved saying"));
+      var tmp25: seq<AppEffect> := [tmp24];
+      var tmp26: (AppState, seq<AppEffect>) := (next, tmp25);
+      return tmp26;
     }
-    case editSaying(tmp47, tmp48, tmp49, tmp50) => {
-      var id0: int := tmp47;
-      var text1: SwiftText := tmp48;
-      var author2: SwiftText := tmp49;
-      var tags3: set<SwiftText> := tmp50;
-      var tmp51: bool := (text1 == OpaqueText(""));
-      if (!tmp51) {
-        var tmp52: map<int, Saying> := (self).sayings;
-        var tmp53: Option<Saying> := (if id0 in tmp52 then Some(tmp52[id0]) else None);
-        var tmp54: Option<Saying> := tmp53;
-        if tmp54.Some? {
-          var existing: Saying := tmp54.value;
-          existing := (existing).(text := text1);
-          existing := (existing).(author := author2);
-          existing := (existing).(tags := tags3);
-          var next4: AppState := self;
-          var tmp55: map<int, Saying> := (self).sayings;
-          var updatedSayings5: map<int, Saying> := tmp55;
-          updatedSayings5 := updatedSayings5[id0 := existing];
-          next4 := (next4).(sayings := updatedSayings5);
-          var tmp56: seq<int> := (self).deck;
-          var tmp57: SchedulePolicy := (self).policy;
-          var tmp58: set<SwiftText> := (tmp57).activeTags;
-          var tmp59: seq<int> := pruneDeck(tmp56, updatedSayings5, tmp58);
-          next4 := (next4).(deck := tmp59);
-          var tmp60: AppEffect := toast(OpaqueText("Updated saying"));
-          var tmp61: seq<AppEffect> := [tmp60];
-          var tmp62: (AppState, seq<AppEffect>) := (next4, tmp61);
-          return tmp62;
+    case editSaying(tmp27, tmp28, tmp29, tmp30) => {
+      var id0: int := tmp27;
+      var text0: SwiftText := tmp28;
+      var author0: SwiftText := tmp29;
+      var tags0: set<SwiftText> := tmp30;
+      var tmp31: bool := (text0 == OpaqueText(""));
+      if (!tmp31) {
+        var tmp32: map<int, Saying> := (self).sayings;
+        var tmp33: Option<Saying> := (if id0 in tmp32 then Some(tmp32[id0]) else None);
+        var tmp34: Option<Saying> := tmp33;
+        if tmp34.Some? {
+          var existing: Saying := tmp34.value;
+          existing := (existing).(text := text0);
+          existing := (existing).(author := author0);
+          existing := (existing).(tags := tags0);
+          var next0: AppState := self;
+          var tmp35: map<int, Saying> := (self).sayings;
+          var updatedSayings0: map<int, Saying> := tmp35;
+          updatedSayings0 := updatedSayings0[id0 := existing];
+          next0 := (next0).(sayings := updatedSayings0);
+          var tmp36: seq<int> := (self).deck;
+          var tmp37: SchedulePolicy := (self).policy;
+          var tmp38: set<SwiftText> := (tmp37).activeTags;
+          var tmp39: seq<int> := pruneDeck(tmp36, updatedSayings0, tmp38);
+          next0 := (next0).(deck := tmp39);
+          var tmp40: AppEffect := toast(OpaqueText("Updated saying"));
+          var tmp41: seq<AppEffect> := [tmp40];
+          var tmp42: (AppState, seq<AppEffect>) := (next0, tmp41);
+          return tmp42;
         } else {
-          var tmp63: AppEffect := toast(OpaqueText("Unable to edit saying"));
-          var tmp64: seq<AppEffect> := [tmp63];
-          var tmp65: (AppState, seq<AppEffect>) := (self, tmp64);
-          return tmp65;
+          var tmp43: AppEffect := toast(OpaqueText("Unable to edit saying"));
+          var tmp44: seq<AppEffect> := [tmp43];
+          var tmp45: (AppState, seq<AppEffect>) := (self, tmp44);
+          return tmp45;
         }
       } else {
-        var tmp66: AppEffect := toast(OpaqueText("Unable to edit saying"));
-        var tmp67: seq<AppEffect> := [tmp66];
-        var tmp68: (AppState, seq<AppEffect>) := (self, tmp67);
-        return tmp68;
+        var tmp46: AppEffect := toast(OpaqueText("Unable to edit saying"));
+        var tmp47: seq<AppEffect> := [tmp46];
+        var tmp48: (AppState, seq<AppEffect>) := (self, tmp47);
+        return tmp48;
       }
     }
-    case toggleArchive(tmp69) => {
-      var id6: int := tmp69;
-      var tmp70: map<int, Saying> := (self).sayings;
-      var tmp71: Option<Saying> := (if id6 in tmp70 then Some(tmp70[id6]) else None);
-      var tmp72: Option<Saying> := tmp71;
-      if tmp72.Some? {
-        var existing7: Saying := tmp72.value;
-        var tmp73: bool := (existing7).archived;
-        existing7 := (existing7).(archived := (!tmp73));
-        var next8: AppState := self;
-        var tmp74: map<int, Saying> := (self).sayings;
-        var updatedSayings9: map<int, Saying> := tmp74;
-        updatedSayings9 := updatedSayings9[id6 := existing7];
-        next8 := (next8).(sayings := updatedSayings9);
-        var tmp75: seq<int> := (self).deck;
-        var tmp76: SchedulePolicy := (self).policy;
-        var tmp77: set<SwiftText> := (tmp76).activeTags;
-        var tmp78: seq<int> := pruneDeck(tmp75, updatedSayings9, tmp77);
-        next8 := (next8).(deck := tmp78);
-        var tmp79: seq<ScheduledReminder> := (next8).upcoming;
-        var tmp80: AppEffect := syncNotifications(tmp79);
-        var tmp81: seq<AppEffect> := [tmp80];
-        var tmp82: (AppState, seq<AppEffect>) := (next8, tmp81);
-        return tmp82;
+    case toggleArchive(tmp49) => {
+      var id1: int := tmp49;
+      var tmp50: map<int, Saying> := (self).sayings;
+      var tmp51: Option<Saying> := (if id1 in tmp50 then Some(tmp50[id1]) else None);
+      var tmp52: Option<Saying> := tmp51;
+      if tmp52.Some? {
+        var existing0: Saying := tmp52.value;
+        var tmp53: bool := (existing0).archived;
+        existing0 := (existing0).(archived := (!tmp53));
+        var next1: AppState := self;
+        var tmp54: map<int, Saying> := (self).sayings;
+        var updatedSayings1: map<int, Saying> := tmp54;
+        updatedSayings1 := updatedSayings1[id1 := existing0];
+        next1 := (next1).(sayings := updatedSayings1);
+        var tmp55: seq<int> := (self).deck;
+        var tmp56: SchedulePolicy := (self).policy;
+        var tmp57: set<SwiftText> := (tmp56).activeTags;
+        var tmp58: seq<int> := pruneDeck(tmp55, updatedSayings1, tmp57);
+        next1 := (next1).(deck := tmp58);
+        var tmp59: seq<ScheduledReminder> := (next1).upcoming;
+        var tmp60: AppEffect := syncNotifications(tmp59);
+        var tmp61: seq<AppEffect> := [tmp60];
+        var tmp62: (AppState, seq<AppEffect>) := (next1, tmp61);
+        return tmp62;
       } else {
-        var tmp83: AppEffect := toast(OpaqueText("Saying not found"));
-        var tmp84: seq<AppEffect> := [tmp83];
-        var tmp85: (AppState, seq<AppEffect>) := (self, tmp84);
-        return tmp85;
+        var tmp63: AppEffect := toast(OpaqueText("Saying not found"));
+        var tmp64: seq<AppEffect> := [tmp63];
+        var tmp65: (AppState, seq<AppEffect>) := (self, tmp64);
+        return tmp65;
       }
     }
-    case deleteSaying(tmp86) => {
-      var id10: int := tmp86;
-      var tmp87: map<int, Saying> := (self).sayings;
-      var tmp88: Option<Saying> := (if id10 in tmp87 then Some(tmp87[id10]) else None);
-      var tmp89: bool := (tmp88).Some?;
-      if tmp89 {
-        var next11: AppState := self;
-        var tmp90: map<int, Saying> := (self).sayings;
-        var updatedSayings12: map<int, Saying> := tmp90;
-        updatedSayings12 := updatedSayings12 - {id10};
-        next11 := (next11).(sayings := updatedSayings12);
-        var tmp91: seq<int> := (self).order;
-        var tmp92: seq<int> := SeqFilter(tmp91, (x92: int) => (x92 != id10));
-        next11 := (next11).(order := tmp92);
-        var tmp93: seq<int> := (self).deck;
-        var tmp94: seq<int> := SeqFilter(tmp93, (x94: int) => (x94 != id10));
-        next11 := (next11).(deck := tmp94);
-        var tmp95: seq<ScheduledReminder> := (self).upcoming;
-        forall i96: int {:nowarn} | 0 <= i96 < |tmp95| ensures true {
-          var x97: ScheduledReminder := (tmp95)[i96];
-          var tmp98: int := (x97).sayingId;
+    case deleteSaying(tmp66) => {
+      var id2: int := tmp66;
+      var tmp67: map<int, Saying> := (self).sayings;
+      var tmp68: Option<Saying> := (if id2 in tmp67 then Some(tmp67[id2]) else None);
+      var tmp69: bool := (tmp68).Some?;
+      if tmp69 {
+        var next2: AppState := self;
+        var tmp70: map<int, Saying> := (self).sayings;
+        var updatedSayings2: map<int, Saying> := tmp70;
+        updatedSayings2 := updatedSayings2 - {id2};
+        next2 := (next2).(sayings := updatedSayings2);
+        var tmp71: seq<int> := (self).order;
+        var tmp72: seq<int> := SeqFilter(tmp71, (x0: int) => (x0 != id2));
+        next2 := (next2).(order := tmp72);
+        var tmp73: seq<int> := (self).deck;
+        var tmp74: seq<int> := SeqFilter(tmp73, (x0: int) => (x0 != id2));
+        next2 := (next2).(deck := tmp74);
+        var tmp75: seq<ScheduledReminder> := (self).upcoming;
+        forall i0: int {:nowarn} | 0 <= i0 < |tmp75| ensures true {
+          var x0: ScheduledReminder := (tmp75)[i0];
+          var tmp76: int := (x0).sayingId;
         }
-        var tmp99: seq<ScheduledReminder> := SeqFilter(tmp95, (x99: ScheduledReminder) => ((x99).sayingId != id10));
-        next11 := (next11).(upcoming := tmp99);
-        var tmp100: Option<int> := (next11).lastShownId;
-        var tmp101: Option<int> := Some(id10);
-        if (tmp100 == tmp101) {
-          var tmp102: Option<int> := None;
-          next11 := (next11).(lastShownId := tmp102);
-        } else {
-        }
-        var tmp103: seq<ScheduledReminder> := (next11).upcoming;
-        var tmp104: AppEffect := syncNotifications(tmp103);
-        var tmp105: seq<AppEffect> := [tmp104];
-        var tmp106: (AppState, seq<AppEffect>) := (next11, tmp105);
-        return tmp106;
-      } else {
-        var tmp107: AppEffect := toast(OpaqueText("Saying not found"));
-        var tmp108: seq<AppEffect> := [tmp107];
-        var tmp109: (AppState, seq<AppEffect>) := (self, tmp108);
-        return tmp109;
-      }
-    }
-    case updatePolicy(tmp110) => {
-      var newPolicy: SchedulePolicy := tmp110;
-      var tmp111: bool := SchedulePolicy_isValid(newPolicy);
-      if (!tmp111) {
-        var tmp112: AppEffect := toast(OpaqueText("Invalid schedule policy"));
-        var tmp113: seq<AppEffect> := [tmp112];
-        var tmp114: (AppState, seq<AppEffect>) := (self, tmp113);
-        return tmp114;
-      } else {
-      }
-      var next13: AppState := self;
-      next13 := (next13).(policy := newPolicy);
-      var tmp115: seq<int> := (self).deck;
-      var tmp116: map<int, Saying> := (self).sayings;
-      var tmp117: set<SwiftText> := (newPolicy).activeTags;
-      var tmp118: seq<int> := pruneDeck(tmp115, tmp116, tmp117);
-      next13 := (next13).(deck := tmp118);
-      var tmp119: seq<ScheduledReminder> := (self).upcoming;
-      var tmp120: QuietWindow := (newPolicy).quietWindow;
-      var tmp121: seq<ScheduledReminder> := AppState_reprojectUpcoming(tmp119, tmp120);
-      next13 := (next13).(upcoming := tmp121);
-      var tmp122: seq<ScheduledReminder> := (next13).upcoming;
-      var tmp123: AppEffect := syncNotifications(tmp122);
-      var tmp124: seq<AppEffect> := [tmp123];
-      var tmp125: (AppState, seq<AppEffect>) := (next13, tmp124);
-      return tmp125;
-    }
-    case scheduleNext(tmp126) => {
-      var nowMinute: int := tmp126;
-      var tmp127: (AppState, Option<ScheduledReminder>) := AppState_scheduleOne(self, nowMinute);
-      var stepped: (AppState, Option<ScheduledReminder>) := tmp127;
-      var tmp128: AppState := (stepped).0;
-      var tmp129: AppState := (stepped).0;
-      var tmp130: seq<ScheduledReminder> := (tmp129).upcoming;
-      var tmp131: AppEffect := syncNotifications(tmp130);
-      var tmp132: seq<AppEffect> := [tmp131];
-      var tmp133: (AppState, seq<AppEffect>) := (tmp128, tmp132);
-      return tmp133;
-    }
-    case planBatch(tmp134, tmp135) => {
-      var tmp136: seq<ScheduledReminder> := (self).upcoming;
-      var tmp137: AppEffect := syncNotifications(tmp136);
-      var tmp138: seq<AppEffect> := [tmp137];
-      var tmp139: (AppState, seq<AppEffect>) := (self, tmp138);
-      return tmp139;
-    }
-    case markDelivered(tmp140, tmp141) => {
-      var reminderId: int := tmp140;
-      var nowMinute14: int := tmp141;
-      var tmp142: seq<ScheduledReminder> := (self).upcoming;
-      forall i143: int {:nowarn} | 0 <= i143 < |tmp142| ensures true {
-        var x144: ScheduledReminder := (tmp142)[i143];
-        var tmp145: int := (x144).id;
-      }
-      var tmp146: Option<ScheduledReminder> := SeqFirst(tmp142, (x146: ScheduledReminder) => ((x146).id == reminderId));
-      var tmp147: Option<ScheduledReminder> := tmp146;
-      if tmp147.Some? {
-        var delivered: ScheduledReminder := tmp147.value;
-        var next15: AppState := self;
-        var tmp148: seq<ScheduledReminder> := (self).upcoming;
-        forall i149: int {:nowarn} | 0 <= i149 < |tmp148| ensures true {
-          var x150: ScheduledReminder := (tmp148)[i149];
-          var tmp151: int := (x150).id;
-        }
-        var tmp152: seq<ScheduledReminder> := SeqFilter(tmp148, (x152: ScheduledReminder) => ((x152).id != reminderId));
-        next15 := (next15).(upcoming := tmp152);
-        var tmp153: map<int, Saying> := (self).sayings;
-        var tmp154: int := (delivered).sayingId;
-        var tmp155: Option<Saying> := (if tmp154 in tmp153 then Some(tmp153[tmp154]) else None);
-        var tmp156: Option<Saying> := tmp155;
-        if tmp156.Some? {
-          var saying16: Saying := tmp156.value;
-          var tmp157: map<int, Saying> := (self).sayings;
-          var updatedSayings17: map<int, Saying> := tmp157;
-          var tmp158: int := (delivered).sayingId;
-          var tmp159: Saying := Saying_recordedDelivery(saying16, nowMinute14);
-          updatedSayings17 := updatedSayings17[tmp158 := tmp159];
-          next15 := (next15).(sayings := updatedSayings17);
+        var tmp77: seq<ScheduledReminder> := SeqFilter(tmp75, (x1: ScheduledReminder) => ((x1).sayingId != id2));
+        next2 := (next2).(upcoming := tmp77);
+        var tmp78: Option<int> := (next2).lastShownId;
+        var tmp79: Option<int> := Some(id2);
+        if (tmp78 == tmp79) {
+          var tmp80: Option<int> := None;
+          next2 := (next2).(lastShownId := tmp80);
         } else {
         }
-        var tmp160: seq<ScheduledReminder> := (next15).upcoming;
-        var tmp161: AppEffect := syncNotifications(tmp160);
-        var tmp162: seq<AppEffect> := [tmp161];
-        var tmp163: (AppState, seq<AppEffect>) := (next15, tmp162);
-        return tmp163;
+        var tmp81: seq<ScheduledReminder> := (next2).upcoming;
+        var tmp82: AppEffect := syncNotifications(tmp81);
+        var tmp83: seq<AppEffect> := [tmp82];
+        var tmp84: (AppState, seq<AppEffect>) := (next2, tmp83);
+        return tmp84;
       } else {
-        var tmp164: AppEffect := toast(OpaqueText("Reminder not found"));
-        var tmp165: seq<AppEffect> := [tmp164];
-        var tmp166: (AppState, seq<AppEffect>) := (self, tmp165);
-        return tmp166;
+        var tmp85: AppEffect := toast(OpaqueText("Saying not found"));
+        var tmp86: seq<AppEffect> := [tmp85];
+        var tmp87: (AppState, seq<AppEffect>) := (self, tmp86);
+        return tmp87;
       }
     }
-    case snooze(tmp167, tmp168) => {
-      var reminderId18: int := tmp167;
-      var delayMinutes: int := tmp168;
-      var tmp169: int := 0;
-      if (delayMinutes > tmp169) {
-        var tmp170: seq<ScheduledReminder> := (self).upcoming;
-        forall i171: int {:nowarn} | 0 <= i171 < |tmp170| ensures true {
-          var x172: ScheduledReminder := (tmp170)[i171];
-          var tmp173: int := (x172).id;
+    case updatePolicy(tmp88) => {
+      var newPolicy: SchedulePolicy := tmp88;
+      var tmp89: bool := SchedulePolicy_isValid(newPolicy);
+      if (!tmp89) {
+        var tmp90: AppEffect := toast(OpaqueText("Invalid schedule policy"));
+        var tmp91: seq<AppEffect> := [tmp90];
+        var tmp92: (AppState, seq<AppEffect>) := (self, tmp91);
+        return tmp92;
+      } else {
+      }
+      var next3: AppState := self;
+      next3 := (next3).(policy := newPolicy);
+      var tmp93: seq<int> := (self).deck;
+      var tmp94: map<int, Saying> := (self).sayings;
+      var tmp95: set<SwiftText> := (newPolicy).activeTags;
+      var tmp96: seq<int> := pruneDeck(tmp93, tmp94, tmp95);
+      next3 := (next3).(deck := tmp96);
+      var tmp97: seq<ScheduledReminder> := (self).upcoming;
+      var tmp98: QuietWindow := (newPolicy).quietWindow;
+      var tmp99: seq<ScheduledReminder> := AppState_reprojectUpcoming(tmp97, tmp98);
+      next3 := (next3).(upcoming := tmp99);
+      var tmp100: seq<ScheduledReminder> := (next3).upcoming;
+      var tmp101: AppEffect := syncNotifications(tmp100);
+      var tmp102: seq<AppEffect> := [tmp101];
+      var tmp103: (AppState, seq<AppEffect>) := (next3, tmp102);
+      return tmp103;
+    }
+    case scheduleNext(tmp104) => {
+      var nowMinute: int := tmp104;
+      var tmp105: (AppState, Option<ScheduledReminder>) := AppState_scheduleOne(self, nowMinute);
+      var stepped: (AppState, Option<ScheduledReminder>) := tmp105;
+      var tmp106: AppState := (stepped).0;
+      var tmp107: AppState := (stepped).0;
+      var tmp108: seq<ScheduledReminder> := (tmp107).upcoming;
+      var tmp109: AppEffect := syncNotifications(tmp108);
+      var tmp110: seq<AppEffect> := [tmp109];
+      var tmp111: (AppState, seq<AppEffect>) := (tmp106, tmp110);
+      return tmp111;
+    }
+    case planBatch(tmp112, tmp113) => {
+      var tmp114: seq<ScheduledReminder> := (self).upcoming;
+      var tmp115: AppEffect := syncNotifications(tmp114);
+      var tmp116: seq<AppEffect> := [tmp115];
+      var tmp117: (AppState, seq<AppEffect>) := (self, tmp116);
+      return tmp117;
+    }
+    case markDelivered(tmp118, tmp119) => {
+      var reminderId: int := tmp118;
+      var nowMinute0: int := tmp119;
+      var tmp120: seq<ScheduledReminder> := (self).upcoming;
+      forall i1: int {:nowarn} | 0 <= i1 < |tmp120| ensures true {
+        var x1: ScheduledReminder := (tmp120)[i1];
+        var tmp121: int := (x1).id;
+      }
+      var tmp122: Option<ScheduledReminder> := SeqFirst(tmp120, (x2: ScheduledReminder) => ((x2).id == reminderId));
+      var tmp123: Option<ScheduledReminder> := tmp122;
+      if tmp123.Some? {
+        var delivered: ScheduledReminder := tmp123.value;
+        var next4: AppState := self;
+        var tmp124: seq<ScheduledReminder> := (self).upcoming;
+        forall i2: int {:nowarn} | 0 <= i2 < |tmp124| ensures true {
+          var x2: ScheduledReminder := (tmp124)[i2];
+          var tmp125: int := (x2).id;
         }
-        var tmp174: Option<ScheduledReminder> := SeqFirst(tmp170, (x174: ScheduledReminder) => ((x174).id == reminderId18));
-        var tmp175: Option<ScheduledReminder> := tmp174;
-        if tmp175.Some? {
-          var target: ScheduledReminder := tmp175.value;
-          var tmp176: int := (target).fireAtMinute;
-          var tmp177: int := (tmp176 + delayMinutes);
-          var tmp178: SchedulePolicy := (self).policy;
-          var tmp179: QuietWindow := (tmp178).quietWindow;
-          var tmp180: int := projectOutOfQuietHours(tmp177, tmp179);
-          var newFire: int := tmp180;
-          var next19: AppState := self;
-          var tmp181: seq<ScheduledReminder> := (self).upcoming;
-          var tmp182: seq<ScheduledReminder> := AppState_snoozeUpcoming(tmp181, reminderId18, newFire);
-          next19 := (next19).(upcoming := tmp182);
-          var tmp183: seq<ScheduledReminder> := (next19).upcoming;
-          var tmp184: AppEffect := syncNotifications(tmp183);
-          var tmp185: seq<AppEffect> := [tmp184];
-          var tmp186: (AppState, seq<AppEffect>) := (next19, tmp185);
-          return tmp186;
+        var tmp126: seq<ScheduledReminder> := SeqFilter(tmp124, (x3: ScheduledReminder) => ((x3).id != reminderId));
+        next4 := (next4).(upcoming := tmp126);
+        var tmp127: map<int, Saying> := (self).sayings;
+        var tmp128: int := (delivered).sayingId;
+        var tmp129: Option<Saying> := (if tmp128 in tmp127 then Some(tmp127[tmp128]) else None);
+        var tmp130: Option<Saying> := tmp129;
+        if tmp130.Some? {
+          var saying0: Saying := tmp130.value;
+          var tmp131: map<int, Saying> := (self).sayings;
+          var updatedSayings3: map<int, Saying> := tmp131;
+          var tmp132: int := (delivered).sayingId;
+          var tmp133: Saying := Saying_recordedDelivery(saying0, nowMinute0);
+          updatedSayings3 := updatedSayings3[tmp132 := tmp133];
+          next4 := (next4).(sayings := updatedSayings3);
         } else {
-          var tmp187: AppEffect := toast(OpaqueText("Cannot snooze reminder"));
-          var tmp188: seq<AppEffect> := [tmp187];
-          var tmp189: (AppState, seq<AppEffect>) := (self, tmp188);
-          return tmp189;
+        }
+        var tmp134: seq<ScheduledReminder> := (next4).upcoming;
+        var tmp135: AppEffect := syncNotifications(tmp134);
+        var tmp136: seq<AppEffect> := [tmp135];
+        var tmp137: (AppState, seq<AppEffect>) := (next4, tmp136);
+        return tmp137;
+      } else {
+        var tmp138: AppEffect := toast(OpaqueText("Reminder not found"));
+        var tmp139: seq<AppEffect> := [tmp138];
+        var tmp140: (AppState, seq<AppEffect>) := (self, tmp139);
+        return tmp140;
+      }
+    }
+    case snooze(tmp141, tmp142) => {
+      var reminderId0: int := tmp141;
+      var delayMinutes: int := tmp142;
+      var tmp143: int := 0;
+      if (delayMinutes > tmp143) {
+        var tmp144: seq<ScheduledReminder> := (self).upcoming;
+        forall i3: int {:nowarn} | 0 <= i3 < |tmp144| ensures true {
+          var x3: ScheduledReminder := (tmp144)[i3];
+          var tmp145: int := (x3).id;
+        }
+        var tmp146: Option<ScheduledReminder> := SeqFirst(tmp144, (x4: ScheduledReminder) => ((x4).id == reminderId0));
+        var tmp147: Option<ScheduledReminder> := tmp146;
+        if tmp147.Some? {
+          var target: ScheduledReminder := tmp147.value;
+          var tmp148: int := (target).fireAtMinute;
+          var tmp149: int := (tmp148 + delayMinutes);
+          var tmp150: SchedulePolicy := (self).policy;
+          var tmp151: QuietWindow := (tmp150).quietWindow;
+          var tmp152: int := projectOutOfQuietHours(tmp149, tmp151);
+          var newFire: int := tmp152;
+          var next5: AppState := self;
+          var tmp153: seq<ScheduledReminder> := (self).upcoming;
+          var tmp154: seq<ScheduledReminder> := AppState_snoozeUpcoming(tmp153, reminderId0, newFire);
+          next5 := (next5).(upcoming := tmp154);
+          var tmp155: seq<ScheduledReminder> := (next5).upcoming;
+          var tmp156: AppEffect := syncNotifications(tmp155);
+          var tmp157: seq<AppEffect> := [tmp156];
+          var tmp158: (AppState, seq<AppEffect>) := (next5, tmp157);
+          return tmp158;
+        } else {
+          var tmp159: AppEffect := toast(OpaqueText("Cannot snooze reminder"));
+          var tmp160: seq<AppEffect> := [tmp159];
+          var tmp161: (AppState, seq<AppEffect>) := (self, tmp160);
+          return tmp161;
         }
       } else {
-        var tmp190: AppEffect := toast(OpaqueText("Cannot snooze reminder"));
-        var tmp191: seq<AppEffect> := [tmp190];
-        var tmp192: (AppState, seq<AppEffect>) := (self, tmp191);
-        return tmp192;
+        var tmp162: AppEffect := toast(OpaqueText("Cannot snooze reminder"));
+        var tmp163: seq<AppEffect> := [tmp162];
+        var tmp164: (AppState, seq<AppEffect>) := (self, tmp163);
+        return tmp164;
       }
     }
   }
@@ -653,7 +653,7 @@ lemma AppState_reduce_ensures(self: AppState, action: AppAction)
 // Swift: isValid
 function AppState_isValid(self: AppState): bool
 {
-  (((((((((((self).nextSayingId >= 1) && ((self).nextReminderId >= 1)) && ((self).anchorMinute >= 0)) && ((self).windowIndex >= 0)) && SchedulePolicy_isValid((self).policy)) && allIdsDistinct((self).order)) && (forall i1: int {:nowarn} :: 0 <= i1 < |(self).order| ==> (var tmp2 := (if ((self).order)[i1] in (self).sayings then Some((self).sayings[((self).order)[i1]]) else None); if tmp2.Some? then ((Saying_isValid(tmp2.value) && ((tmp2.value).id == ((self).order)[i1])) && (((self).order)[i1] < (self).nextSayingId)) else false))) && allIdsDistinct((self).deck)) && (forall i1: int {:nowarn} :: 0 <= i1 < |(self).deck| ==> ((((self).deck)[i1] in (self).order) && (((self).deck)[i1] in (self).sayings)))) && (forall i1: int {:nowarn} :: 0 <= i1 < |(self).upcoming| ==> (((((((((self).upcoming)[i1]).id > 0) && ((((self).upcoming)[i1]).id < (self).nextReminderId)) && ((((self).upcoming)[i1]).sayingId in (self).order)) && ((((self).upcoming)[i1]).sayingId in (self).sayings)) && ((((self).upcoming)[i1]).fireAtMinute >= 0)) && (!QuietWindow_contains(((self).policy).quietWindow, minuteOfDay((((self).upcoming)[i1]).fireAtMinute))))))
+  (((((((((((self).nextSayingId >= 1) && ((self).nextReminderId >= 1)) && ((self).anchorMinute >= 0)) && ((self).windowIndex >= 0)) && SchedulePolicy_isValid((self).policy)) && allIdsDistinct((self).order)) && (forall i0: int {:nowarn} :: 0 <= i0 < |(self).order| ==> (var tmp1 := (if ((self).order)[i0] in (self).sayings then Some((self).sayings[((self).order)[i0]]) else None); if tmp1.Some? then ((Saying_isValid(tmp1.value) && ((tmp1.value).id == ((self).order)[i0])) && (((self).order)[i0] < (self).nextSayingId)) else false))) && allIdsDistinct((self).deck)) && (forall i0: int {:nowarn} :: 0 <= i0 < |(self).deck| ==> ((((self).deck)[i0] in (self).order) && (((self).deck)[i0] in (self).sayings)))) && (forall i0: int {:nowarn} :: 0 <= i0 < |(self).upcoming| ==> (((((((((self).upcoming)[i0]).id > 0) && ((((self).upcoming)[i0]).id < (self).nextReminderId)) && ((((self).upcoming)[i0]).sayingId in (self).order)) && ((((self).upcoming)[i0]).sayingId in (self).sayings)) && ((((self).upcoming)[i0]).fireAtMinute >= 0)) && (!QuietWindow_contains(((self).policy).quietWindow, minuteOfDay((((self).upcoming)[i0]).fireAtMinute))))))
 }
 by method {
   var tmp1: int := (self).nextSayingId;
@@ -691,102 +691,102 @@ by method {
   var tmp18: bool := tmp15;
   if tmp18 {
     var tmp19: seq<int> := (self).order;
-    forall i20: int {:nowarn} | 0 <= i20 < |tmp19| ensures true {
-      var x21: int := (tmp19)[i20];
-      var tmp22: bool;
-      var tmp23: map<int, Saying> := (self).sayings;
-      var tmp24: Option<Saying> := (if x21 in tmp23 then Some(tmp23[x21]) else None);
-      var tmp25: Option<Saying> := tmp24;
-      if tmp25.Some? {
-        var saying: Saying := tmp25.value;
-        var tmp26: bool := Saying_isValid(saying);
-        var tmp27: bool := tmp26;
+    forall i0: int {:nowarn} | 0 <= i0 < |tmp19| ensures true {
+      var x0: int := (tmp19)[i0];
+      var tmp20: bool;
+      var tmp21: map<int, Saying> := (self).sayings;
+      var tmp22: Option<Saying> := (if x0 in tmp21 then Some(tmp21[x0]) else None);
+      var tmp23: Option<Saying> := tmp22;
+      if tmp23.Some? {
+        var saying: Saying := tmp23.value;
+        var tmp24: bool := Saying_isValid(saying);
+        var tmp25: bool := tmp24;
+        if tmp25 {
+          var tmp26: int := (saying).id;
+          tmp25 := (tmp26 == x0);
+        }
+        var tmp27: bool := tmp25;
         if tmp27 {
-          var tmp28: int := (saying).id;
-          tmp27 := (tmp28 == x21);
+          var tmp28: int := (self).nextSayingId;
+          tmp27 := (x0 < tmp28);
         }
-        var tmp29: bool := tmp27;
-        if tmp29 {
-          var tmp30: int := (self).nextSayingId;
-          tmp29 := (x21 < tmp30);
-        }
-        tmp22 := tmp29;
+        tmp20 := tmp27;
       } else {
-        tmp22 := false;
+        tmp20 := false;
       }
     }
-    var tmp31: bool := (forall i31: int {:nowarn} :: 0 <= i31 < |tmp19| ==> (var tmp32 := (if (tmp19)[i31] in (self).sayings then Some((self).sayings[(tmp19)[i31]]) else None); if tmp32.Some? then ((Saying_isValid(tmp32.value) && ((tmp32.value).id == (tmp19)[i31])) && ((tmp19)[i31] < (self).nextSayingId)) else false));
-    tmp18 := tmp31;
+    var tmp29: bool := (forall i1: int {:nowarn} :: 0 <= i1 < |tmp19| ==> (var tmp29 := (if (tmp19)[i1] in (self).sayings then Some((self).sayings[(tmp19)[i1]]) else None); if tmp29.Some? then ((Saying_isValid(tmp29.value) && ((tmp29.value).id == (tmp19)[i1])) && ((tmp19)[i1] < (self).nextSayingId)) else false));
+    tmp18 := tmp29;
   }
-  var tmp32: bool := tmp18;
-  if tmp32 {
-    var tmp33: seq<int> := (self).deck;
-    var tmp34: bool := allIdsDistinct(tmp33);
-    tmp32 := tmp34;
+  var tmp30: bool := tmp18;
+  if tmp30 {
+    var tmp31: seq<int> := (self).deck;
+    var tmp32: bool := allIdsDistinct(tmp31);
+    tmp30 := tmp32;
   }
-  var tmp35: bool := tmp32;
-  if tmp35 {
-    var tmp36: seq<int> := (self).deck;
-    forall i37: int {:nowarn} | 0 <= i37 < |tmp36| ensures true {
-      var x38: int := (tmp36)[i37];
-      var tmp39: seq<int> := (self).order;
-      var tmp40: bool := (x38 in tmp39);
-      var tmp41: bool := tmp40;
-      if tmp41 {
-        var tmp42: map<int, Saying> := (self).sayings;
-        var tmp43: bool := (x38 in tmp42);
-        tmp41 := tmp43;
+  var tmp33: bool := tmp30;
+  if tmp33 {
+    var tmp34: seq<int> := (self).deck;
+    forall i1: int {:nowarn} | 0 <= i1 < |tmp34| ensures true {
+      var x1: int := (tmp34)[i1];
+      var tmp35: seq<int> := (self).order;
+      var tmp36: bool := (x1 in tmp35);
+      var tmp37: bool := tmp36;
+      if tmp37 {
+        var tmp38: map<int, Saying> := (self).sayings;
+        var tmp39: bool := (x1 in tmp38);
+        tmp37 := tmp39;
       }
     }
-    var tmp44: bool := (forall i44: int {:nowarn} :: 0 <= i44 < |tmp36| ==> (((tmp36)[i44] in (self).order) && ((tmp36)[i44] in (self).sayings)));
-    tmp35 := tmp44;
+    var tmp40: bool := (forall i2: int {:nowarn} :: 0 <= i2 < |tmp34| ==> (((tmp34)[i2] in (self).order) && ((tmp34)[i2] in (self).sayings)));
+    tmp33 := tmp40;
   }
-  var tmp45: bool := tmp35;
-  if tmp45 {
-    var tmp46: seq<ScheduledReminder> := (self).upcoming;
-    forall i47: int {:nowarn} | 0 <= i47 < |tmp46| ensures true {
-      var x48: ScheduledReminder := (tmp46)[i47];
-      var tmp49: int := (x48).id;
-      var tmp50: int := 0;
-      var tmp51: bool := (tmp49 > tmp50);
-      if tmp51 {
-        var tmp52: int := (x48).id;
-        var tmp53: int := (self).nextReminderId;
-        tmp51 := (tmp52 < tmp53);
+  var tmp41: bool := tmp33;
+  if tmp41 {
+    var tmp42: seq<ScheduledReminder> := (self).upcoming;
+    forall i2: int {:nowarn} | 0 <= i2 < |tmp42| ensures true {
+      var x2: ScheduledReminder := (tmp42)[i2];
+      var tmp43: int := (x2).id;
+      var tmp44: int := 0;
+      var tmp45: bool := (tmp43 > tmp44);
+      if tmp45 {
+        var tmp46: int := (x2).id;
+        var tmp47: int := (self).nextReminderId;
+        tmp45 := (tmp46 < tmp47);
       }
-      var tmp54: bool := tmp51;
-      if tmp54 {
-        var tmp55: seq<int> := (self).order;
-        var tmp56: int := (x48).sayingId;
-        var tmp57: bool := (tmp56 in tmp55);
-        tmp54 := tmp57;
+      var tmp48: bool := tmp45;
+      if tmp48 {
+        var tmp49: seq<int> := (self).order;
+        var tmp50: int := (x2).sayingId;
+        var tmp51: bool := (tmp50 in tmp49);
+        tmp48 := tmp51;
       }
-      var tmp58: bool := tmp54;
-      if tmp58 {
-        var tmp59: map<int, Saying> := (self).sayings;
-        var tmp60: int := (x48).sayingId;
-        var tmp61: bool := (tmp60 in tmp59);
-        tmp58 := tmp61;
+      var tmp52: bool := tmp48;
+      if tmp52 {
+        var tmp53: map<int, Saying> := (self).sayings;
+        var tmp54: int := (x2).sayingId;
+        var tmp55: bool := (tmp54 in tmp53);
+        tmp52 := tmp55;
       }
-      var tmp62: bool := tmp58;
-      if tmp62 {
-        var tmp63: int := (x48).fireAtMinute;
-        var tmp64: int := 0;
-        tmp62 := (tmp63 >= tmp64);
+      var tmp56: bool := tmp52;
+      if tmp56 {
+        var tmp57: int := (x2).fireAtMinute;
+        var tmp58: int := 0;
+        tmp56 := (tmp57 >= tmp58);
       }
-      var tmp65: bool := tmp62;
-      if tmp65 {
-        var tmp66: SchedulePolicy := (self).policy;
-        var tmp67: QuietWindow := (tmp66).quietWindow;
-        var tmp68: int := (x48).fireAtMinute;
-        var tmp69: int := minuteOfDay(tmp68);
-        var tmp70: bool := QuietWindow_contains(tmp67, tmp69);
-        tmp65 := (!tmp70);
+      var tmp59: bool := tmp56;
+      if tmp59 {
+        var tmp60: SchedulePolicy := (self).policy;
+        var tmp61: QuietWindow := (tmp60).quietWindow;
+        var tmp62: int := (x2).fireAtMinute;
+        var tmp63: int := minuteOfDay(tmp62);
+        var tmp64: bool := QuietWindow_contains(tmp61, tmp63);
+        tmp59 := (!tmp64);
       }
     }
-    var tmp71: bool := (forall i71: int {:nowarn} :: 0 <= i71 < |tmp46| ==> ((((((((tmp46)[i71]).id > 0) && (((tmp46)[i71]).id < (self).nextReminderId)) && (((tmp46)[i71]).sayingId in (self).order)) && (((tmp46)[i71]).sayingId in (self).sayings)) && (((tmp46)[i71]).fireAtMinute >= 0)) && (!QuietWindow_contains(((self).policy).quietWindow, minuteOfDay(((tmp46)[i71]).fireAtMinute)))));
-    tmp45 := tmp71;
+    var tmp65: bool := (forall i3: int {:nowarn} :: 0 <= i3 < |tmp42| ==> ((((((((tmp42)[i3]).id > 0) && (((tmp42)[i3]).id < (self).nextReminderId)) && (((tmp42)[i3]).sayingId in (self).order)) && (((tmp42)[i3]).sayingId in (self).sayings)) && (((tmp42)[i3]).fireAtMinute >= 0)) && (!QuietWindow_contains(((self).policy).quietWindow, minuteOfDay(((tmp42)[i3]).fireAtMinute)))));
+    tmp41 := tmp65;
   }
-  return tmp45;
+  return tmp41;
   assert false;
 }

@@ -102,35 +102,35 @@ type SwiftUInt8 = value: int | 0 <= value <= 255 witness 0
 type SwiftUUID(==, !new)
 function AsUInt8(value: int): SwiftUInt8 requires 0 <= value <= 255 { value }
 
-datatype FactorKind = pro | con
-
-datatype Importance = dealBreaker | low | medium | high | must
-
-datatype DecisionFactor = MakeDecisionFactor(id: SwiftUUID, text: SwiftText, notes: SwiftText, kind: FactorKind, importance: Importance)
-
-datatype OptionSide = optionA | optionB
-
-datatype DecisionOption = MakeDecisionOption(name: SwiftText, subtitle: SwiftText, factors: SwiftArray<DecisionFactor>)
-
 datatype Decision = MakeDecision(id: SwiftUUID, title: SwiftText, question: SwiftText, optionA: DecisionOption, optionB: DecisionOption)
-
-datatype DecisionError = tooManyFactors | duplicateFactorId | indexOutOfBounds | invalidTargetIndex
-
-datatype DecisionHistory<State(==)> = MakeDecisionHistory(past: SwiftArray<State>, current: State, future: SwiftArray<State>, maxDepth: SwiftInt)
-
-datatype OptionTally = MakeOptionTally(proCount: SwiftInt, conCount: SwiftInt, proPoints: SwiftInt, conPoints: SwiftInt, netScore: SwiftInt, dealBreakerCount: SwiftInt, mustCount: SwiftInt, lowCount: SwiftInt, mediumCount: SwiftInt, highCount: SwiftInt)
-
-datatype VerdictWinner = optionA0 | optionB1 | tie
-
-datatype VerdictReason = dealBreakerVeto | mustHaveAdvantage | weightedScoreLead | tied
 
 datatype DecisionComparison = MakeDecisionComparison(tallyA: OptionTally, tallyB: OptionTally, winner: VerdictWinner, reason: VerdictReason, scoreMargin: SwiftInt, bothHaveDealBreakers: bool, balancePercentA: SwiftInt)
 
+datatype DecisionError = tooManyFactors | duplicateFactorId | indexOutOfBounds | invalidTargetIndex
+
+datatype DecisionFactor = MakeDecisionFactor(id: SwiftUUID, text: SwiftText, notes: SwiftText, kind: FactorKind, importance: Importance)
+
+datatype DecisionHistory<State(==)> = MakeDecisionHistory(past: SwiftArray<State>, current: State, future: SwiftArray<State>, maxDepth: SwiftInt)
+
+datatype DecisionOption = MakeDecisionOption(name: SwiftText, subtitle: SwiftText, factors: SwiftArray<DecisionFactor>)
+
+datatype FactorKind = pro | con
+
 datatype FlipThreshold = alreadyTied | resolveDealBreakers(trailingSide: OptionSide, dealBreakerDelta: SwiftInt) | closeMustGap(trailingSide: OptionSide, mustDelta: SwiftInt) | closeScoreGap(trailingSide: OptionSide, pointsToTie: SwiftInt, pointsToWin: SwiftInt)
+
+datatype Importance = dealBreaker | low | medium | high | must
+
+datatype OptionSide = optionA | optionB
+
+datatype OptionTally = MakeOptionTally(proCount: SwiftInt, conCount: SwiftInt, proPoints: SwiftInt, conPoints: SwiftInt, netScore: SwiftInt, dealBreakerCount: SwiftInt, mustCount: SwiftInt, lowCount: SwiftInt, mediumCount: SwiftInt, highCount: SwiftInt)
+
+datatype SensitivityReport = MakeSensitivityReport(baseline: DecisionComparison, threshold: FlipThreshold, singleFactorFlips: SwiftArray<SingleFactorFlip>)
 
 datatype SingleFactorFlip = MakeSingleFactorFlip(side: OptionSide, factorIndex: SwiftInt, factorId: SwiftUUID, newWinner: VerdictWinner, reversesWinner: bool)
 
-datatype SensitivityReport = MakeSensitivityReport(baseline: DecisionComparison, threshold: FlipThreshold, singleFactorFlips: SwiftArray<SingleFactorFlip>)
+datatype VerdictReason = dealBreakerVeto | mustHaveAdvantage | weightedScoreLead | tied
+
+datatype VerdictWinner = optionA0 | optionB0 | tie
 
 type SwiftInt = value: int | -9223372036854775808 <= value <= 9223372036854775807 witness 0
 type SwiftArray<T> = value: seq<T> | |value| <= 9223372036854775807 witness []

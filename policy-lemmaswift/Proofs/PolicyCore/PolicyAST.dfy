@@ -4,7 +4,7 @@
 // Swift: evaluate
 function PolicyExpr_evaluate(self: PolicyExpr, request: AccessRequest, roles: set<SwiftText>): bool
 {
-  (match self { case always() => true case never() => false case hasPrincipal(tmp3) => ((request).principal == tmp3) case hasAction(tmp3) => ((request).action == tmp3) case hasResource(tmp3) => ((request).resource == tmp3) case hasRole(tmp3) => (tmp3 in roles) case hasTag(tmp3) => (tmp3 in (request).environmentTags) case not(tmp3) => (!PolicyExpr_evaluate(tmp3, request, roles)) case and(tmp3, tmp4) => (PolicyExpr_evaluate(tmp3, request, roles) && PolicyExpr_evaluate(tmp4, request, roles)) case or(tmp3, tmp4) => (PolicyExpr_evaluate(tmp3, request, roles) || PolicyExpr_evaluate(tmp4, request, roles)) })
+  (match self { case always() => true case never() => false case hasPrincipal(tmp1) => ((request).principal == tmp1) case hasAction(tmp1) => ((request).action == tmp1) case hasResource(tmp1) => ((request).resource == tmp1) case hasRole(tmp1) => (tmp1 in roles) case hasTag(tmp1) => (tmp1 in (request).environmentTags) case not(tmp1) => (!PolicyExpr_evaluate(tmp1, request, roles)) case and(tmp1, tmp2) => (PolicyExpr_evaluate(tmp1, request, roles) && PolicyExpr_evaluate(tmp2, request, roles)) case or(tmp1, tmp2) => (PolicyExpr_evaluate(tmp1, request, roles) || PolicyExpr_evaluate(tmp2, request, roles)) })
 }
 by method {
   match self {
@@ -14,61 +14,61 @@ by method {
     case never() => {
       return false;
     }
-    case hasPrincipal(tmp3) => {
-      var p: SwiftText := tmp3;
-      var tmp4: SwiftText := (request).principal;
-      var tmp5: bool := (tmp4 == p);
-      return tmp5;
+    case hasPrincipal(tmp1) => {
+      var p: SwiftText := tmp1;
+      var tmp2: SwiftText := (request).principal;
+      var tmp3: bool := (tmp2 == p);
+      return tmp3;
     }
-    case hasAction(tmp6) => {
-      var a: SwiftText := tmp6;
-      var tmp7: SwiftText := (request).action;
-      var tmp8: bool := (tmp7 == a);
-      return tmp8;
+    case hasAction(tmp4) => {
+      var a: SwiftText := tmp4;
+      var tmp5: SwiftText := (request).action;
+      var tmp6: bool := (tmp5 == a);
+      return tmp6;
     }
-    case hasResource(tmp9) => {
-      var r: SwiftText := tmp9;
-      var tmp10: SwiftText := (request).resource;
-      var tmp11: bool := (tmp10 == r);
+    case hasResource(tmp7) => {
+      var r: SwiftText := tmp7;
+      var tmp8: SwiftText := (request).resource;
+      var tmp9: bool := (tmp8 == r);
+      return tmp9;
+    }
+    case hasRole(tmp10) => {
+      var role: SwiftText := tmp10;
+      var tmp11: bool := (role in roles);
       return tmp11;
     }
-    case hasRole(tmp12) => {
-      var role: SwiftText := tmp12;
-      var tmp13: bool := (role in roles);
-      return tmp13;
+    case hasTag(tmp12) => {
+      var tag: SwiftText := tmp12;
+      var tmp13: set<SwiftText> := (request).environmentTags;
+      var tmp14: bool := (tag in tmp13);
+      return tmp14;
     }
-    case hasTag(tmp14) => {
-      var tag: SwiftText := tmp14;
-      var tmp15: set<SwiftText> := (request).environmentTags;
-      var tmp16: bool := (tag in tmp15);
-      return tmp16;
+    case not(tmp15) => {
+      var inner: PolicyExpr := tmp15;
+      var tmp16: bool := PolicyExpr_evaluate(inner, request, roles);
+      return (!tmp16);
     }
-    case not(tmp17) => {
-      var inner: PolicyExpr := tmp17;
-      var tmp18: bool := PolicyExpr_evaluate(inner, request, roles);
-      return (!tmp18);
-    }
-    case and(tmp19, tmp20) => {
-      var lhs: PolicyExpr := tmp19;
-      var rhs: PolicyExpr := tmp20;
-      var tmp21: bool := PolicyExpr_evaluate(lhs, request, roles);
-      var tmp22: bool := tmp21;
-      if tmp22 {
-        var tmp23: bool := PolicyExpr_evaluate(rhs, request, roles);
-        tmp22 := tmp23;
+    case and(tmp17, tmp18) => {
+      var lhs: PolicyExpr := tmp17;
+      var rhs: PolicyExpr := tmp18;
+      var tmp19: bool := PolicyExpr_evaluate(lhs, request, roles);
+      var tmp20: bool := tmp19;
+      if tmp20 {
+        var tmp21: bool := PolicyExpr_evaluate(rhs, request, roles);
+        tmp20 := tmp21;
       }
-      return tmp22;
+      return tmp20;
     }
-    case or(tmp24, tmp25) => {
-      var lhs0: PolicyExpr := tmp24;
-      var rhs1: PolicyExpr := tmp25;
-      var tmp26: bool := PolicyExpr_evaluate(lhs0, request, roles);
-      var tmp27: bool := tmp26;
-      if !tmp27 {
-        var tmp28: bool := PolicyExpr_evaluate(rhs1, request, roles);
-        tmp27 := tmp28;
+    case or(tmp22, tmp23) => {
+      var lhs0: PolicyExpr := tmp22;
+      var rhs0: PolicyExpr := tmp23;
+      var tmp24: bool := PolicyExpr_evaluate(lhs0, request, roles);
+      var tmp25: bool := tmp24;
+      if !tmp25 {
+        var tmp26: bool := PolicyExpr_evaluate(rhs0, request, roles);
+        tmp25 := tmp26;
       }
-      return tmp27;
+      return tmp25;
     }
   }
   assert false;
@@ -77,7 +77,7 @@ by method {
 // Swift: simplify
 function PolicyExpr_simplify(self: PolicyExpr): PolicyExpr
 {
-  (match self { case always() => self case never() => self case hasPrincipal(tmp5) => self case hasAction(tmp5) => self case hasResource(tmp5) => self case hasRole(tmp5) => self case hasTag(tmp5) => self case not(tmp5) => (var s6 := PolicyExpr_simplify(tmp5); (match s6 { case always() => never() case never() => always() case not(tmp7) => tmp7 case hasPrincipal(tmp7) => not(s6) case hasAction(tmp7) => not(s6) case hasResource(tmp7) => not(s6) case hasRole(tmp7) => not(s6) case hasTag(tmp7) => not(s6) case and(tmp7, tmp8) => not(s6) case or(tmp7, tmp8) => not(s6) })) case and(tmp5, tmp6) => (var sl7 := PolicyExpr_simplify(tmp5); (var sr8 := PolicyExpr_simplify(tmp6); (if ((sl7 == never()) || (sr8 == never())) then never() else (if (sl7 == always()) then sr8 else (if (sr8 == always()) then sl7 else (if (sl7 == sr8) then sl7 else and(sl7, sr8))))))) case or(tmp5, tmp6) => (var sl7 := PolicyExpr_simplify(tmp5); (var sr8 := PolicyExpr_simplify(tmp6); (if ((sl7 == always()) || (sr8 == always())) then always() else (if (sl7 == never()) then sr8 else (if (sr8 == never()) then sl7 else (if (sl7 == sr8) then sl7 else or(sl7, sr8))))))) })
+  (match self { case always() => self case never() => self case hasPrincipal(tmp1) => self case hasAction(tmp1) => self case hasResource(tmp1) => self case hasRole(tmp1) => self case hasTag(tmp1) => self case not(tmp1) => (var s0 := PolicyExpr_simplify(tmp1); (match s0 { case always() => never() case never() => always() case not(tmp2) => tmp2 case hasPrincipal(tmp2) => not(s0) case hasAction(tmp2) => not(s0) case hasResource(tmp2) => not(s0) case hasRole(tmp2) => not(s0) case hasTag(tmp2) => not(s0) case and(tmp2, tmp3) => not(s0) case or(tmp2, tmp3) => not(s0) })) case and(tmp1, tmp2) => (var sl1 := PolicyExpr_simplify(tmp1); (var sr1 := PolicyExpr_simplify(tmp2); (if ((sl1 == never()) || (sr1 == never())) then never() else (if (sl1 == always()) then sr1 else (if (sr1 == always()) then sl1 else (if (sl1 == sr1) then sl1 else and(sl1, sr1))))))) case or(tmp1, tmp2) => (var sl1 := PolicyExpr_simplify(tmp1); (var sr1 := PolicyExpr_simplify(tmp2); (if ((sl1 == always()) || (sr1 == always())) then always() else (if (sl1 == never()) then sr1 else (if (sr1 == never()) then sl1 else (if (sl1 == sr1) then sl1 else or(sl1, sr1))))))) })
 }
 by method {
   match self {
@@ -87,93 +87,93 @@ by method {
     case never() => {
       return self;
     }
-    case hasPrincipal(tmp5) => {
+    case hasPrincipal(tmp1) => {
       return self;
     }
-    case hasAction(tmp6) => {
+    case hasAction(tmp2) => {
       return self;
     }
-    case hasResource(tmp7) => {
+    case hasResource(tmp3) => {
       return self;
     }
-    case hasRole(tmp8) => {
+    case hasRole(tmp4) => {
       return self;
     }
-    case hasTag(tmp9) => {
+    case hasTag(tmp5) => {
       return self;
     }
-    case not(tmp10) => {
-      var inner: PolicyExpr := tmp10;
-      var tmp11: PolicyExpr := PolicyExpr_simplify(inner);
-      var s: PolicyExpr := tmp11;
+    case not(tmp6) => {
+      var inner: PolicyExpr := tmp6;
+      var tmp7: PolicyExpr := PolicyExpr_simplify(inner);
+      var s: PolicyExpr := tmp7;
       match s {
         case always() => {
-          var tmp12: PolicyExpr := never();
-          return tmp12;
+          var tmp8: PolicyExpr := never();
+          return tmp8;
         }
         case never() => {
-          var tmp13: PolicyExpr := always();
-          return tmp13;
+          var tmp9: PolicyExpr := always();
+          return tmp9;
         }
-        case not(tmp14) => {
-          var innerInner: PolicyExpr := tmp14;
+        case not(tmp10) => {
+          var innerInner: PolicyExpr := tmp10;
           return innerInner;
         }
-        case hasPrincipal(tmp15) => {
+        case hasPrincipal(tmp11) => {
+          var tmp12: PolicyExpr := not(s);
+          return tmp12;
+        }
+        case hasAction(tmp13) => {
+          var tmp14: PolicyExpr := not(s);
+          return tmp14;
+        }
+        case hasResource(tmp15) => {
           var tmp16: PolicyExpr := not(s);
           return tmp16;
         }
-        case hasAction(tmp17) => {
+        case hasRole(tmp17) => {
           var tmp18: PolicyExpr := not(s);
           return tmp18;
         }
-        case hasResource(tmp19) => {
+        case hasTag(tmp19) => {
           var tmp20: PolicyExpr := not(s);
           return tmp20;
         }
-        case hasRole(tmp21) => {
-          var tmp22: PolicyExpr := not(s);
-          return tmp22;
+        case and(tmp21, tmp22) => {
+          var tmp23: PolicyExpr := not(s);
+          return tmp23;
         }
-        case hasTag(tmp23) => {
-          var tmp24: PolicyExpr := not(s);
-          return tmp24;
-        }
-        case and(tmp25, tmp26) => {
-          var tmp27: PolicyExpr := not(s);
-          return tmp27;
-        }
-        case or(tmp28, tmp29) => {
-          var tmp30: PolicyExpr := not(s);
-          return tmp30;
+        case or(tmp24, tmp25) => {
+          var tmp26: PolicyExpr := not(s);
+          return tmp26;
         }
       }
     }
-    case and(tmp31, tmp32) => {
-      var lhs: PolicyExpr := tmp31;
-      var rhs: PolicyExpr := tmp32;
-      var tmp33: PolicyExpr := PolicyExpr_simplify(lhs);
-      var sl: PolicyExpr := tmp33;
-      var tmp34: PolicyExpr := PolicyExpr_simplify(rhs);
-      var sr: PolicyExpr := tmp34;
-      var tmp35: PolicyExpr := never();
-      var tmp36: bool := (sl == tmp35);
-      if !tmp36 {
-        var tmp37: PolicyExpr := never();
-        tmp36 := (sr == tmp37);
+    case and(tmp27, tmp28) => {
+      var lhs: PolicyExpr := tmp27;
+      var rhs: PolicyExpr := tmp28;
+      var tmp29: PolicyExpr := PolicyExpr_simplify(lhs);
+      var sl: PolicyExpr := tmp29;
+      var tmp30: PolicyExpr := PolicyExpr_simplify(rhs);
+      var sr: PolicyExpr := tmp30;
+      var tmp31: PolicyExpr := never();
+      var tmp32: bool := (sl == tmp31);
+      if !tmp32 {
+        var tmp33: PolicyExpr := never();
+        tmp32 := (sr == tmp33);
       }
-      if tmp36 {
-        var tmp38: PolicyExpr := never();
-        return tmp38;
+      if tmp32 {
+        var tmp34: PolicyExpr := never();
+        return tmp34;
       } else {
       }
-      var tmp39: PolicyExpr := always();
-      if (sl == tmp39) {
+      var tmp35: PolicyExpr := always();
+      if (sl == tmp35) {
         return sr;
       } else {
       }
-      var tmp40: PolicyExpr := always();
-      if (sr == tmp40) {
+      var tmp36: PolicyExpr := always();
+      if (sr == tmp36) {
         return sl;
       } else {
       }
@@ -181,43 +181,43 @@ by method {
         return sl;
       } else {
       }
-      var tmp41: PolicyExpr := and(sl, sr);
-      return tmp41;
+      var tmp37: PolicyExpr := and(sl, sr);
+      return tmp37;
     }
-    case or(tmp42, tmp43) => {
-      var lhs0: PolicyExpr := tmp42;
-      var rhs1: PolicyExpr := tmp43;
-      var tmp44: PolicyExpr := PolicyExpr_simplify(lhs0);
-      var sl2: PolicyExpr := tmp44;
-      var tmp45: PolicyExpr := PolicyExpr_simplify(rhs1);
-      var sr3: PolicyExpr := tmp45;
-      var tmp46: PolicyExpr := always();
-      var tmp47: bool := (sl2 == tmp46);
-      if !tmp47 {
-        var tmp48: PolicyExpr := always();
-        tmp47 := (sr3 == tmp48);
+    case or(tmp38, tmp39) => {
+      var lhs0: PolicyExpr := tmp38;
+      var rhs0: PolicyExpr := tmp39;
+      var tmp40: PolicyExpr := PolicyExpr_simplify(lhs0);
+      var sl0: PolicyExpr := tmp40;
+      var tmp41: PolicyExpr := PolicyExpr_simplify(rhs0);
+      var sr0: PolicyExpr := tmp41;
+      var tmp42: PolicyExpr := always();
+      var tmp43: bool := (sl0 == tmp42);
+      if !tmp43 {
+        var tmp44: PolicyExpr := always();
+        tmp43 := (sr0 == tmp44);
       }
-      if tmp47 {
-        var tmp49: PolicyExpr := always();
-        return tmp49;
+      if tmp43 {
+        var tmp45: PolicyExpr := always();
+        return tmp45;
       } else {
       }
-      var tmp50: PolicyExpr := never();
-      if (sl2 == tmp50) {
-        return sr3;
+      var tmp46: PolicyExpr := never();
+      if (sl0 == tmp46) {
+        return sr0;
       } else {
       }
-      var tmp51: PolicyExpr := never();
-      if (sr3 == tmp51) {
-        return sl2;
+      var tmp47: PolicyExpr := never();
+      if (sr0 == tmp47) {
+        return sl0;
       } else {
       }
-      if (sl2 == sr3) {
-        return sl2;
+      if (sl0 == sr0) {
+        return sl0;
       } else {
       }
-      var tmp52: PolicyExpr := or(sl2, sr3);
-      return tmp52;
+      var tmp48: PolicyExpr := or(sl0, sr0);
+      return tmp48;
     }
   }
   assert false;
@@ -253,73 +253,73 @@ by method {
 // Swift: evaluatePolicySet
 function evaluatePolicySet(rules: seq<PolicyRule>, request: AccessRequest, roles: set<SwiftText>): Decision
 {
-  (if (exists i1: int {:nowarn} :: 0 <= i1 < |rules| && ((((rules)[i1]).effect == deny()) && PolicyRule_matches((rules)[i1], request, roles))) then forbid() else (if (exists i1: int {:nowarn} :: 0 <= i1 < |rules| && ((((rules)[i1]).effect == allow()) && PolicyRule_matches((rules)[i1], request, roles))) then permit() else notApplicable()))
+  (if (exists i0: int {:nowarn} :: 0 <= i0 < |rules| && ((((rules)[i0]).effect == deny()) && PolicyRule_matches((rules)[i0], request, roles))) then forbid() else (if (exists i0: int {:nowarn} :: 0 <= i0 < |rules| && ((((rules)[i0]).effect == allow()) && PolicyRule_matches((rules)[i0], request, roles))) then permit() else notApplicable()))
 }
 by method {
-  forall i1: int {:nowarn} | 0 <= i1 < |rules| ensures true {
-    var x2: PolicyRule := (rules)[i1];
-    var tmp3: Effect := (x2).effect;
-    var tmp4: Effect := deny();
-    var tmp5: bool := (tmp3 == tmp4);
-    if tmp5 {
-      var tmp6: bool := PolicyRule_matches(x2, request, roles);
-      tmp5 := tmp6;
+  forall i0: int {:nowarn} | 0 <= i0 < |rules| ensures true {
+    var x0: PolicyRule := (rules)[i0];
+    var tmp1: Effect := (x0).effect;
+    var tmp2: Effect := deny();
+    var tmp3: bool := (tmp1 == tmp2);
+    if tmp3 {
+      var tmp4: bool := PolicyRule_matches(x0, request, roles);
+      tmp3 := tmp4;
     }
   }
-  var tmp7: bool := (exists i7: int {:nowarn} :: 0 <= i7 < |rules| && ((((rules)[i7]).effect == deny()) && PolicyRule_matches((rules)[i7], request, roles)));
-  var hasDeny: bool := tmp7;
+  var tmp5: bool := (exists i1: int {:nowarn} :: 0 <= i1 < |rules| && ((((rules)[i1]).effect == deny()) && PolicyRule_matches((rules)[i1], request, roles)));
+  var hasDeny: bool := tmp5;
   if hasDeny {
-    var tmp8: Decision := forbid();
-    return tmp8;
+    var tmp6: Decision := forbid();
+    return tmp6;
   } else {
   }
-  forall i9: int {:nowarn} | 0 <= i9 < |rules| ensures true {
-    var x10: PolicyRule := (rules)[i9];
-    var tmp11: Effect := (x10).effect;
-    var tmp12: Effect := allow();
-    var tmp13: bool := (tmp11 == tmp12);
-    if tmp13 {
-      var tmp14: bool := PolicyRule_matches(x10, request, roles);
-      tmp13 := tmp14;
+  forall i1: int {:nowarn} | 0 <= i1 < |rules| ensures true {
+    var x1: PolicyRule := (rules)[i1];
+    var tmp7: Effect := (x1).effect;
+    var tmp8: Effect := allow();
+    var tmp9: bool := (tmp7 == tmp8);
+    if tmp9 {
+      var tmp10: bool := PolicyRule_matches(x1, request, roles);
+      tmp9 := tmp10;
     }
   }
-  var tmp15: bool := (exists i15: int {:nowarn} :: 0 <= i15 < |rules| && ((((rules)[i15]).effect == allow()) && PolicyRule_matches((rules)[i15], request, roles)));
-  var hasAllow: bool := tmp15;
+  var tmp11: bool := (exists i2: int {:nowarn} :: 0 <= i2 < |rules| && ((((rules)[i2]).effect == allow()) && PolicyRule_matches((rules)[i2], request, roles)));
+  var hasAllow: bool := tmp11;
   if hasAllow {
-    var tmp16: Decision := permit();
-    return tmp16;
+    var tmp12: Decision := permit();
+    return tmp12;
   } else {
   }
-  var tmp17: Decision := notApplicable();
-  return tmp17;
+  var tmp13: Decision := notApplicable();
+  return tmp13;
   assert false;
 }
 
 // Swift: compilePolicySet
 function compilePolicySet(rules: seq<PolicyRule>): seq<PolicyRule>
 {
-  SeqFilter(seq(|rules|, i1 requires 0 <= i1 < |rules| => var x2 := (rules)[i1]; PolicyRule_compiled(x2)), (x1: PolicyRule) => ((x1).condition != never()))
+  SeqFilter(seq(|rules|, i0 requires 0 <= i0 < |rules| => var x0 := (rules)[i0]; PolicyRule_compiled(x0)), (x0: PolicyRule) => ((x0).condition != never()))
 }
 by method {
-  forall i1: int {:nowarn} | 0 <= i1 < |rules| ensures true {
-    var x2: PolicyRule := (rules)[i1];
-    var tmp3: PolicyRule := PolicyRule_compiled(x2);
+  forall i0: int {:nowarn} | 0 <= i0 < |rules| ensures true {
+    var x0: PolicyRule := (rules)[i0];
+    var tmp1: PolicyRule := PolicyRule_compiled(x0);
   }
-  var tmp4: seq<PolicyRule> := seq(|rules|, i4 requires 0 <= i4 < |rules| => var x5 := (rules)[i4]; PolicyRule_compiled(x5));
-  forall i5: int {:nowarn} | 0 <= i5 < |tmp4| ensures true {
-    var x6: PolicyRule := (tmp4)[i5];
-    var tmp7: PolicyExpr := (x6).condition;
-    var tmp8: PolicyExpr := never();
+  var tmp2: seq<PolicyRule> := seq(|rules|, i1 requires 0 <= i1 < |rules| => var x1 := (rules)[i1]; PolicyRule_compiled(x1));
+  forall i1: int {:nowarn} | 0 <= i1 < |tmp2| ensures true {
+    var x1: PolicyRule := (tmp2)[i1];
+    var tmp3: PolicyExpr := (x1).condition;
+    var tmp4: PolicyExpr := never();
   }
-  var tmp9: seq<PolicyRule> := SeqFilter(tmp4, (x9: PolicyRule) => ((x9).condition != never()));
-  return tmp9;
+  var tmp5: seq<PolicyRule> := SeqFilter(tmp2, (x2: PolicyRule) => ((x2).condition != never()));
+  return tmp5;
   assert false;
 }
 
 // Swift: isMonotoneInRoles
 function PolicyExpr_isMonotoneInRoles(self: PolicyExpr): bool
 {
-  (match self { case always() => true case never() => true case hasPrincipal(tmp3) => true case hasAction(tmp3) => true case hasResource(tmp3) => true case hasRole(tmp3) => true case hasTag(tmp3) => true case not(tmp3) => false case and(tmp3, tmp4) => (PolicyExpr_isMonotoneInRoles(tmp3) && PolicyExpr_isMonotoneInRoles(tmp4)) case or(tmp3, tmp4) => (PolicyExpr_isMonotoneInRoles(tmp3) && PolicyExpr_isMonotoneInRoles(tmp4)) })
+  (match self { case always() => true case never() => true case hasPrincipal(tmp1) => true case hasAction(tmp1) => true case hasResource(tmp1) => true case hasRole(tmp1) => true case hasTag(tmp1) => true case not(tmp1) => false case and(tmp1, tmp2) => (PolicyExpr_isMonotoneInRoles(tmp1) && PolicyExpr_isMonotoneInRoles(tmp2)) case or(tmp1, tmp2) => (PolicyExpr_isMonotoneInRoles(tmp1) && PolicyExpr_isMonotoneInRoles(tmp2)) })
 }
 by method {
   match self {
@@ -329,45 +329,45 @@ by method {
     case never() => {
       return true;
     }
-    case hasPrincipal(tmp3) => {
+    case hasPrincipal(tmp1) => {
       return true;
     }
-    case hasAction(tmp4) => {
+    case hasAction(tmp2) => {
       return true;
     }
-    case hasResource(tmp5) => {
+    case hasResource(tmp3) => {
       return true;
     }
-    case hasRole(tmp6) => {
+    case hasRole(tmp4) => {
       return true;
     }
-    case hasTag(tmp7) => {
+    case hasTag(tmp5) => {
       return true;
     }
-    case not(tmp8) => {
+    case not(tmp6) => {
       return false;
     }
-    case and(tmp9, tmp10) => {
-      var lhs: PolicyExpr := tmp9;
-      var rhs: PolicyExpr := tmp10;
-      var tmp11: bool := PolicyExpr_isMonotoneInRoles(lhs);
-      var tmp12: bool := tmp11;
-      if tmp12 {
-        var tmp13: bool := PolicyExpr_isMonotoneInRoles(rhs);
-        tmp12 := tmp13;
+    case and(tmp7, tmp8) => {
+      var lhs: PolicyExpr := tmp7;
+      var rhs: PolicyExpr := tmp8;
+      var tmp9: bool := PolicyExpr_isMonotoneInRoles(lhs);
+      var tmp10: bool := tmp9;
+      if tmp10 {
+        var tmp11: bool := PolicyExpr_isMonotoneInRoles(rhs);
+        tmp10 := tmp11;
       }
-      return tmp12;
+      return tmp10;
     }
-    case or(tmp14, tmp15) => {
-      var lhs0: PolicyExpr := tmp14;
-      var rhs1: PolicyExpr := tmp15;
-      var tmp16: bool := PolicyExpr_isMonotoneInRoles(lhs0);
-      var tmp17: bool := tmp16;
-      if tmp17 {
-        var tmp18: bool := PolicyExpr_isMonotoneInRoles(rhs1);
-        tmp17 := tmp18;
+    case or(tmp12, tmp13) => {
+      var lhs0: PolicyExpr := tmp12;
+      var rhs0: PolicyExpr := tmp13;
+      var tmp14: bool := PolicyExpr_isMonotoneInRoles(lhs0);
+      var tmp15: bool := tmp14;
+      if tmp15 {
+        var tmp16: bool := PolicyExpr_isMonotoneInRoles(rhs0);
+        tmp15 := tmp16;
       }
-      return tmp17;
+      return tmp15;
     }
   }
   assert false;
