@@ -129,6 +129,9 @@ function ParseAsciiRadixUnsigned(s: string, radix: int): Option<nat>
   requires 2 <= radix <= 36
 {
   if |s| == 0 then None
+  else if s[0] == '-' then
+    var mag := ParseAsciiRadixDigits(s[1..], radix);
+    if mag.Some? && mag.value == 0 then Some(0) else None
   else if s[0] == '+' then ParseAsciiRadixDigits(s[1..], radix)
   else ParseAsciiRadixDigits(s, radix)
 }
@@ -163,7 +166,7 @@ predicate TextSequenceContains(values: seq<SwiftText>, target: SwiftText)
 {
   target in values
 }
-datatype SwiftTextIndex = SwiftTextIndex(source: SwiftText, offset: int)
+datatype SwiftTextIndex = SwiftTextIndex(source: SwiftText, origin: int, offset: int)
 function AsciiUpperChar(c: char): char
   requires c as int < 128 && c as int != 13
   ensures AsciiUpperChar(c) as int < 128 && AsciiUpperChar(c) as int != 13

@@ -1533,25 +1533,24 @@ method SheetModel_evaluate(self: SheetModel, activeKeys: SwiftArray<CellRef>) re
 }
 
 // Swift: init
-method SheetModel_init() returns (res5: SheetModel)
-  ensures ((|(res5).cells| <= 9223372036854775807) && ((|(res5).undoStack| <= 9223372036854775807) && (forall i6: int :: 0 <= i6 < |(res5).undoStack| ==> (|(res5).undoStack[i6]| <= 9223372036854775807))) && ((|(res5).redoStack| <= 9223372036854775807) && (forall i6: int :: 0 <= i6 < |(res5).redoStack| ==> (|(res5).redoStack[i6]| <= 9223372036854775807))))
-  ensures (((|(res5).cells| == 0) && (|(res5).undoStack| == 0)) && (|(res5).redoStack| == 0))
+method SheetModel_init() returns (res0: SheetModel)
+  ensures ((|(res0).cells| <= 9223372036854775807) && ((|(res0).undoStack| <= 9223372036854775807) && (forall i1: int :: 0 <= i1 < |(res0).undoStack| ==> (|(res0).undoStack[i1]| <= 9223372036854775807))) && ((|(res0).redoStack| <= 9223372036854775807) && (forall i1: int :: 0 <= i1 < |(res0).redoStack| ==> (|(res0).redoStack[i1]| <= 9223372036854775807))))
+  ensures (((|(res0).cells| == 0) && (|(res0).undoStack| == 0)) && (|(res0).redoStack| == 0))
 {
-  var tmp6: SwiftMap<CellRef, CellContent> := map[];
-  var v: SwiftMap<CellRef, CellContent> := tmp6;
-  var tmp7: SwiftArray<SwiftMap<CellRef, CellContent>> := [];
-  var v0: SwiftArray<SwiftMap<CellRef, CellContent>> := tmp7;
-  var tmp8: SwiftArray<SwiftMap<CellRef, CellContent>> := [];
-  var v1: SwiftArray<SwiftMap<CellRef, CellContent>> := tmp8;
-  var tmp9: SwiftMap<CellRef, CellContent> := map[];
-  var v2: SwiftMap<CellRef, CellContent> := tmp9;
-  var tmp10: SwiftArray<SwiftMap<CellRef, CellContent>> := [];
-  var v3: SwiftArray<SwiftMap<CellRef, CellContent>> := tmp10;
-  var tmp11: SwiftArray<SwiftMap<CellRef, CellContent>> := [];
-  var v4: SwiftArray<SwiftMap<CellRef, CellContent>> := tmp11;
-  var tmp12: SheetModel := MakeSheetModel(v2, v3, v4);
-  var self: SheetModel := tmp12;
-  res5 := self;
+  var tmp1: SwiftMap<CellRef, CellContent> := map[];
+  var self_cells: SwiftMap<CellRef, CellContent> := tmp1;
+  var tmp2: SwiftArray<SwiftMap<CellRef, CellContent>> := [];
+  var self_undoStack: SwiftArray<SwiftMap<CellRef, CellContent>> := tmp2;
+  var tmp3: SwiftArray<SwiftMap<CellRef, CellContent>> := [];
+  var self_redoStack: SwiftArray<SwiftMap<CellRef, CellContent>> := tmp3;
+  var tmp4: SwiftMap<CellRef, CellContent> := map[];
+  self_cells := tmp4;
+  var tmp5: SwiftArray<SwiftMap<CellRef, CellContent>> := [];
+  self_undoStack := tmp5;
+  var tmp6: SwiftArray<SwiftMap<CellRef, CellContent>> := [];
+  self_redoStack := tmp6;
+  var tmp7: SheetModel := MakeSheetModel(self_cells, self_undoStack, self_redoStack);
+  res0 := tmp7;
   return;
   assert false;
 }

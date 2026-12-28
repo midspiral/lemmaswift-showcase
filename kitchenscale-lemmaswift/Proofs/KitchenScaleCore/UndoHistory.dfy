@@ -230,18 +230,20 @@ lemma UndoHistory_canRedo_ensures<State>(self: UndoHistory<State>)
 }
 
 // Swift: init
-method UndoHistory_init<State(==)>(initial: State) returns (res2: UndoHistory<State>)
-  ensures ((|(res2).past| <= 9223372036854775807) && (|(res2).future| <= 9223372036854775807))
-  ensures (((|(res2).past| == 0) && ((res2).present == initial)) && (|(res2).future| == 0))
+method UndoHistory_init<State(==)>(initial: State) returns (res0: UndoHistory<State>)
+  ensures ((|(res0).past| <= 9223372036854775807) && (|(res0).future| <= 9223372036854775807))
+  ensures (((|(res0).past| == 0) && ((res0).present == initial)) && (|(res0).future| == 0))
 {
-  var tmp3: SwiftArray<State> := [];
-  var v: SwiftArray<State> := tmp3;
-  var v0: State := initial;
-  var tmp4: SwiftArray<State> := [];
-  var v1: SwiftArray<State> := tmp4;
-  var tmp5: UndoHistory<State> := MakeUndoHistory(v, v0, v1);
-  var self: UndoHistory<State> := tmp5;
-  res2 := self;
+  var self_past: SwiftArray<State>;
+  var self_present: State;
+  var self_future: SwiftArray<State>;
+  var tmp1: SwiftArray<State> := [];
+  self_past := tmp1;
+  self_present := initial;
+  var tmp2: SwiftArray<State> := [];
+  self_future := tmp2;
+  var tmp3: UndoHistory<State> := MakeUndoHistory(self_past, self_present, self_future);
+  res0 := tmp3;
   return;
   assert false;
 }

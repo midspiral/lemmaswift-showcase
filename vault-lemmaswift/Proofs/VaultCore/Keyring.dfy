@@ -150,7 +150,7 @@ method VaultKeyring_totalActiveBudget(self: VaultKeyring, ids: SwiftArray<SwiftU
       tmp5 := tmp8;
     }
   }
-  var tmp9: SwiftArray<KeyRecord> := SeqCompactMap(ids, (x9: SwiftUUID) => (if (x9 in (self).activeIds) then (if x9 in (self).records then Some((self).records[x9]) else None) else None));
+  var tmp9: SwiftArray<KeyRecord> := SeqCompact<KeyRecord>(seq(|ids|, i9 requires 0 <= i9 < |ids| => var x10 := (ids)[i9]; (if (x10 in (self).activeIds) then (if x10 in (self).records then Some((self).records[x10]) else None) else None)));
   var activeRecords: SwiftArray<KeyRecord> := tmp9;
   var tmp10: int := 0;
   assert -9223372036854775808 <= tmp10 <= 9223372036854775807;
@@ -346,31 +346,31 @@ lemma VaultKeyring_isValid_ensures(self: VaultKeyring)
 }
 
 // Swift: init
-method VaultKeyring_init(minNonce: SwiftUInt32, maxNonce: SwiftUInt32) returns (res3: Option<VaultKeyring>)
+method VaultKeyring_init(minNonce: SwiftUInt32, maxNonce: SwiftUInt32) returns (res0: Option<VaultKeyring>)
   requires (0 <= minNonce <= 4294967295)
   requires (0 <= maxNonce <= 4294967295)
-  ensures ((res3).Some? ==> ((|((res3).value).records| <= 9223372036854775807) && (|((res3).value).activeIds| <= 9223372036854775807) && (|((res3).value).revokedIds| <= 9223372036854775807)))
-  ensures (var tmp4 := res3; if tmp4.Some? then (((((VaultKeyring_isValid(tmp4.value) && (|(tmp4.value).records| == 0)) && (|(tmp4.value).activeIds| == 0)) && (|(tmp4.value).revokedIds| == 0)) && (((tmp4.value).nonceRange).lowerBound == minNonce)) && (((tmp4.value).nonceRange).upperBound == maxNonce)) else (minNonce > maxNonce))
+  ensures ((res0).Some? ==> ((|((res0).value).records| <= 9223372036854775807) && (|((res0).value).activeIds| <= 9223372036854775807) && (|((res0).value).revokedIds| <= 9223372036854775807)))
+  ensures (var tmp1 := res0; if tmp1.Some? then (((((VaultKeyring_isValid(tmp1.value) && (|(tmp1.value).records| == 0)) && (|(tmp1.value).activeIds| == 0)) && (|(tmp1.value).revokedIds| == 0)) && (((tmp1.value).nonceRange).lowerBound == minNonce)) && (((tmp1.value).nonceRange).upperBound == maxNonce)) else (minNonce > maxNonce))
 {
-  var tmp4: SwiftMap<SwiftUUID, KeyRecord> := map[];
-  var v: SwiftMap<SwiftUUID, KeyRecord> := tmp4;
-  var tmp5: SwiftSet<SwiftUUID> := {};
-  var v0: SwiftSet<SwiftUUID> := tmp5;
-  var tmp6: SwiftSet<SwiftUUID> := {};
-  var v1: SwiftSet<SwiftUUID> := tmp6;
+  var tmp1: SwiftMap<SwiftUUID, KeyRecord> := map[];
+  var self_records: SwiftMap<SwiftUUID, KeyRecord> := tmp1;
+  var tmp2: SwiftSet<SwiftUUID> := {};
+  var self_activeIds: SwiftSet<SwiftUUID> := tmp2;
+  var tmp3: SwiftSet<SwiftUUID> := {};
+  var self_revokedIds: SwiftSet<SwiftUUID> := tmp3;
+  var self_nonceRange: SwiftClosedRange<SwiftUInt32>;
   if (minNonce <= maxNonce) {
+    assert minNonce <= maxNonce;
+    var tmp4: SwiftClosedRange<SwiftUInt32> := MakeClosedRange(minNonce, maxNonce);
+    self_nonceRange := tmp4;
   } else {
-    var tmp7: Option<VaultKeyring> := None;
-    res3 := tmp7;
+    var tmp5: Option<VaultKeyring> := None;
+    res0 := tmp5;
     return;
   }
-  assert minNonce <= maxNonce;
-  var tmp8: SwiftClosedRange<SwiftUInt32> := MakeClosedRange(minNonce, maxNonce);
-  var v2: SwiftClosedRange<SwiftUInt32> := tmp8;
-  var tmp9: VaultKeyring := MakeVaultKeyring(v, v0, v1, v2);
-  var self: VaultKeyring := tmp9;
-  var tmp10: Option<VaultKeyring> := Some(self);
-  res3 := tmp10;
+  var tmp6: VaultKeyring := MakeVaultKeyring(self_records, self_activeIds, self_revokedIds, self_nonceRange);
+  var tmp7: Option<VaultKeyring> := Some(tmp6);
+  res0 := tmp7;
   return;
   assert false;
 }

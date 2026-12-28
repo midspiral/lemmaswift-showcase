@@ -75,15 +75,16 @@ method tokenizeFormula(input: SwiftText) returns (res2: SwiftResult<SwiftArray<T
   ensures (((res2).Ok? ==> (|(res2).value| <= 9223372036854775807)))
   ensures (match res2 { case Ok(tmp3) => (|tmp3| <= |input|) case Err(tmp3) => true })
 {
-  var tmp3: SwiftText := AsciiUppercased(input);
-  var s: SwiftText := tmp3;
-  var tmp4: SwiftArray<Token> := [];
-  var tokens: SwiftArray<Token> := tmp4;
-  var tmp5: int := 0;
-  assert -9223372036854775808 <= tmp5 <= 9223372036854775807;
-  var idx: SwiftInt := tmp5;
-  var tmp6: SwiftInt := |s|;
-  var total: SwiftInt := tmp6;
+  var textOriginCounter3: int := 2;
+  var tmp4: SwiftText := AsciiUppercased(input);
+  var s: SwiftText := tmp4;
+  var tmp5: SwiftArray<Token> := [];
+  var tokens: SwiftArray<Token> := tmp5;
+  var tmp6: int := 0;
+  assert -9223372036854775808 <= tmp6 <= 9223372036854775807;
+  var idx: SwiftInt := tmp6;
+  var tmp7: SwiftInt := |s|;
+  var total: SwiftInt := tmp7;
   while true
     invariant ((0 <= idx) && (idx <= total))
     invariant (|tokens| <= idx)
@@ -93,35 +94,35 @@ method tokenizeFormula(input: SwiftText) returns (res2: SwiftResult<SwiftArray<T
     decreases ((total as int) - (idx as int))
   {
     if !((idx < total)) { break; }
-    var tmp7: SwiftTextIndex := SwiftTextIndex(s, 0);
-    assert (tmp7).source == s;
-    assert 0 <= (tmp7).offset + idx <= |s|;
-    var tmp8: SwiftTextIndex := SwiftTextIndex(s, (tmp7).offset + idx);
-    assert (tmp8).source == s;
-    assert 0 <= (tmp8).offset < |s|;
-    var tmp9: SwiftCharacter := ((s)[(tmp8).offset] as SwiftCharacter);
-    var ch: SwiftCharacter := tmp9;
-    var tmp10: SwiftCharacter := ((" ")[0] as SwiftCharacter);
-    var tmp11: bool := (ch == tmp10);
-    if !tmp11 {
-      var tmp12: SwiftCharacter := (("\t")[0] as SwiftCharacter);
-      tmp11 := (ch == tmp12);
+    var tmp8: SwiftTextIndex := SwiftTextIndex(s, 2, 0);
+    assert (tmp8).source == s && (tmp8).origin == 2;
+    assert 0 <= (tmp8).offset + idx <= |s|;
+    var tmp9: SwiftTextIndex := SwiftTextIndex(s, 2, (tmp8).offset + idx);
+    assert (tmp9).source == s && (tmp9).origin == 2;
+    assert 0 <= (tmp9).offset < |s|;
+    var tmp10: SwiftCharacter := ((s)[(tmp9).offset] as SwiftCharacter);
+    var ch: SwiftCharacter := tmp10;
+    var tmp11: SwiftCharacter := ((" ")[0] as SwiftCharacter);
+    var tmp12: bool := (ch == tmp11);
+    if !tmp12 {
+      var tmp13: SwiftCharacter := (("\t")[0] as SwiftCharacter);
+      tmp12 := (ch == tmp13);
     }
-    if tmp11 {
-      var tmp13: int := 1;
-      assert -9223372036854775808 <= tmp13 <= 9223372036854775807;
-      var tmp14: int := (idx + tmp13);
+    if tmp12 {
+      var tmp14: int := 1;
       assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
-      idx := tmp14;
+      var tmp15: int := (idx + tmp14);
+      assert -9223372036854775808 <= tmp15 <= 9223372036854775807;
+      idx := tmp15;
     } else {
-      var tmp15: bool := isAsciiDigit(ch);
-      if tmp15 {
+      var tmp16: bool := isAsciiDigit(ch);
+      if tmp16 {
         var start: SwiftInt := idx;
-        var tmp16: int := 1;
-        assert -9223372036854775808 <= tmp16 <= 9223372036854775807;
-        var tmp17: int := (idx + tmp16);
+        var tmp17: int := 1;
         assert -9223372036854775808 <= tmp17 <= 9223372036854775807;
-        var end: SwiftInt := tmp17;
+        var tmp18: int := (idx + tmp17);
+        assert -9223372036854775808 <= tmp18 <= 9223372036854775807;
+        var end: SwiftInt := tmp18;
         while true
           invariant ((start < end) && (end <= total))
           invariant (-9223372036854775808 <= end <= 9223372036854775807)
@@ -131,70 +132,73 @@ method tokenizeFormula(input: SwiftText) returns (res2: SwiftResult<SwiftArray<T
           invariant (|tokens| <= 9223372036854775807)
           decreases ((total as int) - (end as int))
         {
-          var tmp18: bool := (end < total);
-          if tmp18 {
-            var tmp19: SwiftTextIndex := SwiftTextIndex(s, 0);
-            assert (tmp19).source == s;
-            assert 0 <= (tmp19).offset + end <= |s|;
-            var tmp20: SwiftTextIndex := SwiftTextIndex(s, (tmp19).offset + end);
-            assert (tmp20).source == s;
-            assert 0 <= (tmp20).offset < |s|;
-            var tmp21: SwiftCharacter := ((s)[(tmp20).offset] as SwiftCharacter);
-            var tmp22: bool := isAsciiDigit(tmp21);
-            tmp18 := tmp22;
+          var tmp19: bool := (end < total);
+          if tmp19 {
+            var tmp20: SwiftTextIndex := SwiftTextIndex(s, 2, 0);
+            assert (tmp20).source == s && (tmp20).origin == 2;
+            assert 0 <= (tmp20).offset + end <= |s|;
+            var tmp21: SwiftTextIndex := SwiftTextIndex(s, 2, (tmp20).offset + end);
+            assert (tmp21).source == s && (tmp21).origin == 2;
+            assert 0 <= (tmp21).offset < |s|;
+            var tmp22: SwiftCharacter := ((s)[(tmp21).offset] as SwiftCharacter);
+            var tmp23: bool := isAsciiDigit(tmp22);
+            tmp19 := tmp23;
           }
-          if !(tmp18) { break; }
-          var tmp23: int := 1;
-          assert -9223372036854775808 <= tmp23 <= 9223372036854775807;
-          var tmp24: int := (end + tmp23);
+          if !(tmp19) { break; }
+          var tmp24: int := 1;
           assert -9223372036854775808 <= tmp24 <= 9223372036854775807;
-          end := tmp24;
+          var tmp25: int := (end + tmp24);
+          assert -9223372036854775808 <= tmp25 <= 9223372036854775807;
+          end := tmp25;
         }
-        var tmp25: SwiftTextIndex := SwiftTextIndex(s, 0);
-        assert (tmp25).source == s;
-        assert 0 <= (tmp25).offset + start <= |s|;
-        var tmp26: SwiftTextIndex := SwiftTextIndex(s, (tmp25).offset + start);
-        var tmp27: SwiftTextIndex := SwiftTextIndex(s, 0);
-        assert (tmp27).source == s;
-        assert 0 <= (tmp27).offset + end <= |s|;
-        var tmp28: SwiftTextIndex := SwiftTextIndex(s, (tmp27).offset + end);
-        assert (tmp26).source == s && (tmp28).source == s;
-        assert 0 <= (tmp26).offset <= (tmp28).offset <= |s|;
-        var tmp29: SwiftText := (s)[(tmp26).offset..(tmp28).offset];
-        var slice: SwiftText := tmp29;
-        var tmp30: int := 10;
-        assert -9223372036854775808 <= tmp30 <= 9223372036854775807;
-        assert 2 <= tmp30 <= 36;
-        var tmp31: Option<SwiftInt> := (var parsedVal := ParseAsciiRadixSigned(slice, tmp30); if parsedVal.Some? && -9223372036854775808 <= parsedVal.value <= 9223372036854775807 then Some(AsInt64(parsedVal.value)) else None);
-        var tmp32: Option<SwiftInt> := tmp31;
-        if tmp32.Some? {
-          var value: SwiftInt := tmp32.value;
-          var tmp33: int := (-9223372036854775808);
-          assert -9223372036854775808 <= tmp33 <= 9223372036854775807;
-          if (value == tmp33) {
-            var tmp34: SheetError := overflow();
-            res2 := Err(tmp34);
+        var tmp26: SwiftTextIndex := SwiftTextIndex(s, 2, 0);
+        assert (tmp26).source == s && (tmp26).origin == 2;
+        assert 0 <= (tmp26).offset + start <= |s|;
+        var tmp27: SwiftTextIndex := SwiftTextIndex(s, 2, (tmp26).offset + start);
+        var tmp28: SwiftTextIndex := SwiftTextIndex(s, 2, 0);
+        assert (tmp28).source == s && (tmp28).origin == 2;
+        assert 0 <= (tmp28).offset + end <= |s|;
+        var tmp29: SwiftTextIndex := SwiftTextIndex(s, 2, (tmp28).offset + end);
+        assert (tmp27).source == s && (tmp27).origin == 2 && (tmp29).source == s && (tmp29).origin == 2;
+        assert 0 <= (tmp27).offset <= (tmp29).offset <= |s|;
+        var tmp30: SwiftText := (s)[(tmp27).offset..(tmp29).offset];
+        var tmp31: SwiftText := tmp30;
+        var slice: SwiftText := tmp31;
+        textOriginCounter3 := textOriginCounter3 + 1;
+        var slice_origin32: int := textOriginCounter3;
+        var tmp33: int := 10;
+        assert -9223372036854775808 <= tmp33 <= 9223372036854775807;
+        assert 2 <= tmp33 <= 36;
+        var tmp34: Option<SwiftInt> := (var parsedVal := ParseAsciiRadixSigned(slice, tmp33); if parsedVal.Some? && -9223372036854775808 <= parsedVal.value <= 9223372036854775807 then Some(AsInt64(parsedVal.value)) else None);
+        var tmp35: Option<SwiftInt> := tmp34;
+        if tmp35.Some? {
+          var value: SwiftInt := tmp35.value;
+          var tmp36: int := (-9223372036854775808);
+          assert -9223372036854775808 <= tmp36 <= 9223372036854775807;
+          if (value == tmp36) {
+            var tmp37: SheetError := overflow();
+            res2 := Err(tmp37);
             return;
           } else {
           }
-          var tmp35: Token := number3(value);
+          var tmp38: Token := number3(value);
           assert |tokens| < 9223372036854775807;
-          tokens := tokens + [tmp35];
+          tokens := tokens + [tmp38];
           idx := end;
         } else {
-          var tmp36: SheetError := overflow();
-          res2 := Err(tmp36);
+          var tmp39: SheetError := overflow();
+          res2 := Err(tmp39);
           return;
         }
       } else {
-        var tmp37: bool := isAsciiUpper(ch);
-        if tmp37 {
+        var tmp40: bool := isAsciiUpper(ch);
+        if tmp40 {
           var start0: SwiftInt := idx;
-          var tmp38: int := 1;
-          assert -9223372036854775808 <= tmp38 <= 9223372036854775807;
-          var tmp39: int := (idx + tmp38);
-          assert -9223372036854775808 <= tmp39 <= 9223372036854775807;
-          var end1: SwiftInt := tmp39;
+          var tmp41: int := 1;
+          assert -9223372036854775808 <= tmp41 <= 9223372036854775807;
+          var tmp42: int := (idx + tmp41);
+          assert -9223372036854775808 <= tmp42 <= 9223372036854775807;
+          var end1: SwiftInt := tmp42;
           while true
             invariant ((start0 < end1) && (end1 <= total))
             invariant (-9223372036854775808 <= end1 <= 9223372036854775807)
@@ -205,300 +209,303 @@ method tokenizeFormula(input: SwiftText) returns (res2: SwiftResult<SwiftArray<T
             decreases ((total as int) - (end1 as int))
           {
             if !((end1 < total)) { break; }
-            var tmp40: SwiftTextIndex := SwiftTextIndex(s, 0);
-            assert (tmp40).source == s;
-            assert 0 <= (tmp40).offset + end1 <= |s|;
-            var tmp41: SwiftTextIndex := SwiftTextIndex(s, (tmp40).offset + end1);
-            assert (tmp41).source == s;
-            assert 0 <= (tmp41).offset < |s|;
-            var tmp42: SwiftCharacter := ((s)[(tmp41).offset] as SwiftCharacter);
-            var nextCh: SwiftCharacter := tmp42;
-            var tmp43: bool := isAsciiUpper(nextCh);
-            var tmp44: bool := tmp43;
-            if !tmp44 {
-              var tmp45: bool := isAsciiDigit(nextCh);
-              tmp44 := tmp45;
+            var tmp43: SwiftTextIndex := SwiftTextIndex(s, 2, 0);
+            assert (tmp43).source == s && (tmp43).origin == 2;
+            assert 0 <= (tmp43).offset + end1 <= |s|;
+            var tmp44: SwiftTextIndex := SwiftTextIndex(s, 2, (tmp43).offset + end1);
+            assert (tmp44).source == s && (tmp44).origin == 2;
+            assert 0 <= (tmp44).offset < |s|;
+            var tmp45: SwiftCharacter := ((s)[(tmp44).offset] as SwiftCharacter);
+            var nextCh: SwiftCharacter := tmp45;
+            var tmp46: bool := isAsciiUpper(nextCh);
+            var tmp47: bool := tmp46;
+            if !tmp47 {
+              var tmp48: bool := isAsciiDigit(nextCh);
+              tmp47 := tmp48;
             }
-            if tmp44 {
-              var tmp46: int := 1;
-              assert -9223372036854775808 <= tmp46 <= 9223372036854775807;
-              var tmp47: int := (end1 + tmp46);
-              assert -9223372036854775808 <= tmp47 <= 9223372036854775807;
-              end1 := tmp47;
+            if tmp47 {
+              var tmp49: int := 1;
+              assert -9223372036854775808 <= tmp49 <= 9223372036854775807;
+              var tmp50: int := (end1 + tmp49);
+              assert -9223372036854775808 <= tmp50 <= 9223372036854775807;
+              end1 := tmp50;
             } else {
               break;
             }
           }
-          var tmp48: SwiftTextIndex := SwiftTextIndex(s, 0);
-          assert (tmp48).source == s;
-          assert 0 <= (tmp48).offset + start0 <= |s|;
-          var tmp49: SwiftTextIndex := SwiftTextIndex(s, (tmp48).offset + start0);
-          var tmp50: SwiftTextIndex := SwiftTextIndex(s, 0);
-          assert (tmp50).source == s;
-          assert 0 <= (tmp50).offset + end1 <= |s|;
-          var tmp51: SwiftTextIndex := SwiftTextIndex(s, (tmp50).offset + end1);
-          assert (tmp49).source == s && (tmp51).source == s;
-          assert 0 <= (tmp49).offset <= (tmp51).offset <= |s|;
-          var tmp52: SwiftText := (s)[(tmp49).offset..(tmp51).offset];
-          var word: SwiftText := tmp52;
-          var tmp53: Token := ident(word);
+          var tmp51: SwiftTextIndex := SwiftTextIndex(s, 2, 0);
+          assert (tmp51).source == s && (tmp51).origin == 2;
+          assert 0 <= (tmp51).offset + start0 <= |s|;
+          var tmp52: SwiftTextIndex := SwiftTextIndex(s, 2, (tmp51).offset + start0);
+          var tmp53: SwiftTextIndex := SwiftTextIndex(s, 2, 0);
+          assert (tmp53).source == s && (tmp53).origin == 2;
+          assert 0 <= (tmp53).offset + end1 <= |s|;
+          var tmp54: SwiftTextIndex := SwiftTextIndex(s, 2, (tmp53).offset + end1);
+          assert (tmp52).source == s && (tmp52).origin == 2 && (tmp54).source == s && (tmp54).origin == 2;
+          assert 0 <= (tmp52).offset <= (tmp54).offset <= |s|;
+          var tmp55: SwiftText := (s)[(tmp52).offset..(tmp54).offset];
+          var tmp56: SwiftText := tmp55;
+          var word: SwiftText := tmp56;
+          textOriginCounter3 := textOriginCounter3 + 1;
+          var word_origin57: int := textOriginCounter3;
+          var tmp58: Token := ident(word);
           assert |tokens| < 9223372036854775807;
-          tokens := tokens + [tmp53];
+          tokens := tokens + [tmp58];
           idx := end1;
         } else {
-          var tmp54: SwiftCharacter := (("+")[0] as SwiftCharacter);
-          if (ch == tmp54) {
-            var tmp55: Token := plus();
+          var tmp59: SwiftCharacter := (("+")[0] as SwiftCharacter);
+          if (ch == tmp59) {
+            var tmp60: Token := plus();
             assert |tokens| < 9223372036854775807;
-            tokens := tokens + [tmp55];
-            var tmp56: int := 1;
-            assert -9223372036854775808 <= tmp56 <= 9223372036854775807;
-            var tmp57: int := (idx + tmp56);
-            assert -9223372036854775808 <= tmp57 <= 9223372036854775807;
-            idx := tmp57;
+            tokens := tokens + [tmp60];
+            var tmp61: int := 1;
+            assert -9223372036854775808 <= tmp61 <= 9223372036854775807;
+            var tmp62: int := (idx + tmp61);
+            assert -9223372036854775808 <= tmp62 <= 9223372036854775807;
+            idx := tmp62;
           } else {
-            var tmp58: SwiftCharacter := (("-")[0] as SwiftCharacter);
-            if (ch == tmp58) {
-              var tmp59: Token := minus();
+            var tmp63: SwiftCharacter := (("-")[0] as SwiftCharacter);
+            if (ch == tmp63) {
+              var tmp64: Token := minus();
               assert |tokens| < 9223372036854775807;
-              tokens := tokens + [tmp59];
-              var tmp60: int := 1;
-              assert -9223372036854775808 <= tmp60 <= 9223372036854775807;
-              var tmp61: int := (idx + tmp60);
-              assert -9223372036854775808 <= tmp61 <= 9223372036854775807;
-              idx := tmp61;
+              tokens := tokens + [tmp64];
+              var tmp65: int := 1;
+              assert -9223372036854775808 <= tmp65 <= 9223372036854775807;
+              var tmp66: int := (idx + tmp65);
+              assert -9223372036854775808 <= tmp66 <= 9223372036854775807;
+              idx := tmp66;
             } else {
-              var tmp62: SwiftCharacter := (("*")[0] as SwiftCharacter);
-              if (ch == tmp62) {
-                var tmp63: Token := star();
+              var tmp67: SwiftCharacter := (("*")[0] as SwiftCharacter);
+              if (ch == tmp67) {
+                var tmp68: Token := star();
                 assert |tokens| < 9223372036854775807;
-                tokens := tokens + [tmp63];
-                var tmp64: int := 1;
-                assert -9223372036854775808 <= tmp64 <= 9223372036854775807;
-                var tmp65: int := (idx + tmp64);
-                assert -9223372036854775808 <= tmp65 <= 9223372036854775807;
-                idx := tmp65;
+                tokens := tokens + [tmp68];
+                var tmp69: int := 1;
+                assert -9223372036854775808 <= tmp69 <= 9223372036854775807;
+                var tmp70: int := (idx + tmp69);
+                assert -9223372036854775808 <= tmp70 <= 9223372036854775807;
+                idx := tmp70;
               } else {
-                var tmp66: SwiftCharacter := (("/")[0] as SwiftCharacter);
-                if (ch == tmp66) {
-                  var tmp67: Token := slash();
+                var tmp71: SwiftCharacter := (("/")[0] as SwiftCharacter);
+                if (ch == tmp71) {
+                  var tmp72: Token := slash();
                   assert |tokens| < 9223372036854775807;
-                  tokens := tokens + [tmp67];
-                  var tmp68: int := 1;
-                  assert -9223372036854775808 <= tmp68 <= 9223372036854775807;
-                  var tmp69: int := (idx + tmp68);
-                  assert -9223372036854775808 <= tmp69 <= 9223372036854775807;
-                  idx := tmp69;
+                  tokens := tokens + [tmp72];
+                  var tmp73: int := 1;
+                  assert -9223372036854775808 <= tmp73 <= 9223372036854775807;
+                  var tmp74: int := (idx + tmp73);
+                  assert -9223372036854775808 <= tmp74 <= 9223372036854775807;
+                  idx := tmp74;
                 } else {
-                  var tmp70: SwiftCharacter := (("(")[0] as SwiftCharacter);
-                  if (ch == tmp70) {
-                    var tmp71: Token := lparen();
+                  var tmp75: SwiftCharacter := (("(")[0] as SwiftCharacter);
+                  if (ch == tmp75) {
+                    var tmp76: Token := lparen();
                     assert |tokens| < 9223372036854775807;
-                    tokens := tokens + [tmp71];
-                    var tmp72: int := 1;
-                    assert -9223372036854775808 <= tmp72 <= 9223372036854775807;
-                    var tmp73: int := (idx + tmp72);
-                    assert -9223372036854775808 <= tmp73 <= 9223372036854775807;
-                    idx := tmp73;
+                    tokens := tokens + [tmp76];
+                    var tmp77: int := 1;
+                    assert -9223372036854775808 <= tmp77 <= 9223372036854775807;
+                    var tmp78: int := (idx + tmp77);
+                    assert -9223372036854775808 <= tmp78 <= 9223372036854775807;
+                    idx := tmp78;
                   } else {
-                    var tmp74: SwiftCharacter := ((")")[0] as SwiftCharacter);
-                    if (ch == tmp74) {
-                      var tmp75: Token := rparen();
+                    var tmp79: SwiftCharacter := ((")")[0] as SwiftCharacter);
+                    if (ch == tmp79) {
+                      var tmp80: Token := rparen();
                       assert |tokens| < 9223372036854775807;
-                      tokens := tokens + [tmp75];
-                      var tmp76: int := 1;
-                      assert -9223372036854775808 <= tmp76 <= 9223372036854775807;
-                      var tmp77: int := (idx + tmp76);
-                      assert -9223372036854775808 <= tmp77 <= 9223372036854775807;
-                      idx := tmp77;
+                      tokens := tokens + [tmp80];
+                      var tmp81: int := 1;
+                      assert -9223372036854775808 <= tmp81 <= 9223372036854775807;
+                      var tmp82: int := (idx + tmp81);
+                      assert -9223372036854775808 <= tmp82 <= 9223372036854775807;
+                      idx := tmp82;
                     } else {
-                      var tmp78: SwiftCharacter := ((",")[0] as SwiftCharacter);
-                      if (ch == tmp78) {
-                        var tmp79: Token := comma();
+                      var tmp83: SwiftCharacter := ((",")[0] as SwiftCharacter);
+                      if (ch == tmp83) {
+                        var tmp84: Token := comma();
                         assert |tokens| < 9223372036854775807;
-                        tokens := tokens + [tmp79];
-                        var tmp80: int := 1;
-                        assert -9223372036854775808 <= tmp80 <= 9223372036854775807;
-                        var tmp81: int := (idx + tmp80);
-                        assert -9223372036854775808 <= tmp81 <= 9223372036854775807;
-                        idx := tmp81;
+                        tokens := tokens + [tmp84];
+                        var tmp85: int := 1;
+                        assert -9223372036854775808 <= tmp85 <= 9223372036854775807;
+                        var tmp86: int := (idx + tmp85);
+                        assert -9223372036854775808 <= tmp86 <= 9223372036854775807;
+                        idx := tmp86;
                       } else {
-                        var tmp82: SwiftCharacter := ((":")[0] as SwiftCharacter);
-                        if (ch == tmp82) {
-                          var tmp83: Token := colon();
+                        var tmp87: SwiftCharacter := ((":")[0] as SwiftCharacter);
+                        if (ch == tmp87) {
+                          var tmp88: Token := colon();
                           assert |tokens| < 9223372036854775807;
-                          tokens := tokens + [tmp83];
-                          var tmp84: int := 1;
-                          assert -9223372036854775808 <= tmp84 <= 9223372036854775807;
-                          var tmp85: int := (idx + tmp84);
-                          assert -9223372036854775808 <= tmp85 <= 9223372036854775807;
-                          idx := tmp85;
+                          tokens := tokens + [tmp88];
+                          var tmp89: int := 1;
+                          assert -9223372036854775808 <= tmp89 <= 9223372036854775807;
+                          var tmp90: int := (idx + tmp89);
+                          assert -9223372036854775808 <= tmp90 <= 9223372036854775807;
+                          idx := tmp90;
                         } else {
-                          var tmp86: SwiftCharacter := (("=")[0] as SwiftCharacter);
-                          if (ch == tmp86) {
-                            var tmp87: Token := eq4();
+                          var tmp91: SwiftCharacter := (("=")[0] as SwiftCharacter);
+                          if (ch == tmp91) {
+                            var tmp92: Token := eq4();
                             assert |tokens| < 9223372036854775807;
-                            tokens := tokens + [tmp87];
-                            var tmp88: int := 1;
-                            assert -9223372036854775808 <= tmp88 <= 9223372036854775807;
-                            var tmp89: int := (idx + tmp88);
-                            assert -9223372036854775808 <= tmp89 <= 9223372036854775807;
-                            idx := tmp89;
+                            tokens := tokens + [tmp92];
+                            var tmp93: int := 1;
+                            assert -9223372036854775808 <= tmp93 <= 9223372036854775807;
+                            var tmp94: int := (idx + tmp93);
+                            assert -9223372036854775808 <= tmp94 <= 9223372036854775807;
+                            idx := tmp94;
                           } else {
-                            var tmp90: SwiftCharacter := (("!")[0] as SwiftCharacter);
-                            if (ch == tmp90) {
-                              var tmp91: int := 1;
-                              assert -9223372036854775808 <= tmp91 <= 9223372036854775807;
-                              var tmp92: int := (idx + tmp91);
-                              assert -9223372036854775808 <= tmp92 <= 9223372036854775807;
-                              var tmp93: bool := (tmp92 < total);
-                              if tmp93 {
-                                var tmp94: SwiftTextIndex := SwiftTextIndex(s, 0);
-                                var tmp95: int := 1;
-                                assert -9223372036854775808 <= tmp95 <= 9223372036854775807;
-                                var tmp96: int := (idx + tmp95);
-                                assert -9223372036854775808 <= tmp96 <= 9223372036854775807;
-                                assert (tmp94).source == s;
-                                assert 0 <= (tmp94).offset + tmp96 <= |s|;
-                                var tmp97: SwiftTextIndex := SwiftTextIndex(s, (tmp94).offset + tmp96);
-                                assert (tmp97).source == s;
-                                assert 0 <= (tmp97).offset < |s|;
-                                var tmp98: SwiftCharacter := ((s)[(tmp97).offset] as SwiftCharacter);
-                                var tmp99: SwiftCharacter := (("=")[0] as SwiftCharacter);
-                                tmp93 := (tmp98 == tmp99);
-                              }
-                              if tmp93 {
-                                var tmp100: Token := ne5();
-                                assert |tokens| < 9223372036854775807;
-                                tokens := tokens + [tmp100];
-                                var tmp101: int := 2;
+                            var tmp95: SwiftCharacter := (("!")[0] as SwiftCharacter);
+                            if (ch == tmp95) {
+                              var tmp96: int := 1;
+                              assert -9223372036854775808 <= tmp96 <= 9223372036854775807;
+                              var tmp97: int := (idx + tmp96);
+                              assert -9223372036854775808 <= tmp97 <= 9223372036854775807;
+                              var tmp98: bool := (tmp97 < total);
+                              if tmp98 {
+                                var tmp99: SwiftTextIndex := SwiftTextIndex(s, 2, 0);
+                                var tmp100: int := 1;
+                                assert -9223372036854775808 <= tmp100 <= 9223372036854775807;
+                                var tmp101: int := (idx + tmp100);
                                 assert -9223372036854775808 <= tmp101 <= 9223372036854775807;
-                                var tmp102: int := (idx + tmp101);
-                                assert -9223372036854775808 <= tmp102 <= 9223372036854775807;
-                                idx := tmp102;
+                                assert (tmp99).source == s && (tmp99).origin == 2;
+                                assert 0 <= (tmp99).offset + tmp101 <= |s|;
+                                var tmp102: SwiftTextIndex := SwiftTextIndex(s, 2, (tmp99).offset + tmp101);
+                                assert (tmp102).source == s && (tmp102).origin == 2;
+                                assert 0 <= (tmp102).offset < |s|;
+                                var tmp103: SwiftCharacter := ((s)[(tmp102).offset] as SwiftCharacter);
+                                var tmp104: SwiftCharacter := (("=")[0] as SwiftCharacter);
+                                tmp98 := (tmp103 == tmp104);
+                              }
+                              if tmp98 {
+                                var tmp105: Token := ne5();
+                                assert |tokens| < 9223372036854775807;
+                                tokens := tokens + [tmp105];
+                                var tmp106: int := 2;
+                                assert -9223372036854775808 <= tmp106 <= 9223372036854775807;
+                                var tmp107: int := (idx + tmp106);
+                                assert -9223372036854775808 <= tmp107 <= 9223372036854775807;
+                                idx := tmp107;
                               } else {
-                                var tmp103: SheetError := parseError();
-                                res2 := Err(tmp103);
+                                var tmp108: SheetError := parseError();
+                                res2 := Err(tmp108);
                                 return;
                               }
                             } else {
-                              var tmp104: SwiftCharacter := (("<")[0] as SwiftCharacter);
-                              if (ch == tmp104) {
-                                var tmp105: int := 1;
-                                assert -9223372036854775808 <= tmp105 <= 9223372036854775807;
-                                var tmp106: int := (idx + tmp105);
-                                assert -9223372036854775808 <= tmp106 <= 9223372036854775807;
-                                var tmp107: bool := (tmp106 < total);
-                                if tmp107 {
-                                  var tmp108: SwiftTextIndex := SwiftTextIndex(s, 0);
-                                  var tmp109: int := 1;
-                                  assert -9223372036854775808 <= tmp109 <= 9223372036854775807;
-                                  var tmp110: int := (idx + tmp109);
-                                  assert -9223372036854775808 <= tmp110 <= 9223372036854775807;
-                                  assert (tmp108).source == s;
-                                  assert 0 <= (tmp108).offset + tmp110 <= |s|;
-                                  var tmp111: SwiftTextIndex := SwiftTextIndex(s, (tmp108).offset + tmp110);
-                                  assert (tmp111).source == s;
-                                  assert 0 <= (tmp111).offset < |s|;
-                                  var tmp112: SwiftCharacter := ((s)[(tmp111).offset] as SwiftCharacter);
-                                  var tmp113: SwiftCharacter := (("=")[0] as SwiftCharacter);
-                                  tmp107 := (tmp112 == tmp113);
-                                }
-                                if tmp107 {
-                                  var tmp114: Token := le7();
-                                  assert |tokens| < 9223372036854775807;
-                                  tokens := tokens + [tmp114];
-                                  var tmp115: int := 2;
+                              var tmp109: SwiftCharacter := (("<")[0] as SwiftCharacter);
+                              if (ch == tmp109) {
+                                var tmp110: int := 1;
+                                assert -9223372036854775808 <= tmp110 <= 9223372036854775807;
+                                var tmp111: int := (idx + tmp110);
+                                assert -9223372036854775808 <= tmp111 <= 9223372036854775807;
+                                var tmp112: bool := (tmp111 < total);
+                                if tmp112 {
+                                  var tmp113: SwiftTextIndex := SwiftTextIndex(s, 2, 0);
+                                  var tmp114: int := 1;
+                                  assert -9223372036854775808 <= tmp114 <= 9223372036854775807;
+                                  var tmp115: int := (idx + tmp114);
                                   assert -9223372036854775808 <= tmp115 <= 9223372036854775807;
-                                  var tmp116: int := (idx + tmp115);
-                                  assert -9223372036854775808 <= tmp116 <= 9223372036854775807;
-                                  idx := tmp116;
+                                  assert (tmp113).source == s && (tmp113).origin == 2;
+                                  assert 0 <= (tmp113).offset + tmp115 <= |s|;
+                                  var tmp116: SwiftTextIndex := SwiftTextIndex(s, 2, (tmp113).offset + tmp115);
+                                  assert (tmp116).source == s && (tmp116).origin == 2;
+                                  assert 0 <= (tmp116).offset < |s|;
+                                  var tmp117: SwiftCharacter := ((s)[(tmp116).offset] as SwiftCharacter);
+                                  var tmp118: SwiftCharacter := (("=")[0] as SwiftCharacter);
+                                  tmp112 := (tmp117 == tmp118);
+                                }
+                                if tmp112 {
+                                  var tmp119: Token := le7();
+                                  assert |tokens| < 9223372036854775807;
+                                  tokens := tokens + [tmp119];
+                                  var tmp120: int := 2;
+                                  assert -9223372036854775808 <= tmp120 <= 9223372036854775807;
+                                  var tmp121: int := (idx + tmp120);
+                                  assert -9223372036854775808 <= tmp121 <= 9223372036854775807;
+                                  idx := tmp121;
                                 } else {
-                                  var tmp117: int := 1;
-                                  assert -9223372036854775808 <= tmp117 <= 9223372036854775807;
-                                  var tmp118: int := (idx + tmp117);
-                                  assert -9223372036854775808 <= tmp118 <= 9223372036854775807;
-                                  var tmp119: bool := (tmp118 < total);
-                                  if tmp119 {
-                                    var tmp120: SwiftTextIndex := SwiftTextIndex(s, 0);
-                                    var tmp121: int := 1;
-                                    assert -9223372036854775808 <= tmp121 <= 9223372036854775807;
-                                    var tmp122: int := (idx + tmp121);
-                                    assert -9223372036854775808 <= tmp122 <= 9223372036854775807;
-                                    assert (tmp120).source == s;
-                                    assert 0 <= (tmp120).offset + tmp122 <= |s|;
-                                    var tmp123: SwiftTextIndex := SwiftTextIndex(s, (tmp120).offset + tmp122);
-                                    assert (tmp123).source == s;
-                                    assert 0 <= (tmp123).offset < |s|;
-                                    var tmp124: SwiftCharacter := ((s)[(tmp123).offset] as SwiftCharacter);
-                                    var tmp125: SwiftCharacter := ((">")[0] as SwiftCharacter);
-                                    tmp119 := (tmp124 == tmp125);
-                                  }
-                                  if tmp119 {
-                                    var tmp126: Token := ne5();
-                                    assert |tokens| < 9223372036854775807;
-                                    tokens := tokens + [tmp126];
-                                    var tmp127: int := 2;
+                                  var tmp122: int := 1;
+                                  assert -9223372036854775808 <= tmp122 <= 9223372036854775807;
+                                  var tmp123: int := (idx + tmp122);
+                                  assert -9223372036854775808 <= tmp123 <= 9223372036854775807;
+                                  var tmp124: bool := (tmp123 < total);
+                                  if tmp124 {
+                                    var tmp125: SwiftTextIndex := SwiftTextIndex(s, 2, 0);
+                                    var tmp126: int := 1;
+                                    assert -9223372036854775808 <= tmp126 <= 9223372036854775807;
+                                    var tmp127: int := (idx + tmp126);
                                     assert -9223372036854775808 <= tmp127 <= 9223372036854775807;
-                                    var tmp128: int := (idx + tmp127);
-                                    assert -9223372036854775808 <= tmp128 <= 9223372036854775807;
-                                    idx := tmp128;
-                                  } else {
-                                    var tmp129: Token := lt6();
+                                    assert (tmp125).source == s && (tmp125).origin == 2;
+                                    assert 0 <= (tmp125).offset + tmp127 <= |s|;
+                                    var tmp128: SwiftTextIndex := SwiftTextIndex(s, 2, (tmp125).offset + tmp127);
+                                    assert (tmp128).source == s && (tmp128).origin == 2;
+                                    assert 0 <= (tmp128).offset < |s|;
+                                    var tmp129: SwiftCharacter := ((s)[(tmp128).offset] as SwiftCharacter);
+                                    var tmp130: SwiftCharacter := ((">")[0] as SwiftCharacter);
+                                    tmp124 := (tmp129 == tmp130);
+                                  }
+                                  if tmp124 {
+                                    var tmp131: Token := ne5();
                                     assert |tokens| < 9223372036854775807;
-                                    tokens := tokens + [tmp129];
-                                    var tmp130: int := 1;
-                                    assert -9223372036854775808 <= tmp130 <= 9223372036854775807;
-                                    var tmp131: int := (idx + tmp130);
-                                    assert -9223372036854775808 <= tmp131 <= 9223372036854775807;
-                                    idx := tmp131;
+                                    tokens := tokens + [tmp131];
+                                    var tmp132: int := 2;
+                                    assert -9223372036854775808 <= tmp132 <= 9223372036854775807;
+                                    var tmp133: int := (idx + tmp132);
+                                    assert -9223372036854775808 <= tmp133 <= 9223372036854775807;
+                                    idx := tmp133;
+                                  } else {
+                                    var tmp134: Token := lt6();
+                                    assert |tokens| < 9223372036854775807;
+                                    tokens := tokens + [tmp134];
+                                    var tmp135: int := 1;
+                                    assert -9223372036854775808 <= tmp135 <= 9223372036854775807;
+                                    var tmp136: int := (idx + tmp135);
+                                    assert -9223372036854775808 <= tmp136 <= 9223372036854775807;
+                                    idx := tmp136;
                                   }
                                 }
                               } else {
-                                var tmp132: SwiftCharacter := ((">")[0] as SwiftCharacter);
-                                if (ch == tmp132) {
-                                  var tmp133: int := 1;
-                                  assert -9223372036854775808 <= tmp133 <= 9223372036854775807;
-                                  var tmp134: int := (idx + tmp133);
-                                  assert -9223372036854775808 <= tmp134 <= 9223372036854775807;
-                                  var tmp135: bool := (tmp134 < total);
-                                  if tmp135 {
-                                    var tmp136: SwiftTextIndex := SwiftTextIndex(s, 0);
-                                    var tmp137: int := 1;
-                                    assert -9223372036854775808 <= tmp137 <= 9223372036854775807;
-                                    var tmp138: int := (idx + tmp137);
-                                    assert -9223372036854775808 <= tmp138 <= 9223372036854775807;
-                                    assert (tmp136).source == s;
-                                    assert 0 <= (tmp136).offset + tmp138 <= |s|;
-                                    var tmp139: SwiftTextIndex := SwiftTextIndex(s, (tmp136).offset + tmp138);
-                                    assert (tmp139).source == s;
-                                    assert 0 <= (tmp139).offset < |s|;
-                                    var tmp140: SwiftCharacter := ((s)[(tmp139).offset] as SwiftCharacter);
-                                    var tmp141: SwiftCharacter := (("=")[0] as SwiftCharacter);
-                                    tmp135 := (tmp140 == tmp141);
-                                  }
-                                  if tmp135 {
-                                    var tmp142: Token := ge9();
-                                    assert |tokens| < 9223372036854775807;
-                                    tokens := tokens + [tmp142];
-                                    var tmp143: int := 2;
+                                var tmp137: SwiftCharacter := ((">")[0] as SwiftCharacter);
+                                if (ch == tmp137) {
+                                  var tmp138: int := 1;
+                                  assert -9223372036854775808 <= tmp138 <= 9223372036854775807;
+                                  var tmp139: int := (idx + tmp138);
+                                  assert -9223372036854775808 <= tmp139 <= 9223372036854775807;
+                                  var tmp140: bool := (tmp139 < total);
+                                  if tmp140 {
+                                    var tmp141: SwiftTextIndex := SwiftTextIndex(s, 2, 0);
+                                    var tmp142: int := 1;
+                                    assert -9223372036854775808 <= tmp142 <= 9223372036854775807;
+                                    var tmp143: int := (idx + tmp142);
                                     assert -9223372036854775808 <= tmp143 <= 9223372036854775807;
-                                    var tmp144: int := (idx + tmp143);
-                                    assert -9223372036854775808 <= tmp144 <= 9223372036854775807;
-                                    idx := tmp144;
-                                  } else {
-                                    var tmp145: Token := gt8();
+                                    assert (tmp141).source == s && (tmp141).origin == 2;
+                                    assert 0 <= (tmp141).offset + tmp143 <= |s|;
+                                    var tmp144: SwiftTextIndex := SwiftTextIndex(s, 2, (tmp141).offset + tmp143);
+                                    assert (tmp144).source == s && (tmp144).origin == 2;
+                                    assert 0 <= (tmp144).offset < |s|;
+                                    var tmp145: SwiftCharacter := ((s)[(tmp144).offset] as SwiftCharacter);
+                                    var tmp146: SwiftCharacter := (("=")[0] as SwiftCharacter);
+                                    tmp140 := (tmp145 == tmp146);
+                                  }
+                                  if tmp140 {
+                                    var tmp147: Token := ge9();
                                     assert |tokens| < 9223372036854775807;
-                                    tokens := tokens + [tmp145];
-                                    var tmp146: int := 1;
-                                    assert -9223372036854775808 <= tmp146 <= 9223372036854775807;
-                                    var tmp147: int := (idx + tmp146);
-                                    assert -9223372036854775808 <= tmp147 <= 9223372036854775807;
-                                    idx := tmp147;
+                                    tokens := tokens + [tmp147];
+                                    var tmp148: int := 2;
+                                    assert -9223372036854775808 <= tmp148 <= 9223372036854775807;
+                                    var tmp149: int := (idx + tmp148);
+                                    assert -9223372036854775808 <= tmp149 <= 9223372036854775807;
+                                    idx := tmp149;
+                                  } else {
+                                    var tmp150: Token := gt8();
+                                    assert |tokens| < 9223372036854775807;
+                                    tokens := tokens + [tmp150];
+                                    var tmp151: int := 1;
+                                    assert -9223372036854775808 <= tmp151 <= 9223372036854775807;
+                                    var tmp152: int := (idx + tmp151);
+                                    assert -9223372036854775808 <= tmp152 <= 9223372036854775807;
+                                    idx := tmp152;
                                   }
                                 } else {
-                                  var tmp148: SheetError := parseError();
-                                  res2 := Err(tmp148);
+                                  var tmp153: SheetError := parseError();
+                                  res2 := Err(tmp153);
                                   return;
                                 }
                               }
@@ -1550,59 +1557,66 @@ method parsePrimary(tokens: SwiftArray<Token>, pos: SwiftInt, fuel: SwiftInt) re
 method parseFormula(raw: SwiftText) returns (res0: SwiftResult<FormulaExpr, SheetError>)
   requires (|raw| <= 256)
 {
+  var textOriginCounter1: int := 2;
   var body: SwiftText;
-  var tmp1: bool := (|"="| <= |raw| && raw[..|"="|] == "=");
-  if tmp1 {
-    var tmp2: SwiftTextIndex := SwiftTextIndex(raw, 0);
-    var tmp3: int := 1;
-    assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
-    assert (tmp2).source == raw;
-    assert 0 <= (tmp2).offset + tmp3 <= |raw|;
-    var tmp4: SwiftTextIndex := SwiftTextIndex(raw, (tmp2).offset + tmp3);
-    var second: SwiftTextIndex := tmp4;
-    var tmp5: SwiftTextIndex := SwiftTextIndex(raw, |raw|);
-    assert (second).source == raw && (tmp5).source == raw;
-    assert 0 <= (second).offset <= (tmp5).offset <= |raw|;
-    var tmp6: SwiftText := (raw)[(second).offset..(tmp5).offset];
-    body := tmp6;
+  var body_origin2: int := 0;
+  var tmp3: bool := (|"="| <= |raw| && raw[..|"="|] == "=");
+  if tmp3 {
+    var tmp4: SwiftTextIndex := SwiftTextIndex(raw, 1, 0);
+    var tmp5: int := 1;
+    assert -9223372036854775808 <= tmp5 <= 9223372036854775807;
+    assert (tmp4).source == raw && (tmp4).origin == 1;
+    assert 0 <= (tmp4).offset + tmp5 <= |raw|;
+    var tmp6: SwiftTextIndex := SwiftTextIndex(raw, 1, (tmp4).offset + tmp5);
+    var second: SwiftTextIndex := tmp6;
+    var tmp7: SwiftTextIndex := SwiftTextIndex(raw, 1, |raw|);
+    assert (second).source == raw && (second).origin == 1 && (tmp7).source == raw && (tmp7).origin == 1;
+    assert 0 <= (second).offset <= (tmp7).offset <= |raw|;
+    var tmp8: SwiftText := (raw)[(second).offset..(tmp7).offset];
+    var tmp9: SwiftText := tmp8;
+    body := tmp9;
+    textOriginCounter1 := textOriginCounter1 + 1;
+    body_origin2 := textOriginCounter1;
   } else {
     body := raw;
+    textOriginCounter1 := textOriginCounter1 + 1;
+    body_origin2 := textOriginCounter1;
   }
-  var tmp7: SwiftResult<SwiftArray<Token>, SheetError> := tokenizeFormula(body);
-  if (tmp7).Err? {
-    res0 := Err((tmp7).error);
+  var tmp10: SwiftResult<SwiftArray<Token>, SheetError> := tokenizeFormula(body);
+  if (tmp10).Err? {
+    res0 := Err((tmp10).error);
     return;
   }
-  var tmp8: SwiftArray<Token> := (tmp7).value;
-  var tokens: SwiftArray<Token> := tmp8;
-  var tmp9: bool := (|tokens| == 0);
-  if (!tmp9) {
-    var tmp10: int := 0;
-    assert -9223372036854775808 <= tmp10 <= 9223372036854775807;
-    var tmp11: int := 32;
-    assert -9223372036854775808 <= tmp11 <= 9223372036854775807;
-    var tmp12: SwiftResult<ParsedNode, SheetError> := parseAddSub(tokens, tmp10, tmp11);
-    if (tmp12).Err? {
-      res0 := Err((tmp12).error);
+  var tmp11: SwiftArray<Token> := (tmp10).value;
+  var tokens: SwiftArray<Token> := tmp11;
+  var tmp12: bool := (|tokens| == 0);
+  if (!tmp12) {
+    var tmp13: int := 0;
+    assert -9223372036854775808 <= tmp13 <= 9223372036854775807;
+    var tmp14: int := 32;
+    assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
+    var tmp15: SwiftResult<ParsedNode, SheetError> := parseAddSub(tokens, tmp13, tmp14);
+    if (tmp15).Err? {
+      res0 := Err((tmp15).error);
       return;
     }
-    var tmp13: ParsedNode := (tmp12).value;
-    var parsed: ParsedNode := tmp13;
-    var tmp14: SwiftInt := (parsed).nextPos;
-    var tmp15: int := |tokens|;
-    assert -9223372036854775808 <= tmp15 <= 9223372036854775807;
-    if (tmp14 == tmp15) {
-      var tmp16: FormulaExpr := (parsed).expr;
-      res0 := Ok(tmp16);
+    var tmp16: ParsedNode := (tmp15).value;
+    var parsed: ParsedNode := tmp16;
+    var tmp17: SwiftInt := (parsed).nextPos;
+    var tmp18: int := |tokens|;
+    assert -9223372036854775808 <= tmp18 <= 9223372036854775807;
+    if (tmp17 == tmp18) {
+      var tmp19: FormulaExpr := (parsed).expr;
+      res0 := Ok(tmp19);
       return;
     } else {
-      var tmp17: SheetError := parseError();
-      res0 := Err(tmp17);
+      var tmp20: SheetError := parseError();
+      res0 := Err(tmp20);
       return;
     }
   } else {
-    var tmp18: SheetError := parseError();
-    res0 := Err(tmp18);
+    var tmp21: SheetError := parseError();
+    res0 := Err(tmp21);
     return;
   }
   assert false;

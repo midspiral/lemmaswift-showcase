@@ -626,8 +626,8 @@ method OutlineCodec_trimSpaces(text: SwiftText) returns (res0: SwiftText)
   ensures (|res0| <= |text|)
   ensures ((!(|text| == 0)) || (|res0| == 0))
   ensures ((!(((!(|text| == 0)) && (StringChars(text)[0] != ((" ")[0] as SwiftCharacter))) && (StringChars(text)[((|text| as int) - (1 as int))] != ((" ")[0] as SwiftCharacter)))) || (res0 == text))
-  ensures ((!((((|text| >= 2) && (StringChars(text)[0] != ((" ")[0] as SwiftCharacter))) && (StringChars(text)[((|text| as int) - (1 as int))] == ((" ")[0] as SwiftCharacter))) && (StringChars(text)[((|text| as int) - (2 as int))] != ((" ")[0] as SwiftCharacter)))) || (res0 == PrefixSeq(text, ((|text| as int) - (1 as int)))))
-  ensures ((!((((|text| >= 2) && (StringChars(text)[0] == ((" ")[0] as SwiftCharacter))) && (StringChars(text)[1] != ((" ")[0] as SwiftCharacter))) && (StringChars(text)[((|text| as int) - (1 as int))] != ((" ")[0] as SwiftCharacter)))) || (res0 == DropFirst(text, 1)))
+  ensures ((!((((|text| >= 2) && (StringChars(text)[0] != ((" ")[0] as SwiftCharacter))) && (StringChars(text)[((|text| as int) - (1 as int))] == ((" ")[0] as SwiftCharacter))) && (StringChars(text)[((|text| as int) - (2 as int))] != ((" ")[0] as SwiftCharacter)))) || (res0 == (var tmp1 := PrefixSeq(text, ((|text| as int) - (1 as int))); tmp1)))
+  ensures ((!((((|text| >= 2) && (StringChars(text)[0] == ((" ")[0] as SwiftCharacter))) && (StringChars(text)[1] != ((" ")[0] as SwiftCharacter))) && (StringChars(text)[((|text| as int) - (1 as int))] != ((" ")[0] as SwiftCharacter)))) || (res0 == (var tmp1 := DropFirst(text, 1); tmp1)))
 {
   var tmp1: SwiftArray<SwiftCharacter> := StringChars(text);
   var chars: SwiftArray<SwiftCharacter> := tmp1;
@@ -903,7 +903,7 @@ method OutlineCodec_parseDuration(text: SwiftText) returns (res1: SwiftResult<Sw
   requires (|text| <= 512)
   ensures (match res1 { case Ok(tmp2) => ((tmp2 >= 1) && (tmp2 <= 14400)) case Err(tmp2) => true })
   ensures (var tmp2 := OutlineCodec_canonicalColonSeconds(text); if tmp2.Some? then (res1 == Ok(tmp2.value)) else true)
-  ensures (var tmp2 := OutlineCodec_canonicalColonSeconds((if ((|text| >= 5) && (StringChars(text)[0] == ((" ")[0] as SwiftCharacter))) then DropFirst(text, 1) else "")); if tmp2.Some? then (res1 == Ok(tmp2.value)) else true)
+  ensures (var tmp2 := OutlineCodec_canonicalColonSeconds((if ((|text| >= 5) && (StringChars(text)[0] == ((" ")[0] as SwiftCharacter))) then (var tmp3 := DropFirst(text, 1); tmp3) else "")); if tmp2.Some? then (res1 == Ok(tmp2.value)) else true)
 {
   var tmp2: SwiftText := OutlineCodec_trimSpaces(text);
   var trimmed: SwiftText := tmp2;
@@ -1206,7 +1206,7 @@ lemma OutlineCodec_firstPipeIndex_ensures(chars: SwiftArray<SwiftCharacter>, sta
 function OutlineCodec_canonicalOutlinePart(line: SwiftText): Option<ParsedOutlinePart>
   requires (|line| <= 512)
 {
-  (var chars1 := StringChars(line); (var p2 := OutlineCodec_firstPipeIndex(chars1, 0); (if ((p2 < 2) || (p2 >= ((|chars1| as int) - (2 as int)))) then None else (if (OutlineCodec_firstPipeIndex(chars1, ((p2 as int) + (1 as int))) != (-1)) then None else (if ((((chars1[0] == ((" ")[0] as SwiftCharacter)) || (chars1[((p2 as int) - (2 as int))] == ((" ")[0] as SwiftCharacter))) || (chars1[((p2 as int) - (1 as int))] != ((" ")[0] as SwiftCharacter))) || (chars1[((p2 as int) + (1 as int))] != ((" ")[0] as SwiftCharacter))) then None else (var tmp3 := OutlineCodec_canonicalColonSeconds(DropFirst(line, ((p2 as int) + (2 as int)))); if tmp3.Some? then Some(MakeParsedOutlinePart(PrefixSeq(line, ((p2 as int) - (1 as int))), tmp3.value)) else None))))))
+  (var chars1 := StringChars(line); (var p2 := OutlineCodec_firstPipeIndex(chars1, 0); (if ((p2 < 2) || (p2 >= ((|chars1| as int) - (2 as int)))) then None else (if (OutlineCodec_firstPipeIndex(chars1, ((p2 as int) + (1 as int))) != (-1)) then None else (if ((((chars1[0] == ((" ")[0] as SwiftCharacter)) || (chars1[((p2 as int) - (2 as int))] == ((" ")[0] as SwiftCharacter))) || (chars1[((p2 as int) - (1 as int))] != ((" ")[0] as SwiftCharacter))) || (chars1[((p2 as int) + (1 as int))] != ((" ")[0] as SwiftCharacter))) then None else (var tmp3 := OutlineCodec_canonicalColonSeconds((var tmp3 := DropFirst(line, ((p2 as int) + (2 as int))); tmp3)); if tmp3.Some? then Some(MakeParsedOutlinePart((var tmp4 := PrefixSeq(line, ((p2 as int) - (1 as int))); tmp4), tmp3.value)) else None))))))
 }
 by method {
   var tmp1: SwiftArray<SwiftCharacter> := StringChars(line);
@@ -1293,22 +1293,24 @@ by method {
   assert -9223372036854775808 <= tmp35 <= 9223372036854775807;
   assert tmp35 >= 0;
   var tmp36: SwiftText := DropFirst(line, tmp35);
-  var tmp37: Option<SwiftInt> := OutlineCodec_canonicalColonSeconds(tmp36);
-  var tmp38: Option<SwiftInt> := tmp37;
-  if tmp38.Some? {
-    var secs: SwiftInt := tmp38.value;
-    var tmp39: int := 1;
-    assert -9223372036854775808 <= tmp39 <= 9223372036854775807;
-    var tmp40: int := (p - tmp39);
+  var tmp37: SwiftText := tmp36;
+  var tmp38: Option<SwiftInt> := OutlineCodec_canonicalColonSeconds(tmp37);
+  var tmp39: Option<SwiftInt> := tmp38;
+  if tmp39.Some? {
+    var secs: SwiftInt := tmp39.value;
+    var tmp40: int := 1;
     assert -9223372036854775808 <= tmp40 <= 9223372036854775807;
-    assert tmp40 >= 0;
-    var tmp41: SwiftText := PrefixSeq(line, tmp40);
-    var tmp42: ParsedOutlinePart := MakeParsedOutlinePart(tmp41, secs);
-    var tmp43: Option<ParsedOutlinePart> := Some(tmp42);
-    return tmp43;
+    var tmp41: int := (p - tmp40);
+    assert -9223372036854775808 <= tmp41 <= 9223372036854775807;
+    assert tmp41 >= 0;
+    var tmp42: SwiftText := PrefixSeq(line, tmp41);
+    var tmp43: SwiftText := tmp42;
+    var tmp44: ParsedOutlinePart := MakeParsedOutlinePart(tmp43, secs);
+    var tmp45: Option<ParsedOutlinePart> := Some(tmp44);
+    return tmp45;
   } else {
-    var tmp44: Option<ParsedOutlinePart> := None;
-    return tmp44;
+    var tmp46: Option<ParsedOutlinePart> := None;
+    return tmp46;
   }
   assert false;
 }
@@ -1371,10 +1373,10 @@ method OutlineCodec_parseOutlineLine(line: SwiftText) returns (res0: SwiftResult
   assert -9223372036854775808 <= tmp19 <= 9223372036854775807;
   var tmp20: SwiftText := OutlineCodec_sliceString(chars, tmp18, tmp19);
   var rawDuration: SwiftText := tmp20;
-  assert (rawTitle == PrefixSeq(line, pipeIndex));
-  assert (rawDuration == DropFirst(line, ((pipeIndex as int) + (1 as int))));
-  assert ((!(pipeIndex >= 2)) || (PrefixSeq(rawTitle, ((pipeIndex as int) - (1 as int))) == PrefixSeq(line, ((pipeIndex as int) - (1 as int)))));
-  assert ((!(((pipeIndex as int) + (2 as int)) < |line|)) || (DropFirst(rawDuration, 1) == DropFirst(line, ((pipeIndex as int) + (2 as int)))));
+  assert (rawTitle == (var tmp21 := PrefixSeq(line, pipeIndex); tmp21));
+  assert (rawDuration == (var tmp21 := DropFirst(line, ((pipeIndex as int) + (1 as int))); tmp21));
+  assert ((!(pipeIndex >= 2)) || ((var tmp21 := PrefixSeq(rawTitle, ((pipeIndex as int) - (1 as int))); tmp21) == (var tmp21 := PrefixSeq(line, ((pipeIndex as int) - (1 as int))); tmp21)));
+  assert ((!(((pipeIndex as int) + (2 as int)) < |line|)) || ((var tmp21 := DropFirst(rawDuration, 1); tmp21) == (var tmp21 := DropFirst(line, ((pipeIndex as int) + (2 as int))); tmp21)));
   var tmp21: SwiftText := OutlineCodec_trimSpaces(rawTitle);
   var cleanTitle: SwiftText := tmp21;
   var tmp22: bool := (|cleanTitle| == 0);

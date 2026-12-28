@@ -302,52 +302,59 @@ lemma VaultTimestamp_isNormalized_ensures(self: VaultTimestamp)
 }
 
 // Swift: init
-method VaultTimestamp_init(seconds: SwiftUInt64, nanos: SwiftUInt32) returns (res1: Option<VaultTimestamp>)
+method VaultTimestamp_init(seconds: SwiftUInt64, nanos: SwiftUInt32) returns (res0: Option<VaultTimestamp>)
   requires (0 <= seconds <= 18446744073709551615)
   requires (0 <= nanos <= 4294967295)
-  ensures (var tmp2 := res1; if tmp2.Some? then ((((tmp2.value).seconds == seconds) && ((tmp2.value).nanos == nanos)) && VaultTimestamp_isNormalized(tmp2.value)) else (nanos >= 1000000000))
+  ensures (var tmp1 := res0; if tmp1.Some? then ((((tmp1.value).seconds == seconds) && ((tmp1.value).nanos == nanos)) && VaultTimestamp_isNormalized(tmp1.value)) else (nanos >= 1000000000))
 {
-  var tmp2: int := 1000000000;
-  assert 0 <= tmp2 <= 4294967295;
-  if (nanos < tmp2) {
+  var self_seconds: SwiftUInt64;
+  var self_nanos: SwiftUInt32;
+  var tmp1: int := 1000000000;
+  assert 0 <= tmp1 <= 4294967295;
+  if (nanos < tmp1) {
+    self_seconds := seconds;
+    self_nanos := nanos;
   } else {
-    var tmp3: Option<VaultTimestamp> := None;
-    res1 := tmp3;
+    var tmp2: Option<VaultTimestamp> := None;
+    res0 := tmp2;
     return;
   }
-  var v: SwiftUInt64 := seconds;
-  var v0: SwiftUInt32 := nanos;
-  var tmp4: VaultTimestamp := MakeVaultTimestamp(v, v0);
-  var self: VaultTimestamp := tmp4;
-  var tmp5: Option<VaultTimestamp> := Some(self);
-  res1 := tmp5;
+  var tmp3: VaultTimestamp := MakeVaultTimestamp(self_seconds, self_nanos);
+  var tmp4: Option<VaultTimestamp> := Some(tmp3);
+  res0 := tmp4;
   return;
   assert false;
 }
 
 // Swift: init
-method KeyRecord_init(keyId: SwiftUUID, seed: SwiftUInt32, role: EnvelopeRole, swift_label: SwiftText, createdAt: VaultTimestamp, expiresAtSeconds: SwiftUInt64, maxPayloadBytes: SwiftInt) returns (res6: KeyRecord)
+method KeyRecord_init(keyId: SwiftUUID, seed: SwiftUInt32, role: EnvelopeRole, swift_label: SwiftText, createdAt: VaultTimestamp, expiresAtSeconds: SwiftUInt64, maxPayloadBytes: SwiftInt) returns (res0: KeyRecord)
   requires (0 <= seed <= 4294967295)
   requires (0 <= expiresAtSeconds <= 18446744073709551615)
   requires (-9223372036854775808 <= maxPayloadBytes <= 9223372036854775807)
   requires VaultTimestamp_isNormalized(createdAt)
   requires (expiresAtSeconds >= (createdAt).seconds)
   requires ((maxPayloadBytes >= 0) && (maxPayloadBytes <= 65536))
-  ensures ((res6).keyId == keyId)
-  ensures ((res6).seed == seed)
-  ensures ((res6).role == role)
-  ensures ((res6).maxPayloadBytes == maxPayloadBytes)
+  ensures ((res0).keyId == keyId)
+  ensures ((res0).seed == seed)
+  ensures ((res0).role == role)
+  ensures ((res0).maxPayloadBytes == maxPayloadBytes)
 {
-  var v: SwiftUUID := keyId;
-  var v0: SwiftUInt32 := seed;
-  var v1: EnvelopeRole := role;
-  var v2: SwiftText := swift_label;
-  var v3: VaultTimestamp := createdAt;
-  var v4: SwiftUInt64 := expiresAtSeconds;
-  var v5: SwiftInt := maxPayloadBytes;
-  var tmp7: KeyRecord := MakeKeyRecord(v, v0, v1, v2, v3, v4, v5);
-  var self: KeyRecord := tmp7;
-  res6 := self;
+  var self_keyId: SwiftUUID;
+  var self_seed: SwiftUInt32;
+  var self_role: EnvelopeRole;
+  var self_label: SwiftText;
+  var self_createdAt: VaultTimestamp;
+  var self_expiresAtSeconds: SwiftUInt64;
+  var self_maxPayloadBytes: SwiftInt;
+  self_keyId := keyId;
+  self_seed := seed;
+  self_role := role;
+  self_label := swift_label;
+  self_createdAt := createdAt;
+  self_expiresAtSeconds := expiresAtSeconds;
+  self_maxPayloadBytes := maxPayloadBytes;
+  var tmp1: KeyRecord := MakeKeyRecord(self_keyId, self_seed, self_role, self_label, self_createdAt, self_expiresAtSeconds, self_maxPayloadBytes);
+  res0 := tmp1;
   return;
   assert false;
 }

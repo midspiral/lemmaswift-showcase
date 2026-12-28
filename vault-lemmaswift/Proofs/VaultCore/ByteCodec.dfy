@@ -1080,98 +1080,102 @@ method Data_init(hexString: SwiftText) returns (res0: Option<SwiftData>)
   ensures ((res0).Some? ==> (|(res0).value.bytes| <= 9223372036854775807 && 0 <= (res0).value.startIndex && (res0).value.startIndex + |(res0).value.bytes| <= 9223372036854775807))
   ensures (var tmp1 := res0; if tmp1.Some? then (((tmp1.value).startIndex == 0) && (((|(tmp1.value).bytes| as int) * (2 as int)) == |hexString|)) else true)
 {
+  var textOriginCounter1: int := 2;
   var self: SwiftData;
-  var tmp1: SwiftText := AsciiUppercased(hexString);
-  var normalized: SwiftText := tmp1;
-  var tmp2: SwiftInt := |normalized|;
-  var tmp3: int := 2;
-  assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
-  assert tmp3 != 0;
-  assert !(tmp2 == -9223372036854775808 && tmp3 == -1);
-  var tmp4: int := JSRem(tmp2, tmp3);
+  var tmp2: SwiftText := AsciiUppercased(hexString);
+  var normalized: SwiftText := tmp2;
+  var tmp3: SwiftInt := |normalized|;
+  var tmp4: int := 2;
   assert -9223372036854775808 <= tmp4 <= 9223372036854775807;
-  var tmp5: int := 0;
+  assert tmp4 != 0;
+  assert !(tmp3 == -9223372036854775808 && tmp4 == -1);
+  var tmp5: int := JSRem(tmp3, tmp4);
   assert -9223372036854775808 <= tmp5 <= 9223372036854775807;
-  if (tmp4 == tmp5) {
-    var tmp6: SwiftData := MakeSwiftData([], 0);
-    var bytes: SwiftData := tmp6;
-    var tmp7: SwiftTextIndex := SwiftTextIndex(normalized, 0);
-    var cursor: SwiftTextIndex := tmp7;
-    var tmp8: int := 0;
-    assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
-    var pairsRead: SwiftInt := tmp8;
-    var tmp9: SwiftInt := |normalized|;
-    var tmp10: int := 2;
-    assert -9223372036854775808 <= tmp10 <= 9223372036854775807;
-    assert tmp10 != 0;
-    assert !(tmp9 == -9223372036854775808 && tmp10 == -1);
-    var tmp11: int := JSTruncDiv(tmp9, tmp10);
+  var tmp6: int := 0;
+  assert -9223372036854775808 <= tmp6 <= 9223372036854775807;
+  if (tmp5 == tmp6) {
+    var tmp7: SwiftData := MakeSwiftData([], 0);
+    var bytes: SwiftData := tmp7;
+    var tmp8: SwiftTextIndex := SwiftTextIndex(normalized, 2, 0);
+    var cursor: SwiftTextIndex := tmp8;
+    var tmp9: int := 0;
+    assert -9223372036854775808 <= tmp9 <= 9223372036854775807;
+    var pairsRead: SwiftInt := tmp9;
+    var tmp10: SwiftInt := |normalized|;
+    var tmp11: int := 2;
     assert -9223372036854775808 <= tmp11 <= 9223372036854775807;
-    var totalPairs: SwiftInt := tmp11;
+    assert tmp11 != 0;
+    assert !(tmp10 == -9223372036854775808 && tmp11 == -1);
+    var tmp12: int := JSTruncDiv(tmp10, tmp11);
+    assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
+    var totalPairs: SwiftInt := tmp12;
     while true
       invariant ((0 <= pairsRead) && (pairsRead <= totalPairs))
       invariant ((bytes).startIndex == 0)
       invariant (|(bytes).bytes| == pairsRead)
-      invariant (cursor == SwiftTextIndex(normalized, (SwiftTextIndex(normalized, 0)).offset + ((pairsRead as int) * (2 as int))))
+      invariant (cursor == SwiftTextIndex(normalized, 2, (SwiftTextIndex(normalized, 2, 0)).offset + ((pairsRead as int) * (2 as int))))
       invariant (-9223372036854775808 <= totalPairs <= 9223372036854775807)
       invariant (|bytes.bytes| <= 9223372036854775807 && 0 <= bytes.startIndex && bytes.startIndex + |bytes.bytes| <= 9223372036854775807)
       invariant (-9223372036854775808 <= pairsRead <= 9223372036854775807)
       decreases ((totalPairs as int) - (pairsRead as int))
     {
       if !((pairsRead < totalPairs)) { break; }
-      var tmp12: int := 2;
-      assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
-      assert (cursor).source == normalized;
-      assert 0 <= (cursor).offset + tmp12 <= |normalized|;
-      var tmp13: SwiftTextIndex := SwiftTextIndex(normalized, (cursor).offset + tmp12);
-      var nextCursor: SwiftTextIndex := tmp13;
-      assert (cursor).source == normalized && (nextCursor).source == normalized;
+      var tmp13: int := 2;
+      assert -9223372036854775808 <= tmp13 <= 9223372036854775807;
+      assert (cursor).source == normalized && (cursor).origin == 2;
+      assert 0 <= (cursor).offset + tmp13 <= |normalized|;
+      var tmp14: SwiftTextIndex := SwiftTextIndex(normalized, 2, (cursor).offset + tmp13);
+      var nextCursor: SwiftTextIndex := tmp14;
+      assert (cursor).source == normalized && (cursor).origin == 2 && (nextCursor).source == normalized && (nextCursor).origin == 2;
       assert 0 <= (cursor).offset <= (nextCursor).offset <= |normalized|;
-      var tmp14: SwiftText := (normalized)[(cursor).offset..(nextCursor).offset];
-      var pair: SwiftText := tmp14;
-      var tmp15: bool := (|"+"| <= |pair| && pair[..|"+"|] == "+");
-      var tmp16: bool := tmp15;
-      if !tmp16 {
-        var tmp17: bool := (|"-"| <= |pair| && pair[..|"-"|] == "-");
-        tmp16 := tmp17;
+      var tmp15: SwiftText := (normalized)[(cursor).offset..(nextCursor).offset];
+      var tmp16: SwiftText := tmp15;
+      var pair: SwiftText := tmp16;
+      textOriginCounter1 := textOriginCounter1 + 1;
+      var pair_origin17: int := textOriginCounter1;
+      var tmp18: bool := (|"+"| <= |pair| && pair[..|"+"|] == "+");
+      var tmp19: bool := tmp18;
+      if !tmp19 {
+        var tmp20: bool := (|"-"| <= |pair| && pair[..|"-"|] == "-");
+        tmp19 := tmp20;
       }
-      if tmp16 {
-        var tmp18: Option<SwiftData> := None;
-        res0 := tmp18;
+      if tmp19 {
+        var tmp21: Option<SwiftData> := None;
+        res0 := tmp21;
         return;
       } else {
       }
-      var tmp19: int := 16;
-      assert -9223372036854775808 <= tmp19 <= 9223372036854775807;
-      assert 2 <= tmp19 <= 36;
-      var tmp20: Option<SwiftUInt8> := (var parsedVal := ParseAsciiRadixUnsigned(pair, tmp19); if parsedVal.Some? && parsedVal.value <= 255 then Some(AsUInt8(parsedVal.value)) else None);
-      var tmp21: Option<SwiftUInt8> := tmp20;
-      if tmp21.Some? {
-        var parsed: SwiftUInt8 := tmp21.value;
+      var tmp22: int := 16;
+      assert -9223372036854775808 <= tmp22 <= 9223372036854775807;
+      assert 2 <= tmp22 <= 36;
+      var tmp23: Option<SwiftUInt8> := (var parsedVal := ParseAsciiRadixUnsigned(pair, tmp22); if parsedVal.Some? && parsedVal.value <= 255 then Some(AsUInt8(parsedVal.value)) else None);
+      var tmp24: Option<SwiftUInt8> := tmp23;
+      if tmp24.Some? {
+        var parsed: SwiftUInt8 := tmp24.value;
         assert |(bytes).bytes| < 9223372036854775807;
         assert (bytes).startIndex + |(bytes).bytes| + 1 <= 9223372036854775807;
-        var tmp22: SwiftData := MakeSwiftData((bytes).bytes + [parsed], (bytes).startIndex);
-        bytes := tmp22;
+        var tmp25: SwiftData := MakeSwiftData((bytes).bytes + [parsed], (bytes).startIndex);
+        bytes := tmp25;
         cursor := nextCursor;
-        var tmp23: int := 1;
-        assert -9223372036854775808 <= tmp23 <= 9223372036854775807;
-        var tmp24: int := (pairsRead + tmp23);
-        assert -9223372036854775808 <= tmp24 <= 9223372036854775807;
-        pairsRead := tmp24;
+        var tmp26: int := 1;
+        assert -9223372036854775808 <= tmp26 <= 9223372036854775807;
+        var tmp27: int := (pairsRead + tmp26);
+        assert -9223372036854775808 <= tmp27 <= 9223372036854775807;
+        pairsRead := tmp27;
       } else {
-        var tmp25: Option<SwiftData> := None;
-        res0 := tmp25;
+        var tmp28: Option<SwiftData> := None;
+        res0 := tmp28;
         return;
       }
     }
     self := bytes;
   } else {
-    var tmp26: Option<SwiftData> := None;
-    res0 := tmp26;
+    var tmp29: Option<SwiftData> := None;
+    res0 := tmp29;
     return;
   }
-  var tmp27: Option<SwiftData> := Some(self);
-  res0 := tmp27;
+  var tmp30: Option<SwiftData> := Some(self);
+  res0 := tmp30;
   return;
   assert false;
 }

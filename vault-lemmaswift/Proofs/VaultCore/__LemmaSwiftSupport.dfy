@@ -92,22 +92,20 @@ function SeqToSet<T>(s: seq<T>): set<T>
 {
   if |s| == 0 then {} else {s[0]} + SeqToSet(s[1..])
 }
-function SeqCompactMap<T, U>(s: seq<T>, f: T -> Option<U>): seq<U>
-  ensures |SeqCompactMap(s, f)| <= |s|
-  ensures |SeqCompactMap(s, f)| == |s| <==> (forall i :: 0 <= i < |s| ==> f(s[i]).Some?)
-  ensures |SeqCompactMap(s, f)| == |s| ==>
-    forall i :: 0 <= i < |s| ==> f(s[i]).Some? && SeqCompactMap(s, f)[i] == f(s[i]).value
-  ensures forall v :: v in SeqCompactMap(s, f) ==> exists x :: x in s && f(x) == Some(v)
+function SeqCompact<U>(s: seq<Option<U>>): seq<U>
+  ensures |SeqCompact(s)| <= |s|
+  ensures |SeqCompact(s)| == |s| <==> (forall i :: 0 <= i < |s| ==> s[i].Some?)
+  ensures |SeqCompact(s)| == |s| ==>
+    forall i :: 0 <= i < |s| ==> s[i].Some? && SeqCompact(s)[i] == s[i].value
+  ensures forall v :: v in SeqCompact(s) ==> Some(v) in s
   decreases |s|
 {
   if |s| == 0 then []
   else if |s| == 1 then
-    var mapped := f(s[0]);
-    if mapped.Some? then [mapped.value] else []
+    if s[0].Some? then [s[0].value] else []
   else
-    var rest := SeqCompactMap(s[1..], f);
-    var mapped := f(s[0]);
-    if mapped.Some? then [mapped.value] + rest else rest
+    var rest := SeqCompact(s[1..]);
+    if s[0].Some? then [s[0].value] + rest else rest
 }
 function AsciiDigitValue(c: char, radix: int): Option<nat>
   requires 2 <= radix <= 36
@@ -155,6 +153,9 @@ function ParseAsciiRadixUnsigned(s: string, radix: int): Option<nat>
   requires 2 <= radix <= 36
 {
   if |s| == 0 then None
+  else if s[0] == '-' then
+    var mag := ParseAsciiRadixDigits(s[1..], radix);
+    if mag.Some? && mag.value == 0 then Some(0) else None
   else if s[0] == '+' then ParseAsciiRadixDigits(s[1..], radix)
   else ParseAsciiRadixDigits(s, radix)
 }
@@ -189,7 +190,7 @@ predicate TextSequenceContains(values: seq<SwiftText>, target: SwiftText)
 {
   target in values
 }
-datatype SwiftTextIndex = SwiftTextIndex(source: SwiftText, offset: int)
+datatype SwiftTextIndex = SwiftTextIndex(source: SwiftText, origin: int, offset: int)
 function AsciiUpperChar(c: char): char
   requires c as int < 128 && c as int != 13
   ensures AsciiUpperChar(c) as int < 128 && AsciiUpperChar(c) as int != 13

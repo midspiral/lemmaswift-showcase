@@ -53,7 +53,7 @@
         "Rational.dfy" : "25637005bb463286aa650849f3db0972984b00d3d19335ee36291440564e34d2",
         "Recipe.dfy" : "1ea945e6082a67a1d33467f6de97804d02f05b138cbead7d4232db65bb573078",
         "Timeline.dfy" : "4f311921f7b299f02b9c4472fd7a8245113b20c6427859a2b08a6c84de77b3f8",
-        "UndoHistory.dfy" : "638eb35888769b923989e80d77bb6c191e420545f366cd3e84246069e3b0b857",
+        "UndoHistory.dfy" : "f79de8fce2bc053e0dbaf72d778666975369b0a13ae0d72d38e4cad24c1c3db8",
         "Units.dfy" : "1393eae158def1d1ce6437c37886269497cbcb53a6fbfb5746642b1ab1f742b9",
         "__LemmaSwiftSupport.dfy" : "0b99cb996e3da2d0e4a4b97717957a37d025659369cd1541a6d29b96a3dcba69"
       },
@@ -66,7 +66,7 @@
         "Recipe.dfy" : "a0b545fae93f98b1ce45ceed2c214b124f34d0829a1b1a11bff50eae4f5a441a",
         "Timeline.dfy" : "085e52cc7f1b933c8bebb3f1ef522379ac1266d1e0c697f0bfdd7acc390917b7",
         "TimelineProofs.dfy" : "785e2fce92a42f8212e12ae66e1c8dd0ae13dec5184166fa24d96c7e7060e441",
-        "UndoHistory.dfy" : "638eb35888769b923989e80d77bb6c191e420545f366cd3e84246069e3b0b857",
+        "UndoHistory.dfy" : "f79de8fce2bc053e0dbaf72d778666975369b0a13ae0d72d38e4cad24c1c3db8",
         "Units.dfy" : "6a0a16b38f2974833331928004a991f1d8c2041fe0b33295fe2bb9b57a373dc9",
         "__LemmaSwiftSupport.dfy" : "0b99cb996e3da2d0e4a4b97717957a37d025659369cd1541a6d29b96a3dcba69"
       },

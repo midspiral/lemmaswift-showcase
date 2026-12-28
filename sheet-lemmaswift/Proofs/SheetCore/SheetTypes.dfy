@@ -427,9 +427,9 @@ method CellRef_parse(raw: SwiftText) returns (res0: Option<CellRef>)
     tmp4 := (tmp5 <= tmp6);
   }
   if tmp4 {
-    var tmp7: SwiftTextIndex := SwiftTextIndex(norm, 0);
+    var tmp7: SwiftTextIndex := SwiftTextIndex(norm, 2, 0);
     var firstIdx: SwiftTextIndex := tmp7;
-    assert (firstIdx).source == norm;
+    assert (firstIdx).source == norm && (firstIdx).origin == 2;
     assert 0 <= (firstIdx).offset < |norm|;
     var tmp8: SwiftCharacter := ((norm)[(firstIdx).offset] as SwiftCharacter);
     var tmp9: Option<SwiftUInt8> := CellRef_columnIndex(tmp8);
@@ -438,55 +438,56 @@ method CellRef_parse(raw: SwiftText) returns (res0: Option<CellRef>)
       var colIdx: SwiftUInt8 := tmp10.value;
       var tmp11: int := 1;
       assert -9223372036854775808 <= tmp11 <= 9223372036854775807;
-      assert (firstIdx).source == norm;
+      assert (firstIdx).source == norm && (firstIdx).origin == 2;
       assert 0 <= (firstIdx).offset + tmp11 <= |norm|;
-      var tmp12: SwiftTextIndex := SwiftTextIndex(norm, (firstIdx).offset + tmp11);
+      var tmp12: SwiftTextIndex := SwiftTextIndex(norm, 2, (firstIdx).offset + tmp11);
       var secondIdx: SwiftTextIndex := tmp12;
-      var tmp13: SwiftTextIndex := SwiftTextIndex(norm, |norm|);
-      assert (secondIdx).source == norm && (tmp13).source == norm;
+      var tmp13: SwiftTextIndex := SwiftTextIndex(norm, 2, |norm|);
+      assert (secondIdx).source == norm && (secondIdx).origin == 2 && (tmp13).source == norm && (tmp13).origin == 2;
       assert 0 <= (secondIdx).offset <= (tmp13).offset <= |norm|;
       var tmp14: SwiftText := (norm)[(secondIdx).offset..(tmp13).offset];
-      var rowStr: SwiftText := tmp14;
-      var tmp15: bool := (|"+"| <= |rowStr| && rowStr[..|"+"|] == "+");
-      var tmp16: bool := tmp15;
-      if !tmp16 {
-        var tmp17: bool := (|"-"| <= |rowStr| && rowStr[..|"-"|] == "-");
-        tmp16 := tmp17;
+      var tmp15: SwiftText := tmp14;
+      var rowStr: SwiftText := tmp15;
+      var tmp16: bool := (|"+"| <= |rowStr| && rowStr[..|"+"|] == "+");
+      var tmp17: bool := tmp16;
+      if !tmp17 {
+        var tmp18: bool := (|"-"| <= |rowStr| && rowStr[..|"-"|] == "-");
+        tmp17 := tmp18;
       }
-      var tmp18: bool := tmp16;
-      if !tmp18 {
-        var tmp19: bool := (|"0"| <= |rowStr| && rowStr[..|"0"|] == "0");
-        tmp18 := tmp19;
+      var tmp19: bool := tmp17;
+      if !tmp19 {
+        var tmp20: bool := (|"0"| <= |rowStr| && rowStr[..|"0"|] == "0");
+        tmp19 := tmp20;
       }
-      if tmp18 {
-        var tmp20: Option<CellRef> := None;
-        res0 := tmp20;
+      if tmp19 {
+        var tmp21: Option<CellRef> := None;
+        res0 := tmp21;
         return;
       } else {
       }
-      var tmp21: int := 10;
-      assert -9223372036854775808 <= tmp21 <= 9223372036854775807;
-      assert 2 <= tmp21 <= 36;
-      var tmp22: Option<SwiftUInt16> := (var parsedVal := ParseAsciiRadixUnsigned(rowStr, tmp21); if parsedVal.Some? && parsedVal.value <= 65535 then Some(AsSwiftUInt16(parsedVal.value)) else None);
-      var tmp23: Option<SwiftUInt16> := tmp22;
-      if tmp23.Some? {
-        var rowNum: SwiftUInt16 := tmp23.value;
-        var tmp24: Option<CellRef> := CellRef_init10(colIdx, rowNum);
-        res0 := tmp24;
-        return;
-      } else {
-        var tmp25: Option<CellRef> := None;
+      var tmp22: int := 10;
+      assert -9223372036854775808 <= tmp22 <= 9223372036854775807;
+      assert 2 <= tmp22 <= 36;
+      var tmp23: Option<SwiftUInt16> := (var parsedVal := ParseAsciiRadixUnsigned(rowStr, tmp22); if parsedVal.Some? && parsedVal.value <= 65535 then Some(AsSwiftUInt16(parsedVal.value)) else None);
+      var tmp24: Option<SwiftUInt16> := tmp23;
+      if tmp24.Some? {
+        var rowNum: SwiftUInt16 := tmp24.value;
+        var tmp25: Option<CellRef> := CellRef_init10(colIdx, rowNum);
         res0 := tmp25;
+        return;
+      } else {
+        var tmp26: Option<CellRef> := None;
+        res0 := tmp26;
         return;
       }
     } else {
-      var tmp26: Option<CellRef> := None;
-      res0 := tmp26;
+      var tmp27: Option<CellRef> := None;
+      res0 := tmp27;
       return;
     }
   } else {
-    var tmp27: Option<CellRef> := None;
-    res0 := tmp27;
+    var tmp28: Option<CellRef> := None;
+    res0 := tmp28;
     return;
   }
   assert false;
@@ -885,11 +886,12 @@ function CellRef_init(col: SwiftUInt8, row: SwiftUInt16): CellRef
   MakeCellRef(col, row)
 }
 by method {
-  var v: SwiftUInt8 := col;
-  var v0: SwiftUInt16 := row;
-  var tmp2: CellRef := MakeCellRef(v, v0);
-  var self: CellRef := tmp2;
-  return self;
+  var self_col: SwiftUInt8;
+  var self_row: SwiftUInt16;
+  self_col := col;
+  self_row := row;
+  var tmp1: CellRef := MakeCellRef(self_col, self_row);
+  return tmp1;
   assert false;
 }
 
@@ -901,37 +903,38 @@ lemma CellRef_init_ensures(col: SwiftUInt8, row: SwiftUInt16)
 }
 
 // Swift: init
-method CellRef_init10(col: SwiftUInt8, row: SwiftUInt16) returns (res1: Option<CellRef>)
+method CellRef_init10(col: SwiftUInt8, row: SwiftUInt16) returns (res0: Option<CellRef>)
   requires (0 <= col <= 255)
   requires (0 <= row <= 65535)
-  ensures (var tmp2 := res1; if tmp2.Some? then ((((tmp2.value).col == col) && ((tmp2.value).row == row)) && CellRef_isValid(tmp2.value)) else (((col >= 26) || (row < 1)) || (row > 999)))
+  ensures (var tmp1 := res0; if tmp1.Some? then ((((tmp1.value).col == col) && ((tmp1.value).row == row)) && CellRef_isValid(tmp1.value)) else (((col >= 26) || (row < 1)) || (row > 999)))
 {
-  var tmp2: int := 26;
-  assert 0 <= tmp2 <= 255;
-  var tmp3: bool := (col < tmp2);
-  if tmp3 {
-    var tmp4: int := 1;
-    assert 0 <= tmp4 <= 65535;
-    tmp3 := (row >= tmp4);
+  var self_col: SwiftUInt8;
+  var self_row: SwiftUInt16;
+  var tmp1: int := 26;
+  assert 0 <= tmp1 <= 255;
+  var tmp2: bool := (col < tmp1);
+  if tmp2 {
+    var tmp3: int := 1;
+    assert 0 <= tmp3 <= 65535;
+    tmp2 := (row >= tmp3);
   }
-  var tmp5: bool := tmp3;
-  if tmp5 {
-    var tmp6: int := 999;
-    assert 0 <= tmp6 <= 65535;
-    tmp5 := (row <= tmp6);
+  var tmp4: bool := tmp2;
+  if tmp4 {
+    var tmp5: int := 999;
+    assert 0 <= tmp5 <= 65535;
+    tmp4 := (row <= tmp5);
   }
-  if tmp5 {
+  if tmp4 {
+    self_col := col;
+    self_row := row;
   } else {
-    var tmp7: Option<CellRef> := None;
-    res1 := tmp7;
+    var tmp6: Option<CellRef> := None;
+    res0 := tmp6;
     return;
   }
-  var v: SwiftUInt8 := col;
-  var v0: SwiftUInt16 := row;
-  var tmp8: CellRef := MakeCellRef(v, v0);
-  var self: CellRef := tmp8;
-  var tmp9: Option<CellRef> := Some(self);
-  res1 := tmp9;
+  var tmp7: CellRef := MakeCellRef(self_col, self_row);
+  var tmp8: Option<CellRef> := Some(tmp7);
+  res0 := tmp8;
   return;
   assert false;
 }
