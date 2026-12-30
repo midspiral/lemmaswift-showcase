@@ -170,6 +170,7 @@ lemma packetChecksum_ensures(payload: SwiftArray<SwiftUInt8>)
 
 // Swift: encodeFrame
 function encodeFrame(frame: WireFrame, fuel: SwiftInt): SwiftResult<SwiftArray<SwiftUInt8>, WireError>
+  requires (match frame { case flag(v0) => true case uint16(v0) => true case bytes(v0) => (|v0| <= 9223372036854775807) case pair(v0, v1) => true })
   requires (-9223372036854775808 <= fuel <= 9223372036854775807)
   requires (fuel >= 0)
   decreases fuel
@@ -322,6 +323,7 @@ by method {
 }
 
 lemma encodeFrame_ensures(frame: WireFrame, fuel: SwiftInt)
+  requires (match frame { case flag(v0) => true case uint16(v0) => true case bytes(v0) => (|v0| <= 9223372036854775807) case pair(v0, v1) => true })
   requires (-9223372036854775808 <= fuel <= 9223372036854775807)
   requires (fuel >= 0)
   ensures (((encodeFrame(frame, fuel)).Ok? ==> (|(encodeFrame(frame, fuel)).value| <= 9223372036854775807)))
@@ -512,6 +514,16 @@ by method {
   assert false;
 }
 
+lemma decodeFrameAt_ensures(bytes0: SwiftArray<SwiftUInt8>, offset: SwiftInt, fuel: SwiftInt)
+  requires ((|bytes0| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |bytes0| ==> (0 <= bytes0[i0] <= 255)))
+  requires (-9223372036854775808 <= offset <= 9223372036854775807)
+  requires (-9223372036854775808 <= fuel <= 9223372036854775807)
+  requires ((0 <= offset) && (offset <= |bytes0|))
+  requires (fuel >= 0)
+  ensures (((decodeFrameAt(bytes0, offset, fuel)).Ok? ==> ((match ((decodeFrameAt(bytes0, offset, fuel)).value).0 { case flag(v1) => true case uint16(v1) => true case bytes(v1) => (|v1| <= 9223372036854775807) case pair(v1, v2) => true }))))
+{
+}
+
 // Swift: decodeFrame
 function decodeFrame(bytes0: SwiftArray<SwiftUInt8>, fuel: SwiftInt): SwiftResult<WireFrame, WireError>
   requires ((|bytes0| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |bytes0| ==> (0 <= bytes0[i0] <= 255)))
@@ -565,8 +577,17 @@ by method {
   assert false;
 }
 
+lemma decodeFrame_ensures(bytes0: SwiftArray<SwiftUInt8>, fuel: SwiftInt)
+  requires ((|bytes0| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |bytes0| ==> (0 <= bytes0[i0] <= 255)))
+  requires (-9223372036854775808 <= fuel <= 9223372036854775807)
+  requires (fuel >= 0)
+  ensures (((decodeFrame(bytes0, fuel)).Ok? ==> (match (decodeFrame(bytes0, fuel)).value { case flag(v0) => true case uint16(v0) => true case bytes(v0) => (|v0| <= 9223372036854775807) case pair(v0, v1) => true })))
+{
+}
+
 // Swift: encodePacket
 function encodePacket(frame: WireFrame, fuel: SwiftInt): SwiftResult<SwiftArray<SwiftUInt8>, WireError>
+  requires (match frame { case flag(v0) => true case uint16(v0) => true case bytes(v0) => (|v0| <= 9223372036854775807) case pair(v0, v1) => true })
   requires (-9223372036854775808 <= fuel <= 9223372036854775807)
   requires (fuel >= 0)
 {
@@ -615,6 +636,7 @@ by method {
 }
 
 lemma encodePacket_ensures(frame: WireFrame, fuel: SwiftInt)
+  requires (match frame { case flag(v0) => true case uint16(v0) => true case bytes(v0) => (|v0| <= 9223372036854775807) case pair(v0, v1) => true })
   requires (-9223372036854775808 <= fuel <= 9223372036854775807)
   requires (fuel >= 0)
   ensures (((encodePacket(frame, fuel)).Ok? ==> (|(encodePacket(frame, fuel)).value| <= 9223372036854775807)))
@@ -750,4 +772,12 @@ by method {
   var tmp47: WirePacket := MakeWirePacket(tmp46, frame);
   return Ok(tmp47);
   assert false;
+}
+
+lemma decodePacket_ensures(bytes0: SwiftArray<SwiftUInt8>, fuel: SwiftInt)
+  requires ((|bytes0| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |bytes0| ==> (0 <= bytes0[i0] <= 255)))
+  requires (-9223372036854775808 <= fuel <= 9223372036854775807)
+  requires (fuel >= 0)
+  ensures (((decodePacket(bytes0, fuel)).Ok? ==> ((match ((decodePacket(bytes0, fuel)).value).frame { case flag(v0) => true case uint16(v0) => true case bytes(v0) => (|v0| <= 9223372036854775807) case pair(v0, v1) => true }))))
+{
 }

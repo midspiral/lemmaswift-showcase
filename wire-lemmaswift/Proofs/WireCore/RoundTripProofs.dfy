@@ -215,11 +215,16 @@ lemma TruncatedPacketRejected(frame: WireFrame, fuel: SwiftInt, k: SwiftInt)
   var payload := encodeFrame(frame, fuel).value;
   EncodeFrameLengthBound(frame, fuel);
   var lenBE := encodeUInt16BE(|payload|).value;
+  var sum := packetChecksum(payload);
   var pkt := encodePacket(frame, fuel).value;
+  assert pkt == [wireMagic0(), wireMagic1(), wireProtocolVersion()] + lenBE + [sum] + payload;
   var trunc: SwiftArray<SwiftUInt8> := pkt[..k];
   if k < 6 {
     assert decodePacket(trunc, fuel) == Err(truncated());
   } else {
+    assert |lenBE| == 2;
+    assert pkt[3..5] == lenBE;
+    assert trunc[3..5] == pkt[3..5];
     assert trunc[3..5] == lenBE;
     UInt16BERoundTrip(|payload|, trunc, 3);
     assert |trunc| - 6 < |payload|;

@@ -166,7 +166,13 @@ predicate TextSequenceContains(values: seq<SwiftText>, target: SwiftText)
 {
   target in values
 }
+type SwiftTextOrigin = n: int | n >= 1 witness 1
 datatype SwiftTextIndex = SwiftTextIndex(source: SwiftText, origin: int, offset: int)
+function SwiftTextIndexEq(a: SwiftTextIndex, b: SwiftTextIndex): bool
+  requires a.origin > 0 && a.source == b.source && a.origin == b.origin
+{
+  a == b
+}
 function AsciiUpperChar(c: char): char
   requires c as int < 128 && c as int != 13
   ensures AsciiUpperChar(c) as int < 128 && AsciiUpperChar(c) as int != 13

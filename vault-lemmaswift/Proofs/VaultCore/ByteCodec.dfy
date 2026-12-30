@@ -1080,10 +1080,12 @@ method Data_init(hexString: SwiftText) returns (res0: Option<SwiftData>)
   ensures ((res0).Some? ==> (|(res0).value.bytes| <= 9223372036854775807 && 0 <= (res0).value.startIndex && (res0).value.startIndex + |(res0).value.bytes| <= 9223372036854775807))
   ensures (var tmp1 := res0; if tmp1.Some? then (((tmp1.value).startIndex == 0) && (((|(tmp1.value).bytes| as int) * (2 as int)) == |hexString|)) else true)
 {
-  var textOriginCounter0: int := 2;
+  var textOriginCounter0: SwiftTextOrigin := 2;
   var self: SwiftData;
   var tmp1: SwiftText := AsciiUppercased(hexString);
   var normalized: SwiftText := tmp1;
+  textOriginCounter0 := textOriginCounter0 + 1;
+  var normalized_origin0: SwiftTextOrigin := textOriginCounter0;
   var tmp2: SwiftInt := |normalized|;
   var tmp3: int := 2;
   assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
@@ -1096,7 +1098,7 @@ method Data_init(hexString: SwiftText) returns (res0: Option<SwiftData>)
   if (tmp4 == tmp5) {
     var tmp6: SwiftData := MakeSwiftData([], 0);
     var bytes: SwiftData := tmp6;
-    var tmp7: SwiftTextIndex := SwiftTextIndex(normalized, 2, 0);
+    var tmp7: SwiftTextIndex := SwiftTextIndex(normalized, normalized_origin0, 0);
     var cursor: SwiftTextIndex := tmp7;
     var tmp8: int := 0;
     assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
@@ -1113,7 +1115,7 @@ method Data_init(hexString: SwiftText) returns (res0: Option<SwiftData>)
       invariant ((0 <= pairsRead) && (pairsRead <= totalPairs))
       invariant ((bytes).startIndex == 0)
       invariant (|(bytes).bytes| == pairsRead)
-      invariant (cursor == SwiftTextIndex(normalized, 2, (SwiftTextIndex(normalized, 2, 0)).offset + ((pairsRead as int) * (2 as int))))
+      invariant ((cursor).origin > 0 && (cursor) == (SwiftTextIndex(normalized, normalized_origin0, (SwiftTextIndex(normalized, normalized_origin0, 0)).offset + ((pairsRead as int) * (2 as int)))))
       invariant (-9223372036854775808 <= totalPairs <= 9223372036854775807)
       invariant (|bytes.bytes| <= 9223372036854775807 && 0 <= bytes.startIndex && bytes.startIndex + |bytes.bytes| <= 9223372036854775807)
       invariant (-9223372036854775808 <= pairsRead <= 9223372036854775807)
@@ -1122,17 +1124,19 @@ method Data_init(hexString: SwiftText) returns (res0: Option<SwiftData>)
       if !((pairsRead < totalPairs)) { break; }
       var tmp12: int := 2;
       assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
-      assert (cursor).source == normalized && (cursor).origin == 2;
+      assert (cursor).source == normalized && (cursor).origin == normalized_origin0;
       assert 0 <= (cursor).offset + tmp12 <= |normalized|;
-      var tmp13: SwiftTextIndex := SwiftTextIndex(normalized, 2, (cursor).offset + tmp12);
+      var tmp13: SwiftTextIndex := SwiftTextIndex(normalized, normalized_origin0, (cursor).offset + tmp12);
       var nextCursor: SwiftTextIndex := tmp13;
-      assert (cursor).source == normalized && (cursor).origin == 2 && (nextCursor).source == normalized && (nextCursor).origin == 2;
+      assert (cursor).source == normalized && (cursor).origin == normalized_origin0 && (nextCursor).source == normalized && (nextCursor).origin == normalized_origin0;
       assert 0 <= (cursor).offset <= (nextCursor).offset <= |normalized|;
       var tmp14: SwiftText := (normalized)[(cursor).offset..(nextCursor).offset];
       var tmp15: SwiftText := tmp14;
+      textOriginCounter0 := textOriginCounter0 + 1;
+      var tmp15_origin0: SwiftTextOrigin := textOriginCounter0;
       var pair: SwiftText := tmp15;
       textOriginCounter0 := textOriginCounter0 + 1;
-      var pair_origin0: int := textOriginCounter0;
+      var pair_origin0: SwiftTextOrigin := textOriginCounter0;
       var tmp16: bool := (|"+"| <= |pair| && pair[..|"+"|] == "+");
       var tmp17: bool := tmp16;
       if !tmp17 {

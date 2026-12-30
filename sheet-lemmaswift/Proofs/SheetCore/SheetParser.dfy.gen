@@ -75,9 +75,11 @@ method tokenizeFormula(input: SwiftText) returns (res0: SwiftResult<SwiftArray<T
   ensures (((res0).Ok? ==> (|(res0).value| <= 9223372036854775807)))
   ensures (match res0 { case Ok(tmp1) => (|tmp1| <= |input|) case Err(tmp1) => true })
 {
-  var textOriginCounter0: int := 2;
+  var textOriginCounter0: SwiftTextOrigin := 2;
   var tmp1: SwiftText := AsciiUppercased(input);
   var s: SwiftText := tmp1;
+  textOriginCounter0 := textOriginCounter0 + 1;
+  var s_origin0: SwiftTextOrigin := textOriginCounter0;
   var tmp2: SwiftArray<Token> := [];
   var tokens: SwiftArray<Token> := tmp2;
   var tmp3: int := 0;
@@ -94,11 +96,11 @@ method tokenizeFormula(input: SwiftText) returns (res0: SwiftResult<SwiftArray<T
     decreases ((total as int) - (idx as int))
   {
     if !((idx < total)) { break; }
-    var tmp5: SwiftTextIndex := SwiftTextIndex(s, 2, 0);
-    assert (tmp5).source == s && (tmp5).origin == 2;
+    var tmp5: SwiftTextIndex := SwiftTextIndex(s, s_origin0, 0);
+    assert (tmp5).source == s && (tmp5).origin == s_origin0;
     assert 0 <= (tmp5).offset + idx <= |s|;
-    var tmp6: SwiftTextIndex := SwiftTextIndex(s, 2, (tmp5).offset + idx);
-    assert (tmp6).source == s && (tmp6).origin == 2;
+    var tmp6: SwiftTextIndex := SwiftTextIndex(s, s_origin0, (tmp5).offset + idx);
+    assert (tmp6).source == s && (tmp6).origin == s_origin0;
     assert 0 <= (tmp6).offset < |s|;
     var tmp7: SwiftCharacter := ((s)[(tmp6).offset] as SwiftCharacter);
     var ch: SwiftCharacter := tmp7;
@@ -134,11 +136,11 @@ method tokenizeFormula(input: SwiftText) returns (res0: SwiftResult<SwiftArray<T
         {
           var tmp16: bool := (end < total);
           if tmp16 {
-            var tmp17: SwiftTextIndex := SwiftTextIndex(s, 2, 0);
-            assert (tmp17).source == s && (tmp17).origin == 2;
+            var tmp17: SwiftTextIndex := SwiftTextIndex(s, s_origin0, 0);
+            assert (tmp17).source == s && (tmp17).origin == s_origin0;
             assert 0 <= (tmp17).offset + end <= |s|;
-            var tmp18: SwiftTextIndex := SwiftTextIndex(s, 2, (tmp17).offset + end);
-            assert (tmp18).source == s && (tmp18).origin == 2;
+            var tmp18: SwiftTextIndex := SwiftTextIndex(s, s_origin0, (tmp17).offset + end);
+            assert (tmp18).source == s && (tmp18).origin == s_origin0;
             assert 0 <= (tmp18).offset < |s|;
             var tmp19: SwiftCharacter := ((s)[(tmp18).offset] as SwiftCharacter);
             var tmp20: bool := isAsciiDigit(tmp19);
@@ -151,21 +153,23 @@ method tokenizeFormula(input: SwiftText) returns (res0: SwiftResult<SwiftArray<T
           assert -9223372036854775808 <= tmp22 <= 9223372036854775807;
           end := tmp22;
         }
-        var tmp23: SwiftTextIndex := SwiftTextIndex(s, 2, 0);
-        assert (tmp23).source == s && (tmp23).origin == 2;
+        var tmp23: SwiftTextIndex := SwiftTextIndex(s, s_origin0, 0);
+        assert (tmp23).source == s && (tmp23).origin == s_origin0;
         assert 0 <= (tmp23).offset + start <= |s|;
-        var tmp24: SwiftTextIndex := SwiftTextIndex(s, 2, (tmp23).offset + start);
-        var tmp25: SwiftTextIndex := SwiftTextIndex(s, 2, 0);
-        assert (tmp25).source == s && (tmp25).origin == 2;
+        var tmp24: SwiftTextIndex := SwiftTextIndex(s, s_origin0, (tmp23).offset + start);
+        var tmp25: SwiftTextIndex := SwiftTextIndex(s, s_origin0, 0);
+        assert (tmp25).source == s && (tmp25).origin == s_origin0;
         assert 0 <= (tmp25).offset + end <= |s|;
-        var tmp26: SwiftTextIndex := SwiftTextIndex(s, 2, (tmp25).offset + end);
-        assert (tmp24).source == s && (tmp24).origin == 2 && (tmp26).source == s && (tmp26).origin == 2;
+        var tmp26: SwiftTextIndex := SwiftTextIndex(s, s_origin0, (tmp25).offset + end);
+        assert (tmp24).source == s && (tmp24).origin == s_origin0 && (tmp26).source == s && (tmp26).origin == s_origin0;
         assert 0 <= (tmp24).offset <= (tmp26).offset <= |s|;
         var tmp27: SwiftText := (s)[(tmp24).offset..(tmp26).offset];
         var tmp28: SwiftText := tmp27;
+        textOriginCounter0 := textOriginCounter0 + 1;
+        var tmp28_origin0: SwiftTextOrigin := textOriginCounter0;
         var slice: SwiftText := tmp28;
         textOriginCounter0 := textOriginCounter0 + 1;
-        var slice_origin0: int := textOriginCounter0;
+        var slice_origin0: SwiftTextOrigin := textOriginCounter0;
         var tmp29: int := 10;
         assert -9223372036854775808 <= tmp29 <= 9223372036854775807;
         assert 2 <= tmp29 <= 36;
@@ -209,11 +213,11 @@ method tokenizeFormula(input: SwiftText) returns (res0: SwiftResult<SwiftArray<T
             decreases ((total as int) - (end0 as int))
           {
             if !((end0 < total)) { break; }
-            var tmp39: SwiftTextIndex := SwiftTextIndex(s, 2, 0);
-            assert (tmp39).source == s && (tmp39).origin == 2;
+            var tmp39: SwiftTextIndex := SwiftTextIndex(s, s_origin0, 0);
+            assert (tmp39).source == s && (tmp39).origin == s_origin0;
             assert 0 <= (tmp39).offset + end0 <= |s|;
-            var tmp40: SwiftTextIndex := SwiftTextIndex(s, 2, (tmp39).offset + end0);
-            assert (tmp40).source == s && (tmp40).origin == 2;
+            var tmp40: SwiftTextIndex := SwiftTextIndex(s, s_origin0, (tmp39).offset + end0);
+            assert (tmp40).source == s && (tmp40).origin == s_origin0;
             assert 0 <= (tmp40).offset < |s|;
             var tmp41: SwiftCharacter := ((s)[(tmp40).offset] as SwiftCharacter);
             var nextCh: SwiftCharacter := tmp41;
@@ -233,21 +237,23 @@ method tokenizeFormula(input: SwiftText) returns (res0: SwiftResult<SwiftArray<T
               break;
             }
           }
-          var tmp47: SwiftTextIndex := SwiftTextIndex(s, 2, 0);
-          assert (tmp47).source == s && (tmp47).origin == 2;
+          var tmp47: SwiftTextIndex := SwiftTextIndex(s, s_origin0, 0);
+          assert (tmp47).source == s && (tmp47).origin == s_origin0;
           assert 0 <= (tmp47).offset + start0 <= |s|;
-          var tmp48: SwiftTextIndex := SwiftTextIndex(s, 2, (tmp47).offset + start0);
-          var tmp49: SwiftTextIndex := SwiftTextIndex(s, 2, 0);
-          assert (tmp49).source == s && (tmp49).origin == 2;
+          var tmp48: SwiftTextIndex := SwiftTextIndex(s, s_origin0, (tmp47).offset + start0);
+          var tmp49: SwiftTextIndex := SwiftTextIndex(s, s_origin0, 0);
+          assert (tmp49).source == s && (tmp49).origin == s_origin0;
           assert 0 <= (tmp49).offset + end0 <= |s|;
-          var tmp50: SwiftTextIndex := SwiftTextIndex(s, 2, (tmp49).offset + end0);
-          assert (tmp48).source == s && (tmp48).origin == 2 && (tmp50).source == s && (tmp50).origin == 2;
+          var tmp50: SwiftTextIndex := SwiftTextIndex(s, s_origin0, (tmp49).offset + end0);
+          assert (tmp48).source == s && (tmp48).origin == s_origin0 && (tmp50).source == s && (tmp50).origin == s_origin0;
           assert 0 <= (tmp48).offset <= (tmp50).offset <= |s|;
           var tmp51: SwiftText := (s)[(tmp48).offset..(tmp50).offset];
           var tmp52: SwiftText := tmp51;
+          textOriginCounter0 := textOriginCounter0 + 1;
+          var tmp52_origin0: SwiftTextOrigin := textOriginCounter0;
           var word: SwiftText := tmp52;
           textOriginCounter0 := textOriginCounter0 + 1;
-          var word_origin0: int := textOriginCounter0;
+          var word_origin0: SwiftTextOrigin := textOriginCounter0;
           var tmp53: Token := ident(word);
           assert |tokens| < 9223372036854775807;
           tokens := tokens + [tmp53];
@@ -360,15 +366,15 @@ method tokenizeFormula(input: SwiftText) returns (res0: SwiftResult<SwiftArray<T
                               assert -9223372036854775808 <= tmp92 <= 9223372036854775807;
                               var tmp93: bool := (tmp92 < total);
                               if tmp93 {
-                                var tmp94: SwiftTextIndex := SwiftTextIndex(s, 2, 0);
+                                var tmp94: SwiftTextIndex := SwiftTextIndex(s, s_origin0, 0);
                                 var tmp95: int := 1;
                                 assert -9223372036854775808 <= tmp95 <= 9223372036854775807;
                                 var tmp96: int := (idx + tmp95);
                                 assert -9223372036854775808 <= tmp96 <= 9223372036854775807;
-                                assert (tmp94).source == s && (tmp94).origin == 2;
+                                assert (tmp94).source == s && (tmp94).origin == s_origin0;
                                 assert 0 <= (tmp94).offset + tmp96 <= |s|;
-                                var tmp97: SwiftTextIndex := SwiftTextIndex(s, 2, (tmp94).offset + tmp96);
-                                assert (tmp97).source == s && (tmp97).origin == 2;
+                                var tmp97: SwiftTextIndex := SwiftTextIndex(s, s_origin0, (tmp94).offset + tmp96);
+                                assert (tmp97).source == s && (tmp97).origin == s_origin0;
                                 assert 0 <= (tmp97).offset < |s|;
                                 var tmp98: SwiftCharacter := ((s)[(tmp97).offset] as SwiftCharacter);
                                 var tmp99: SwiftCharacter := (("=")[0] as SwiftCharacter);
@@ -397,15 +403,15 @@ method tokenizeFormula(input: SwiftText) returns (res0: SwiftResult<SwiftArray<T
                                 assert -9223372036854775808 <= tmp106 <= 9223372036854775807;
                                 var tmp107: bool := (tmp106 < total);
                                 if tmp107 {
-                                  var tmp108: SwiftTextIndex := SwiftTextIndex(s, 2, 0);
+                                  var tmp108: SwiftTextIndex := SwiftTextIndex(s, s_origin0, 0);
                                   var tmp109: int := 1;
                                   assert -9223372036854775808 <= tmp109 <= 9223372036854775807;
                                   var tmp110: int := (idx + tmp109);
                                   assert -9223372036854775808 <= tmp110 <= 9223372036854775807;
-                                  assert (tmp108).source == s && (tmp108).origin == 2;
+                                  assert (tmp108).source == s && (tmp108).origin == s_origin0;
                                   assert 0 <= (tmp108).offset + tmp110 <= |s|;
-                                  var tmp111: SwiftTextIndex := SwiftTextIndex(s, 2, (tmp108).offset + tmp110);
-                                  assert (tmp111).source == s && (tmp111).origin == 2;
+                                  var tmp111: SwiftTextIndex := SwiftTextIndex(s, s_origin0, (tmp108).offset + tmp110);
+                                  assert (tmp111).source == s && (tmp111).origin == s_origin0;
                                   assert 0 <= (tmp111).offset < |s|;
                                   var tmp112: SwiftCharacter := ((s)[(tmp111).offset] as SwiftCharacter);
                                   var tmp113: SwiftCharacter := (("=")[0] as SwiftCharacter);
@@ -427,15 +433,15 @@ method tokenizeFormula(input: SwiftText) returns (res0: SwiftResult<SwiftArray<T
                                   assert -9223372036854775808 <= tmp118 <= 9223372036854775807;
                                   var tmp119: bool := (tmp118 < total);
                                   if tmp119 {
-                                    var tmp120: SwiftTextIndex := SwiftTextIndex(s, 2, 0);
+                                    var tmp120: SwiftTextIndex := SwiftTextIndex(s, s_origin0, 0);
                                     var tmp121: int := 1;
                                     assert -9223372036854775808 <= tmp121 <= 9223372036854775807;
                                     var tmp122: int := (idx + tmp121);
                                     assert -9223372036854775808 <= tmp122 <= 9223372036854775807;
-                                    assert (tmp120).source == s && (tmp120).origin == 2;
+                                    assert (tmp120).source == s && (tmp120).origin == s_origin0;
                                     assert 0 <= (tmp120).offset + tmp122 <= |s|;
-                                    var tmp123: SwiftTextIndex := SwiftTextIndex(s, 2, (tmp120).offset + tmp122);
-                                    assert (tmp123).source == s && (tmp123).origin == 2;
+                                    var tmp123: SwiftTextIndex := SwiftTextIndex(s, s_origin0, (tmp120).offset + tmp122);
+                                    assert (tmp123).source == s && (tmp123).origin == s_origin0;
                                     assert 0 <= (tmp123).offset < |s|;
                                     var tmp124: SwiftCharacter := ((s)[(tmp123).offset] as SwiftCharacter);
                                     var tmp125: SwiftCharacter := ((">")[0] as SwiftCharacter);
@@ -470,15 +476,15 @@ method tokenizeFormula(input: SwiftText) returns (res0: SwiftResult<SwiftArray<T
                                   assert -9223372036854775808 <= tmp134 <= 9223372036854775807;
                                   var tmp135: bool := (tmp134 < total);
                                   if tmp135 {
-                                    var tmp136: SwiftTextIndex := SwiftTextIndex(s, 2, 0);
+                                    var tmp136: SwiftTextIndex := SwiftTextIndex(s, s_origin0, 0);
                                     var tmp137: int := 1;
                                     assert -9223372036854775808 <= tmp137 <= 9223372036854775807;
                                     var tmp138: int := (idx + tmp137);
                                     assert -9223372036854775808 <= tmp138 <= 9223372036854775807;
-                                    assert (tmp136).source == s && (tmp136).origin == 2;
+                                    assert (tmp136).source == s && (tmp136).origin == s_origin0;
                                     assert 0 <= (tmp136).offset + tmp138 <= |s|;
-                                    var tmp139: SwiftTextIndex := SwiftTextIndex(s, 2, (tmp136).offset + tmp138);
-                                    assert (tmp139).source == s && (tmp139).origin == 2;
+                                    var tmp139: SwiftTextIndex := SwiftTextIndex(s, s_origin0, (tmp136).offset + tmp138);
+                                    assert (tmp139).source == s && (tmp139).origin == s_origin0;
                                     assert 0 <= (tmp139).offset < |s|;
                                     var tmp140: SwiftCharacter := ((s)[(tmp139).offset] as SwiftCharacter);
                                     var tmp141: SwiftCharacter := (("=")[0] as SwiftCharacter);
@@ -1557,9 +1563,10 @@ method parsePrimary(tokens: SwiftArray<Token>, pos: SwiftInt, fuel: SwiftInt) re
 method parseFormula(raw: SwiftText) returns (res0: SwiftResult<FormulaExpr, SheetError>)
   requires (|raw| <= 256)
 {
-  var textOriginCounter0: int := 2;
+  var textOriginCounter0: SwiftTextOrigin := 2;
   var body: SwiftText;
-  var body_origin0: int := 0;
+  textOriginCounter0 := textOriginCounter0 + 1;
+  var body_origin0: SwiftTextOrigin := textOriginCounter0;
   var tmp1: bool := (|"="| <= |raw| && raw[..|"="|] == "=");
   if tmp1 {
     var tmp2: SwiftTextIndex := SwiftTextIndex(raw, 1, 0);
@@ -1574,6 +1581,8 @@ method parseFormula(raw: SwiftText) returns (res0: SwiftResult<FormulaExpr, Shee
     assert 0 <= (second).offset <= (tmp5).offset <= |raw|;
     var tmp6: SwiftText := (raw)[(second).offset..(tmp5).offset];
     var tmp7: SwiftText := tmp6;
+    textOriginCounter0 := textOriginCounter0 + 1;
+    var tmp7_origin0: SwiftTextOrigin := textOriginCounter0;
     body := tmp7;
     textOriginCounter0 := textOriginCounter0 + 1;
     body_origin0 := textOriginCounter0;
