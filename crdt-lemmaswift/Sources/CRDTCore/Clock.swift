@@ -21,11 +21,14 @@ public struct Timestamp: Codable, Equatable, Hashable, Sendable {
     logical < other.logical || (logical == other.logical && replicaId < other.replicaId)
   }
 
+  //@ contract Given a valid timestamp and non-negative replicaId, returns a valid next Lamport timestamp strictly after self with logical == logical + 1 and the given replicaId.
   //@ verify
   //@ pure
   //@ requires isValid && replicaId >= 0
   //@ ensures \result.isValid
   //@ ensures isBefore(\result)
+  //@ ensures \result.logical == logical + 1
+  //@ ensures \result.replicaId == replicaId
   public func next(for replicaId: Int) -> Timestamp {
     Timestamp(logical: logical + 1, replicaId: replicaId)
   }

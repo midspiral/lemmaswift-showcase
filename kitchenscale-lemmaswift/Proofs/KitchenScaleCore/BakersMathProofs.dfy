@@ -124,6 +124,7 @@ lemma BakersMultiplierIdentity(h: Rational, s: Rational, e: Rational)
     var ed := e.denominator as real;
     var multDen := (hd * sd) * ed;
     var multNum := (hd * sd) * ed + ((h.numerator as real) * sd) * ed + ((s.numerator as real) * hd) * ed + ((e.numerator as real) * hd) * sd;
+    multDen != 0.0 &&
     multDen > 0.0 &&
     1.0 + RatVal(h) + RatVal(s) + RatVal(e) > 1.0 &&
     1.0 + RatVal(h) + RatVal(s) + RatVal(e) == multNum / multDen
@@ -210,7 +211,7 @@ lemma LevainSumReal(f: Rational, w: Rational, l: Rational)
   RealFracEqCross(fn * wd + wn * fd, fd * wd, ln, ld);
 }
 
-lemma MultiplierPositiveHelper(
+lemma {:isolate_assertions} MultiplierPositiveHelper(
   one: Rational,
   h: Rational,
   s: Rational,
@@ -232,7 +233,12 @@ lemma MultiplierPositiveHelper(
   RatValFromAdd(one, h, m1);
   RatValFromAdd(m1, s, m2);
   RatValFromAdd(m2, e, totalMult);
+  assert RatVal(one) == 1.0 && RatVal(h) > 0.0 && RatVal(s) >= 0.0 && RatVal(e) >= 0.0;
   assert RatVal(totalMult) > 1.0;
+  if totalMult.numerator <= 0 {
+    assert RatVal(totalMult) <= 0.0;
+    assert false;
+  }
 }
 
 lemma MulNonZeroImpliesSecondPos(a: Rational, b: Rational, prod: Rational)

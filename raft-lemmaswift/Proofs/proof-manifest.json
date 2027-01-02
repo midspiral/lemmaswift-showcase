@@ -6,15 +6,15 @@
       "compilation" : {
         "arguments" : [
           "-sdk",
-          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
           "-working-directory",
           "."
         ],
         "dependencyHashes" : {
-          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.json" : "0f3c1fc8bfe9a562bd8c9b60f6d0d7ea11b55e787441f2ddff4d08764b414a3b",
-          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.plist" : "8a8f1c2d5f35a67571b780501884a00202a9cf1d336e648f8d2bf66e536e3cdf"
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json" : "cfc042626fab6c51bb4eceb6f584015c0531d3decb7d0f0b8145f28a0b46c914",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.plist" : "eb1a84a21f5f446966fe08516c9d23d10ae4bfdfde4adcdce96f6e1d4dc6f6d6"
         },
-        "toolchain" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\nApple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)\nTarget: arm64-apple-macosx26.0"
+        "toolchain" : "/Library/Developer/CommandLineTools/usr/bin/swiftc\nApple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx26.0"
       },
       "configuration" : {
         "integerModel" : "mathematical",
@@ -32,23 +32,23 @@
         "textProfile" : "opaque"
       },
       "generatedHashes" : {
-        "Cluster.dfy" : "c29659713ce03440121d9c5795b0a7cfe13a48fa048ecc32cdaabd6e7a769539",
-        "RaftNode.dfy" : "d170e6ce2da6335bea5428835fdf5029c71d94f98139cabcb423e64d6241dbea",
-        "RaftTypes.dfy" : "532e9eeaa8fbd5bc6588526a52bef8f0c12445a65e5ed1644775e7b596346fe2",
+        "Cluster.dfy" : "29b3c1733fcd90bd7c7760601b736467de2f030e9becf2ae630b429f9b2e94c5",
+        "RaftNode.dfy" : "dd0ada02549dad107fb407ed7212343c7462bcb4db0454610abc0a3f19f81c06",
+        "RaftTypes.dfy" : "aafa2afb33f649ad7c87f93ac01828999dbc4f5d69019c8c39c8b9e5e5641f39",
         "__LemmaSwiftSupport.dfy" : "2378a3f2478bc32a94e0c87263b2ce8083f708aec4d86ef22c2093bff1b9eda4"
       },
       "projectHash" : "9fda7730507eb65a7e4dd3ebb83ac871ed0d39d1e707c72b1c385b3b99b0a289",
       "proofHashes" : {
-        "Cluster.dfy" : "c29659713ce03440121d9c5795b0a7cfe13a48fa048ecc32cdaabd6e7a769539",
-        "RaftNode.dfy" : "d170e6ce2da6335bea5428835fdf5029c71d94f98139cabcb423e64d6241dbea",
+        "Cluster.dfy" : "29b3c1733fcd90bd7c7760601b736467de2f030e9becf2ae630b429f9b2e94c5",
+        "RaftNode.dfy" : "dd0ada02549dad107fb407ed7212343c7462bcb4db0454610abc0a3f19f81c06",
         "RaftSafetyProofs.dfy" : "151fa641bc628dc33eebeca63ca88e604b5698e2d8218f6351a07a4b43dc6e85",
-        "RaftTypes.dfy" : "532e9eeaa8fbd5bc6588526a52bef8f0c12445a65e5ed1644775e7b596346fe2",
+        "RaftTypes.dfy" : "aafa2afb33f649ad7c87f93ac01828999dbc4f5d69019c8c39c8b9e5e5641f39",
         "__LemmaSwiftSupport.dfy" : "2378a3f2478bc32a94e0c87263b2ce8083f708aec4d86ef22c2093bff1b9eda4"
       },
       "sourceHashes" : {
-        "Cluster.swift" : "5130666ce5c8850f1fbd804f48202b59d5351b9edd3a4a86f02af3d9f45b8a75",
-        "RaftNode.swift" : "acb1a2c4072e1ea851efe76084fa2668605cbb18f2d6fab462fb3e06f638ee41",
-        "RaftTypes.swift" : "9aed4ad76c012c3634e47edd1cf4e49c30b7672c516ec535e9444bc8cf95b9fd"
+        "Cluster.swift" : "6769ffccb466e483e36a5663f370e9fa8adb7e9efe4ff9c7f18152a6a011bfc5",
+        "RaftNode.swift" : "4eb40d5fb6f1718272cfbce76e5f615b10f52d01939a51da735c57a5782b8733",
+        "RaftTypes.swift" : "54aa4c507a5e46df7573d1af25e15de4adfaeeb72b622c18fd97ef3b64769ac4"
       },
       "verified" : true
     }

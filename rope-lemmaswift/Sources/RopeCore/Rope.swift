@@ -7,8 +7,10 @@ public indirect enum Rope<Element: Equatable>: Equatable {
   case leaf([Element])
   case branch(left: Rope<Element>, right: Rope<Element>, leftWeight: Int, totalLength: Int, height: Int)
 
+  //@ contract Returns 0 for .empty, elements.count for .leaf, and the cached totalLength for .branch.
   //@ verify
   //@ pure
+  //@ ensures switch self { case .empty: \result == 0; case .leaf(let elements): \result == elements.count; case .branch(_, _, _, let totalLength, _): \result == totalLength }
   public var length: Int {
     switch self {
     case .empty:
@@ -20,8 +22,10 @@ public indirect enum Rope<Element: Equatable>: Equatable {
     }
   }
 
+  //@ contract Returns 0 for .empty, 1 for .leaf, and the cached height for .branch.
   //@ verify
   //@ pure
+  //@ ensures switch self { case .empty: \result == 0; case .leaf: \result == 1; case .branch(_, _, _, _, let h): \result == h }
   public var height: Int {
     switch self {
     case .empty:
@@ -33,8 +37,10 @@ public indirect enum Rope<Element: Equatable>: Equatable {
     }
   }
 
+  //@ contract Returns true if and only if the rope is .empty, a .leaf with empty elements, or a .branch with totalLength == 0.
   //@ verify
   //@ pure
+  //@ ensures switch self { case .empty: \result; case .leaf(let elements): \result == elements.isEmpty; case .branch(_, _, _, let totalLength, _): \result == (totalLength == 0) }
   public var isEmpty: Bool {
     switch self {
     case .empty:
@@ -46,8 +52,10 @@ public indirect enum Rope<Element: Equatable>: Equatable {
     }
   }
 
+  //@ contract Returns 0 for .empty or .leaf, and left.height - right.height for .branch.
   //@ verify
   //@ pure
+  //@ ensures switch self { case .empty, .leaf: \result == 0; case .branch(let left, let right, _, _, _): \result == left.height - right.height }
   public var balanceFactor: Int {
     switch self {
     case .empty:
@@ -106,8 +114,12 @@ public indirect enum Rope<Element: Equatable>: Equatable {
     }
   }
 
+  //@ contract Constructs a well-formed, balanced Rope from elements: .empty if elements is empty, or .leaf(elements) otherwise, with length == elements.count.
   //@ verify
   //@ pure
+  //@ ensures \result.isWellFormed && \result.isBalanced && \result.length == elements.count
+  //@ ensures elements.isEmpty ==> \result == .empty
+  //@ ensures !elements.isEmpty ==> \result == .leaf(elements)
   public static func fromArray(_ elements: [Element]) -> Rope<Element> {
     if elements.isEmpty {
       return .empty

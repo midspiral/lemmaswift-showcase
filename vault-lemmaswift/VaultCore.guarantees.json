@@ -1,0 +1,723 @@
+{
+  "target": "VaultCore",
+  "files": [
+    "Sources/VaultCore/ByteCodec.swift",
+    "Sources/VaultCore/Keyring.swift",
+    "Sources/VaultCore/VaultTypes.swift"
+  ],
+  "generated": "2027-01-02",
+  "assumesVerified": true,
+  "summary": {
+    "contracts": 35,
+    "confirmed": 35,
+    "disputed": 0,
+    "errors": 0,
+    "assumed": 0,
+    "assumedConfirmed": 0,
+    "assumedDisputed": 0,
+    "assumedErrors": 0,
+    "gaps": 0
+  },
+  "guarantees": [
+    {
+      "specId": "Data.packUInt32BE",
+      "declaration": "Data.packUInt32BE",
+      "kind": "function",
+      "file": "Sources/VaultCore/ByteCodec.swift",
+      "line": 26,
+      "assumed": false,
+      "requirement": "Packs a UInt32 into 4 zero-based big-endian bytes.",
+      "spec": {
+        "signature": "public static func packUInt32BE(_ value: UInt32) -> Data",
+        "requires": [],
+        "ensures": [
+          "\\result.count == 4",
+          "\\result.startIndex == 0",
+          "\\result[0] == UInt8((value >> 24) & 0xFF)",
+          "\\result[1] == UInt8((value >> 16) & 0xFF)",
+          "\\result[2] == UInt8((value >> 8) & 0xFF)",
+          "\\result[3] == UInt8(value & 0xFF)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For any UInt32 value, the returned Data is exactly 4 bytes, starts at index 0, and holds the value's bytes in big-endian order."
+    },
+    {
+      "specId": "Data.readUInt32BE",
+      "declaration": "Data.readUInt32BE",
+      "kind": "function",
+      "file": "Sources/VaultCore/ByteCodec.swift",
+      "line": 39,
+      "assumed": false,
+      "requirement": "Reads a big-endian UInt32 starting at non-negative offset relative to startIndex, or throws truncated when fewer than 4 bytes remain.",
+      "spec": {
+        "signature": "public func readUInt32BE(at offset: Int) throws(VaultError) -> UInt32",
+        "requires": [
+          "offset >= 0"
+        ],
+        "ensures": [
+          "offset + 4 > self.count ==> \\result == .failure(.truncated)",
+          "offset + 4 <= self.count ==> \\result == .success(UInt32(self[self.startIndex + offset]) * 16_777_216 + UInt32(self[self.startIndex + offset + 1]) * 65_536 + UInt32(self[self.startIndex + offset + 2]) * 256 + UInt32(self[self.startIndex + offset + 3]))"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For a non-negative offset, reading fails with .truncated if fewer than 4 bytes are available from that offset. Otherwise it succeeds with the big-endian value of the 4 bytes at positions offset to offset+3, counted from startIndex."
+    },
+    {
+      "specId": "Data.encodeVarintUInt32",
+      "declaration": "Data.encodeVarintUInt32",
+      "kind": "function",
+      "file": "Sources/VaultCore/ByteCodec.swift",
+      "line": 57,
+      "assumed": false,
+      "requirement": "Framing contract for encodeVarintUInt32: returns a zero-based 1-to-5 byte buffer where every leading byte has its continuation bit set (>= 0x80) and the final byte has its continuation bit clear (< 0x80).",
+      "spec": {
+        "signature": "public static func encodeVarintUInt32(_ value: UInt32) -> Data",
+        "requires": [],
+        "ensures": [
+          "1 <= \\result.count && \\result.count <= 5",
+          "\\result.startIndex == 0",
+          "forall(i, (0 <= i && i < \\result.count - 1) ==> \\result[\\result.startIndex + i] >= 0x80)",
+          "\\result[\\result.startIndex + \\result.count - 1] < 0x80"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The encoding of any UInt32 is 1 to 5 bytes starting at index 0. Every byte except the last is at least 0x80, and the last byte is below 0x80. Flag: nothing says the bytes encode the input value, so the output need not depend on it."
+    },
+    {
+      "specId": "Data.readVarintUInt32",
+      "declaration": "Data.readVarintUInt32",
+      "kind": "function",
+      "file": "Sources/VaultCore/ByteCodec.swift",
+      "line": 92,
+      "assumed": false,
+      "requirement": "Cursor-advance contract for readVarintUInt32: on success consumes 1 to 5 leading bytes from self (leaving self equal to the remaining suffix and advancing startIndex by the consumed count); on failure throws VaultError leaving self and startIndex unchanged.",
+      "spec": {
+        "signature": "public mutating func readVarintUInt32() throws(VaultError) -> UInt32",
+        "requires": [],
+        "ensures": [
+          "switch \\result { case .success: self.count < \\old(self).count && \\old(self).count - self.count <= 5 && self.startIndex == \\old(self).startIndex + (\\old(self).count - self.count) && self == \\old(self).dropFirst(\\old(self).count - self.count); case .failure: self == \\old(self) && self.startIndex == \\old(self).startIndex }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "A successful read consumes between 1 and 5 bytes from the front: the new data is the old data with those bytes dropped, and startIndex advances by the same amount. A failed read leaves the data and its startIndex unchanged. Flag: nothing constrains the returned integer or says when success or failure happens, so always failing would satisfy the contract."
+    },
+    {
+      "specId": "Data.toHexString",
+      "declaration": "Data.toHexString",
+      "kind": "function",
+      "file": "Sources/VaultCore/ByteCodec.swift",
+      "line": 133,
+      "assumed": false,
+      "requirement": "Length contract for toHexString: for up to 32768 bytes, returns a string of exact length self.count * 2.",
+      "spec": {
+        "signature": "public func toHexString() -> String",
+        "requires": [
+          "self.count <= 32768"
+        ],
+        "ensures": [
+          "\\result.count == self.count * 2"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For data of at most 32768 bytes, the returned string has twice as many characters as there are bytes. Flag: nothing says the characters are hexadecimal digits or relate to the byte values."
+    },
+    {
+      "specId": "Data.init?",
+      "declaration": "Data.init?",
+      "kind": "initializer",
+      "file": "Sources/VaultCore/ByteCodec.swift",
+      "line": 153,
+      "assumed": false,
+      "requirement": "Shape contract for init?(hexString:): for a string of length <= 65536, returns nil on odd-length inputs, and whenever non-nil returns zero-based Data with count * 2 == hexString.count.",
+      "spec": {
+        "signature": "public init?(hexString: String)",
+        "requires": [
+          "hexString.count <= 65536"
+        ],
+        "ensures": [
+          "switch \\result { case .some(let d): hexString.count % 2 == 0 && d.startIndex == 0 && d.count * 2 == hexString.count; case .none: true }"
+        ]
+      },
+      "status": "confirmed"
+    },
+    {
+      "specId": "Data.^",
+      "declaration": "Data.^",
+      "kind": "function",
+      "file": "Sources/VaultCore/ByteCodec.swift",
+      "line": 187,
+      "assumed": false,
+      "requirement": "Returns byte-wise XOR of two equal-length Data buffers as zero-based Data, or throws when their lengths differ.",
+      "spec": {
+        "signature": "public static func ^ (lhs: Data, rhs: Data) throws -> Data",
+        "requires": [],
+        "ensures": [
+          "switch \\result { case .success(let out): lhs.count == rhs.count && out.startIndex == 0 && out.count == lhs.count && forall(i, (0 <= i && i < lhs.count) ==> out[i] == (lhs[lhs.startIndex + i] ^ rhs[rhs.startIndex + i])); case .failure: lhs.count != rhs.count }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "XOR succeeds only when both inputs have equal length, producing data of that length, starting at index 0, whose i-th byte is the XOR of the i-th bytes of the inputs (each counted from its own startIndex). It fails only when the lengths differ."
+    },
+    {
+      "specId": "Data.deriveKeystream",
+      "declaration": "Data.deriveKeystream",
+      "kind": "function",
+      "file": "Sources/VaultCore/ByteCodec.swift",
+      "line": 199,
+      "assumed": false,
+      "requirement": "Length contract for deriveKeystream: for count in 0...65536, returns zero-based Data of exact length count.",
+      "spec": {
+        "signature": "public static func deriveKeystream(seed: UInt32, nonce: UInt32, count: Int) -> Data",
+        "requires": [
+          "count >= 0 && count <= 65536"
+        ],
+        "ensures": [
+          "\\result.startIndex == 0",
+          "\\result.count == count"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For a count between 0 and 65536, the result starts at index 0 and has exactly count bytes. Flag: nothing constrains the byte contents or their dependence on seed or nonce, so all zeros would satisfy it."
+    },
+    {
+      "specId": "SealedEnvelope.seal",
+      "declaration": "SealedEnvelope.seal",
+      "kind": "function",
+      "file": "Sources/VaultCore/ByteCodec.swift",
+      "line": 248,
+      "assumed": false,
+      "requirement": "Header and capacity contract for seal: succeeds iff payload.count <= 65536, returning zero-based wire Data of length >= 14 + payload.count starting with magic bytes 0x56 0x4C 0x54 0x31 and suite.rawValue at byte 4; throws payloadTooLarge iff payload.count > 65536.",
+      "spec": {
+        "signature": "public static func seal(\n    payload: Data,\n    suite: CipherSuite,\n    seed: UInt32,\n    nonce: UInt32\n  ) throws(VaultError) -> Data",
+        "requires": [],
+        "ensures": [
+          "switch \\result { case .success(let wire): payload.count <= 65536 && wire.startIndex == 0 && wire.count >= 14 + payload.count && wire[0] == 0x56 && wire[1] == 0x4C && wire[2] == 0x54 && wire[3] == 0x31 && wire[4] == suite.rawValue; case .failure(let err): payload.count > 65536 && err == .payloadTooLarge }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Sealing succeeds only for payloads of at most 65536 bytes, giving output that starts at index 0, is at least 14 bytes longer than the payload, begins with 0x56 0x4C 0x54 0x31 (ASCII 'VLT1'), and has the suite's raw value as byte 4. It fails only for payloads over 65536 bytes, with .payloadTooLarge. Flag: nothing says how the payload, seed or nonce affect the rest of the output, and there is no upper bound on its length."
+    },
+    {
+      "specId": "SealedEnvelope.open",
+      "declaration": "SealedEnvelope.open",
+      "kind": "function",
+      "file": "Sources/VaultCore/ByteCodec.swift",
+      "line": 294,
+      "assumed": false,
+      "requirement": "Bounds and header-rejection contract for open: wires shorter than 14 bytes always throw .truncated; on success wire has at least 14 bytes and the returned payload is zero-based with count <= 65536 (may throw VaultError for other failures).",
+      "spec": {
+        "signature": "public static func open(_ wire: Data, seed: UInt32) throws(VaultError) -> OpenedEnvelope",
+        "requires": [],
+        "ensures": [
+          "switch \\result { case .success(let opened): wire.count >= 14 && opened.payload.startIndex == 0 && opened.payload.count <= 65536; case .failure(let err): wire.count < 14 ==> err == .truncated }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "If opening succeeds, the input was at least 14 bytes and the opened payload starts at index 0 and is at most 65536 bytes. If it fails on an input shorter than 14 bytes, the error is .truncated. Flag: no condition ever requires success, there is no round-trip with seal, no integrity or seed check is stated, and errors for inputs of 14 bytes or more are unconstrained."
+    },
+    {
+      "specId": "SealedEnvelope.openUntyped",
+      "declaration": "SealedEnvelope.openUntyped",
+      "kind": "function",
+      "file": "Sources/VaultCore/ByteCodec.swift",
+      "line": 349,
+      "assumed": false,
+      "requirement": "Bounds contract for openUntyped: if opening succeeds, wire has at least 14 bytes and the returned payload is zero-based with count <= 65536 (may throw on failure).",
+      "spec": {
+        "signature": "public static func openUntyped(_ wire: Data, seed: UInt32) throws -> OpenedEnvelope",
+        "requires": [],
+        "ensures": [
+          "switch \\result { case .success(let opened): wire.count >= 14 && opened.payload.startIndex == 0 && opened.payload.count <= 65536; case .failure: true }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "If opening succeeds, the input was at least 14 bytes and the payload starts at index 0 and is at most 65536 bytes. Failure is unconstrained. Flag: always failing would satisfy the contract, and nothing links this function's behavior to open."
+    },
+    {
+      "specId": "SealedEnvelope.tryOpenPayload",
+      "declaration": "SealedEnvelope.tryOpenPayload",
+      "kind": "function",
+      "file": "Sources/VaultCore/ByteCodec.swift",
+      "line": 361,
+      "assumed": false,
+      "requirement": "Bounds contract for tryOpenPayload: whenever a non-nil payload is returned, it is zero-based with count <= 65536 (may return nil on failure).",
+      "spec": {
+        "signature": "public static func tryOpenPayload(_ wire: Data, seed: UInt32) -> Data?",
+        "requires": [],
+        "ensures": [
+          "switch \\result { case .some(let p): p.startIndex == 0 && p.count <= 65536; case .none: true }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "If a payload is returned, it starts at index 0 and is at most 65536 bytes. Returning nil is always allowed. Flag: always returning nil would satisfy it, and unlike open, success does not even imply that the input was at least 14 bytes."
+    },
+    {
+      "specId": "SealedEnvelope.verifyIntegrity",
+      "declaration": "SealedEnvelope.verifyIntegrity",
+      "kind": "function",
+      "file": "Sources/VaultCore/ByteCodec.swift",
+      "line": 371,
+      "assumed": false,
+      "requirement": "Short-wire rejection contract for verifyIntegrity: always returns false when wire.count < 14.",
+      "spec": {
+        "signature": "public static func verifyIntegrity(_ wire: Data, seed: UInt32) -> Bool",
+        "requires": [],
+        "ensures": [
+          "wire.count < 14 ==> !\\result"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Integrity verification returns false for any input shorter than 14 bytes. Flag: nothing is said about inputs of 14 bytes or more, so always returning false would satisfy it, and tampering detection is not specified."
+    },
+    {
+      "specId": "VaultKeyring.isValid",
+      "declaration": "VaultKeyring.isValid",
+      "kind": "computedProperty",
+      "file": "Sources/VaultCore/Keyring.swift",
+      "line": 13,
+      "assumed": false,
+      "requirement": "Returns true if and only if nonceRange is non-empty, activeIds and revokedIds are disjoint, and both are subsets of records.keys.",
+      "spec": {
+        "signature": "public var isValid: Bool",
+        "requires": [],
+        "ensures": [
+          "\\result == (nonceRange.lowerBound <= nonceRange.upperBound && activeIds.isDisjoint(with: revokedIds) && activeIds.isSubset(of: Set<UUID>(records.keys)) && revokedIds.isSubset(of: Set<UUID>(records.keys)))"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "isValid is true exactly when the nonce range's lower bound is at most its upper bound, no ID is both active and revoked, every active ID has a record, and every revoked ID has a record. Flag: this is a definition, and the first condition is always true for a Swift ClosedRange."
+    },
+    {
+      "specId": "VaultKeyring.init?",
+      "declaration": "VaultKeyring.init?",
+      "kind": "initializer",
+      "file": "Sources/VaultCore/Keyring.swift",
+      "line": 24,
+      "assumed": false,
+      "requirement": "Creates a valid empty VaultKeyring with nonceRange minNonce...maxNonce when minNonce <= maxNonce, or returns nil when minNonce > maxNonce.",
+      "spec": {
+        "signature": "public init?(minNonce: UInt32, maxNonce: UInt32)",
+        "requires": [],
+        "ensures": [
+          "switch \\result { case .some(let kr): kr.isValid && kr.records.isEmpty && kr.activeIds.isEmpty && kr.revokedIds.isEmpty && kr.nonceRange.lowerBound == minNonce && kr.nonceRange.upperBound == maxNonce; case .none: minNonce > maxNonce }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "A successfully created keyring is valid, has no records, active IDs or revoked IDs, and has nonce bounds minNonce and maxNonce. Nil is returned only if minNonce > maxNonce."
+    },
+    {
+      "specId": "VaultKeyring.enroll",
+      "declaration": "VaultKeyring.enroll",
+      "kind": "function",
+      "file": "Sources/VaultCore/Keyring.swift",
+      "line": 41,
+      "assumed": false,
+      "requirement": "Enrolls a new key into a valid keyring, preserving validity and revokedIds; on success stores the record with all provided fields and activates id (leaving existing record keys in place); rejects revoked IDs with keyRevoked, duplicate IDs with keyAlreadyExists, and deadline overflow with deadlineOverflow without modifying state.",
+      "spec": {
+        "signature": "public mutating func enroll(\n    id: UUID,\n    seed: UInt32,\n    role: EnvelopeRole,\n    label: String,\n    createdAt: VaultTimestamp,\n    ttlSeconds: UInt64,\n    maxPayloadBytes: Int\n  ) throws(VaultError)",
+        "requires": [
+          "isValid",
+          "records.count < 1_000_000 && activeIds.count < 1_000_000",
+          "createdAt.isNormalized",
+          "maxPayloadBytes >= 0 && maxPayloadBytes <= 65536"
+        ],
+        "ensures": [
+          "isValid",
+          "revokedIds == \\old(self).revokedIds",
+          "switch \\result { case .success: !\\old(self).revokedIds.contains(id) && !\\old(self).activeIds.contains(id) && \\old(self).records[id] == nil && createdAt.deadlineSeconds(after: ttlSeconds) != nil; case .failure(let err): (\\old(self).revokedIds.contains(id) && err == .keyRevoked) || (!\\old(self).revokedIds.contains(id) && (\\old(self).activeIds.contains(id) || \\old(self).records[id] != nil) && err == .keyAlreadyExists) || (!\\old(self).revokedIds.contains(id) && !\\old(self).activeIds.contains(id) && \\old(self).records[id] == nil && createdAt.deadlineSeconds(after: ttlSeconds) == nil && err == .deadlineOverflow) }",
+          "switch \\result { case .success: activeIds == \\old(self).activeIds.union([id]) && !revokedIds.contains(id) && records[id] != nil && records[id]!.keyId == id && records[id]!.seed == seed && records[id]!.role == role && records[id]!.label == label && records[id]!.createdAt == createdAt && records[id]!.expiresAtSeconds == createdAt.deadlineSeconds(after: ttlSeconds)! && records[id]!.maxPayloadBytes == maxPayloadBytes && Set<UUID>(records.keys) == Set<UUID>(\\old(self).records.keys).union([id]); case .failure: self == \\old(self) }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Starting from a valid keyring within size limits, enroll keeps it valid and leaves the revoked set unchanged. It succeeds only if the ID was not revoked, not active and had no record, and the deadline does not overflow. Success adds the ID to the active set and creates a record with the given fields and computed expiry. Failure changes nothing and reports .keyRevoked, then .keyAlreadyExists, then .deadlineOverflow in that priority. Flag: on success, nothing says other IDs' records keep their contents (only the key set is constrained) or that nonceRange is unchanged."
+    },
+    {
+      "specId": "VaultKeyring.revoke",
+      "declaration": "VaultKeyring.revoke",
+      "kind": "function",
+      "file": "Sources/VaultCore/Keyring.swift",
+      "line": 84,
+      "assumed": false,
+      "requirement": "Permanently revokes exactly the known IDs in ids on a valid keyring, preserving validity, records, and all unrequested keys' active/revoked status while removing specified IDs from activeIds and adding known ones to revokedIds.",
+      "spec": {
+        "signature": "public mutating func revoke(ids: [UUID])",
+        "requires": [
+          "isValid",
+          "records.count < 1_000_000 && revokedIds.count < 1_000_000 && ids.count < 1_000_000"
+        ],
+        "ensures": [
+          "isValid",
+          "records == \\old(self).records",
+          "revokedIds == \\old(self).revokedIds.union(Set<UUID>(ids).intersection(Set<UUID>(records.keys)))",
+          "activeIds == \\old(self).activeIds.subtracting(Set<UUID>(ids))",
+          "\\old(self).revokedIds.isSubset(of: revokedIds)",
+          "activeIds.isDisjoint(with: revokedIds)",
+          "forall(i, (0 <= i && i < ids.count) ==> !activeIds.contains(ids[i]))",
+          "forall(i, (0 <= i && i < ids.count) ==> (records[ids[i]] != nil ==> revokedIds.contains(ids[i])))"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Revoking a list of IDs in a valid keyring keeps it valid and leaves records unchanged. Listed IDs that have records are added to the revoked set, all listed IDs are removed from the active set, and previously revoked IDs stay revoked. IDs without records are not added to the revoked set. The remaining clauses restate consequences of these. nonceRange is not mentioned."
+    },
+    {
+      "specId": "VaultKeyring.mintNonce",
+      "declaration": "VaultKeyring.mintNonce",
+      "kind": "function",
+      "file": "Sources/VaultCore/Keyring.swift",
+      "line": 102,
+      "assumed": false,
+      "requirement": "Range-bound contract for mintNonce: returns a UInt32 nonce within nonceRange for a valid keyring (randomness is not proven formally).",
+      "spec": {
+        "signature": "public func mintNonce() -> UInt32",
+        "requires": [
+          "isValid"
+        ],
+        "ensures": [
+          "nonceRange.contains(\\result)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "On a valid keyring, the returned nonce lies within the keyring's nonce range. Flag: no uniqueness, freshness or randomness is claimed, so always returning the lower bound would satisfy it."
+    },
+    {
+      "specId": "VaultKeyring.totalActiveBudget",
+      "declaration": "VaultKeyring.totalActiveBudget",
+      "kind": "function",
+      "file": "Sources/VaultCore/Keyring.swift",
+      "line": 112,
+      "assumed": false,
+      "requirement": "Bounds contract for totalActiveBudget: on a valid keyring with at most 1024 ids, returns a non-negative integer bounded above by ids.count * 65536.",
+      "spec": {
+        "signature": "public func totalActiveBudget(ids: [UUID], now: VaultTimestamp) -> Int",
+        "requires": [
+          "isValid",
+          "ids.count <= 1024"
+        ],
+        "ensures": [
+          "\\result >= 0",
+          "\\result <= ids.count * 65536"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For a valid keyring and at most 1024 IDs, the total is between 0 and 65536 times the number of IDs listed. Flag: nothing says it sums the budgets of active or unexpired keys; 'active', 'now' and the records do not appear in the guarantee, and returning 0 would satisfy it."
+    },
+    {
+      "specId": "VaultKeyring.cappedBudgetSum",
+      "declaration": "VaultKeyring.cappedBudgetSum",
+      "kind": "function",
+      "file": "Sources/VaultCore/Keyring.swift",
+      "line": 150,
+      "assumed": false,
+      "requirement": "Computes the exact saturating UInt16 sum of budgets capped at 65535, matching saturatingSum(budgets).",
+      "spec": {
+        "signature": "public static func cappedBudgetSum(_ budgets: [UInt16]) -> UInt16",
+        "requires": [],
+        "ensures": [
+          "\\result == VaultKeyring.saturatingSum(budgets)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The result equals VaultKeyring.saturatingSum applied to the same budgets. The actual saturation or cap behavior depends on saturatingSum, whose contract is not shown."
+    },
+    {
+      "specId": "VaultKeyring.filterActive",
+      "declaration": "VaultKeyring.filterActive",
+      "kind": "function",
+      "file": "Sources/VaultCore/Keyring.swift",
+      "line": 171,
+      "assumed": false,
+      "requirement": "Filters candidates to exactly those elements present in activeIds (matching candidates.filter { activeIds.contains($0) }), with count <= candidates.count.",
+      "spec": {
+        "signature": "public func filterActive(candidates: [UUID]) -> [UUID]",
+        "requires": [
+          "isValid"
+        ],
+        "ensures": [
+          "\\result == candidates.filter { activeIds.contains($0) }",
+          "\\result.count <= candidates.count"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "On a valid keyring, the result is exactly the candidates that are in the active set, keeping their order and duplicates, so it is no longer than the input. The length bound follows from the first clause."
+    },
+    {
+      "specId": "VaultKeyring.canonicalPairFingerprint",
+      "declaration": "VaultKeyring.canonicalPairFingerprint",
+      "kind": "function",
+      "file": "Sources/VaultCore/Keyring.swift",
+      "line": 182,
+      "assumed": false,
+      "requirement": "Returns an order-independent colon-joined fingerprint of two strings (each length <= 1024), putting the lexicographically smaller string first.",
+      "spec": {
+        "signature": "public static func canonicalPairFingerprint(_ a: String, _ b: String) -> String",
+        "requires": [
+          "a.count <= 1024 && b.count <= 1024"
+        ],
+        "ensures": [
+          "\\result.count == a.count + b.count + 1",
+          "a <= b ==> \\result == a + \":\" + b",
+          "b < a ==> \\result == b + \":\" + a"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For two strings of at most 1024 characters each, the result joins them with ':' with the smaller (or, if a <= b, a) first, and its length is the sum of their lengths plus 1. Flag: under real Swift grapheme counting, the length clause can fail, for example when the second string starts with a combining mark that merges with ':'."
+    },
+    {
+      "specId": "CipherSuite.fixedHeaderBytes",
+      "declaration": "CipherSuite.fixedHeaderBytes",
+      "kind": "computedProperty",
+      "file": "Sources/VaultCore/VaultTypes.swift",
+      "line": 27,
+      "assumed": false,
+      "requirement": "Returns the fixed envelope header size of 13 bytes.",
+      "spec": {
+        "signature": "public var fixedHeaderBytes: Int",
+        "requires": [],
+        "ensures": [
+          "\\result == 13"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Every cipher suite reports 13 fixed header bytes. This only pins a constant; nothing here ties it to the format produced by seal."
+    },
+    {
+      "specId": "CipherSuite.requiresStrictTag",
+      "declaration": "CipherSuite.requiresStrictTag",
+      "kind": "computedProperty",
+      "file": "Sources/VaultCore/VaultTypes.swift",
+      "line": 35,
+      "assumed": false,
+      "requirement": "Returns true if and only if this cipher suite is .authenticated.",
+      "spec": {
+        "signature": "public var requiresStrictTag: Bool",
+        "requires": [],
+        "ensures": [
+          "\\result == (self == .authenticated)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "A suite requires a strict tag exactly when it is the .authenticated suite. This is a definitional property and does not say that any operation enforces it."
+    },
+    {
+      "specId": "VaultTimestamp.isNormalized",
+      "declaration": "VaultTimestamp.isNormalized",
+      "kind": "computedProperty",
+      "file": "Sources/VaultCore/VaultTypes.swift",
+      "line": 69,
+      "assumed": false,
+      "requirement": "Returns true if and only if nanos is strictly less than 1,000,000,000.",
+      "spec": {
+        "signature": "public var isNormalized: Bool",
+        "requires": [],
+        "ensures": [
+          "\\result == (nanos < 1_000_000_000)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "A timestamp is normalized exactly when its nanos field is below 1,000,000,000. This is a definition."
+    },
+    {
+      "specId": "VaultTimestamp.init?",
+      "declaration": "VaultTimestamp.init?",
+      "kind": "initializer",
+      "file": "Sources/VaultCore/VaultTypes.swift",
+      "line": 76,
+      "assumed": false,
+      "requirement": "Constructs a normalized VaultTimestamp with the given seconds and nanos when nanos < 1,000,000,000, or returns nil otherwise.",
+      "spec": {
+        "signature": "public init?(seconds: UInt64, nanos: UInt32)",
+        "requires": [],
+        "ensures": [
+          "switch \\result { case .some(let ts): ts.seconds == seconds && ts.nanos == nanos && ts.isNormalized; case .none: nanos >= 1_000_000_000 }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Construction returns a normalized timestamp holding the given seconds and nanos, and returns nil only if nanos is 1,000,000,000 or more. So it succeeds exactly when nanos is below that bound."
+    },
+    {
+      "specId": "VaultTimestamp.<",
+      "declaration": "VaultTimestamp.<",
+      "kind": "function",
+      "file": "Sources/VaultCore/VaultTypes.swift",
+      "line": 88,
+      "assumed": false,
+      "requirement": "Orders VaultTimestamps chronologically by seconds first, then by nanos.",
+      "spec": {
+        "signature": "public static func < (lhs: VaultTimestamp, rhs: VaultTimestamp) -> Bool",
+        "requires": [],
+        "ensures": [
+          "\\result == (lhs.seconds < rhs.seconds || (lhs.seconds == rhs.seconds && lhs.nanos < rhs.nanos))"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "lhs is less than rhs exactly when its seconds are smaller, or the seconds are equal and its nanos are smaller (lexicographic order). This defines the operator."
+    },
+    {
+      "specId": "VaultTimestamp.earliest",
+      "declaration": "VaultTimestamp.earliest",
+      "kind": "function",
+      "file": "Sources/VaultCore/VaultTypes.swift",
+      "line": 101,
+      "assumed": false,
+      "requirement": "Returns the earlier of two normalized VaultTimestamps.",
+      "spec": {
+        "signature": "public static func earliest(_ lhs: VaultTimestamp, _ rhs: VaultTimestamp) -> VaultTimestamp",
+        "requires": [
+          "lhs.isNormalized && rhs.isNormalized"
+        ],
+        "ensures": [
+          "\\result == (lhs <= rhs ? lhs : rhs)",
+          "\\result <= lhs && \\result <= rhs"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For two normalized timestamps, the result is lhs if lhs <= rhs and otherwise rhs, and it is less than or equal to both. The second clause follows from the first given a total order."
+    },
+    {
+      "specId": "VaultTimestamp.latest",
+      "declaration": "VaultTimestamp.latest",
+      "kind": "function",
+      "file": "Sources/VaultCore/VaultTypes.swift",
+      "line": 111,
+      "assumed": false,
+      "requirement": "Returns the later of two normalized VaultTimestamps.",
+      "spec": {
+        "signature": "public static func latest(_ lhs: VaultTimestamp, _ rhs: VaultTimestamp) -> VaultTimestamp",
+        "requires": [
+          "lhs.isNormalized && rhs.isNormalized"
+        ],
+        "ensures": [
+          "\\result == (lhs >= rhs ? lhs : rhs)",
+          "lhs <= \\result && rhs <= \\result"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For two normalized timestamps, the result is lhs if lhs >= rhs and otherwise rhs, and both inputs are less than or equal to it. The second clause follows from the first given a total order."
+    },
+    {
+      "specId": "VaultTimestamp.deadlineSeconds",
+      "declaration": "VaultTimestamp.deadlineSeconds",
+      "kind": "function",
+      "file": "Sources/VaultCore/VaultTypes.swift",
+      "line": 119,
+      "assumed": false,
+      "requirement": "Returns seconds + ttlSeconds when the sum fits in UInt64, or nil on UInt64 overflow.",
+      "spec": {
+        "signature": "public func deadlineSeconds(after ttlSeconds: UInt64) -> UInt64?",
+        "requires": [],
+        "ensures": [
+          "switch \\result { case .some(let d): d == seconds + ttlSeconds; case .none: seconds + ttlSeconds > 18_446_744_073_709_551_615 }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "If a deadline is returned, it is exactly seconds plus ttlSeconds. Nil is returned only if that sum exceeds the maximum UInt64. The nanos field is not considered."
+    },
+    {
+      "specId": "KeyRecord.init",
+      "declaration": "KeyRecord.init",
+      "kind": "initializer",
+      "file": "Sources/VaultCore/VaultTypes.swift",
+      "line": 149,
+      "assumed": false,
+      "requirement": "Initializes a KeyRecord with normalized createdAt, expiresAtSeconds >= createdAt.seconds, and maxPayloadBytes in 0...65536, storing all provided fields.",
+      "spec": {
+        "signature": "public init(\n    keyId: UUID,\n    seed: UInt32,\n    role: EnvelopeRole,\n    label: String,\n    createdAt: VaultTimestamp,\n    expiresAtSeconds: UInt64,\n    maxPayloadBytes: Int = 4096\n  )",
+        "requires": [
+          "createdAt.isNormalized",
+          "expiresAtSeconds >= createdAt.seconds",
+          "maxPayloadBytes >= 0 && maxPayloadBytes <= 65536"
+        ],
+        "ensures": [
+          "\\result.keyId == keyId",
+          "\\result.seed == seed",
+          "\\result.role == role",
+          "\\result.label == label",
+          "\\result.createdAt == createdAt",
+          "\\result.expiresAtSeconds == expiresAtSeconds",
+          "\\result.maxPayloadBytes == maxPayloadBytes"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Given a normalized creation time, an expiry not before the creation seconds, and a payload limit from 0 to 65536, every field of the new record equals the corresponding argument. The preconditions are not restated as record invariants."
+    },
+    {
+      "specId": "KeyRecord.isUnexpired",
+      "declaration": "KeyRecord.isUnexpired",
+      "kind": "function",
+      "file": "Sources/VaultCore/VaultTypes.swift",
+      "line": 171,
+      "assumed": false,
+      "requirement": "Returns true if and only if now.seconds is at most expiresAtSeconds.",
+      "spec": {
+        "signature": "public func isUnexpired(at now: VaultTimestamp) -> Bool",
+        "requires": [],
+        "ensures": [
+          "\\result == (now.seconds <= expiresAtSeconds)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "A record is unexpired exactly when the current time's seconds are at most expiresAtSeconds. The expiry second itself counts as unexpired, nanos are ignored, and revocation is not considered."
+    },
+    {
+      "specId": "EnvelopeReceipt.matchesTag",
+      "declaration": "EnvelopeReceipt.matchesTag",
+      "kind": "function",
+      "file": "Sources/VaultCore/VaultTypes.swift",
+      "line": 199,
+      "assumed": false,
+      "requirement": "Returns true if and only if this receipt's tag equals expected.",
+      "spec": {
+        "signature": "public func matchesTag(_ expected: Tag) -> Bool",
+        "requires": [],
+        "ensures": [
+          "\\result == (self.tag == expected)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The result is true exactly when the receipt's tag equals the expected tag. This is definitional and claims nothing about constant-time comparison or authenticity."
+    },
+    {
+      "specId": "isActionAllowed",
+      "declaration": "isActionAllowed",
+      "kind": "function",
+      "file": "Sources/VaultCore/VaultTypes.swift",
+      "line": 211,
+      "assumed": false,
+      "requirement": "Authorizes VaultAction by role: revoked roles are always denied, owners are always allowed, editors can read and seal only, and viewers can only read.",
+      "spec": {
+        "signature": "public func isActionAllowed(role: EnvelopeRole, action: VaultAction) -> Bool",
+        "requires": [],
+        "ensures": [
+          "role == .revoked ==> !\\result",
+          "role == .owner ==> \\result",
+          "role == .editor ==> (\\result == (action == .read || action == .seal))",
+          "role == .viewer ==> (\\result == (action == .read))"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The revoked role is allowed nothing, the owner role everything, the editor role exactly read and seal, and the viewer role exactly read."
+    },
+    {
+      "specId": "batchAuthorize",
+      "declaration": "batchAuthorize",
+      "kind": "function",
+      "file": "Sources/VaultCore/VaultTypes.swift",
+      "line": 233,
+      "assumed": false,
+      "requirement": "Evaluates isActionAllowed for each role in roles against action, returning an array of matching length with element-wise authorization results.",
+      "spec": {
+        "signature": "public func batchAuthorize(roles: [EnvelopeRole], action: VaultAction) -> [Bool]",
+        "requires": [],
+        "ensures": [
+          "\\result.count == roles.count",
+          "forall(i, (0 <= i && i < roles.count) ==> \\result[i] == isActionAllowed(role: roles[i], action: action))"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The result has one Boolean per input role, in order, each equal to isActionAllowed for that role and the given action."
+    }
+  ],
+  "assumed": [],
+  "gaps": []
+}

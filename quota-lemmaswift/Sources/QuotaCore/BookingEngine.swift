@@ -7,6 +7,7 @@ extension BookingState {
     return BookingState(slots: [:], bookings: [])
   }
 
+  //@ contract Returns the number of bookings in this state matching slotId.
   //@ verify
   //@ pure
   //@ ensures \result == self.bookings.filter { $0.slotId == slotId }.count
@@ -53,6 +54,7 @@ extension BookingState {
   }
 
   // Core pure reducer: returns (nextState, effects) tuple while preserving isValid!
+  //@ contract Applies action to a valid booking state and returns a valid next state together with its effects.
   //@ verify
   //@ pure
   //@ requires self.isValid
@@ -155,15 +157,19 @@ public func allCapacitiesRespected(slots: [String: Slot], bookings: [Booking]) -
 }
 
 // Imperative `for` loop with `+=` and `//@ ghost` variable proving agreement with filter count.
+//@ contract Counts bookings matching slotId, returning the exact count matching bookings.filter { $0.slotId == slotId }.count.
 //@ verify
 //@ ensures \result >= 0
 //@ ensures \result <= bookings.count
+//@ ensures \result == bookings.filter { $0.slotId == slotId }.count
 public func countConfirmedImperative(bookings: [Booking], slotId: String) -> Int {
   var total = 0
   //@ ghost let seen = 0
+  //@ assert Array(bookings[0..<bookings.count]) == bookings
   for i in 0..<bookings.count {
     //@ invariant 0 <= total && total <= i
     //@ invariant seen == i
+    //@ invariant total + Array(bookings[i..<bookings.count]).filter { $0.slotId == slotId }.count == bookings.filter { $0.slotId == slotId }.count
     if bookings[i].slotId == slotId {
       total += 1
     }
@@ -173,6 +179,7 @@ public func countConfirmedImperative(bookings: [Booking], slotId: String) -> Int
 }
 
 // Batch replay using `for action in actions`: preserves `isValid` across any action sequence!
+//@ contract Replays a sequence of actions starting from a valid initial booking state, preserving isValid on the final state.
 //@ verify
 //@ requires initial.isValid
 //@ ensures \result.isValid

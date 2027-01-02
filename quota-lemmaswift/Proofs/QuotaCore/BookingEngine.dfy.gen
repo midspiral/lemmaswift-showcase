@@ -374,10 +374,12 @@ by method {
 method countConfirmedImperative(bookings: seq<Booking>, slotId: SwiftText) returns (res0: int)
   ensures (res0 >= 0)
   ensures (res0 <= |bookings|)
+  ensures (res0 == |SeqFilter(bookings, (x0: Booking) => ((x0).slotId == slotId))|)
 {
   var tmp1: int := 0;
   var total: int := tmp1;
   ghost var seen: int := 0;
+  assert (bookings[0..|bookings|] == bookings);
   var tmp2: int := 0;
   var tmp3: int := |bookings|;
   assert tmp2 <= tmp3;
@@ -386,6 +388,7 @@ method countConfirmedImperative(bookings: seq<Booking>, slotId: SwiftText) retur
   for i: int := tmp4 to tmp5
     invariant ((0 <= total) && (total <= i))
     invariant (seen == i)
+    invariant ((total + |SeqFilter(bookings[i..|bookings|], (x0: Booking) => ((x0).slotId == slotId))|) == |SeqFilter(bookings, (x0: Booking) => ((x0).slotId == slotId))|)
   {
     assert 0 <= i < |bookings|;
     var tmp6: Booking := bookings[i];

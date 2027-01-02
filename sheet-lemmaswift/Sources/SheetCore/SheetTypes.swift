@@ -35,6 +35,7 @@ public struct CellRef: Equatable, Hashable, Comparable, Sendable {
   public let col: UInt8
   public let row: UInt16
 
+  //@ contract Returns true if and only if col is in 0..<26 and row is in 1...999.
   //@ verify
   //@ pure
   //@ ensures \result == (col < 26 && row >= 1 && row <= 999)
@@ -42,6 +43,7 @@ public struct CellRef: Equatable, Hashable, Comparable, Sendable {
     return col < CellRef.maxColumns && row >= 1 && row <= CellRef.maxRows
   }
 
+  //@ contract Initializes a CellRef directly with the given col and row without bounds validation.
   //@ verify
   //@ pure
   //@ ensures \result.col == col && \result.row == row
@@ -50,6 +52,7 @@ public struct CellRef: Equatable, Hashable, Comparable, Sendable {
     self.row = row
   }
 
+  //@ contract Returns a valid CellRef with the given col and row when col < 26 and 1 <= row <= 999, or nil otherwise.
   //@ verify
   //@ ensures switch \result { case .some(let ref): ref.col == col && ref.row == row && ref.isValid; case .none: col >= 26 || row < 1 || row > 999 }
   public init?(col: UInt8, row: UInt16) {
@@ -60,6 +63,7 @@ public struct CellRef: Equatable, Hashable, Comparable, Sendable {
     self.row = row
   }
 
+  //@ contract Orders CellRefs lexicographically by row first, then by column.
   //@ verify
   //@ pure
   //@ ensures \result == (lhs.row < rhs.row || (lhs.row == rhs.row && lhs.col < rhs.col))
@@ -81,9 +85,10 @@ public struct CellRef: Equatable, Hashable, Comparable, Sendable {
     return letters[Int(col)]
   }
 
+  //@ contract Maps an uppercase ASCII letter A-Z to its 0-based column index 0..<26 whose columnLetter matches ch, returning nil for any character other than A-Z.
   //@ verify
   //@ pure
-  //@ ensures switch \result { case .some(let c): c < 26 && CellRef.columnLetter(c) == ch; case .none: true }
+  //@ ensures switch \result { case .some(let c): c < 26 && CellRef.columnLetter(c) == ch; case .none: ch != "A" && ch != "B" && ch != "C" && ch != "D" && ch != "E" && ch != "F" && ch != "G" && ch != "H" && ch != "I" && ch != "J" && ch != "K" && ch != "L" && ch != "M" && ch != "N" && ch != "O" && ch != "P" && ch != "Q" && ch != "R" && ch != "S" && ch != "T" && ch != "U" && ch != "V" && ch != "W" && ch != "X" && ch != "Y" && ch != "Z" }
   public static func columnIndex(_ ch: Character) -> UInt8? {
     if ch == "A" { return 0 }
     if ch == "B" { return 1 }
@@ -122,10 +127,14 @@ public struct CellRef: Equatable, Hashable, Comparable, Sendable {
     return digits[Int(digit)]
   }
 
+  //@ contract Formats a valid CellRef as a string of length 2 to 4 (2 for rows 1...9, 3 for 10...99, 4 for 100...999) starting with CellRef.columnLetter(col).
   //@ verify
   //@ requires isValid
   //@ ensures 2 <= \result.count && \result.count <= 4
   //@ ensures \result.first == CellRef.columnLetter(col)
+  //@ ensures row < 10 ==> \result.count == 2
+  //@ ensures (10 <= row && row < 100) ==> \result.count == 3
+  //@ ensures row >= 100 ==> \result.count == 4
   public func format() -> String {
     var out = ""
     out.append(CellRef.columnLetter(col))
@@ -142,9 +151,10 @@ public struct CellRef: Equatable, Hashable, Comparable, Sendable {
     return out
   }
 
+  //@ contract Attempts to parse a raw string (length <= 32) as a CellRef; whenever it returns a non-nil CellRef, that CellRef is valid (and strings shorter than 2 or longer than 4 characters always return nil).
   //@ verify
   //@ requires raw.count <= 32
-  //@ ensures switch \result { case .some(let ref): ref.isValid; case .none: true }
+  //@ ensures switch \result { case .some(let ref): ref.isValid && 2 <= raw.count && raw.count <= 4; case .none: true }
   public static func parse(_ raw: String) -> CellRef? {
     let norm = raw.uppercased()
     guard norm.count >= 2 && norm.count <= 4 else {
@@ -177,6 +187,7 @@ public struct CellRange: Equatable, Hashable, Sendable {
     self.end = end
   }
 
+  //@ contract Returns true if and only if both start and end are valid cell references.
   //@ verify
   //@ pure
   //@ ensures \result == (start.isValid && end.isValid)
@@ -184,6 +195,7 @@ public struct CellRange: Equatable, Hashable, Sendable {
     return start.isValid && end.isValid
   }
 
+  //@ contract Returns the smaller column index of start and end.
   //@ verify
   //@ pure
   //@ ensures \result == (start.col <= end.col ? start.col : end.col)
@@ -191,6 +203,7 @@ public struct CellRange: Equatable, Hashable, Sendable {
     return min(start.col, end.col)
   }
 
+  //@ contract Returns the larger column index of start and end.
   //@ verify
   //@ pure
   //@ ensures \result == (start.col >= end.col ? start.col : end.col)
@@ -198,6 +211,7 @@ public struct CellRange: Equatable, Hashable, Sendable {
     return max(start.col, end.col)
   }
 
+  //@ contract Returns the smaller row number of start and end.
   //@ verify
   //@ pure
   //@ ensures \result == (start.row <= end.row ? start.row : end.row)
@@ -205,6 +219,7 @@ public struct CellRange: Equatable, Hashable, Sendable {
     return min(start.row, end.row)
   }
 
+  //@ contract Returns the larger row number of start and end.
   //@ verify
   //@ pure
   //@ ensures \result == (start.row >= end.row ? start.row : end.row)
@@ -212,6 +227,7 @@ public struct CellRange: Equatable, Hashable, Sendable {
     return max(start.row, end.row)
   }
 
+  //@ contract For a valid range, returns the positive total number of cells in the inclusive rectangle spanned by start and end.
   //@ verify
   //@ pure
   //@ requires isValid
@@ -220,9 +236,13 @@ public struct CellRange: Equatable, Hashable, Sendable {
   public var cellCount: Int {
     let rows = Int(maxRow) - Int(minRow) + 1
     let cols = Int(maxCol) - Int(minCol) + 1
+    if rows < 1 || rows > 999 || cols < 1 || cols > 26 {
+      return 1
+    }
     return rows * cols
   }
 
+  //@ contract Returns true if and only if ref is valid and lies inclusively within [minCol...maxCol] and [minRow...maxRow].
   //@ verify
   //@ pure
   //@ ensures \result == (ref.isValid && minCol <= ref.col && ref.col <= maxCol && minRow <= ref.row && ref.row <= maxRow)

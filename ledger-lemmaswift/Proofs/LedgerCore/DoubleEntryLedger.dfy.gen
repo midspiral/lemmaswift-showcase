@@ -78,6 +78,9 @@ lemma Ledger_transfer_ensures(self: Ledger, from: SwiftInt, swift_to: SwiftInt, 
   requires Ledger_isValid(self)
   requires ((((0 <= from) && (from < |(self).accounts|)) && (0 <= swift_to)) && (swift_to < |(self).accounts|))
   ensures ((|(Ledger_transfer(self, from, swift_to, amount)).accounts| <= 9223372036854775807))
+  ensures (Ledger_isValid(Ledger_transfer(self, from, swift_to, amount)) && (|(Ledger_transfer(self, from, swift_to, amount)).accounts| == |(self).accounts|))
+  ensures ((!((((from == swift_to) || (amount <= 0)) || (amount > ((self).accounts[from]).available)) || (amount > ((1000000000000 as int) - (((self).accounts[swift_to]).available as int))))) || (Ledger_transfer(self, from, swift_to, amount) == self))
+  ensures ((!((((from != swift_to) && (amount > 0)) && (amount <= ((self).accounts[from]).available)) && (amount <= ((1000000000000 as int) - (((self).accounts[swift_to]).available as int))))) || ((((((((((((Ledger_transfer(self, from, swift_to, amount)).accounts[from]).id == ((self).accounts[from]).id) && (((Ledger_transfer(self, from, swift_to, amount)).accounts[from]).owner == ((self).accounts[from]).owner)) && (((Ledger_transfer(self, from, swift_to, amount)).accounts[from]).available == ((((self).accounts[from]).available as int) - (amount as int)))) && (((Ledger_transfer(self, from, swift_to, amount)).accounts[from]).held == ((self).accounts[from]).held)) && (((Ledger_transfer(self, from, swift_to, amount)).accounts[swift_to]).id == ((self).accounts[swift_to]).id)) && (((Ledger_transfer(self, from, swift_to, amount)).accounts[swift_to]).owner == ((self).accounts[swift_to]).owner)) && (((Ledger_transfer(self, from, swift_to, amount)).accounts[swift_to]).available == ((((self).accounts[swift_to]).available as int) + (amount as int)))) && (((Ledger_transfer(self, from, swift_to, amount)).accounts[swift_to]).held == ((self).accounts[swift_to]).held)) && (((Account_totalBalance((Ledger_transfer(self, from, swift_to, amount)).accounts[from]) as int) + (Account_totalBalance((Ledger_transfer(self, from, swift_to, amount)).accounts[swift_to]) as int)) == ((Account_totalBalance((self).accounts[from]) as int) + (Account_totalBalance((self).accounts[swift_to]) as int)))) && (forall q0: int {:nowarn} :: ((!((((0 <= q0) && (q0 < |(self).accounts|)) && (q0 != from)) && (q0 != swift_to))) || ((Ledger_transfer(self, from, swift_to, amount)).accounts[q0] == (self).accounts[q0])))))
 {
 }
 
@@ -139,6 +142,9 @@ lemma Ledger_placeHold_ensures(self: Ledger, accountIndex: SwiftInt, amount: Swi
   requires (-9223372036854775808 <= amount <= 9223372036854775807)
   requires ((Ledger_isValid(self) && (0 <= accountIndex)) && (accountIndex < |(self).accounts|))
   ensures ((|(Ledger_placeHold(self, accountIndex, amount)).accounts| <= 9223372036854775807))
+  ensures (Ledger_isValid(Ledger_placeHold(self, accountIndex, amount)) && (|(Ledger_placeHold(self, accountIndex, amount)).accounts| == |(self).accounts|))
+  ensures ((!(((amount <= 0) || (amount > ((self).accounts[accountIndex]).available)) || (amount > ((1000000000000 as int) - (((self).accounts[accountIndex]).held as int))))) || (Ledger_placeHold(self, accountIndex, amount) == self))
+  ensures ((!(((amount > 0) && (amount <= ((self).accounts[accountIndex]).available)) && (amount <= ((1000000000000 as int) - (((self).accounts[accountIndex]).held as int))))) || ((((((((Ledger_placeHold(self, accountIndex, amount)).accounts[accountIndex]).id == ((self).accounts[accountIndex]).id) && (((Ledger_placeHold(self, accountIndex, amount)).accounts[accountIndex]).owner == ((self).accounts[accountIndex]).owner)) && (((Ledger_placeHold(self, accountIndex, amount)).accounts[accountIndex]).available == ((((self).accounts[accountIndex]).available as int) - (amount as int)))) && (((Ledger_placeHold(self, accountIndex, amount)).accounts[accountIndex]).held == ((((self).accounts[accountIndex]).held as int) + (amount as int)))) && (Account_totalBalance((Ledger_placeHold(self, accountIndex, amount)).accounts[accountIndex]) == Account_totalBalance((self).accounts[accountIndex]))) && (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < |(self).accounts|)) && (q0 != accountIndex))) || ((Ledger_placeHold(self, accountIndex, amount)).accounts[q0] == (self).accounts[q0])))))
 {
 }
 
@@ -200,6 +206,9 @@ lemma Ledger_releaseHold_ensures(self: Ledger, accountIndex: SwiftInt, amount: S
   requires (-9223372036854775808 <= amount <= 9223372036854775807)
   requires ((Ledger_isValid(self) && (0 <= accountIndex)) && (accountIndex < |(self).accounts|))
   ensures ((|(Ledger_releaseHold(self, accountIndex, amount)).accounts| <= 9223372036854775807))
+  ensures (Ledger_isValid(Ledger_releaseHold(self, accountIndex, amount)) && (|(Ledger_releaseHold(self, accountIndex, amount)).accounts| == |(self).accounts|))
+  ensures ((!(((amount <= 0) || (amount > ((self).accounts[accountIndex]).held)) || (amount > ((1000000000000 as int) - (((self).accounts[accountIndex]).available as int))))) || (Ledger_releaseHold(self, accountIndex, amount) == self))
+  ensures ((!(((amount > 0) && (amount <= ((self).accounts[accountIndex]).held)) && (amount <= ((1000000000000 as int) - (((self).accounts[accountIndex]).available as int))))) || ((((((((Ledger_releaseHold(self, accountIndex, amount)).accounts[accountIndex]).id == ((self).accounts[accountIndex]).id) && (((Ledger_releaseHold(self, accountIndex, amount)).accounts[accountIndex]).owner == ((self).accounts[accountIndex]).owner)) && (((Ledger_releaseHold(self, accountIndex, amount)).accounts[accountIndex]).available == ((((self).accounts[accountIndex]).available as int) + (amount as int)))) && (((Ledger_releaseHold(self, accountIndex, amount)).accounts[accountIndex]).held == ((((self).accounts[accountIndex]).held as int) - (amount as int)))) && (Account_totalBalance((Ledger_releaseHold(self, accountIndex, amount)).accounts[accountIndex]) == Account_totalBalance((self).accounts[accountIndex]))) && (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < |(self).accounts|)) && (q0 != accountIndex))) || ((Ledger_releaseHold(self, accountIndex, amount)).accounts[q0] == (self).accounts[q0])))))
 {
 }
 
@@ -280,6 +289,9 @@ lemma Ledger_settleHeld_ensures(self: Ledger, from: SwiftInt, swift_to: SwiftInt
   requires Ledger_isValid(self)
   requires ((((0 <= from) && (from < |(self).accounts|)) && (0 <= swift_to)) && (swift_to < |(self).accounts|))
   ensures ((|(Ledger_settleHeld(self, from, swift_to, amount)).accounts| <= 9223372036854775807))
+  ensures (Ledger_isValid(Ledger_settleHeld(self, from, swift_to, amount)) && (|(Ledger_settleHeld(self, from, swift_to, amount)).accounts| == |(self).accounts|))
+  ensures ((!((((from == swift_to) || (amount <= 0)) || (amount > ((self).accounts[from]).held)) || (amount > ((1000000000000 as int) - (((self).accounts[swift_to]).available as int))))) || (Ledger_settleHeld(self, from, swift_to, amount) == self))
+  ensures ((!((((from != swift_to) && (amount > 0)) && (amount <= ((self).accounts[from]).held)) && (amount <= ((1000000000000 as int) - (((self).accounts[swift_to]).available as int))))) || ((((((((((((Ledger_settleHeld(self, from, swift_to, amount)).accounts[from]).id == ((self).accounts[from]).id) && (((Ledger_settleHeld(self, from, swift_to, amount)).accounts[from]).owner == ((self).accounts[from]).owner)) && (((Ledger_settleHeld(self, from, swift_to, amount)).accounts[from]).available == ((self).accounts[from]).available)) && (((Ledger_settleHeld(self, from, swift_to, amount)).accounts[from]).held == ((((self).accounts[from]).held as int) - (amount as int)))) && (((Ledger_settleHeld(self, from, swift_to, amount)).accounts[swift_to]).id == ((self).accounts[swift_to]).id)) && (((Ledger_settleHeld(self, from, swift_to, amount)).accounts[swift_to]).owner == ((self).accounts[swift_to]).owner)) && (((Ledger_settleHeld(self, from, swift_to, amount)).accounts[swift_to]).available == ((((self).accounts[swift_to]).available as int) + (amount as int)))) && (((Ledger_settleHeld(self, from, swift_to, amount)).accounts[swift_to]).held == ((self).accounts[swift_to]).held)) && (((Account_totalBalance((Ledger_settleHeld(self, from, swift_to, amount)).accounts[from]) as int) + (Account_totalBalance((Ledger_settleHeld(self, from, swift_to, amount)).accounts[swift_to]) as int)) == ((Account_totalBalance((self).accounts[from]) as int) + (Account_totalBalance((self).accounts[swift_to]) as int)))) && (forall q0: int {:nowarn} :: ((!((((0 <= q0) && (q0 < |(self).accounts|)) && (q0 != from)) && (q0 != swift_to))) || ((Ledger_settleHeld(self, from, swift_to, amount)).accounts[q0] == (self).accounts[q0])))))
 {
 }
 
@@ -411,6 +423,9 @@ lemma Ledger_splitPayment_ensures(self: Ledger, from: SwiftInt, toA: SwiftInt, a
   requires ((0 <= from) && (from < |(self).accounts|))
   requires ((((0 <= toA) && (toA < |(self).accounts|)) && (0 <= toB)) && (toB < |(self).accounts|))
   ensures ((|(Ledger_splitPayment(self, from, toA, amountA, toB, amountB)).accounts| <= 9223372036854775807))
+  ensures (Ledger_isValid(Ledger_splitPayment(self, from, toA, amountA, toB, amountB)) && (|(Ledger_splitPayment(self, from, toA, amountA, toB, amountB)).accounts| == |(self).accounts|))
+  ensures ((!(((((((((from == toA) || (from == toB)) || (toA == toB)) || (amountA <= 0)) || (amountB <= 0)) || (amountA > ((self).accounts[from]).available)) || (amountB > ((((self).accounts[from]).available as int) - (amountA as int)))) || (amountA > ((1000000000000 as int) - (((self).accounts[toA]).available as int)))) || (amountB > ((1000000000000 as int) - (((self).accounts[toB]).available as int))))) || (Ledger_splitPayment(self, from, toA, amountA, toB, amountB) == self))
+  ensures ((!(((((((((from != toA) && (from != toB)) && (toA != toB)) && (amountA > 0)) && (amountB > 0)) && (amountA <= ((self).accounts[from]).available)) && (amountB <= ((((self).accounts[from]).available as int) - (amountA as int)))) && (amountA <= ((1000000000000 as int) - (((self).accounts[toA]).available as int)))) && (amountB <= ((1000000000000 as int) - (((self).accounts[toB]).available as int))))) || ((((((((((((((((Ledger_splitPayment(self, from, toA, amountA, toB, amountB)).accounts[from]).id == ((self).accounts[from]).id) && (((Ledger_splitPayment(self, from, toA, amountA, toB, amountB)).accounts[from]).owner == ((self).accounts[from]).owner)) && (((Ledger_splitPayment(self, from, toA, amountA, toB, amountB)).accounts[from]).available == ((((((self).accounts[from]).available as int) - (amountA as int)) as int) - (amountB as int)))) && (((Ledger_splitPayment(self, from, toA, amountA, toB, amountB)).accounts[from]).held == ((self).accounts[from]).held)) && (((Ledger_splitPayment(self, from, toA, amountA, toB, amountB)).accounts[toA]).id == ((self).accounts[toA]).id)) && (((Ledger_splitPayment(self, from, toA, amountA, toB, amountB)).accounts[toA]).owner == ((self).accounts[toA]).owner)) && (((Ledger_splitPayment(self, from, toA, amountA, toB, amountB)).accounts[toA]).available == ((((self).accounts[toA]).available as int) + (amountA as int)))) && (((Ledger_splitPayment(self, from, toA, amountA, toB, amountB)).accounts[toA]).held == ((self).accounts[toA]).held)) && (((Ledger_splitPayment(self, from, toA, amountA, toB, amountB)).accounts[toB]).id == ((self).accounts[toB]).id)) && (((Ledger_splitPayment(self, from, toA, amountA, toB, amountB)).accounts[toB]).owner == ((self).accounts[toB]).owner)) && (((Ledger_splitPayment(self, from, toA, amountA, toB, amountB)).accounts[toB]).available == ((((self).accounts[toB]).available as int) + (amountB as int)))) && (((Ledger_splitPayment(self, from, toA, amountA, toB, amountB)).accounts[toB]).held == ((self).accounts[toB]).held)) && (((((Account_totalBalance((Ledger_splitPayment(self, from, toA, amountA, toB, amountB)).accounts[from]) as int) + (Account_totalBalance((Ledger_splitPayment(self, from, toA, amountA, toB, amountB)).accounts[toA]) as int)) as int) + (Account_totalBalance((Ledger_splitPayment(self, from, toA, amountA, toB, amountB)).accounts[toB]) as int)) == ((((Account_totalBalance((self).accounts[from]) as int) + (Account_totalBalance((self).accounts[toA]) as int)) as int) + (Account_totalBalance((self).accounts[toB]) as int)))) && (forall q0: int {:nowarn} :: ((!(((((0 <= q0) && (q0 < |(self).accounts|)) && (q0 != from)) && (q0 != toA)) && (q0 != toB))) || ((Ledger_splitPayment(self, from, toA, amountA, toB, amountB)).accounts[q0] == (self).accounts[q0])))))
 {
 }
 
@@ -448,6 +463,11 @@ by method {
   assert false;
 }
 
+lemma Account_isValid_ensures(self: Account)
+  ensures (Account_isValid(self) == (((((self).available >= 0) && ((self).held >= 0)) && ((self).available <= 1000000000000)) && ((self).held <= 1000000000000)))
+{
+}
+
 // Swift: totalBalance
 function Account_totalBalance(self: Account): SwiftInt
   requires Account_isValid(self)
@@ -466,6 +486,7 @@ by method {
 lemma Account_totalBalance_ensures(self: Account)
   requires Account_isValid(self)
   ensures (-9223372036854775808 <= Account_totalBalance(self) <= 9223372036854775807)
+  ensures (((Account_totalBalance(self) == (((self).available as int) + ((self).held as int))) && (Account_totalBalance(self) >= 0)) && (Account_totalBalance(self) <= 2000000000000))
 {
 }
 
@@ -493,4 +514,10 @@ by method {
   }
   return tmp4;
   assert false;
+}
+
+lemma Ledger_isValid_ensures(self: Ledger)
+  requires ((|(self).accounts| <= 9223372036854775807))
+  ensures (Ledger_isValid(self) == ((|(self).accounts| <= 10000) && (forall i0: int {:nowarn} :: 0 <= i0 < |(self).accounts| ==> Account_isValid(((self).accounts)[i0]))))
+{
 }

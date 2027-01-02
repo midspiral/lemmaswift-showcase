@@ -97,6 +97,7 @@ public enum PacingEngine {
   /// Guaranteed to be at least 1 second even under severe schedule debt.
   /// Marked `//@ opaque` so callers use its tight linear bounds without unfolding
   /// nonlinear division from `rolloverAdjustment`; proofs opt in with `reveal`.
+  //@ contract Bounds contract for effectivePartBudget: given valid bounded inputs, returns a budget in minPartDurationSeconds...(maxPartCount * maxPartDurationSeconds + maxBonusSeconds).
   //@ verify
   //@ pure
   //@ opaque
@@ -141,6 +142,7 @@ public enum PacingEngine {
   }
 
   /// Signed remaining seconds for the active part (positive = time left, negative = overtime).
+  //@ contract Returns effectiveBudgetSeconds - elapsedSeconds for bounded elapsed and effective budget values.
   //@ verify
   //@ pure
   //@ requires elapsedSeconds >= 0 && elapsedSeconds <= TalkLimits.maxElapsedSeconds
@@ -155,6 +157,7 @@ public enum PacingEngine {
   }
 
   /// Classifies the live pacing state of the active part into three mutually exclusive zones.
+  //@ contract Classifies elapsedSeconds into .overtime (>= effectiveBudgetSeconds), .wrapUp (within the clamped warnBeforeSeconds window before effectiveBudgetSeconds), or .onTrack (strictly earlier).
   //@ verify
   //@ pure
   //@ requires elapsedSeconds >= 0 && elapsedSeconds <= TalkLimits.maxElapsedSeconds
@@ -182,6 +185,7 @@ public enum PacingEngine {
   }
 
   /// Classifies a completed part as under-time (rushing), on target, or overtime.
+  //@ contract Classifies actualSeconds as .underTime iff actualSeconds < minExpectedSeconds, .overTime iff actualSeconds >= minExpectedSeconds and > effectiveBudgetSeconds, and .onTarget otherwise.
   //@ verify
   //@ pure
   //@ requires actualSeconds >= 0 && actualSeconds <= TalkLimits.maxElapsedSeconds
@@ -206,6 +210,7 @@ public enum PacingEngine {
 
   /// Live projected drift for the overall talk: completed drift plus any current-part overtime.
   /// Unfinished parts do not count as "ahead" until actually completed.
+  //@ contract Computes live projected drift as completedDriftSeconds plus max(0, currentElapsedSeconds - currentPlannedSeconds), always >= completedDriftSeconds.
   //@ verify
   //@ pure
   //@ requires completedDriftSeconds >= -(TalkLimits.maxPartCount * TalkLimits.maxPartDurationSeconds)
@@ -214,6 +219,7 @@ public enum PacingEngine {
   //@ requires currentPlannedSeconds >= TalkLimits.minPartDurationSeconds
   //@ requires currentPlannedSeconds <= TalkLimits.maxPartDurationSeconds
   //@ ensures \result >= completedDriftSeconds
+  //@ ensures \result == completedDriftSeconds + (currentElapsedSeconds > currentPlannedSeconds ? currentElapsedSeconds - currentPlannedSeconds : 0)
   public static func liveProjectedDrift(
     completedDriftSeconds: Int,
     currentElapsedSeconds: Int,
@@ -226,6 +232,7 @@ public enum PacingEngine {
   }
 
   /// Classifies overall talk schedule pace against the configured tolerance.
+  //@ contract Classifies liveDriftSeconds against toleranceSeconds as .ahead(-liveDriftSeconds) when < -tolerance, .behind(liveDriftSeconds) when > tolerance, and .onSchedule when within [-tolerance, +tolerance].
   //@ verify
   //@ pure
   //@ requires liveDriftSeconds >= -(TalkLimits.maxPartCount * TalkLimits.maxPartDurationSeconds)
@@ -249,6 +256,7 @@ public enum PacingEngine {
   /// planned targets (including any completed drift and current-part overtime).
   /// Guarantees the projected finish is never less than `totalElapsedSeconds` and
   /// equals `totalPlannedSeconds + liveProjectedDrift(...)` whenever `completedPlannedSeconds <= totalPlannedSeconds`.
+  //@ contract Projects total talk duration as totalPlannedSeconds plus liveProjectedDrift, guaranteed to be at least completedActualSeconds + currentElapsedSeconds.
   //@ verify
   //@ pure
   //@ requires totalPlannedSeconds >= TalkLimits.minPartDurationSeconds

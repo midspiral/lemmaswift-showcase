@@ -45,6 +45,13 @@ by method {
   assert false;
 }
 
+lemma Rope_fromArray_ensures<Element>(elements: seq<Element>)
+  ensures ((Rope_isWellFormed(Rope_fromArray<Element>(elements)) && Rope_isBalanced(Rope_fromArray<Element>(elements))) && (Rope_length(Rope_fromArray<Element>(elements)) == |elements|))
+  ensures ((!(|elements| == 0)) || (Rope_fromArray<Element>(elements) == empty()))
+  ensures ((!(!(|elements| == 0))) || (Rope_fromArray<Element>(elements) == leaf(elements)))
+{
+}
+
 // Swift: makeBranch
 function Rope_makeBranch<Element(==)>(left: Rope<Element>, right: Rope<Element>): Rope<Element>
 {
@@ -500,6 +507,11 @@ by method {
   assert false;
 }
 
+lemma Rope_length_ensures<Element>(self: Rope<Element>)
+  ensures (match self { case empty() => (Rope_length<Element>(self) == 0) case leaf(tmp1) => (Rope_length<Element>(self) == |tmp1|) case branch(tmp1, tmp2, tmp3, tmp4, tmp5) => (Rope_length<Element>(self) == tmp4) })
+{
+}
+
 // Swift: height
 function Rope_height<Element(==)>(self: Rope<Element>): int
 {
@@ -521,6 +533,11 @@ by method {
     }
   }
   assert false;
+}
+
+lemma Rope_height_ensures<Element>(self: Rope<Element>)
+  ensures (match self { case empty() => (Rope_height<Element>(self) == 0) case leaf(tmp1) => (Rope_height<Element>(self) == 1) case branch(tmp1, tmp2, tmp3, tmp4, tmp5) => (Rope_height<Element>(self) == tmp5) })
+{
 }
 
 // Swift: isEmpty
@@ -545,6 +562,11 @@ by method {
     }
   }
   assert false;
+}
+
+lemma Rope_isEmpty_ensures<Element>(self: Rope<Element>)
+  ensures (match self { case empty() => Rope_isEmpty<Element>(self) case leaf(tmp1) => (Rope_isEmpty<Element>(self) == (|tmp1| == 0)) case branch(tmp1, tmp2, tmp3, tmp4, tmp5) => (Rope_isEmpty<Element>(self) == (tmp4 == 0)) })
+{
 }
 
 // Swift: balanceFactor
@@ -572,6 +594,11 @@ by method {
     }
   }
   assert false;
+}
+
+lemma Rope_balanceFactor_ensures<Element>(self: Rope<Element>)
+  ensures (match self { case empty() => (Rope_balanceFactor<Element>(self) == 0) case leaf(tmp1) => (Rope_balanceFactor<Element>(self) == 0) case branch(tmp1, tmp2, tmp3, tmp4, tmp5) => (Rope_balanceFactor<Element>(self) == (Rope_height(tmp1) - Rope_height(tmp2))) })
+{
 }
 
 // Swift: isWellFormed

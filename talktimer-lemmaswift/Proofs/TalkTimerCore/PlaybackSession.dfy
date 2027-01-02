@@ -514,6 +514,8 @@ lemma PlaybackSession_currentProjectedTotalSeconds_ensures(self: PlaybackSession
   requires PlaybackSession_isValid(self)
   ensures (-9223372036854775808 <= PlaybackSession_currentProjectedTotalSeconds(self) <= 9223372036854775807)
   ensures (PlaybackSession_currentProjectedTotalSeconds(self) >= (self).totalElapsedSeconds)
+  ensures ((!(((self).phase == finished()) || ((((self).completedPlannedSeconds as int) + ((((self).plan).parts[(self).activePartIndex]).plannedSeconds as int)) > (self).totalPlannedSeconds))) || (PlaybackSession_currentProjectedTotalSeconds(self) == (self).totalElapsedSeconds))
+  ensures ((!(((self).phase != finished()) && ((((self).completedPlannedSeconds as int) + ((((self).plan).parts[(self).activePartIndex]).plannedSeconds as int)) <= (self).totalPlannedSeconds))) || (PlaybackSession_currentProjectedTotalSeconds(self) == PacingEngine_projectedTotalSeconds((self).totalPlannedSeconds, (self).completedPlannedSeconds, (self).completedActualSeconds, (self).currentPartElapsedSeconds, (((self).plan).parts[(self).activePartIndex]).plannedSeconds)))
 {
 }
 
@@ -727,7 +729,7 @@ method PlaybackSession_pause(self_in0: PlaybackSession, nowSeconds: SwiftInt) re
   requires (nowSeconds >= 0)
   ensures (|res0| <= 9223372036854775807)
   ensures PlaybackSession_isValid(self)
-  ensures ((!((self_in0).phase == running())) || ((self).phase == paused()))
+  ensures ((!((self_in0).phase == running())) || (((((((self).phase == paused()) && ((self).plan == (self_in0).plan)) && ((self).activePartIndex == (self_in0).activePartIndex)) && ((self).completedParts == (self_in0).completedParts)) && ((self).totalElapsedSeconds >= (self_in0).totalElapsedSeconds)) && (|res0| <= 2)))
   ensures ((!((self_in0).phase != running())) || ((self == self_in0) && (|res0| == 0)))
 {
   self := self_in0;
@@ -781,8 +783,13 @@ method PlaybackSession_makeCompletedRecord(part: TalkPart, budget: SwiftInt, act
   requires (budget <= ((((100 as int) * (14400 as int)) as int) + (3600 as int)))
   requires ((actual >= 0) && (actual <= 86400))
   ensures CompletedPartRecord_isValid((res0).0)
+  ensures ((((res0).0).id == (part).id) && (((res0).0).title == (part).title))
   ensures (((res0).0).plannedSeconds == (part).plannedSeconds)
+  ensures (((res0).0).effectiveTargetSeconds == budget)
   ensures (((res0).0).actualSeconds == actual)
+  ensures (((res0).0).verdict == PacingEngine_completionVerdict(actual, (part).minExpectedSeconds, budget))
+  ensures ((!(actual < (part).minExpectedSeconds)) || ((res0).1 == Some(partUnderTime((part).id, (((part).minExpectedSeconds as int) - (actual as int))))))
+  ensures ((!(actual >= (part).minExpectedSeconds)) || (!((res0).1).Some?))
 {
   var tmp1: SwiftInt := (part).minExpectedSeconds;
   var tmp2: PartCompletionVerdict := PacingEngine_completionVerdict(actual, tmp1, budget);
@@ -821,6 +828,8 @@ method PlaybackSession_commitActivePart(self_in0: PlaybackSession, forceFinish: 
   ensures ((self).plan == (self_in0).plan)
   ensures ((self).totalElapsedSeconds == (self_in0).totalElapsedSeconds)
   ensures (|(self).completedParts| == ((|(self_in0).completedParts| as int) + (1 as int)))
+  ensures ((self).completedParts[0..|(self_in0).completedParts|] == (self_in0).completedParts)
+  ensures ((((self).completedParts[|(self_in0).completedParts|]).id == (((self_in0).plan).parts[(self_in0).activePartIndex]).id) && (((self).completedParts[|(self_in0).completedParts|]).actualSeconds == (self_in0).currentPartElapsedSeconds))
   ensures ((self).currentPartElapsedSeconds == 0)
   ensures ((!forceFinish) || (((self).phase == finished()) && ((self).completedActualSeconds == (self).totalElapsedSeconds)))
   ensures ((!((!forceFinish) && ((((self_in0).activePartIndex as int) + (1 as int)) < |((self_in0).plan).parts|))) || (((self).activePartIndex == (((self_in0).activePartIndex as int) + (1 as int))) && ((self).phase == (self_in0).phase)))
@@ -982,8 +991,11 @@ method PlaybackSession_rewindPart(self_in0: PlaybackSession, nowSeconds: SwiftIn
   requires PlaybackSession_isValid(self_in0)
   requires (nowSeconds >= 0)
   ensures PlaybackSession_isValid(self)
+  ensures (((self).plan == (self_in0).plan) && ((self).phase == (self_in0).phase))
   ensures ((self).totalElapsedSeconds >= (self_in0).totalElapsedSeconds)
-  ensures ((!((((self_in0).phase == running()) || ((self_in0).phase == paused())) && ((self_in0).activePartIndex > 0))) || (((self).activePartIndex == (((self_in0).activePartIndex as int) - (1 as int))) && (|(self).completedParts| == ((|(self_in0).completedParts| as int) - (1 as int)))))
+  ensures ((!((self_in0).phase == paused())) || ((self).totalElapsedSeconds == (self_in0).totalElapsedSeconds))
+  ensures ((!((((self_in0).phase != running()) && ((self_in0).phase != paused())) || ((self_in0).activePartIndex <= 0))) || (self == self_in0))
+  ensures ((!((((self_in0).phase == running()) || ((self_in0).phase == paused())) && ((self_in0).activePartIndex > 0))) || (((((self).activePartIndex == (((self_in0).activePartIndex as int) - (1 as int))) && ((self).completedParts == (self_in0).completedParts[0..((|(self_in0).completedParts| as int) - (1 as int))])) && ((self).currentPartBonusSeconds == 0)) && ((self).currentPartElapsedSeconds == ((((((self_in0).completedParts[((|(self_in0).completedParts| as int) - (1 as int))]).actualSeconds as int) + ((self_in0).currentPartElapsedSeconds as int)) as int) + ((((self).totalElapsedSeconds as int) - ((self_in0).totalElapsedSeconds as int)) as int)))))
 {
   self := self_in0;
   var tmp1: PlaybackPhase := (self).phase;
@@ -1104,6 +1116,9 @@ method PlaybackSession_extendCurrentPart(self_in0: PlaybackSession, extraSeconds
   requires ((extraSeconds > 0) && (extraSeconds <= 3600))
   ensures PlaybackSession_isValid(self)
   ensures ((self).totalElapsedSeconds == (self_in0).totalElapsedSeconds)
+  ensures ((!(((self_in0).phase != running()) && ((self_in0).phase != paused()))) || (self == self_in0))
+  ensures ((!(((self_in0).phase == running()) || ((self_in0).phase == paused()))) || ((self).currentPartBonusSeconds == (if ((((self_in0).currentPartBonusSeconds as int) + (extraSeconds as int)) <= 3600) then (((self_in0).currentPartBonusSeconds as int) + (extraSeconds as int)) else 3600)))
+  ensures ((!(((((self_in0).phase == running()) || ((self_in0).phase == paused())) && (PlaybackSession_currentPartEffectiveBudget(self)).Some?) && ((self).currentPartElapsedSeconds < (PlaybackSession_currentPartEffectiveBudget(self)).value))) || (!(self).firedPartOvertime))
 {
   self := self_in0;
   var tmp1: PlaybackPhase := (self).phase;

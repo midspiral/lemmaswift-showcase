@@ -22,9 +22,11 @@ public struct ClusterState: Codable, Equatable, Hashable, Sendable {
     self.network = network
   }
 
+  //@ contract Creates an initial ClusterState of size > 0 nodes (via buildInitialNodes) with an empty in-flight network.
   //@ verify
   //@ pure
   //@ requires size > 0
+  //@ ensures \result.nodes == buildInitialNodes(clusterSize: size, nextId: 0) && \result.network.isEmpty
   public static func initial(size: Int) -> ClusterState {
     ClusterState(nodes: buildInitialNodes(clusterSize: size, nextId: 0), network: [])
   }
@@ -70,17 +72,21 @@ public struct ClusterState: Codable, Equatable, Hashable, Sendable {
   }
 
   // Adversarial network action: duplicate any in-flight packet.
+  //@ contract Leaves nodes unchanged and appends a duplicate of network[packetIndex] to network for valid packetIndex.
   //@ verify
   //@ pure
   //@ requires 0 <= packetIndex && packetIndex < network.count
+  //@ ensures \result.nodes == nodes && \result.network == network + [network[packetIndex]]
   public func duplicatePacket(at packetIndex: Int) -> ClusterState {
     ClusterState(nodes: nodes, network: network + [network[packetIndex]])
   }
 
   // Adversarial network action: drop any in-flight packet.
+  //@ contract Leaves nodes unchanged and removes the packet at valid packetIndex from network, preserving all other packets in order.
   //@ verify
   //@ pure
   //@ requires 0 <= packetIndex && packetIndex < network.count
+  //@ ensures \result.nodes == nodes && \result.network == Array(network[0..<packetIndex]) + Array(network[(packetIndex + 1)..<network.count])
   public func dropPacket(at packetIndex: Int) -> ClusterState {
     let before = Array(network[0..<packetIndex])
     let after = Array(network[(packetIndex + 1)..<network.count])

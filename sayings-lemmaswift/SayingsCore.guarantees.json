@@ -1,0 +1,299 @@
+{
+  "target": "SayingsCore",
+  "files": [
+    "Sources/SayingsCore/AppReducer.swift",
+    "Sources/SayingsCore/Models.swift",
+    "Sources/SayingsCore/Scheduler.swift"
+  ],
+  "generated": "2027-01-02",
+  "assumesVerified": true,
+  "summary": {
+    "contracts": 13,
+    "confirmed": 13,
+    "disputed": 0,
+    "errors": 0,
+    "assumed": 0,
+    "assumedConfirmed": 0,
+    "assumedDisputed": 0,
+    "assumedErrors": 0,
+    "gaps": 0
+  },
+  "guarantees": [
+    {
+      "specId": "AppState.initial",
+      "declaration": "AppState.initial",
+      "kind": "function",
+      "file": "Sources/SayingsCore/AppReducer.swift",
+      "line": 128,
+      "assumed": false,
+      "requirement": "Creates a valid initial AppState anchored at non-negative anchorMinute with empty sayings, order, deck, and upcoming lists.",
+      "spec": {
+        "signature": "public static func initial(anchorMinute: Int, seed: Int) -> AppState",
+        "requires": [
+          "anchorMinute >= 0"
+        ],
+        "ensures": [
+          "\\result.isValid",
+          "\\result.anchorMinute == anchorMinute",
+          "\\result.sayings.isEmpty && \\result.order.isEmpty && \\result.deck.isEmpty && \\result.upcoming.isEmpty"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For any non-negative anchorMinute and any integer seed, the returned state is valid, stores the given anchorMinute, and has empty sayings, order, deck and upcoming collections. The contract says nothing about how seed is used or what any other field contains."
+    },
+    {
+      "specId": "AppState.scheduleOne",
+      "declaration": "AppState.scheduleOne",
+      "kind": "function",
+      "file": "Sources/SayingsCore/AppReducer.swift",
+      "line": 151,
+      "assumed": false,
+      "requirement": "Schedules one upcoming reminder from a valid AppState, returning a valid state: either nil (leaving state unchanged when no saying is drawn) or a newly scheduled reminder appended to upcoming.",
+      "spec": {
+        "signature": "public func scheduleOne(nowMinute: Int) -> (AppState, ScheduledReminder?)",
+        "requires": [
+          "isValid"
+        ],
+        "ensures": [
+          "\\result.0.isValid",
+          "switch \\result.1 { case .some(let rem): \\result.0.upcoming.count == upcoming.count + 1 && Array(\\result.0.upcoming[0 ..< upcoming.count]) == upcoming && \\result.0.upcoming[upcoming.count] == rem; case .none: \\result.0 == self }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Called on a valid state, this returns a valid state and an optional reminder. If a reminder is returned, the new upcoming list is the old one, unchanged and in order, with exactly that reminder added at the end. If no reminder is returned, the whole state equals the original. The contract does not say when a reminder is or is not produced, so always returning none with the state unchanged would satisfy it. It places no constraint on the reminder's contents or its relation to nowMinute, or on other fields when a reminder is added."
+    },
+    {
+      "specId": "AppState.planUpcomingBatch",
+      "declaration": "AppState.planUpcomingBatch",
+      "kind": "function",
+      "file": "Sources/SayingsCore/AppReducer.swift",
+      "line": 203,
+      "assumed": false,
+      "requirement": "Plans up to count (non-negative) upcoming reminders from a valid AppState, preserving validity and all existing upcoming reminders as a prefix while appending between 0 and count reminders.",
+      "spec": {
+        "signature": "public func planUpcomingBatch(nowMinute: Int, count: Int) -> AppState",
+        "requires": [
+          "isValid",
+          "count >= 0"
+        ],
+        "ensures": [
+          "\\result.isValid",
+          "\\result.upcoming.count >= upcoming.count",
+          "\\result.upcoming.count <= upcoming.count + count",
+          "Array(\\result.upcoming[0 ..< upcoming.count]) == upcoming"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Called on a valid state with a non-negative count, this returns a valid state whose upcoming list starts with the entire previous list and has between 0 and count extra entries. It does not require that any entry be added, so returning the state unchanged would satisfy the contract. Nothing is said about the added entries, their relation to nowMinute, or other state fields."
+    },
+    {
+      "specId": "AppState.reduce",
+      "declaration": "AppState.reduce",
+      "kind": "function",
+      "file": "Sources/SayingsCore/AppReducer.swift",
+      "line": 222,
+      "assumed": false,
+      "requirement": "Applies an AppAction to a valid AppState and returns a valid next state together with its side effects.",
+      "spec": {
+        "signature": "public func reduce(action: AppAction) -> (AppState, [AppEffect])",
+        "requires": [
+          "isValid"
+        ],
+        "ensures": [
+          "\\result.0.isValid"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Applying any action to a valid state yields a valid state. The contract says nothing about what the action changes or which effects are returned; ignoring the action and returning the same state would satisfy it."
+    },
+    {
+      "specId": "CadencePreset.defaultIntervalMinutes",
+      "declaration": "CadencePreset.defaultIntervalMinutes",
+      "kind": "computedProperty",
+      "file": "Sources/SayingsCore/Models.swift",
+      "line": 15,
+      "assumed": false,
+      "requirement": "Returns a strictly positive default reminder interval in minutes for this cadence preset.",
+      "spec": {
+        "signature": "public var defaultIntervalMinutes: Int",
+        "requires": [],
+        "ensures": [
+          "\\result > 0"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Every cadence preset has a default interval that is a positive number of minutes. The specific value for each preset is not stated."
+    },
+    {
+      "specId": "Saying.recordedDelivery",
+      "declaration": "Saying.recordedDelivery",
+      "kind": "function",
+      "file": "Sources/SayingsCore/Models.swift",
+      "line": 81,
+      "assumed": false,
+      "requirement": "Records a delivery at nowMinute on a valid saying, returning a valid saying with shownCount incremented by 1 and lastShownAt set to nowMinute.",
+      "spec": {
+        "signature": "public func recordedDelivery(at nowMinute: Int) -> Saying",
+        "requires": [
+          "isValid"
+        ],
+        "ensures": [
+          "\\result.isValid",
+          "\\result.shownCount == shownCount + 1",
+          "\\result.lastShownAt == nowMinute"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Recording a delivery on a valid saying gives a valid saying whose shown count is one higher than before and whose last-shown time is the supplied minute. The contract does not say that other fields, such as text or identity, are preserved. It does not require nowMinute to be non-negative or later than the previous last-shown time."
+    },
+    {
+      "specId": "QuietWindow.quietLengthMinutes",
+      "declaration": "QuietWindow.quietLengthMinutes",
+      "kind": "computedProperty",
+      "file": "Sources/SayingsCore/Models.swift",
+      "line": 135,
+      "assumed": false,
+      "requirement": "Returns the duration in minutes of a valid quiet window in [0, 1440): 0 if startMinute == endMinute, endMinute - startMinute if startMinute < endMinute, and (1440 - startMinute) + endMinute if wrapping overnight.",
+      "spec": {
+        "signature": "public var quietLengthMinutes: Int",
+        "requires": [
+          "isValid"
+        ],
+        "ensures": [
+          "0 <= \\result && \\result < 1440",
+          "startMinute == endMinute ==> \\result == 0",
+          "startMinute < endMinute ==> \\result == endMinute - startMinute",
+          "startMinute > endMinute ==> \\result == (1440 - startMinute) + endMinute"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For a valid quiet window, the length is from 0 to 1439 minutes. It is 0 when start equals end, end minus start when start is before end, and (1440 - start) + end when start is after end (wrapping past midnight). The three cases cover every possibility, so the value is completely determined. Equal start and end means length 0, not a full day."
+    },
+    {
+      "specId": "SchedulePolicy.defaultPolicy",
+      "declaration": "SchedulePolicy.defaultPolicy",
+      "kind": "computedProperty",
+      "file": "Sources/SayingsCore/Models.swift",
+      "line": 180,
+      "assumed": false,
+      "requirement": "Returns a valid default SchedulePolicy.",
+      "spec": {
+        "signature": "public static var defaultPolicy: SchedulePolicy",
+        "requires": [],
+        "ensures": [
+          "\\result.isValid"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The built-in default schedule policy is valid. None of its actual settings are stated."
+    },
+    {
+      "specId": "nextPrngSeed",
+      "declaration": "nextPrngSeed",
+      "kind": "function",
+      "file": "Sources/SayingsCore/Scheduler.swift",
+      "line": 13,
+      "assumed": false,
+      "requirement": "Returns a normalized PRNG seed in the inclusive range [1, 2147483646] for any integer seed.",
+      "spec": {
+        "signature": "public func nextPrngSeed(_ seed: Int) -> Int",
+        "requires": [],
+        "ensures": [
+          "1 <= \\result && \\result < 2147483647"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For any integer seed, the next seed is between 1 and 2147483646 inclusive. The contract does not say how it is computed, that it differs from the input, or anything about randomness; always returning 1 would satisfy it."
+    },
+    {
+      "specId": "prngIndex",
+      "declaration": "prngIndex",
+      "kind": "function",
+      "file": "Sources/SayingsCore/Scheduler.swift",
+      "line": 24,
+      "assumed": false,
+      "requirement": "Given a positive bound, returns a pseudo-random index in the range [0, bound).",
+      "spec": {
+        "signature": "public func prngIndex(_ seed: Int, bound: Int) -> Int",
+        "requires": [
+          "bound > 0"
+        ],
+        "ensures": [
+          "0 <= \\result && \\result < bound"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For any seed and positive bound, the returned index is at least 0 and less than bound. Nothing is said about which index is chosen or how indices are distributed; always returning 0 would satisfy it."
+    },
+    {
+      "specId": "minuteOfDay",
+      "declaration": "minuteOfDay",
+      "kind": "function",
+      "file": "Sources/SayingsCore/Scheduler.swift",
+      "line": 35,
+      "assumed": false,
+      "requirement": "Maps a non-negative epoch minute to minute % 1440 in [0, 1440).",
+      "spec": {
+        "signature": "public func minuteOfDay(_ minute: Int) -> Int",
+        "requires": [
+          "minute >= 0"
+        ],
+        "ensures": [
+          "0 <= \\result && \\result < 1440",
+          "\\result == minute % 1440"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For a non-negative minute count, the result is the remainder of that count divided by 1440, so it lies from 0 to 1439. The range clause is redundant because it already follows from the remainder equality for non-negative input. If the function body is just minute % 1440, the equality only restates the definition."
+    },
+    {
+      "specId": "projectOutOfQuietHours",
+      "declaration": "projectOutOfQuietHours",
+      "kind": "function",
+      "file": "Sources/SayingsCore/Scheduler.swift",
+      "line": 48,
+      "assumed": false,
+      "requirement": "Projects a non-negative candidate minute forward by less than one day (1440 minutes) so the resulting minute is >= candidateMinute and falls outside the valid quiet window.",
+      "spec": {
+        "signature": "public func projectOutOfQuietHours(_ candidateMinute: Int, quiet: QuietWindow) -> Int",
+        "requires": [
+          "candidateMinute >= 0",
+          "quiet.isValid"
+        ],
+        "ensures": [
+          "\\result >= candidateMinute",
+          "\\result < candidateMinute + 1440",
+          "!quiet.contains(minuteOfDay: minuteOfDay(\\result))"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Given a non-negative candidate minute and a valid quiet window, the result is no earlier than the candidate, less than 1440 minutes after it, and its minute of day is not contained in the quiet window. The contract does not say the result is the earliest such minute, or that a candidate already outside quiet hours is returned unchanged."
+    },
+    {
+      "specId": "computeWindowFireMinute",
+      "declaration": "computeWindowFireMinute",
+      "kind": "function",
+      "file": "Sources/SayingsCore/Scheduler.swift",
+      "line": 77,
+      "assumed": false,
+      "requirement": "Computes a fire minute (and next PRNG seed) for the given non-negative window index under a valid policy, guaranteeing the fire minute is at or after the window start, outside quiet hours, and at least minGapMinutes after lastScheduledAt when present.",
+      "spec": {
+        "signature": "public func computeWindowFireMinute(\n  anchorMinute: Int,\n  windowIndex: Int,\n  policy: SchedulePolicy,\n  lastScheduledAt: Int?,\n  seed: Int\n) -> (Int, Int)",
+        "requires": [
+          "policy.isValid",
+          "anchorMinute >= 0",
+          "windowIndex >= 0"
+        ],
+        "ensures": [
+          "\\result.0 >= anchorMinute + windowIndex * policy.intervalMinutes",
+          "!policy.quietWindow.contains(minuteOfDay: minuteOfDay(\\result.0))",
+          "lastScheduledAt == nil || \\result.0 >= lastScheduledAt! + policy.minGapMinutes"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For a valid policy and non-negative anchor and window index, the first returned number is at least anchorMinute + windowIndex * intervalMinutes, falls outside the policy's quiet window, and, if a previous scheduled time is given, is at least minGapMinutes after it. There is no upper bound, so the fire time need not lie within the indexed window or anywhere near it. The second returned number is completely unconstrained, and nothing says how seed affects either output."
+    }
+  ],
+  "assumed": [],
+  "gaps": []
+}

@@ -1,0 +1,251 @@
+{
+  "target": "TalkTimerCodec",
+  "generated": "2027-01-02",
+  "assumesVerified": true,
+  "summary": {
+    "contracts": 11,
+    "confirmed": 11,
+    "disputed": 0,
+    "errors": 0,
+    "assumed": 0,
+    "assumedConfirmed": 0,
+    "assumedDisputed": 0,
+    "assumedErrors": 0,
+    "gaps": 0
+  },
+  "guarantees": [
+    {
+      "specId": "OutlineCodec.digitString",
+      "declaration": "OutlineCodec.digitString",
+      "kind": "function",
+      "line": 77,
+      "assumed": false,
+      "requirement": "Converts a decimal digit 0...9 into its corresponding 1-character ASCII string \"0\"...\"9\".",
+      "spec": {
+        "signature": "public static func digitString(_ digit: Int) -> String",
+        "requires": [
+          "digit >= 0 && digit <= 9"
+        ],
+        "ensures": [
+          "\\result.count == 1",
+          "(digit == 0 ==> \\result == \"0\") && (digit == 1 ==> \\result == \"1\") && (digit == 2 ==> \\result == \"2\") && (digit == 3 ==> \\result == \"3\") && (digit == 4 ==> \\result == \"4\") && (digit == 5 ==> \\result == \"5\") && (digit == 6 ==> \\result == \"6\") && (digit == 7 ==> \\result == \"7\") && (digit == 8 ==> \\result == \"8\") && (digit == 9 ==> \\result == \"9\")"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For any integer from 0 to 9, `digitString` returns the one-character decimal string for that digit. The ten cases cover every allowed input, so the output is completely determined. The length-1 clause already follows from those cases."
+    },
+    {
+      "specId": "OutlineCodec.formatTwoDigits",
+      "declaration": "OutlineCodec.formatTwoDigits",
+      "kind": "function",
+      "line": 99,
+      "assumed": false,
+      "requirement": "Formats an integer in 0...59 as the 2-character zero-padded string digitString(value / 10) + digitString(value % 10).",
+      "spec": {
+        "signature": "public static func formatTwoDigits(_ value: Int) -> String",
+        "requires": [
+          "value >= 0 && value <= 59"
+        ],
+        "ensures": [
+          "\\result.count == 2",
+          "\\result == OutlineCodec.digitString(value / 10) + OutlineCodec.digitString(value % 10)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For a value from 0 to 59, the result is the tens digit followed by the ones digit. Values below 10 therefore get a leading \"0\". The output is completely determined in terms of `digitString`, and the length clause follows from that equality."
+    },
+    {
+      "specId": "OutlineCodec.formatMinutes",
+      "declaration": "OutlineCodec.formatMinutes",
+      "kind": "function",
+      "line": 114,
+      "assumed": false,
+      "requirement": "Formats a minute count in 0...240 as its canonical 1-to-3 character decimal string using digitString without leading zeros.",
+      "spec": {
+        "signature": "public static func formatMinutes(_ value: Int) -> String",
+        "requires": [
+          "value >= 0 && value <= 240"
+        ],
+        "ensures": [
+          "\\result.count >= 1 && \\result.count <= 3",
+          "value < 10 ==> \\result == OutlineCodec.digitString(value)",
+          "(10 <= value && value < 100) ==> \\result == OutlineCodec.digitString(value / 10) + OutlineCodec.digitString(value % 10)",
+          "value >= 100 ==> \\result == OutlineCodec.digitString(value / 100) + OutlineCodec.digitString((value % 100) / 10) + OutlineCodec.digitString(value % 10)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For 0 to 240, the result is the decimal representation of the value with no leading zeros, using 1, 2 or 3 digits according to its size. The three cases cover the whole input range, so the output is completely determined. The explicit length bound allows 1 to 3, and the exact length in each case follows from the case equalities."
+    },
+    {
+      "specId": "OutlineCodec.formatDuration",
+      "declaration": "OutlineCodec.formatDuration",
+      "kind": "function",
+      "line": 136,
+      "assumed": false,
+      "requirement": "Formats a valid part duration in minDurationSeconds...maxDurationSeconds as formatMinutes(seconds / 60) + \":\" + formatTwoDigits(seconds % 60), with length 4 to 6.",
+      "spec": {
+        "signature": "public static func formatDuration(_ seconds: Int) -> String",
+        "requires": [
+          "seconds >= OutlineCodec.minDurationSeconds",
+          "seconds <= OutlineCodec.maxDurationSeconds"
+        ],
+        "ensures": [
+          "\\result.count >= 4 && \\result.count <= 6",
+          "\\result == OutlineCodec.formatMinutes(seconds / 60) + \":\" + OutlineCodec.formatTwoDigits(seconds % 60)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For an in-range duration, the result is the whole minutes without padding, a colon, and the remaining seconds as two digits. The output is completely determined in terms of the two helper functions. The length bound follows from their length guarantees."
+    },
+    {
+      "specId": "OutlineCodec.parseUnsignedDigits",
+      "declaration": "OutlineCodec.parseUnsignedDigits",
+      "kind": "function",
+      "line": 170,
+      "assumed": false,
+      "requirement": "Parses a string (within maxLineLength) into 0...99_999: returns nil when empty or longer than 5 characters, and equals OutlineCodec.evalDigits(Array(text), count: text.count) for length 1...5.",
+      "spec": {
+        "signature": "public static func parseUnsignedDigits(_ text: String) -> Int?",
+        "requires": [
+          "text.count <= OutlineCodec.maxLineLength"
+        ],
+        "ensures": [
+          "switch \\result { case .some(let v): v >= 0 && v <= 99_999; case .none: true }",
+          "(text.isEmpty || text.count > 5) ==> \\result == nil",
+          "(text.count >= 1 && text.count <= 5) ==> \\result == OutlineCodec.evalDigits(Array(text), count: text.count)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Empty text and text longer than 5 characters are rejected. For lengths 1 to 5, the result is whatever `evalDigits` returns over all the characters. Any non-nil result is from 0 to 99,999. This contract does not itself say what `evalDigits` does, including how non-digit characters are treated, so the meaning of a successful parse depends on that function's definition."
+    },
+    {
+      "specId": "OutlineCodec.sliceString",
+      "declaration": "OutlineCodec.sliceString",
+      "kind": "function",
+      "line": 210,
+      "assumed": false,
+      "requirement": "Builds a String of length hi - lo whose characters exactly equal chars[lo ..< hi] for valid bounds within maxLineLength.",
+      "spec": {
+        "signature": "public static func sliceString(_ chars: [Character], lo: Int, hi: Int) -> String",
+        "requires": [
+          "chars.count <= OutlineCodec.maxLineLength",
+          "0 <= lo && lo <= hi && hi <= chars.count"
+        ],
+        "ensures": [
+          "\\result.count == hi - lo",
+          "Array(\\result) == Array(chars[lo ..< hi])"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The result is the string made of exactly the characters from index `lo` up to but not including `hi`, in order. This completely determines the character content of the result."
+    },
+    {
+      "specId": "OutlineCodec.trimSpaces",
+      "declaration": "OutlineCodec.trimSpaces",
+      "kind": "function",
+      "line": 235,
+      "assumed": false,
+      "requirement": "Removes all leading and trailing ASCII spaces from text (length <= maxLineLength), returning the exact middle slice between the leading and trailing spaces that is either empty or has non-space first and last characters.",
+      "spec": {
+        "signature": "public static func trimSpaces(_ text: String) -> String",
+        "requires": [
+          "text.count <= OutlineCodec.maxLineLength"
+        ],
+        "ensures": [
+          "\\result.count <= text.count",
+          "text.isEmpty ==> \\result.isEmpty",
+          "\\result.isEmpty || (Array(\\result)[0] != \" \" && Array(\\result)[\\result.count - 1] != \" \")",
+          "exists(lo: int, exists(hi: int, 0 <= lo && lo <= hi && hi <= text.count && \\result.count == hi - lo && Array(\\result) == Array(Array(text)[lo ..< hi]) && forall(k: int, 0 <= k && k < lo ==> Array(text)[k] == \" \") && forall(k: int, hi <= k && k < text.count ==> Array(text)[k] == \" \")))",
+          "(!text.isEmpty && Array(text)[0] != \" \" && Array(text)[text.count - 1] != \" \") ==> \\result == text",
+          "(text.count >= 2 && Array(text)[0] != \" \" && Array(text)[text.count - 1] == \" \" && Array(text)[text.count - 2] != \" \") ==> \\result == String(text.prefix(text.count - 1))",
+          "(text.count >= 2 && Array(text)[0] == \" \" && Array(text)[1] != \" \" && Array(text)[text.count - 1] != \" \") ==> \\result == String(text.dropFirst(1))"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The function removes all leading and trailing \" \" characters and keeps the contiguous middle part unchanged. Clauses 3 and 4 together determine the result. Clauses 5 to 7 are special cases of that property. Only the literal space character is covered; the contract says nothing about removing tabs, newlines or other whitespace, and clause 4 means they are not removed."
+    },
+    {
+      "specId": "OutlineCodec.parseDuration",
+      "declaration": "OutlineCodec.parseDuration",
+      "kind": "function",
+      "line": 295,
+      "assumed": false,
+      "requirement": "Parses a duration string (within maxLineLength): on success returns seconds in minDurationSeconds...maxDurationSeconds, agrees with canonicalColonSeconds(text) whenever canonical (and with canonicalColonSeconds after dropping a single leading space when length >= 5), and may throw OutlineCodecError on failure.",
+      "spec": {
+        "signature": "public static func parseDuration(_ text: String) throws(OutlineCodecError) -> Int",
+        "requires": [
+          "text.count <= OutlineCodec.maxLineLength"
+        ],
+        "ensures": [
+          "switch \\result { case .success(let s): s >= OutlineCodec.minDurationSeconds && s <= OutlineCodec.maxDurationSeconds; case .failure: true }",
+          "switch OutlineCodec.canonicalColonSeconds(text) { case .some(let v): \\result == .success(v); case .none: true }",
+          "switch OutlineCodec.canonicalColonSeconds(text.count >= 5 && Array(text)[0] == \" \" ? String(text.dropFirst(1)) : \"\") { case .some(let v): \\result == .success(v); case .none: true }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Any successful parse gives an in-range number of seconds. Inputs that `canonicalColonSeconds` recognizes must parse to its value. So must inputs of at least 5 characters that are one space followed by a recognized string. For all other inputs the contract allows either failure or success with any in-range value. It never requires failure for any input and does not say which error is thrown. The strength of clauses 2 and 3 depends on `canonicalColonSeconds`, which is not shown."
+    },
+    {
+      "specId": "OutlineCodec.containsPipe",
+      "declaration": "OutlineCodec.containsPipe",
+      "kind": "function",
+      "line": 354,
+      "assumed": false,
+      "requirement": "Returns true if and only if text (within maxLineLength) contains the '|' character.",
+      "spec": {
+        "signature": "public static func containsPipe(_ text: String) -> Bool",
+        "requires": [
+          "text.count <= OutlineCodec.maxLineLength"
+        ],
+        "ensures": [
+          "\\result <==> exists(i: int, 0 <= i && i < Array(text).count && Array(text)[i] == \"|\")",
+          "!\\result <==> forall(i: int, 0 <= i && i < Array(text).count ==> Array(text)[i] != \"|\")"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "`containsPipe` returns true if and only if the text contains a pipe character. This completely determines the result. The second ensures clause is the logical negation of the first, so it adds no new information."
+    },
+    {
+      "specId": "OutlineCodec.formatOutlineLine",
+      "declaration": "OutlineCodec.formatOutlineLine",
+      "kind": "function",
+      "line": 375,
+      "assumed": false,
+      "requirement": "Formats title (length <= maxLineLength - 16) and plannedSeconds into a line of length <= maxLineLength; whenever title is non-empty, has no leading/trailing space, contains no '|', and plannedSeconds is in minDurationSeconds...maxDurationSeconds, returns .success(title + \" | \" + formatDuration(plannedSeconds)); throws emptyTitle on empty title, and never succeeds when plannedSeconds is out of range (may throw OutlineCodecError on other invalid inputs).",
+      "spec": {
+        "signature": "public static func formatOutlineLine(\n    title: String,\n    plannedSeconds: Int\n  ) throws(OutlineCodecError) -> String",
+        "requires": [
+          "title.count <= OutlineCodec.maxLineLength - 16"
+        ],
+        "ensures": [
+          "switch \\result { case .success(let line): line.count <= OutlineCodec.maxLineLength && !title.isEmpty && plannedSeconds >= OutlineCodec.minDurationSeconds && plannedSeconds <= OutlineCodec.maxDurationSeconds; case .failure(let e): (title.isEmpty ==> e == .emptyTitle) }",
+          "(!title.isEmpty && Array(title)[0] != \" \" && Array(title)[title.count - 1] != \" \" && forall(i: int, 0 <= i && i < Array(title).count ==> Array(title)[i] != \"|\") && plannedSeconds >= OutlineCodec.minDurationSeconds && plannedSeconds <= OutlineCodec.maxDurationSeconds) ==> \\result == .success(title + \" | \" + OutlineCodec.formatDuration(plannedSeconds))"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "An empty title always causes an `emptyTitle` error, because success requires a non-empty title. An out-of-range duration always causes a failure, but the error is not specified when the title is non-empty. A clean title with an in-range duration always produces \"title | duration\". For a non-empty title that has a leading or trailing space or contains a pipe, with an in-range duration, the contract allows either failure or success. A success there is only bounded in length; its content is unspecified."
+    },
+    {
+      "specId": "OutlineCodec.parseOutlineLine",
+      "declaration": "OutlineCodec.parseOutlineLine",
+      "kind": "function",
+      "line": 438,
+      "assumed": false,
+      "requirement": "Parses an outline line (within maxLineLength): on success returns a ParsedOutlinePart with non-empty title and plannedSeconds in minDurationSeconds...maxDurationSeconds, agrees with canonicalOutlinePart(line) whenever canonical, and may throw OutlineCodecError on failure.",
+      "spec": {
+        "signature": "public static func parseOutlineLine(_ line: String) throws(OutlineCodecError) -> ParsedOutlinePart",
+        "requires": [
+          "line.count <= OutlineCodec.maxLineLength"
+        ],
+        "ensures": [
+          "switch \\result { case .success(let p): !p.title.isEmpty && p.plannedSeconds >= OutlineCodec.minDurationSeconds && p.plannedSeconds <= OutlineCodec.maxDurationSeconds; case .failure: true }",
+          "switch OutlineCodec.canonicalOutlinePart(line) { case .some(let expected): \\result == .success(expected); case .none: true }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Every successfully parsed part has a non-empty title and an in-range duration. Lines that `canonicalOutlinePart` recognizes must parse successfully to its result. For other lines the contract allows failure, or success with any part meeting those two invariants, even one unrelated to the input. It never requires rejection and does not specify errors. It also does not state a round trip with `formatOutlineLine`; whether one follows depends on `canonicalOutlinePart`, which is not shown."
+    }
+  ],
+  "assumed": [],
+  "gaps": []
+}

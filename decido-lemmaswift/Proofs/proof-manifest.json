@@ -6,15 +6,15 @@
       "compilation" : {
         "arguments" : [
           "-sdk",
-          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
           "-working-directory",
           "."
         ],
         "dependencyHashes" : {
-          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.json" : "0f3c1fc8bfe9a562bd8c9b60f6d0d7ea11b55e787441f2ddff4d08764b414a3b",
-          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.plist" : "8a8f1c2d5f35a67571b780501884a00202a9cf1d336e648f8d2bf66e536e3cdf"
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json" : "cfc042626fab6c51bb4eceb6f584015c0531d3decb7d0f0b8145f28a0b46c914",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.plist" : "eb1a84a21f5f446966fe08516c9d23d10ae4bfdfde4adcdce96f6e1d4dc6f6d6"
         },
-        "toolchain" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\nApple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)\nTarget: arm64-apple-macosx26.0"
+        "toolchain" : "/Library/Developer/CommandLineTools/usr/bin/swiftc\nApple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx26.0"
       },
       "configuration" : {
         "compilationSources" : [
@@ -43,31 +43,31 @@
         "textProfile" : "opaque"
       },
       "generatedHashes" : {
-        "DecisionEditor.dfy" : "20dc5ac7a339e5af02d545afbc8ceb9af671ffbbb93fb36f585264d35ac686b6",
-        "DecisionHistory.dfy" : "ec6e2a32e1ec4b74891f9988e9c400668c3f52a02159e2b3b8d7eeff61e4fa0f",
-        "DecisionModels.dfy" : "94bd2318235a008780ebeed344880feedcee0fc0d1e5ccca2c1dedf587f6d230",
-        "ScoringEngine.dfy" : "a32a0c6b6afc8a8ddf805e22772265b79b6910fa51ca7d38db897b4b524c8aa3",
-        "SensitivityAnalyzer.dfy" : "f8dc5d2167d7a8cbc0baaee21e2f5fe0aae8cf13165308de332b71fa50057f00",
+        "DecisionEditor.dfy" : "0c42bfc10261567855449785f4ab900493d90f03f49fdf842bdf987c20f11767",
+        "DecisionHistory.dfy" : "26112432458c8f20ffe512e046bc8794a736175f4903f9581d3a29572e05c71d",
+        "DecisionModels.dfy" : "14d3f2dc2a398b8d1661c9f60af5793413e2ec7340087012ea950b66a87db6f9",
+        "ScoringEngine.dfy" : "cf5d9e5f8816139097c926ca74c0e253d3e8edf3ce29bf30a02013beb86c5dc9",
+        "SensitivityAnalyzer.dfy" : "f3bf6e4b58547d87e76e99141ab3dc1c2a6fce2af90fbaa1a93d69e285fa621e",
         "__LemmaSwiftSupport.dfy" : "d6b0571e0f6568fd5a847ba5f5db5af12c8cbf351f0c8617d7a8d9af43289b2b"
       },
       "projectHash" : "8ba959eef41057bc7c3837ecc4abe622f9c45261a36cb4dac50c685c284d073e",
       "proofHashes" : {
-        "DecisionEditor.dfy" : "20dc5ac7a339e5af02d545afbc8ceb9af671ffbbb93fb36f585264d35ac686b6",
-        "DecisionHistory.dfy" : "ec6e2a32e1ec4b74891f9988e9c400668c3f52a02159e2b3b8d7eeff61e4fa0f",
-        "DecisionModels.dfy" : "94bd2318235a008780ebeed344880feedcee0fc0d1e5ccca2c1dedf587f6d230",
+        "DecisionEditor.dfy" : "0c42bfc10261567855449785f4ab900493d90f03f49fdf842bdf987c20f11767",
+        "DecisionHistory.dfy" : "26112432458c8f20ffe512e046bc8794a736175f4903f9581d3a29572e05c71d",
+        "DecisionModels.dfy" : "14d3f2dc2a398b8d1661c9f60af5793413e2ec7340087012ea950b66a87db6f9",
         "DecisionProofs.dfy" : "bc713e61984c8308689a64f1d5ffa22a6ae9e8075f3ff9d6c52b105af87a90e2",
-        "ScoringEngine.dfy" : "a32a0c6b6afc8a8ddf805e22772265b79b6910fa51ca7d38db897b4b524c8aa3",
-        "SensitivityAnalyzer.dfy" : "f8dc5d2167d7a8cbc0baaee21e2f5fe0aae8cf13165308de332b71fa50057f00",
+        "ScoringEngine.dfy" : "cf5d9e5f8816139097c926ca74c0e253d3e8edf3ce29bf30a02013beb86c5dc9",
+        "SensitivityAnalyzer.dfy" : "f3bf6e4b58547d87e76e99141ab3dc1c2a6fce2af90fbaa1a93d69e285fa621e",
         "__LemmaSwiftSupport.dfy" : "d6b0571e0f6568fd5a847ba5f5db5af12c8cbf351f0c8617d7a8d9af43289b2b"
       },
       "sourceHashes" : {
-        "DecisionEditor.swift" : "cbf877b138b2f714696a8c30a98e33dd59122b2ab641040d61b15023fe7bde7b",
-        "DecisionHistory.swift" : "ede2f7ec67794419d816e9674a98623056e023a1b43d99e690546296615e5dff",
-        "DecisionModels.swift" : "3211bb3b40502f773a614766d6ef271e4a8195debeb298b4b6e2dd503655cc2e",
+        "DecisionEditor.swift" : "d86d3ea8d6f432c2320f1e8bde1820340fbe504331b257a4baacd9b750c9c428",
+        "DecisionHistory.swift" : "d898a4267b5b617d77589764ecba7129bda964700d6311d8278627d4162c8938",
+        "DecisionModels.swift" : "aecd48cce56807e7071ab39b2db0e506b9c5532016953e036b25fca154c51cdb",
         "DecisionPresets.swift" : "e82dd1b436f7aaa0390ab46f8f741b7a45805922b101688da955ffd050d7bbb5",
         "DecisionRecord.swift" : "eef8d0431933e3aa7b2882c66fbcb5e1cf04b3641a0cef864b11fa83cab2fc30",
-        "ScoringEngine.swift" : "f46683bd6a9b6ba0e730f4688c4e5e52f70058d344930594e14c1a532d474a4e",
-        "SensitivityAnalyzer.swift" : "ce79364fcdf2dca293c33f4dc1cf007def09fba5a47b0245cfce124ef11fc47d"
+        "ScoringEngine.swift" : "c94bd1a67791425345d56e12202eee7a7d9922495ad1a55ea3bfe4bb56a36f90",
+        "SensitivityAnalyzer.swift" : "4169cd3783a8a3d42d94df2cba2b71b4dd91954ba0a5035d757ad5ba65ef147a"
       },
       "verified" : true
     }

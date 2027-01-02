@@ -235,6 +235,11 @@ by method {
   assert false;
 }
 
+lemma PolicyRule_matches_ensures(self: PolicyRule, request: AccessRequest, roles: set<SwiftText>)
+  ensures (PolicyRule_matches(self, request, roles) == PolicyExpr_evaluate((self).condition, request, roles))
+{
+}
+
 // Swift: compiled
 function PolicyRule_compiled(self: PolicyRule): PolicyRule
 {
@@ -248,6 +253,11 @@ by method {
   var tmp5: PolicyRule := MakePolicyRule(tmp1, tmp2, tmp4);
   return tmp5;
   assert false;
+}
+
+lemma PolicyRule_compiled_ensures(self: PolicyRule)
+  ensures ((((PolicyRule_compiled(self)).id == (self).id) && ((PolicyRule_compiled(self)).effect == (self).effect)) && ((PolicyRule_compiled(self)).condition == PolicyExpr_simplify((self).condition)))
+{
 }
 
 // Swift: evaluatePolicySet
@@ -295,6 +305,13 @@ by method {
   assert false;
 }
 
+lemma evaluatePolicySet_ensures(rules: seq<PolicyRule>, request: AccessRequest, roles: set<SwiftText>)
+  ensures ((!(exists i0: int {:nowarn} :: 0 <= i0 < |rules| && ((((rules)[i0]).effect == deny()) && PolicyRule_matches((rules)[i0], request, roles)))) || (evaluatePolicySet(rules, request, roles) == forbid()))
+  ensures ((!((!(exists i0: int {:nowarn} :: 0 <= i0 < |rules| && ((((rules)[i0]).effect == deny()) && PolicyRule_matches((rules)[i0], request, roles)))) && (exists i0: int {:nowarn} :: 0 <= i0 < |rules| && ((((rules)[i0]).effect == allow()) && PolicyRule_matches((rules)[i0], request, roles))))) || (evaluatePolicySet(rules, request, roles) == permit()))
+  ensures ((!((!(exists i0: int {:nowarn} :: 0 <= i0 < |rules| && ((((rules)[i0]).effect == deny()) && PolicyRule_matches((rules)[i0], request, roles)))) && (!(exists i0: int {:nowarn} :: 0 <= i0 < |rules| && ((((rules)[i0]).effect == allow()) && PolicyRule_matches((rules)[i0], request, roles)))))) || (evaluatePolicySet(rules, request, roles) == notApplicable()))
+{
+}
+
 // Swift: compilePolicySet
 function compilePolicySet(rules: seq<PolicyRule>): seq<PolicyRule>
 {
@@ -314,6 +331,11 @@ by method {
   var tmp5: seq<PolicyRule> := SeqFilter(tmp2, (x2: PolicyRule) => ((x2).condition != never()));
   return tmp5;
   assert false;
+}
+
+lemma compilePolicySet_ensures(rules: seq<PolicyRule>)
+  ensures (compilePolicySet(rules) == SeqFilter(seq(|rules|, i0 requires 0 <= i0 < |rules| => var x0 := (rules)[i0]; PolicyRule_compiled(x0)), (x0: PolicyRule) => ((x0).condition != never())))
+{
 }
 
 // Swift: isMonotoneInRoles

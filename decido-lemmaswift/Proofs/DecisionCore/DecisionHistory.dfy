@@ -8,6 +8,9 @@ method DecisionHistory_make<State(==)>(initial: State, maxDepth: SwiftInt) retur
   ensures DecisionHistory_isValid(res0)
   ensures ((res0).current == initial)
   ensures ((|(res0).past| == 0) && (|(res0).future| == 0))
+  ensures ((!(maxDepth < 1)) || ((res0).maxDepth == 1))
+  ensures ((!(maxDepth > 50)) || ((res0).maxDepth == 50))
+  ensures ((!((1 <= maxDepth) && (maxDepth <= 50))) || ((res0).maxDepth == maxDepth))
 {
   var clampedDepth: SwiftInt;
   var tmp1: int := 1;

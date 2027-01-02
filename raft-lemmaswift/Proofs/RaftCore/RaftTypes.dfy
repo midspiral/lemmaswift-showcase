@@ -19,6 +19,12 @@ by method {
   assert false;
 }
 
+lemma NodeState_initial_ensures(id: int, clusterSize: int)
+  requires (((clusterSize > 0) && (0 <= id)) && (id < clusterSize))
+  ensures (((((((((NodeState_initial(id, clusterSize)).id == id) && ((NodeState_initial(id, clusterSize)).clusterSize == clusterSize)) && ((NodeState_initial(id, clusterSize)).currentTerm == 0)) && (!((NodeState_initial(id, clusterSize)).votedFor).Some?)) && ((NodeState_initial(id, clusterSize)).role == follower())) && (|(NodeState_initial(id, clusterSize)).votesGranted| == 0)) && (|(NodeState_initial(id, clusterSize)).log| == 0)) && ((NodeState_initial(id, clusterSize)).commitIndex == 0))
+{
+}
+
 // Swift: logTerm
 function NodeState_logTerm(self: NodeState, index: int): int
   requires ((0 <= index) && (index <= |(self).log|))
@@ -42,6 +48,12 @@ by method {
   assert false;
 }
 
+lemma NodeState_logTerm_ensures(self: NodeState, index: int)
+  requires ((0 <= index) && (index <= |(self).log|))
+  ensures (NodeState_logTerm(self, index) == (if (index == 0) then 0 else ((self).log[(index - 1)]).term))
+{
+}
+
 // Swift: isLogUpToDate
 function NodeState_isLogUpToDate(self: NodeState, candidateLastIndex: int, candidateLastTerm: int): bool
 {
@@ -63,6 +75,11 @@ by method {
   assert false;
 }
 
+lemma NodeState_isLogUpToDate_ensures(self: NodeState, candidateLastIndex: int, candidateLastTerm: int)
+  ensures (NodeState_isLogUpToDate(self, candidateLastIndex, candidateLastTerm) == ((candidateLastTerm > NodeState_lastLogTerm(self)) || ((candidateLastTerm == NodeState_lastLogTerm(self)) && (candidateLastIndex >= NodeState_lastLogIndex(self)))))
+{
+}
+
 // Swift: quorumSize
 function NodeState_quorumSize(self: NodeState): int
   requires ((self).clusterSize > 0)
@@ -80,6 +97,12 @@ by method {
   assert false;
 }
 
+lemma NodeState_quorumSize_ensures(self: NodeState)
+  requires ((self).clusterSize > 0)
+  ensures (((NodeState_quorumSize(self) == (JSTruncDiv((self).clusterSize, 2) + 1)) && (NodeState_quorumSize(self) > 0)) && ((NodeState_quorumSize(self) * 2) > (self).clusterSize))
+{
+}
+
 // Swift: lastLogIndex
 function NodeState_lastLogIndex(self: NodeState): int
 {
@@ -90,6 +113,11 @@ by method {
   var tmp2: int := |tmp1|;
   return tmp2;
   assert false;
+}
+
+lemma NodeState_lastLogIndex_ensures(self: NodeState)
+  ensures (NodeState_lastLogIndex(self) == |(self).log|)
+{
 }
 
 // Swift: lastLogTerm
@@ -115,4 +143,9 @@ by method {
   var tmp10: int := (tmp9).term;
   return tmp10;
   assert false;
+}
+
+lemma NodeState_lastLogTerm_ensures(self: NodeState)
+  ensures (NodeState_lastLogTerm(self) == (if (|(self).log| == 0) then 0 else ((self).log[(|(self).log| - 1)]).term))
+{
 }

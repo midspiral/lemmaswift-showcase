@@ -289,6 +289,7 @@ lemma PacingEngine_liveProjectedDrift_ensures(completedDriftSeconds: SwiftInt, c
   requires (currentPlannedSeconds <= 14400)
   ensures (-9223372036854775808 <= PacingEngine_liveProjectedDrift(completedDriftSeconds, currentElapsedSeconds, currentPlannedSeconds) <= 9223372036854775807)
   ensures (PacingEngine_liveProjectedDrift(completedDriftSeconds, currentElapsedSeconds, currentPlannedSeconds) >= completedDriftSeconds)
+  ensures (PacingEngine_liveProjectedDrift(completedDriftSeconds, currentElapsedSeconds, currentPlannedSeconds) == ((completedDriftSeconds as int) + ((if (currentElapsedSeconds > currentPlannedSeconds) then ((currentElapsedSeconds as int) - (currentPlannedSeconds as int)) else 0) as int)))
 {
 }
 

@@ -23,9 +23,12 @@ public func broadcastPackets(
 
 extension NodeState {
   // Start a new election: increment term, become candidate, vote for self, broadcast RequestVote.
+  //@ contract Increments currentTerm by 1, votes for self (votedFor == id, votesGranted == [id]), becomes .leader if 1 >= quorumSize or .candidate otherwise, preserves id/clusterSize/log/commitIndex, and broadcasts a RequestVote RPC to peers via broadcastPackets.
   //@ verify
   //@ pure
   //@ requires clusterSize > 0 && 0 <= id && id < clusterSize && currentTerm >= 0
+  //@ ensures \result.0.id == id && \result.0.clusterSize == clusterSize && \result.0.currentTerm == currentTerm + 1 && \result.0.votedFor == id && \result.0.votesGranted == [id] && \result.0.role == (1 >= quorumSize ? .leader : .candidate) && \result.0.log == log && \result.0.commitIndex == commitIndex
+  //@ ensures \result.1 == broadcastPackets(from: id, clusterSize: clusterSize, peer: 0, rpc: .requestVote(term: currentTerm + 1, candidateId: id, lastLogIndex: lastLogIndex, lastLogTerm: lastLogTerm))
   public func startElection() -> (NodeState, [Packet]) {
     let nextTerm = currentTerm + 1
     let selfVotes: Set<Int> = [id]
@@ -118,9 +121,14 @@ extension NodeState {
   }
 
   // Handle RequestVoteReply RPC: tally votes for current term and promote on strict majority.
+  //@ contract Handles a RequestVoteReply without emitting packets and preserving id/clusterSize/log/commitIndex: steps down to .follower with cleared votes on term > currentTerm; ignores stale terms, non-candidate state, ungranted replies, or out-of-range voterId; otherwise adds voterId to votesGranted and promotes to .leader iff votesGranted.count >= quorumSize.
   //@ verify
   //@ pure
   //@ requires clusterSize > 0 && 0 <= id && id < clusterSize && currentTerm >= 0
+  //@ ensures \result.1.isEmpty && \result.0.id == id && \result.0.clusterSize == clusterSize && \result.0.log == log && \result.0.commitIndex == commitIndex && \result.0.currentTerm >= currentTerm
+  //@ ensures term > currentTerm ==> (\result.0.currentTerm == term && \result.0.role == .follower && \result.0.votedFor == nil && \result.0.votesGranted.isEmpty)
+  //@ ensures (term < currentTerm || (term == currentTerm && (role != .candidate || !granted || voterId < 0 || voterId >= clusterSize))) ==> \result.0 == self
+  //@ ensures (term == currentTerm && role == .candidate && granted && 0 <= voterId && voterId < clusterSize) ==> (\result.0.currentTerm == currentTerm && \result.0.votedFor == votedFor && \result.0.votesGranted == votesGranted.union([voterId]) && \result.0.role == (votesGranted.union([voterId]).count >= quorumSize ? .leader : .candidate))
   public func handleRequestVoteReply(
     term: Int,
     voterId: Int,
@@ -161,9 +169,12 @@ extension NodeState {
   }
 
   // Leader proposes a new command, appending to its log and broadcasting AppendEntries.
+  //@ contract Leaves non-leaders unchanged with no emitted packets; for a .leader, appends LogEntry(term: currentTerm, command: command) to log while preserving id/clusterSize/currentTerm/votedFor/role/votesGranted/commitIndex and broadcasts AppendEntries via broadcastPackets.
   //@ verify
   //@ pure
   //@ requires clusterSize > 0 && 0 <= id && id < clusterSize && currentTerm >= 0
+  //@ ensures role != .leader ==> (\result.0 == self && \result.1.isEmpty)
+  //@ ensures role == .leader ==> (\result.0.id == id && \result.0.clusterSize == clusterSize && \result.0.currentTerm == currentTerm && \result.0.votedFor == votedFor && \result.0.role == .leader && \result.0.votesGranted == votesGranted && \result.0.commitIndex == commitIndex && \result.0.log == log + [LogEntry(term: currentTerm, command: command)] && \result.1 == broadcastPackets(from: id, clusterSize: clusterSize, peer: 0, rpc: .appendEntries(term: currentTerm, leaderId: id, prevLogIndex: lastLogIndex, prevLogTerm: lastLogTerm, entry: LogEntry(term: currentTerm, command: command), leaderCommit: commitIndex)))
   public func clientAppend(command: String) -> (NodeState, [Packet]) {
     if role != .leader {
       return (self, [])
@@ -279,9 +290,13 @@ extension NodeState {
   }
 
   // Handle AppendEntriesReply RPC: step down on higher term.
+  //@ contract Emits no packets: steps down to .follower at term with cleared votedFor and votesGranted (preserving id/clusterSize/log/commitIndex) when term > currentTerm, and returns self unchanged when term <= currentTerm.
   //@ verify
   //@ pure
   //@ requires clusterSize > 0 && 0 <= id && id < clusterSize && currentTerm >= 0
+  //@ ensures \result.1.isEmpty
+  //@ ensures term > currentTerm ==> (\result.0.id == id && \result.0.clusterSize == clusterSize && \result.0.currentTerm == term && \result.0.votedFor == nil && \result.0.role == .follower && \result.0.votesGranted.isEmpty && \result.0.log == log && \result.0.commitIndex == commitIndex)
+  //@ ensures term <= currentTerm ==> \result.0 == self
   public func handleAppendEntriesReply(term: Int) -> (NodeState, [Packet]) {
     if term > currentTerm {
       let stepped = NodeState(

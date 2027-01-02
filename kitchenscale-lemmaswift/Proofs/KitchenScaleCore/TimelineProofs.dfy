@@ -711,11 +711,15 @@ lemma MapInsertCardBound<K, V>(m: map<K, V>, k: K, v: V)
 lemma {:isolate_assertions} BuildSchedulePermTransfer(
   scheduled: seq<ScheduledStep>,
   sorted: seq<ScheduledStep>,
-  plan: MealPlan
+  plan: MealPlan,
+  revTopo: seq<SwiftInt>
 )
   requires |scheduled| <= 9223372036854775807 && |sorted| <= 9223372036854775807
   requires Perm(sorted, scheduled)
-  requires |scheduled| == |plan.steps|
+  requires |scheduled| == |plan.steps| && |revTopo| == |plan.steps|
+  requires forall a :: 0 <= a < |revTopo| ==> 0 <= revTopo[a] < |plan.steps|
+  requires forall a, b :: 0 <= a < |revTopo| && 0 <= b < |revTopo| && a != b ==> revTopo[a] != revTopo[b]
+  requires forall a :: 0 <= a < |scheduled| ==> scheduled[a].step == plan.steps[revTopo[a]]
   requires forall q :: 0 <= q < |scheduled| ==>
     scheduled[q].id == scheduled[q].step.id &&
     (scheduled[q].endMinute as int) - (scheduled[q].startMinute as int) == scheduled[q].step.durationMinutes &&
@@ -727,6 +731,8 @@ lemma {:isolate_assertions} BuildSchedulePermTransfer(
   requires forall a, b :: 0 <= a < |scheduled| && 0 <= b < |scheduled| && a != b ==> !TimelineScheduler_hasTemperatureConflict(scheduled[a], scheduled[b])
   requires forall t: int {:nowarn} :: (-9223372036854775808 <= t && t <= 9223372036854775807 ==> TimelineScheduler_activeOvenCountPrefix(scheduled, t, |scheduled|) <= plan.ovenRackCapacity)
   ensures |sorted| == |plan.steps|
+  ensures forall i: int {:nowarn} :: 0 <= i < |sorted| ==> TimelineScheduler_containsPlanStepPrefix(plan.steps, sorted[i].step, |plan.steps|)
+  ensures forall j: int {:nowarn} :: 0 <= j < |plan.steps| ==> TimelineScheduler_containsStepPrefix(sorted, plan.steps[j], |sorted|)
   ensures forall q :: 0 <= q < |sorted| ==>
     sorted[q].id == sorted[q].step.id &&
     (sorted[q].endMinute as int) - (sorted[q].startMinute as int) == sorted[q].step.durationMinutes &&
@@ -768,6 +774,52 @@ lemma {:isolate_assertions} BuildSchedulePermTransfer(
     var j :| 0 <= j < |scheduled| && scheduled[j] == sorted[b];
     assert sorted[a].id != sorted[b].id;
     assert i != j;
+  }
+  forall i | 0 <= i < |sorted|
+    ensures TimelineScheduler_containsPlanStepPrefix(plan.steps, sorted[i].step, |plan.steps|)
+  {
+    PermElementInOther(sorted, scheduled, i);
+    var k :| 0 <= k < |scheduled| && scheduled[k] == sorted[i];
+    assert 0 <= revTopo[k] < |plan.steps| && sorted[i].step == plan.steps[revTopo[k]];
+    ContainsPlanStepPrefixFromIndex(plan.steps, sorted[i].step, |plan.steps|, revTopo[k] as int);
+  }
+  forall j | 0 <= j < |plan.steps|
+    ensures TimelineScheduler_containsStepPrefix(sorted, plan.steps[j], |sorted|)
+  {
+    DistinctSeqInRangeHits(revTopo, |plan.steps|, j);
+    var k :| 0 <= k < |revTopo| && (revTopo[k] as int) == j;
+    assert scheduled[k].step == plan.steps[j];
+    PermElementInOther(scheduled, sorted, k);
+    var m :| 0 <= m < |sorted| && sorted[m] == scheduled[k];
+    ContainsStepPrefixFromIndex(sorted, plan.steps[j], |sorted|, m);
+  }
+}
+
+lemma ContainsStepPrefixFromIndex(entries: seq<ScheduledStep>, step: CookingStep, count: SwiftInt, idx: int)
+  requires 0 <= count <= |entries| && |entries| <= 9223372036854775807
+  requires forall i0: int :: 0 <= i0 < |entries| ==> |entries[i0].step.dependencies| <= 9223372036854775807
+  requires |step.dependencies| <= 9223372036854775807
+  requires 0 <= idx < count && entries[idx].step == step
+  ensures TimelineScheduler_containsStepPrefix(entries, step, count)
+  decreases count
+{
+  reveal TimelineScheduler_containsStepPrefix();
+  if entries[count - 1].step != step {
+    ContainsStepPrefixFromIndex(entries, step, count - 1, idx);
+  }
+}
+
+lemma ContainsPlanStepPrefixFromIndex(steps: seq<CookingStep>, step: CookingStep, count: SwiftInt, idx: int)
+  requires 0 <= count <= |steps| && |steps| <= 9223372036854775807
+  requires forall i0: int :: 0 <= i0 < |steps| ==> |steps[i0].dependencies| <= 9223372036854775807
+  requires |step.dependencies| <= 9223372036854775807
+  requires 0 <= idx < count && steps[idx] == step
+  ensures TimelineScheduler_containsPlanStepPrefix(steps, step, count)
+  decreases count
+{
+  reveal TimelineScheduler_containsPlanStepPrefix();
+  if steps[count - 1] != step {
+    ContainsPlanStepPrefixFromIndex(steps, step, count - 1, idx);
   }
 }
 
@@ -833,9 +885,13 @@ lemma {:isolate_assertions} DelayStepPermTransfer(
   requires forall k :: 0 <= k < |orig| ==>
     baseEntries[k].id == orig[k].id &&
     baseEntries[k].status == orig[k].status &&
+    baseEntries[k].step.dependencies == orig[k].step.dependencies &&
+    baseEntries[k].step.resource == orig[k].step.resource &&
+    baseEntries[k].step.dishName == orig[k].step.dishName &&
+    baseEntries[k].step.title == orig[k].step.title &&
     baseEntries[k].startMinute == orig[k].startMinute &&
     baseEntries[k].endMinute >= orig[k].endMinute &&
-    (orig[k].id == stepID ==> orig[k].status != completed() && baseEntries[k].endMinute == (orig[k].endMinute as int) + (extraMinutes as int)) &&
+    (orig[k].id == stepID ==> orig[k].status != completed() && baseEntries[k].endMinute == (orig[k].endMinute as int) + (extraMinutes as int) && baseEntries[k].step.durationMinutes == (orig[k].step.durationMinutes as int) + (extraMinutes as int)) &&
     (orig[k].id != stepID ==> baseEntries[k] == orig[k])
   requires forall a :: 0 <= a < |placed| ==>
     placed[a].id == placed[a].step.id &&
@@ -849,6 +905,7 @@ lemma {:isolate_assertions} DelayStepPermTransfer(
   requires forall p :: 0 <= p < |placed| ==>
     0 <= placedIndices[p] < |orig| &&
     placed[p].id == baseEntries[placedIndices[p]].id &&
+    placed[p].step == baseEntries[placedIndices[p]].step &&
     placed[p].status == baseEntries[placedIndices[p]].status &&
     placed[p].startMinute >= baseEntries[placedIndices[p]].startMinute &&
     placed[p].endMinute >= baseEntries[placedIndices[p]].endMinute &&
@@ -873,6 +930,14 @@ lemma {:isolate_assertions} DelayStepPermTransfer(
       (orig[a].status == completed() ==> sorted[b].startMinute == orig[a].startMinute && sorted[b].endMinute == orig[a].endMinute) &&
       (orig[a].status == inProgress() && orig[a].id != stepID ==> sorted[b].startMinute == orig[a].startMinute && sorted[b].endMinute == orig[a].endMinute) &&
       (orig[a].status == inProgress() && orig[a].id == stepID ==> sorted[b].startMinute == orig[a].startMinute && sorted[b].endMinute == (orig[a].endMinute as int) + (extraMinutes as int))
+  ensures forall a: int {:nowarn} :: forall b: int {:nowarn} ::
+    0 <= a < |orig| && 0 <= b < |sorted| && sorted[b].id == orig[a].id ==>
+      sorted[b].step.dependencies == orig[a].step.dependencies &&
+      sorted[b].step.resource == orig[a].step.resource &&
+      sorted[b].step.dishName == orig[a].step.dishName &&
+      sorted[b].step.title == orig[a].step.title &&
+      (orig[a].id == stepID ==> sorted[b].step.durationMinutes == (orig[a].step.durationMinutes as int) + (extraMinutes as int)) &&
+      (orig[a].id != stepID ==> sorted[b].step.durationMinutes == orig[a].step.durationMinutes)
 {
   assert |sorted| == |multiset(sorted)| == |multiset(placed)| == |placed|;
   PermPreservesDistinctIds(placed, sorted);
@@ -924,6 +989,12 @@ lemma {:isolate_assertions} DelayStepPermTransfer(
   }
   forall a: int {:nowarn}, b: int {:nowarn} | 0 <= a < |orig| && 0 <= b < |sorted| && sorted[b].id == orig[a].id
     ensures sorted[b].status == orig[a].status &&
+      sorted[b].step.dependencies == orig[a].step.dependencies &&
+      sorted[b].step.resource == orig[a].step.resource &&
+      sorted[b].step.dishName == orig[a].step.dishName &&
+      sorted[b].step.title == orig[a].step.title &&
+      (orig[a].id == stepID ==> sorted[b].step.durationMinutes == (orig[a].step.durationMinutes as int) + (extraMinutes as int)) &&
+      (orig[a].id != stepID ==> sorted[b].step.durationMinutes == orig[a].step.durationMinutes) &&
       sorted[b].startMinute >= orig[a].startMinute &&
       sorted[b].endMinute >= orig[a].endMinute &&
       (orig[a].status == completed() ==> sorted[b].startMinute == orig[a].startMinute && sorted[b].endMinute == orig[a].endMinute) &&

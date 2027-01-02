@@ -141,6 +141,11 @@ by method {
   assert false;
 }
 
+lemma compileOptimized_ensures(expr: Expr)
+  ensures (compileOptimized(expr) == compile(Expr_constantFold(expr)))
+{
+}
+
 // Swift: stepVM
 function stepVM(program: seq<OpCode>, state: VMState): Option<VMState>
 {
@@ -583,6 +588,12 @@ by method {
   assert false;
 }
 
+lemma stepVM_ensures(program: seq<OpCode>, state: VMState)
+  ensures ((!(((state).pc < 0) || ((state).pc >= |program|))) || (!(stepVM(program, state)).Some?))
+  ensures (var tmp1 := stepVM(program, state); if tmp1.Some? then ((0 <= (state).pc) && ((state).pc < |program|)) else true)
+{
+}
+
 // Swift: execVM
 function execVM(program: seq<OpCode>, state: VMState, fuel: int): Option<VMState>
   requires (fuel >= 0)
@@ -617,6 +628,14 @@ by method {
     return tmp11;
   }
   assert false;
+}
+
+lemma execVM_ensures(program: seq<OpCode>, state: VMState, fuel: int)
+  requires (fuel >= 0)
+  ensures ((!((state).pc == |program|)) || (execVM(program, state, fuel) == Some(state)))
+  ensures ((!(((state).pc != |program|) && (fuel == 0))) || (!(execVM(program, state, fuel)).Some?))
+  ensures (var tmp1 := stepVM(program, state); if tmp1.Some? then ((!(((state).pc != |program|) && (fuel > 0))) || (execVM(program, state, fuel) == execVM(program, tmp1.value, (fuel - 1)))) else ((!(((state).pc != |program|) && (fuel > 0))) || (!(execVM(program, state, fuel)).Some?)))
+{
 }
 
 // Swift: runVM
@@ -660,4 +679,10 @@ by method {
     return tmp18;
   }
   assert false;
+}
+
+lemma runVM_ensures(program: seq<OpCode>, env: map<SwiftText, int>, fuel: int)
+  requires (fuel >= 0)
+  ensures (var tmp1 := execVM(program, MakeVMState(0, [], env, []), fuel); if tmp1.Some? then (if (((tmp1.value).pc == |program|) && (|(tmp1.value).stack| == 1)) then (runVM(program, env, fuel) == Some((tmp1.value).stack[0])) else (!(runVM(program, env, fuel)).Some?)) else (!(runVM(program, env, fuel)).Some?))
+{
 }

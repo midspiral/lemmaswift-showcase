@@ -49,6 +49,11 @@ by method {
   assert false;
 }
 
+lemma nullable_ensures(r: Regex)
+  ensures (match r { case empty() => (!nullable(r)) case atom(tmp1) => (!nullable(r)) case anyAtom() => (!nullable(r)) case epsilon() => nullable(r) case star(tmp1) => nullable(r) case concat(tmp1, tmp2) => (nullable(r) == (nullable(tmp1) && nullable(tmp2))) case alt(tmp1, tmp2) => (nullable(r) == (nullable(tmp1) || nullable(tmp2))) })
+{
+}
+
 // Swift: mkConcat
 function mkConcat(a: Regex, b: Regex): Regex
 {
@@ -220,6 +225,14 @@ by method {
     }
   }
   assert false;
+}
+
+lemma mkConcat_ensures(a: Regex, b: Regex)
+  ensures ((!((a == empty()) || (b == empty()))) || (mkConcat(a, b) == empty()))
+  ensures ((!((a == epsilon()) && (b != empty()))) || (mkConcat(a, b) == b))
+  ensures ((!(((a != empty()) && (a != epsilon())) && (b == epsilon()))) || (mkConcat(a, b) == a))
+  ensures ((!((((a != empty()) && (a != epsilon())) && (b != empty())) && (b != epsilon()))) || (mkConcat(a, b) == concat(a, b)))
+{
 }
 
 // Swift: mkAlt
@@ -638,6 +651,14 @@ by method {
   assert false;
 }
 
+lemma mkAlt_ensures(a: Regex, b: Regex)
+  ensures ((!(a == empty())) || (mkAlt(a, b) == b))
+  ensures ((!((a != empty()) && (b == empty()))) || (mkAlt(a, b) == a))
+  ensures ((!(((a != empty()) && (b != empty())) && (a == b))) || (mkAlt(a, b) == a))
+  ensures ((!(((a != empty()) && (b != empty())) && (a != b))) || (mkAlt(a, b) == alt(a, b)))
+{
+}
+
 // Swift: mkStar
 function mkStar(a: Regex): Regex
 {
@@ -676,6 +697,11 @@ by method {
     }
   }
   assert false;
+}
+
+lemma mkStar_ensures(a: Regex)
+  ensures (match a { case empty() => (mkStar(a) == epsilon()) case epsilon() => (mkStar(a) == epsilon()) case star(tmp1) => (mkStar(a) == star(tmp1)) case atom(tmp1) => (mkStar(a) == star(a)) case anyAtom() => (mkStar(a) == star(a)) case concat(tmp1, tmp2) => (mkStar(a) == star(a)) case alt(tmp1, tmp2) => (mkStar(a) == star(a)) })
+{
 }
 
 // Swift: derivative
@@ -779,4 +805,10 @@ by method {
   var tmp2: bool := matchesFrom(r, input, tmp1);
   return tmp2;
   assert false;
+}
+
+lemma matches_ensures(r: Regex, input: seq<int>)
+  ensures (matches(r, input) == matchesFrom(r, input, 0))
+  ensures ((!(|input| == 0)) || (matches(r, input) == nullable(r)))
+{
 }

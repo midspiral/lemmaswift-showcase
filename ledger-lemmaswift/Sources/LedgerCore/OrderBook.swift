@@ -31,8 +31,10 @@ public struct LimitOrder: Codable, Equatable, Hashable, Sendable {
     self.timestamp = timestamp
   }
 
+  //@ contract Returns true if and only if price and quantity are in 1...1_000_000 and timestamp >= 0.
   //@ verify
   //@ pure
+  //@ ensures \result == (price >= 1 && price <= 1_000_000 && quantity >= 1 && quantity <= 1_000_000 && timestamp >= 0)
   public var isValid: Bool {
     price >= 1
       && price <= 1_000_000
@@ -41,9 +43,11 @@ public struct LimitOrder: Codable, Equatable, Hashable, Sendable {
       && timestamp >= 0
   }
 
+  //@ contract For a valid order with price * quantity <= 1_000_000_000_000, returns price * quantity in 1...1_000_000_000_000.
   //@ verify
   //@ pure
   //@ requires isValid && price * quantity <= 1_000_000_000_000
+  //@ ensures \result == price * quantity && \result >= 1 && \result <= 1_000_000_000_000
   public var notional: Int {
     price * quantity
   }
@@ -75,14 +79,18 @@ public struct TradeFill: Codable, Equatable, Hashable, Sendable {
 }
 
 // Strict price-time priority ordering predicates.
+//@ contract Returns true if and only if bid a has strictly higher price than b, or equal price with earlier-or-equal timestamp.
 //@ verify
 //@ pure
+//@ ensures \result == (a.price > b.price || (a.price == b.price && a.timestamp <= b.timestamp))
 public func bidPrecedes(_ a: LimitOrder, _ b: LimitOrder) -> Bool {
   a.price > b.price || (a.price == b.price && a.timestamp <= b.timestamp)
 }
 
+//@ contract Returns true if and only if ask a has strictly lower price than b, or equal price with earlier-or-equal timestamp.
 //@ verify
 //@ pure
+//@ ensures \result == (a.price < b.price || (a.price == b.price && a.timestamp <= b.timestamp))
 public func askPrecedes(_ a: LimitOrder, _ b: LimitOrder) -> Bool {
   a.price < b.price || (a.price == b.price && a.timestamp <= b.timestamp)
 }
@@ -279,8 +287,10 @@ public struct OrderBook: Codable, Equatable, Hashable, Sendable {
     self.trades = trades
   }
 
+  //@ contract Returns an empty OrderBook with no bids, asks, or trades.
   //@ verify
   //@ pure
+  //@ ensures \result.bids.isEmpty && \result.asks.isEmpty && \result.trades.isEmpty
   public static var empty: OrderBook {
     OrderBook(bids: [], asks: [], trades: [])
   }

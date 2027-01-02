@@ -25,6 +25,11 @@ by method {
   assert false;
 }
 
+lemma bidPrecedes_ensures(a: LimitOrder, b: LimitOrder)
+  ensures (bidPrecedes(a, b) == (((a).price > (b).price) || (((a).price == (b).price) && ((a).timestamp <= (b).timestamp))))
+{
+}
+
 // Swift: askPrecedes
 function askPrecedes(a: LimitOrder, b: LimitOrder): bool
 {
@@ -47,6 +52,11 @@ by method {
   }
   return tmp3;
   assert false;
+}
+
+lemma askPrecedes_ensures(a: LimitOrder, b: LimitOrder)
+  ensures (askPrecedes(a, b) == (((a).price < (b).price) || (((a).price == (b).price) && ((a).timestamp <= (b).timestamp))))
+{
 }
 
 // Swift: insertBidSorted
@@ -585,6 +595,11 @@ by method {
   assert false;
 }
 
+lemma LimitOrder_isValid_ensures(self: LimitOrder)
+  ensures (LimitOrder_isValid(self) == ((((((self).price >= 1) && ((self).price <= 1000000)) && ((self).quantity >= 1)) && ((self).quantity <= 1000000)) && ((self).timestamp >= 0)))
+{
+}
+
 // Swift: notional
 function LimitOrder_notional(self: LimitOrder): SwiftInt
   requires (LimitOrder_isValid(self) && ((((self).price as int) * ((self).quantity as int)) <= 1000000000000))
@@ -603,6 +618,7 @@ by method {
 lemma LimitOrder_notional_ensures(self: LimitOrder)
   requires (LimitOrder_isValid(self) && ((((self).price as int) * ((self).quantity as int)) <= 1000000000000))
   ensures (-9223372036854775808 <= LimitOrder_notional(self) <= 9223372036854775807)
+  ensures (((LimitOrder_notional(self) == (((self).price as int) * ((self).quantity as int))) && (LimitOrder_notional(self) >= 1)) && (LimitOrder_notional(self) <= 1000000000000))
 {
 }
 
@@ -622,5 +638,6 @@ by method {
 
 lemma OrderBook_empty_ensures()
   ensures ((|(OrderBook_empty()).bids| <= 9223372036854775807) && (|(OrderBook_empty()).asks| <= 9223372036854775807) && (|(OrderBook_empty()).trades| <= 9223372036854775807))
+  ensures (((|(OrderBook_empty()).bids| == 0) && (|(OrderBook_empty()).asks| == 0)) && (|(OrderBook_empty()).trades| == 0))
 {
 }

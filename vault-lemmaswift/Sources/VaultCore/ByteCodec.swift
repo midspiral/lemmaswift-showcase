@@ -15,6 +15,7 @@ public struct OpenedEnvelope: Equatable, Sendable {
 }
 
 extension Data {
+  //@ contract Packs a UInt32 into 4 zero-based big-endian bytes.
   //@ verify
   //@ ensures \result.count == 4
   //@ ensures \result.startIndex == 0
@@ -30,6 +31,7 @@ extension Data {
     return Data([b0, b1, b2, b3])
   }
 
+  //@ contract Reads a big-endian UInt32 starting at non-negative offset relative to startIndex, or throws truncated when fewer than 4 bytes remain.
   //@ verify
   //@ requires offset >= 0
   //@ ensures offset + 4 > self.count ==> \result == .failure(.truncated)
@@ -46,6 +48,7 @@ extension Data {
     return b0 + b1 + b2 + b3
   }
 
+  //@ contract Framing contract for encodeVarintUInt32: returns a zero-based 1-to-5 byte buffer where every leading byte has its continuation bit set (>= 0x80) and the final byte has its continuation bit clear (< 0x80).
   //@ verify
   //@ ensures 1 <= \result.count && \result.count <= 5
   //@ ensures \result.startIndex == 0
@@ -83,8 +86,9 @@ extension Data {
     return out
   }
 
+  //@ contract Cursor-advance contract for readVarintUInt32: on success consumes 1 to 5 leading bytes from self (leaving self equal to the remaining suffix and advancing startIndex by the consumed count); on failure throws VaultError leaving self and startIndex unchanged.
   //@ verify
-  //@ ensures switch \result { case .success: self.count < \old(self).count && \old(self).count - self.count <= 5 && self.startIndex == \old(self).startIndex + (\old(self).count - self.count); case .failure: self == \old(self) && self.startIndex == \old(self).startIndex }
+  //@ ensures switch \result { case .success: self.count < \old(self).count && \old(self).count - self.count <= 5 && self.startIndex == \old(self).startIndex + (\old(self).count - self.count) && self == \old(self).dropFirst(\old(self).count - self.count); case .failure: self == \old(self) && self.startIndex == \old(self).startIndex }
   public mutating func readVarintUInt32() throws(VaultError) -> UInt32 {
     var cursor = self
     var result: UInt32 = 0
@@ -122,6 +126,7 @@ extension Data {
     }
   }
 
+  //@ contract Length contract for toHexString: for up to 32768 bytes, returns a string of exact length self.count * 2.
   //@ verify
   //@ requires self.count <= 32768
   //@ ensures \result.count == self.count * 2
@@ -141,9 +146,10 @@ extension Data {
     return out
   }
 
+  //@ contract Shape contract for init?(hexString:): for a string of length <= 65536, returns nil on odd-length inputs, and whenever non-nil returns zero-based Data with count * 2 == hexString.count.
   //@ verify
   //@ requires hexString.count <= 65536
-  //@ ensures switch \result { case .some(let d): d.startIndex == 0 && d.count * 2 == hexString.count; case .none: true }
+  //@ ensures switch \result { case .some(let d): hexString.count % 2 == 0 && d.startIndex == 0 && d.count * 2 == hexString.count; case .none: true }
   public init?(hexString: String) {
     let normalized = hexString.uppercased()
     guard normalized.count % 2 == 0 else {
@@ -175,6 +181,7 @@ extension Data {
     self = bytes
   }
 
+  //@ contract Returns byte-wise XOR of two equal-length Data buffers as zero-based Data, or throws when their lengths differ.
   //@ verify
   //@ ensures switch \result { case .success(let out): lhs.count == rhs.count && out.startIndex == 0 && out.count == lhs.count && forall(i, (0 <= i && i < lhs.count) ==> out[i] == (lhs[lhs.startIndex + i] ^ rhs[rhs.startIndex + i])); case .failure: lhs.count != rhs.count }
   public static func ^ (lhs: Data, rhs: Data) throws -> Data {
@@ -184,6 +191,7 @@ extension Data {
     return Data(zip(lhs, rhs).map { $0 ^ $1 })
   }
 
+  //@ contract Length contract for deriveKeystream: for count in 0...65536, returns zero-based Data of exact length count.
   //@ verify
   //@ requires count >= 0 && count <= 65536
   //@ ensures \result.startIndex == 0
@@ -234,6 +242,7 @@ public struct SealedEnvelope: Equatable, Sendable {
   public static let magic3: UInt8 = 0x31
   public static let maxPayloadBytes: Int = 65536
 
+  //@ contract Header and capacity contract for seal: succeeds iff payload.count <= 65536, returning zero-based wire Data of length >= 14 + payload.count starting with magic bytes 0x56 0x4C 0x54 0x31 and suite.rawValue at byte 4; throws payloadTooLarge iff payload.count > 65536.
   //@ verify
   //@ ensures switch \result { case .success(let wire): payload.count <= 65536 && wire.startIndex == 0 && wire.count >= 14 + payload.count && wire[0] == 0x56 && wire[1] == 0x4C && wire[2] == 0x54 && wire[3] == 0x31 && wire[4] == suite.rawValue; case .failure(let err): payload.count > 65536 && err == .payloadTooLarge }
   public static func seal(
@@ -279,6 +288,7 @@ public struct SealedEnvelope: Equatable, Sendable {
     return wire
   }
 
+  //@ contract Bounds and header-rejection contract for open: wires shorter than 14 bytes always throw .truncated; on success wire has at least 14 bytes and the returned payload is zero-based with count <= 65536 (may throw VaultError for other failures).
   //@ verify
   //@ ensures switch \result { case .success(let opened): wire.count >= 14 && opened.payload.startIndex == 0 && opened.payload.count <= 65536; case .failure(let err): wire.count < 14 ==> err == .truncated }
   public static func open(_ wire: Data, seed: UInt32) throws(VaultError) -> OpenedEnvelope {
@@ -333,6 +343,7 @@ public struct SealedEnvelope: Equatable, Sendable {
     return OpenedEnvelope(suite: suite, nonce: nonce, tag: actualTag, payload: plain)
   }
 
+  //@ contract Bounds contract for openUntyped: if opening succeeds, wire has at least 14 bytes and the returned payload is zero-based with count <= 65536 (may throw on failure).
   //@ verify
   //@ ensures switch \result { case .success(let opened): wire.count >= 14 && opened.payload.startIndex == 0 && opened.payload.count <= 65536; case .failure: true }
   public static func openUntyped(_ wire: Data, seed: UInt32) throws -> OpenedEnvelope {
@@ -344,6 +355,7 @@ public struct SealedEnvelope: Equatable, Sendable {
     return opened
   }
 
+  //@ contract Bounds contract for tryOpenPayload: whenever a non-nil payload is returned, it is zero-based with count <= 65536 (may return nil on failure).
   //@ verify
   //@ ensures switch \result { case .some(let p): p.startIndex == 0 && p.count <= 65536; case .none: true }
   public static func tryOpenPayload(_ wire: Data, seed: UInt32) -> Data? {
@@ -353,6 +365,7 @@ public struct SealedEnvelope: Equatable, Sendable {
     return opened.payload
   }
 
+  //@ contract Short-wire rejection contract for verifyIntegrity: always returns false when wire.count < 14.
   //@ verify
   //@ ensures wire.count < 14 ==> !\result
   public static func verifyIntegrity(_ wire: Data, seed: UInt32) -> Bool {

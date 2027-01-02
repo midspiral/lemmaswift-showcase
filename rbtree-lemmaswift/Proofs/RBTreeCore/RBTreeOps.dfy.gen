@@ -83,6 +83,11 @@ by method {
   assert false;
 }
 
+lemma makeBlack_ensures<Value>(tree: RBTree<Value>)
+  ensures (match tree { case empty() => (makeBlack<Value>(tree) == empty()) case node(tmp1, tmp2, tmp3, tmp4, tmp5) => (makeBlack<Value>(tree) == node(black(), tmp2, tmp3, tmp4, tmp5)) })
+{
+}
+
 // Swift: makeRed
 function makeRed<Value(==)>(tree: RBTree<Value>): RBTree<Value>
 {
@@ -107,6 +112,11 @@ by method {
   assert false;
 }
 
+lemma makeRed_ensures<Value>(tree: RBTree<Value>)
+  ensures (match tree { case empty() => (makeRed<Value>(tree) == empty()) case node(tmp1, tmp2, tmp3, tmp4, tmp5) => (makeRed<Value>(tree) == node(red(), tmp2, tmp3, tmp4, tmp5)) })
+{
+}
+
 // Swift: isRed
 function isRed<Value(==)>(tree: RBTree<Value>): bool
 {
@@ -126,6 +136,11 @@ by method {
   assert false;
 }
 
+lemma isRed_ensures<Value>(tree: RBTree<Value>)
+  ensures (match tree { case node(tmp1, tmp2, tmp3, tmp4, tmp5) => (isRed<Value>(tree) == (tmp1 == red())) case empty() => (!isRed<Value>(tree)) })
+{
+}
+
 // Swift: isBlackNode
 function isBlackNode<Value(==)>(tree: RBTree<Value>): bool
 {
@@ -143,6 +158,11 @@ by method {
     }
   }
   assert false;
+}
+
+lemma isBlackNode_ensures<Value>(tree: RBTree<Value>)
+  ensures (match tree { case node(tmp1, tmp2, tmp3, tmp4, tmp5) => (isBlackNode<Value>(tree) == (tmp1 == black())) case empty() => (!isBlackNode<Value>(tree)) })
+{
 }
 
 // Swift: balanceRight
@@ -387,6 +407,11 @@ by method {
   var tmp2: RBTree<Value> := makeBlack(tmp1);
   return tmp2;
   assert false;
+}
+
+lemma insert_ensures<Value>(tree: RBTree<Value>, key: int, value: Value)
+  ensures ((insert<Value>(tree, key, value) == makeBlack(insertRaw(tree, key, value))) && (!isRed(insert<Value>(tree, key, value))))
+{
 }
 
 // Swift: balLeft
@@ -767,4 +792,9 @@ by method {
   var tmp2: RBTree<Value> := makeBlack(tmp1);
   return tmp2;
   assert false;
+}
+
+lemma delete_ensures<Value>(tree: RBTree<Value>, key: int)
+  ensures ((delete<Value>(tree, key) == makeBlack(del(tree, key))) && (!isRed(delete<Value>(tree, key))))
+{
 }

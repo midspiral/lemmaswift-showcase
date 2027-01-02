@@ -1,0 +1,256 @@
+{
+  "target": "RopeCore",
+  "files": [
+    "Sources/RopeCore/Rope.swift",
+    "Sources/RopeCore/UndoEditor.swift"
+  ],
+  "generated": "2027-01-02",
+  "assumesVerified": true,
+  "summary": {
+    "contracts": 12,
+    "confirmed": 12,
+    "disputed": 0,
+    "errors": 0,
+    "assumed": 0,
+    "assumedConfirmed": 0,
+    "assumedDisputed": 0,
+    "assumedErrors": 0,
+    "gaps": 0
+  },
+  "guarantees": [
+    {
+      "specId": "Rope.length",
+      "declaration": "Rope.length",
+      "kind": "computedProperty",
+      "file": "Sources/RopeCore/Rope.swift",
+      "line": 14,
+      "assumed": false,
+      "requirement": "Returns 0 for .empty, elements.count for .leaf, and the cached totalLength for .branch.",
+      "spec": {
+        "signature": "public var length: Int",
+        "requires": [],
+        "ensures": [
+          "switch self { case .empty: \\result == 0; case .leaf(let elements): \\result == elements.count; case .branch(_, _, _, let totalLength, _): \\result == totalLength }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The length of a rope depends on its case. For an empty rope it is 0. For a leaf it is the number of elements in the leaf. For a branch it is the totalLength value stored in that node. The contract does not say that a branch's stored totalLength equals the combined lengths of its children."
+    },
+    {
+      "specId": "Rope.height",
+      "declaration": "Rope.height",
+      "kind": "computedProperty",
+      "file": "Sources/RopeCore/Rope.swift",
+      "line": 29,
+      "assumed": false,
+      "requirement": "Returns 0 for .empty, 1 for .leaf, and the cached height for .branch.",
+      "spec": {
+        "signature": "public var height: Int",
+        "requires": [],
+        "ensures": [
+          "switch self { case .empty: \\result == 0; case .leaf: \\result == 1; case .branch(_, _, _, _, let h): \\result == h }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The height of an empty rope is 0. The height of any leaf is 1, even if the leaf holds no elements. The height of a branch is the height value stored in that node. The contract does not relate a branch's stored height to its children's heights."
+    },
+    {
+      "specId": "Rope.isEmpty",
+      "declaration": "Rope.isEmpty",
+      "kind": "computedProperty",
+      "file": "Sources/RopeCore/Rope.swift",
+      "line": 44,
+      "assumed": false,
+      "requirement": "Returns true if and only if the rope is .empty, a .leaf with empty elements, or a .branch with totalLength == 0.",
+      "spec": {
+        "signature": "public var isEmpty: Bool",
+        "requires": [],
+        "ensures": [
+          "switch self { case .empty: \\result; case .leaf(let elements): \\result == elements.isEmpty; case .branch(_, _, _, let totalLength, _): \\result == (totalLength == 0) }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "An empty rope reports true. A leaf reports whether its element array is empty. A branch reports whether its stored totalLength is 0. The branch case checks the cached number, not the contents of the subtrees."
+    },
+    {
+      "specId": "Rope.balanceFactor",
+      "declaration": "Rope.balanceFactor",
+      "kind": "computedProperty",
+      "file": "Sources/RopeCore/Rope.swift",
+      "line": 59,
+      "assumed": false,
+      "requirement": "Returns 0 for .empty or .leaf, and left.height - right.height for .branch.",
+      "spec": {
+        "signature": "public var balanceFactor: Int",
+        "requires": [],
+        "ensures": [
+          "switch self { case .empty, .leaf: \\result == 0; case .branch(let left, let right, _, _, _): \\result == left.height - right.height }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The balance factor is 0 for an empty rope or a leaf. For a branch it is the left child's height minus the right child's height. This is a definition of the value only. It places no bound on the difference, so it does not claim any rope is balanced."
+    },
+    {
+      "specId": "Rope.fromArray",
+      "declaration": "Rope.fromArray",
+      "kind": "function",
+      "file": "Sources/RopeCore/Rope.swift",
+      "line": 123,
+      "assumed": false,
+      "requirement": "Constructs a well-formed, balanced Rope from elements: .empty if elements is empty, or .leaf(elements) otherwise, with length == elements.count.",
+      "spec": {
+        "signature": "public static func fromArray(_ elements: [Element]) -> Rope<Element>",
+        "requires": [],
+        "ensures": [
+          "\\result.isWellFormed && \\result.isBalanced && \\result.length == elements.count",
+          "elements.isEmpty ==> \\result == .empty",
+          "!elements.isEmpty ==> \\result == .leaf(elements)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Building a rope from any array gives a rope that satisfies isWellFormed and isBalanced and whose length equals the array's element count. An empty array gives the empty rope. A non-empty array gives a single leaf holding exactly that array, however large it is. The meanings of isWellFormed and isBalanced are defined elsewhere and are not shown here."
+    },
+    {
+      "specId": "UndoEditor.empty",
+      "declaration": "UndoEditor.empty",
+      "kind": "computedProperty",
+      "file": "Sources/RopeCore/UndoEditor.swift",
+      "line": 27,
+      "assumed": false,
+      "requirement": "Returns a valid empty UndoEditor with current == .empty, empty undo/redo stacks, and cursor == 0.",
+      "spec": {
+        "signature": "public static var empty: UndoEditor<Element>",
+        "requires": [],
+        "ensures": [
+          "\\result.isValid && \\result.current == .empty && \\result.undoStack.isEmpty && \\result.redoStack.isEmpty && \\result.cursor == 0"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The empty editor is valid (per isValid, which is not shown). Its current rope is the empty rope, its undo and redo stacks have no entries, and its cursor is 0."
+    },
+    {
+      "specId": "UndoEditor.canUndo",
+      "declaration": "UndoEditor.canUndo",
+      "kind": "computedProperty",
+      "file": "Sources/RopeCore/UndoEditor.swift",
+      "line": 46,
+      "assumed": false,
+      "requirement": "Returns true if and only if undoStack is non-empty.",
+      "spec": {
+        "signature": "public var canUndo: Bool",
+        "requires": [],
+        "ensures": [
+          "\\result == !undoStack.isEmpty"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "canUndo is true exactly when the undo stack is not empty. This is a definitional equation."
+    },
+    {
+      "specId": "UndoEditor.canRedo",
+      "declaration": "UndoEditor.canRedo",
+      "kind": "computedProperty",
+      "file": "Sources/RopeCore/UndoEditor.swift",
+      "line": 54,
+      "assumed": false,
+      "requirement": "Returns true if and only if redoStack is non-empty.",
+      "spec": {
+        "signature": "public var canRedo: Bool",
+        "requires": [],
+        "ensures": [
+          "\\result == !redoStack.isEmpty"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "canRedo is true exactly when the redo stack is not empty. This is a definitional equation."
+    },
+    {
+      "specId": "UndoEditor.insert",
+      "declaration": "UndoEditor.insert",
+      "kind": "function",
+      "file": "Sources/RopeCore/UndoEditor.swift",
+      "line": 64,
+      "assumed": false,
+      "requirement": "On a valid editor with 0 <= index <= current.length, returns self unchanged when chunk is empty; otherwise replaces current with current.insert(chunk, at: index), appends the prior current onto undoStack, clears redoStack, and sets cursor to index + chunk.count.",
+      "spec": {
+        "signature": "public func insert(_ chunk: [Element], at index: Int) -> UndoEditor<Element>",
+        "requires": [
+          "isValid && 0 <= index && index <= current.length"
+        ],
+        "ensures": [
+          "chunk.isEmpty ==> \\result == self",
+          "!chunk.isEmpty ==> (\\result.current == current.insert(chunk, at: index) && \\result.undoStack == undoStack + [current] && \\result.redoStack.isEmpty && \\result.cursor == index + chunk.count)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For a valid editor and an index from 0 to the current length, inserting an empty chunk returns the editor unchanged, including its redo stack. Inserting a non-empty chunk sets the current rope to current.insert(chunk, at: index), appends the old current rope to the end of the undo stack, clears the redo stack and sets the cursor to index + chunk.count. The contract does not say that the result is valid, unlike the contracts for undo and redo. It also describes the new rope only in terms of Rope.insert, whose behaviour is not stated here."
+    },
+    {
+      "specId": "UndoEditor.delete",
+      "declaration": "UndoEditor.delete",
+      "kind": "function",
+      "file": "Sources/RopeCore/UndoEditor.swift",
+      "line": 83,
+      "assumed": false,
+      "requirement": "On a valid editor with 0 <= start, 0 <= count, and start + count <= current.length, returns self unchanged when count == 0; otherwise replaces current with current.delete(from: start, count: count), appends the prior current onto undoStack, clears redoStack, and sets cursor to start.",
+      "spec": {
+        "signature": "public func delete(from start: Int, count: Int) -> UndoEditor<Element>",
+        "requires": [
+          "isValid && 0 <= start && 0 <= count && start + count <= current.length"
+        ],
+        "ensures": [
+          "count == 0 ==> \\result == self",
+          "count > 0 ==> (\\result.current == current.delete(from: start, count: count) && \\result.undoStack == undoStack + [current] && \\result.redoStack.isEmpty && \\result.cursor == start)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For a valid editor and an in-range span, deleting 0 elements returns the editor unchanged, including its redo stack. Deleting a positive number of elements sets the current rope to current.delete(from: start, count: count), appends the old current rope to the end of the undo stack, clears the redo stack and sets the cursor to start. The contract does not say that the result is valid, unlike the contracts for undo and redo. It also describes the new rope only in terms of Rope.delete, whose behaviour is not stated here."
+    },
+    {
+      "specId": "UndoEditor.undo",
+      "declaration": "UndoEditor.undo",
+      "kind": "function",
+      "file": "Sources/RopeCore/UndoEditor.swift",
+      "line": 103,
+      "assumed": false,
+      "requirement": "On a valid editor, returns self unchanged when undoStack is empty; otherwise pops the last snapshot from undoStack into current, appends the prior current onto redoStack, clamps cursor to <= restored current.length, and preserves validity.",
+      "spec": {
+        "signature": "public func undo() -> UndoEditor<Element>",
+        "requires": [
+          "isValid"
+        ],
+        "ensures": [
+          "\\result.isValid",
+          "undoStack.isEmpty ==> \\result == self",
+          "!undoStack.isEmpty ==> (\\result.current == undoStack[undoStack.count - 1] && \\result.undoStack == Array(undoStack[0..<(undoStack.count - 1)]) && \\result.redoStack == redoStack + [current] && \\result.cursor == (cursor <= undoStack[undoStack.count - 1].length ? cursor : undoStack[undoStack.count - 1].length))"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Undoing a valid editor always gives a valid editor. If the undo stack is empty, nothing changes. Otherwise the last entry of the undo stack becomes the current rope and is removed from that stack, and the old current rope is appended to the redo stack. The cursor keeps its old value if that is at most the restored rope's length, and otherwise becomes that length. The cursor is clamped, not restored to its position before the edit."
+    },
+    {
+      "specId": "UndoEditor.redo",
+      "declaration": "UndoEditor.redo",
+      "kind": "function",
+      "file": "Sources/RopeCore/UndoEditor.swift",
+      "line": 125,
+      "assumed": false,
+      "requirement": "On a valid editor, returns self unchanged when redoStack is empty; otherwise pops the last snapshot from redoStack into current, appends the prior current onto undoStack, clamps cursor to <= restored current.length, and preserves validity.",
+      "spec": {
+        "signature": "public func redo() -> UndoEditor<Element>",
+        "requires": [
+          "isValid"
+        ],
+        "ensures": [
+          "\\result.isValid",
+          "redoStack.isEmpty ==> \\result == self",
+          "!redoStack.isEmpty ==> (\\result.current == redoStack[redoStack.count - 1] && \\result.redoStack == Array(redoStack[0..<(redoStack.count - 1)]) && \\result.undoStack == undoStack + [current] && \\result.cursor == (cursor <= redoStack[redoStack.count - 1].length ? cursor : redoStack[redoStack.count - 1].length))"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Redoing a valid editor always gives a valid editor. If the redo stack is empty, nothing changes. Otherwise the last entry of the redo stack becomes the current rope and is removed from that stack, and the old current rope is appended to the undo stack. The cursor keeps its old value if that is at most the new rope's length, and otherwise becomes that length. The cursor is clamped, not restored to where the original edit left it."
+    }
+  ],
+  "assumed": [],
+  "gaps": []
+}

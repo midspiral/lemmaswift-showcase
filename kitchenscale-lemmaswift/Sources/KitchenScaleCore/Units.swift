@@ -37,6 +37,7 @@ public enum CulinaryUnit: String, CaseIterable, Equatable, Hashable, Codable, Se
 
     /// Exact FDA culinary metric & US customary factor into the family's base unit
     /// (`ml` for volume, `g` for weight, `1` for count).
+    //@ contract Returns a strictly positive canonical Rational conversion factor into this unit family's base unit.
     //@ verify
     //@ pure
     //@ opaque
@@ -72,12 +73,13 @@ public enum CulinaryUnit: String, CaseIterable, Equatable, Hashable, Codable, Se
 public enum UnitConverter {
     /// Converts a positive rational quantity from `from` unit to `to` unit.
     /// Cross-family (`volume <-> weight`) conversion requires a positive `gramsPerMl` density.
+    //@ contract Converts a positive Rational quantity from `from` to `to` (identity when from == to, exact baseFactor ratio within the same non-count family, and using positive gramsPerMl density for volume <-> weight), throwing nonPositiveQuantity, incompatibleUnits, missingDensity, nonPositiveDensity, or (for valid cross-unit inputs) arithmeticOverflow.
     //@ verify
     //@ ensures switch \result { case .success(let r): quantity.isPositive && r.isPositive && (from == to ==> r == quantity) && (from != to ==> from.family != .count && to.family != .count); case .failure: true }
     //@ ensures switch \result { case .success(let r): from.family == to.family && from != to ==> r.numerator * to.baseFactor.numerator * quantity.denominator * from.baseFactor.denominator == quantity.numerator * from.baseFactor.numerator * r.denominator * to.baseFactor.denominator; case .failure: true }
     //@ ensures switch \result { case .success(let r): from.family == .volume && to.family == .weight ==> gramsPerMl != nil && gramsPerMl!.isPositive && r.numerator * to.baseFactor.numerator * quantity.denominator * from.baseFactor.denominator * gramsPerMl!.denominator == quantity.numerator * from.baseFactor.numerator * gramsPerMl!.numerator * r.denominator * to.baseFactor.denominator; case .failure: true }
     //@ ensures switch \result { case .success(let r): from.family == .weight && to.family == .volume ==> gramsPerMl != nil && gramsPerMl!.isPositive && r.numerator * to.baseFactor.numerator * gramsPerMl!.numerator * quantity.denominator * from.baseFactor.denominator == quantity.numerator * from.baseFactor.numerator * r.denominator * to.baseFactor.denominator * gramsPerMl!.denominator; case .failure: true }
-    //@ ensures switch \result { case .success: true; case .failure(let e): (!quantity.isPositive && e == .nonPositiveQuantity) || (from != to && (from.family == .count || to.family == .count) && e == .incompatibleUnits) || (from.family != to.family && from.family != .count && to.family != .count && gramsPerMl == nil && e == .missingDensity) || (from.family != to.family && from.family != .count && to.family != .count && e == .nonPositiveDensity) || e == .arithmeticOverflow }
+    //@ ensures switch \result { case .success: true; case .failure(let e): (!quantity.isPositive && e == .nonPositiveQuantity) || (quantity.isPositive && from != to && (from.family == .count || to.family == .count) && e == .incompatibleUnits) || (quantity.isPositive && from.family != to.family && from.family != .count && to.family != .count && gramsPerMl == nil && e == .missingDensity) || (quantity.isPositive && from.family != to.family && from.family != .count && to.family != .count && gramsPerMl != nil && !gramsPerMl!.isPositive && e == .nonPositiveDensity) || (quantity.isPositive && from != to && from.family != .count && to.family != .count && (from.family == to.family || (gramsPerMl != nil && gramsPerMl!.isPositive)) && e == .arithmeticOverflow) }
     public static func convert(
         _ quantity: Rational,
         from: CulinaryUnit,

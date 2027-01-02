@@ -44,6 +44,8 @@ lemma Timestamp_next_ensures(self: Timestamp, replicaId: int)
   requires (Timestamp_isValid(self) && (replicaId >= 0))
   ensures Timestamp_isValid(Timestamp_next(self, replicaId))
   ensures Timestamp_isBefore(self, Timestamp_next(self, replicaId))
+  ensures ((Timestamp_next(self, replicaId)).logical == ((self).logical + 1))
+  ensures ((Timestamp_next(self, replicaId)).replicaId == replicaId)
 {
 }
 

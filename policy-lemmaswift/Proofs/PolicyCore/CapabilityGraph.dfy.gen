@@ -20,6 +20,11 @@ by method {
   assert false;
 }
 
+lemma CapabilityGraph_revoking_ensures(self: CapabilityGraph, entity: SwiftText)
+  ensures (((CapabilityGraph_revoking(self, entity)).tuples == (self).tuples) && ((CapabilityGraph_revoking(self, entity)).revoked == ((self).revoked + {entity})))
+{
+}
+
 // Swift: removingTuple
 function CapabilityGraph_removingTuple(self: CapabilityGraph, target: RelationTuple): CapabilityGraph
 {
@@ -32,6 +37,11 @@ by method {
   var tmp4: CapabilityGraph := MakeCapabilityGraph(tmp2, tmp3);
   return tmp4;
   assert false;
+}
+
+lemma CapabilityGraph_removingTuple_ensures(self: CapabilityGraph, target: RelationTuple)
+  ensures (((CapabilityGraph_removingTuple(self, target)).tuples == SeqFilter((self).tuples, (x0: RelationTuple) => (x0 != target))) && ((CapabilityGraph_removingTuple(self, target)).revoked == (self).revoked))
+{
 }
 
 // Swift: expandTuples
@@ -149,6 +159,13 @@ by method {
   assert false;
 }
 
+lemma CapabilityGraph_authorize_ensures(self: CapabilityGraph, rules: seq<PolicyRule>, request: AccessRequest, maxHops: int)
+  requires (maxHops >= 0)
+  ensures ((!((request).principal in (self).revoked)) || (CapabilityGraph_authorize(self, rules, request, maxHops) == forbid()))
+  ensures ((!(!((request).principal in (self).revoked))) || (CapabilityGraph_authorize(self, rules, request, maxHops) == (if (evaluatePolicySet(rules, request, CapabilityGraph_reachableRoles(self, (request).principal, maxHops)) == permit()) then permit() else forbid())))
+{
+}
+
 // Swift: empty
 function CapabilityGraph_empty(): CapabilityGraph
 {
@@ -160,4 +177,9 @@ by method {
   var tmp3: CapabilityGraph := MakeCapabilityGraph(tmp1, tmp2);
   return tmp3;
   assert false;
+}
+
+lemma CapabilityGraph_empty_ensures()
+  ensures ((|(CapabilityGraph_empty()).tuples| == 0) && (|(CapabilityGraph_empty()).revoked| == 0))
+{
 }

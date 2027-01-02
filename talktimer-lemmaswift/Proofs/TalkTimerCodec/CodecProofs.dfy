@@ -171,6 +171,9 @@ method {:isolate_assertions} FormatThenParseOutlineLineRoundTrip(title: SwiftTex
   assert DropFirst(line, (p as int) + 2) == dur;
   assert PrefixSeq(line, (p as int) - 1) == title;
   assert OutlineCodec_canonicalColonSeconds(dur) == Some(seconds);
+  assert 2 <= (p as int) && (p as int) < |cs| - 2;
+  assert !(p < 2 || p >= ((|cs| as int) - 2));
+  assert !(cs[0] == (' ' as SwiftCharacter) || cs[(p as int) - 2] == (' ' as SwiftCharacter) || cs[(p as int) - 1] != (' ' as SwiftCharacter) || cs[(p as int) + 1] != (' ' as SwiftCharacter));
   assert OutlineCodec_canonicalOutlinePart(line) == Some(MakeParsedOutlinePart(title, seconds));
   var parsed := OutlineCodec_parseOutlineLine(line);
   assert parsed == Ok(MakeParsedOutlinePart(title, seconds));

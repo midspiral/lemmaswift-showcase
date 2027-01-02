@@ -68,10 +68,12 @@ public enum OutlineCodec {
   }
 
   /// Converts a single decimal digit `0...9` to a 1-character ASCII string.
+  //@ contract Converts a decimal digit 0...9 into its corresponding 1-character ASCII string "0"..."9".
   //@ verify
   //@ pure
   //@ requires digit >= 0 && digit <= 9
   //@ ensures \result.count == 1
+  //@ ensures (digit == 0 ==> \result == "0") && (digit == 1 ==> \result == "1") && (digit == 2 ==> \result == "2") && (digit == 3 ==> \result == "3") && (digit == 4 ==> \result == "4") && (digit == 5 ==> \result == "5") && (digit == 6 ==> \result == "6") && (digit == 7 ==> \result == "7") && (digit == 8 ==> \result == "8") && (digit == 9 ==> \result == "9")
   public static func digitString(_ digit: Int) -> String {
     switch digit {
     case 0: return "0"
@@ -88,10 +90,12 @@ public enum OutlineCodec {
   }
 
   /// Formats `0...59` as a zero-padded 2-digit ASCII string (`"00"..."59"`).
+  //@ contract Formats an integer in 0...59 as the 2-character zero-padded string digitString(value / 10) + digitString(value % 10).
   //@ verify
   //@ pure
   //@ requires value >= 0 && value <= 59
   //@ ensures \result.count == 2
+  //@ ensures \result == OutlineCodec.digitString(value / 10) + OutlineCodec.digitString(value % 10)
   public static func formatTwoDigits(_ value: Int) -> String {
     let tens = value / 10
     let ones = value % 10
@@ -99,10 +103,14 @@ public enum OutlineCodec {
   }
 
   /// Formats a minute count `0...240` as a canonical 1-to-3 digit ASCII string.
+  //@ contract Formats a minute count in 0...240 as its canonical 1-to-3 character decimal string using digitString without leading zeros.
   //@ verify
   //@ pure
   //@ requires value >= 0 && value <= 240
   //@ ensures \result.count >= 1 && \result.count <= 3
+  //@ ensures value < 10 ==> \result == OutlineCodec.digitString(value)
+  //@ ensures (10 <= value && value < 100) ==> \result == OutlineCodec.digitString(value / 10) + OutlineCodec.digitString(value % 10)
+  //@ ensures value >= 100 ==> \result == OutlineCodec.digitString(value / 100) + OutlineCodec.digitString((value % 100) / 10) + OutlineCodec.digitString(value % 10)
   public static func formatMinutes(_ value: Int) -> String {
     if value < 10 {
       return OutlineCodec.digitString(value)
@@ -118,11 +126,13 @@ public enum OutlineCodec {
   }
 
   /// Formats a valid part duration (`1...14_400`s) as `"M:SS"`.
+  //@ contract Formats a valid part duration in minDurationSeconds...maxDurationSeconds as formatMinutes(seconds / 60) + ":" + formatTwoDigits(seconds % 60), with length 4 to 6.
   //@ verify
   //@ pure
   //@ requires seconds >= OutlineCodec.minDurationSeconds
   //@ requires seconds <= OutlineCodec.maxDurationSeconds
   //@ ensures \result.count >= 4 && \result.count <= 6
+  //@ ensures \result == OutlineCodec.formatMinutes(seconds / 60) + ":" + OutlineCodec.formatTwoDigits(seconds % 60)
   public static func formatDuration(_ seconds: Int) -> String {
     let mins = seconds / 60
     let secs = seconds % 60
@@ -151,9 +161,11 @@ public enum OutlineCodec {
   }
 
   /// Parses a non-empty string of 1...5 ASCII digits into a non-negative `Int` (`0...99_999`).
+  //@ contract Parses a string (within maxLineLength) into 0...99_999: returns nil when empty or longer than 5 characters, and equals OutlineCodec.evalDigits(Array(text), count: text.count) for length 1...5.
   //@ verify
   //@ requires text.count <= OutlineCodec.maxLineLength
   //@ ensures switch \result { case .some(let v): v >= 0 && v <= 99_999; case .none: true }
+  //@ ensures (text.isEmpty || text.count > 5) ==> \result == nil
   //@ ensures (text.count >= 1 && text.count <= 5) ==> \result == OutlineCodec.evalDigits(Array(text), count: text.count)
   public static func parseUnsignedDigits(_ text: String) -> Int? {
     let chars = Array(text)
@@ -189,6 +201,7 @@ public enum OutlineCodec {
   }
 
   /// Builds a `String` from a slice of `Character`s `[lo ..< hi]`.
+  //@ contract Builds a String of length hi - lo whose characters exactly equal chars[lo ..< hi] for valid bounds within maxLineLength.
   //@ verify
   //@ requires chars.count <= OutlineCodec.maxLineLength
   //@ requires 0 <= lo && lo <= hi && hi <= chars.count
@@ -209,10 +222,13 @@ public enum OutlineCodec {
   }
 
   /// Trims leading and trailing ASCII space characters (`' '`) from `text`.
+  //@ contract Removes all leading and trailing ASCII spaces from text (length <= maxLineLength), returning the exact middle slice between the leading and trailing spaces that is either empty or has non-space first and last characters.
   //@ verify
   //@ requires text.count <= OutlineCodec.maxLineLength
   //@ ensures \result.count <= text.count
   //@ ensures text.isEmpty ==> \result.isEmpty
+  //@ ensures \result.isEmpty || (Array(\result)[0] != " " && Array(\result)[\result.count - 1] != " ")
+  //@ ensures exists(lo: int, exists(hi: int, 0 <= lo && lo <= hi && hi <= text.count && \result.count == hi - lo && Array(\result) == Array(Array(text)[lo ..< hi]) && forall(k: int, 0 <= k && k < lo ==> Array(text)[k] == " ") && forall(k: int, hi <= k && k < text.count ==> Array(text)[k] == " ")))
   //@ ensures (!text.isEmpty && Array(text)[0] != " " && Array(text)[text.count - 1] != " ") ==> \result == text
   //@ ensures (text.count >= 2 && Array(text)[0] != " " && Array(text)[text.count - 1] == " " && Array(text)[text.count - 2] != " ") ==> \result == String(text.prefix(text.count - 1))
   //@ ensures (text.count >= 2 && Array(text)[0] == " " && Array(text)[1] != " " && Array(text)[text.count - 1] != " ") ==> \result == String(text.dropFirst(1))
@@ -270,6 +286,7 @@ public enum OutlineCodec {
   }
 
   /// Parses `"M:SS"` (with `0 <= SS <= 59`) or plain integer seconds into `1...14_400`.
+  //@ contract Parses a duration string (within maxLineLength): on success returns seconds in minDurationSeconds...maxDurationSeconds, agrees with canonicalColonSeconds(text) whenever canonical (and with canonicalColonSeconds after dropping a single leading space when length >= 5), and may throw OutlineCodecError on failure.
   //@ verify
   //@ requires text.count <= OutlineCodec.maxLineLength
   //@ ensures switch \result { case .success(let s): s >= OutlineCodec.minDurationSeconds && s <= OutlineCodec.maxDurationSeconds; case .failure: true }
@@ -329,6 +346,7 @@ public enum OutlineCodec {
   }
 
   /// Checks whether `text` contains the reserved outline delimiter `'|'`.
+  //@ contract Returns true if and only if text (within maxLineLength) contains the '|' character.
   //@ verify
   //@ requires text.count <= OutlineCodec.maxLineLength
   //@ ensures \result <==> exists(i: int, 0 <= i && i < Array(text).count && Array(text)[i] == "|")
@@ -349,9 +367,10 @@ public enum OutlineCodec {
   }
 
   /// Formats one outline entry as `"Title | M:SS"`.
+  //@ contract Formats title (length <= maxLineLength - 16) and plannedSeconds into a line of length <= maxLineLength; whenever title is non-empty, has no leading/trailing space, contains no '|', and plannedSeconds is in minDurationSeconds...maxDurationSeconds, returns .success(title + " | " + formatDuration(plannedSeconds)); throws emptyTitle on empty title, and never succeeds when plannedSeconds is out of range (may throw OutlineCodecError on other invalid inputs).
   //@ verify
   //@ requires title.count <= OutlineCodec.maxLineLength - 16
-  //@ ensures switch \result { case .success(let line): line.count <= OutlineCodec.maxLineLength; case .failure: true }
+  //@ ensures switch \result { case .success(let line): line.count <= OutlineCodec.maxLineLength && !title.isEmpty && plannedSeconds >= OutlineCodec.minDurationSeconds && plannedSeconds <= OutlineCodec.maxDurationSeconds; case .failure(let e): (title.isEmpty ==> e == .emptyTitle) }
   //@ ensures (!title.isEmpty && Array(title)[0] != " " && Array(title)[title.count - 1] != " " && forall(i: int, 0 <= i && i < Array(title).count ==> Array(title)[i] != "|") && plannedSeconds >= OutlineCodec.minDurationSeconds && plannedSeconds <= OutlineCodec.maxDurationSeconds) ==> \result == .success(title + " | " + OutlineCodec.formatDuration(plannedSeconds))
   public static func formatOutlineLine(
     title: String,
@@ -411,6 +430,7 @@ public enum OutlineCodec {
   }
 
   /// Parses one outline line `"Title | M:SS"` (or `"Title | 90"`).
+  //@ contract Parses an outline line (within maxLineLength): on success returns a ParsedOutlinePart with non-empty title and plannedSeconds in minDurationSeconds...maxDurationSeconds, agrees with canonicalOutlinePart(line) whenever canonical, and may throw OutlineCodecError on failure.
   //@ verify
   //@ requires line.count <= OutlineCodec.maxLineLength
   //@ ensures switch \result { case .success(let p): !p.title.isEmpty && p.plannedSeconds >= OutlineCodec.minDurationSeconds && p.plannedSeconds <= OutlineCodec.maxDurationSeconds; case .failure: true }

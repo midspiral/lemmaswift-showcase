@@ -28,6 +28,11 @@ by method {
   assert false;
 }
 
+lemma evalLiteral_ensures(lit: Literal, assignment: map<int, bool>)
+  ensures (var tmp1 := (if (lit).variable in assignment then Some(assignment[(lit).variable]) else None); if tmp1.Some? then (evalLiteral(lit, assignment) == Some((if (lit).positive then tmp1.value else (!tmp1.value)))) else (!(evalLiteral(lit, assignment)).Some?))
+{
+}
+
 // Swift: evalClause
 function evalClause(clause: seq<Literal>, assignment: map<int, bool>): bool
 {
@@ -44,6 +49,11 @@ by method {
   assert false;
 }
 
+lemma evalClause_ensures(clause: seq<Literal>, assignment: map<int, bool>)
+  ensures (evalClause(clause, assignment) == (exists i0: int {:nowarn} :: 0 <= i0 < |clause| && (evalLiteral((clause)[i0], assignment) == Some(true))))
+{
+}
+
 // Swift: evalCNF
 function evalCNF(cnf: seq<seq<Literal>>, assignment: map<int, bool>): bool
 {
@@ -57,6 +67,11 @@ by method {
   var tmp2: bool := (forall i1: int {:nowarn} :: 0 <= i1 < |cnf| ==> evalClause((cnf)[i1], assignment));
   return tmp2;
   assert false;
+}
+
+lemma evalCNF_ensures(cnf: seq<seq<Literal>>, assignment: map<int, bool>)
+  ensures (evalCNF(cnf, assignment) == (forall i0: int {:nowarn} :: 0 <= i0 < |cnf| ==> evalClause((cnf)[i0], assignment)))
+{
 }
 
 // Swift: firstUnassignedIndex
@@ -259,6 +274,13 @@ by method {
   assert false;
 }
 
+lemma assignVar_ensures(assignment: map<int, bool>, variable: int, value: bool)
+  ensures ((if variable in assignVar(assignment, variable, value) then Some(assignVar(assignment, variable, value)[variable]) else None) == Some(value))
+  ensures ((assignVar(assignment, variable, value)).Keys == ((assignment).Keys + {variable}))
+  ensures (forall q0: int {:nowarn} :: ((!(q0 != variable)) || ((if q0 in assignVar(assignment, variable, value) then Some(assignVar(assignment, variable, value)[q0]) else None) == (if q0 in assignment then Some(assignment[q0]) else None))))
+{
+}
+
 // Swift: dpllSearch
 function dpllSearch(cnf: seq<seq<Literal>>, assignment: map<int, bool>, fuel: int): Option<SatResult>
   requires (fuel >= 0)
@@ -352,4 +374,12 @@ by method {
   var tmp2: Option<SatResult> := dpllSearch(cnf, tmp1, fuel);
   return tmp2;
   assert false;
+}
+
+lemma solveSAT_ensures(cnf: seq<seq<Literal>>, fuel: int)
+  requires (fuel >= 0)
+  ensures (solveSAT(cnf, fuel) == dpllSearch(cnf, map[], fuel))
+  ensures ((!hasConflict(cnf, map[])) || (solveSAT(cnf, fuel) == Some(unsat())))
+  ensures ((!((!hasConflict(cnf, map[])) && evalCNF(cnf, map[]))) || (solveSAT(cnf, fuel) == Some(sat(map[]))))
+{
 }

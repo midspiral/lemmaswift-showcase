@@ -26,8 +26,10 @@ public func treeCount<Value: Equatable>(_ tree: RBTree<Value>) -> Int {
   }
 }
 
+//@ contract Recolors a non-empty root node to .black while preserving its left subtree, key, value, and right subtree, or returns .empty for an empty tree.
 //@ verify
 //@ pure
+//@ ensures switch tree { case .empty: \result == .empty; case .node(_, let left, let k, let v, let right): \result == .node(.black, left, k, v, right) }
 public func makeBlack<Value: Equatable>(_ tree: RBTree<Value>) -> RBTree<Value> {
   switch tree {
   case .empty:
@@ -37,8 +39,10 @@ public func makeBlack<Value: Equatable>(_ tree: RBTree<Value>) -> RBTree<Value> 
   }
 }
 
+//@ contract Recolors a non-empty root node to .red while preserving its left subtree, key, value, and right subtree, or returns .empty for an empty tree.
 //@ verify
 //@ pure
+//@ ensures switch tree { case .empty: \result == .empty; case .node(_, let left, let k, let v, let right): \result == .node(.red, left, k, v, right) }
 public func makeRed<Value: Equatable>(_ tree: RBTree<Value>) -> RBTree<Value> {
   switch tree {
   case .empty:
@@ -48,8 +52,10 @@ public func makeRed<Value: Equatable>(_ tree: RBTree<Value>) -> RBTree<Value> {
   }
 }
 
+//@ contract Returns true if and only if tree is a non-empty node colored .red.
 //@ verify
 //@ pure
+//@ ensures switch tree { case .node(let c, _, _, _, _): \result == (c == .red); case .empty: !\result }
 public func isRed<Value: Equatable>(_ tree: RBTree<Value>) -> Bool {
   switch tree {
   case .node(let c, _, _, _, _):
@@ -59,8 +65,10 @@ public func isRed<Value: Equatable>(_ tree: RBTree<Value>) -> Bool {
   }
 }
 
+//@ contract Returns true if and only if tree is a non-empty node colored .black.
 //@ verify
 //@ pure
+//@ ensures switch tree { case .node(let c, _, _, _, _): \result == (c == .black); case .empty: !\result }
 public func isBlackNode<Value: Equatable>(_ tree: RBTree<Value>) -> Bool {
   switch tree {
   case .node(let c, _, _, _, _):
@@ -191,8 +199,10 @@ public func insertRaw<Value: Equatable>(_ tree: RBTree<Value>, key: Int, value: 
   }
 }
 
+//@ contract Root-color contract for insert: returns makeBlack(insertRaw(tree, key: key, value: value)), guaranteeing a non-red root.
 //@ verify
 //@ pure
+//@ ensures \result == makeBlack(insertRaw(tree, key: key, value: value)) && !isRed(\result)
 public func insert<Value: Equatable>(_ tree: RBTree<Value>, key: Int, value: Value) -> RBTree<Value> {
   makeBlack(insertRaw(tree, key: key, value: value))
 }
@@ -357,8 +367,10 @@ public func del<Value: Equatable>(_ tree: RBTree<Value>, key: Int) -> RBTree<Val
   }
 }
 
+//@ contract Root-color contract for delete: returns makeBlack(del(tree, key: key)), guaranteeing a non-red root.
 //@ verify
 //@ pure
+//@ ensures \result == makeBlack(del(tree, key: key)) && !isRed(\result)
 public func delete<Value: Equatable>(_ tree: RBTree<Value>, key: Int) -> RBTree<Value> {
   makeBlack(del(tree, key: key))
 }

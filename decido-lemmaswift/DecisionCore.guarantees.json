@@ -1,0 +1,637 @@
+{
+  "target": "DecisionCore",
+  "files": [
+    "Sources/DecisionCore/DecisionEditor.swift",
+    "Sources/DecisionCore/DecisionHistory.swift",
+    "Sources/DecisionCore/DecisionModels.swift",
+    "Sources/DecisionCore/ScoringEngine.swift",
+    "Sources/DecisionCore/SensitivityAnalyzer.swift"
+  ],
+  "generated": "2027-01-02",
+  "assumesVerified": true,
+  "summary": {
+    "contracts": 27,
+    "confirmed": 27,
+    "disputed": 0,
+    "errors": 0,
+    "assumed": 0,
+    "assumedConfirmed": 0,
+    "assumedDisputed": 0,
+    "assumedErrors": 0,
+    "gaps": 0
+  },
+  "guarantees": [
+    {
+      "specId": "DecisionEditor.replacingFactors",
+      "declaration": "DecisionEditor.replacingFactors",
+      "kind": "function",
+      "file": "Sources/DecisionCore/DecisionEditor.swift",
+      "line": 15,
+      "assumed": false,
+      "requirement": "Replaces the factor list on side (within capacity) on a valid decision, returning a valid decision with the same id, updated factors on side, and the opposite side unchanged.",
+      "spec": {
+        "signature": "public static func replacingFactors(\n    _ factors: [DecisionFactor],\n    on side: OptionSide,\n    in decision: Decision\n  ) -> Decision",
+        "requires": [
+          "decision.isValid",
+          "factors.count <= DecisionLimits.maxFactorsPerOption"
+        ],
+        "ensures": [
+          "\\result.isValid",
+          "\\result.id == decision.id",
+          "\\result.option(for: side).factors == factors",
+          "\\result.option(for: side.opposite) == decision.option(for: side.opposite)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Given a valid decision and a factor list no longer than the per-option maximum, the result is a valid decision with the same id. The chosen side's factors are exactly the supplied list, and the opposite option is unchanged. Unique factor ids are not required of the input. Nothing is said about the chosen option's other fields or any other decision fields."
+    },
+    {
+      "specId": "DecisionEditor.appendFactor",
+      "declaration": "DecisionEditor.appendFactor",
+      "kind": "function",
+      "file": "Sources/DecisionCore/DecisionEditor.swift",
+      "line": 56,
+      "assumed": false,
+      "requirement": "Appends factor to side of a valid decision with distinct factor IDs, preserving validity, prior factors, UUID uniqueness, and the opposite side; throws tooManyFactors when full or duplicateFactorId on ID collision.",
+      "spec": {
+        "signature": "public static func appendFactor(\n    _ factor: DecisionFactor,\n    to side: OptionSide,\n    in decision: Decision\n  ) throws(DecisionError) -> Decision",
+        "requires": [
+          "decision.isValid",
+          "forall(i: int, forall(j: int, 0 <= i && i < j && j < decision.option(for: side).factors.count ==> decision.option(for: side).factors[i].id != decision.option(for: side).factors[j].id))"
+        ],
+        "ensures": [
+          "switch \\result { case .success(let next): decision.option(for: side).factors.count < DecisionLimits.maxFactorsPerOption && forall(k: int, 0 <= k && k < decision.option(for: side).factors.count ==> decision.option(for: side).factors[k].id != factor.id) && next.isValid && next.option(for: side.opposite) == decision.option(for: side.opposite) && next.option(for: side).factors.count == decision.option(for: side).factors.count + 1 && next.option(for: side).factors[decision.option(for: side).factors.count] == factor && forall(k: int, 0 <= k && k < decision.option(for: side).factors.count ==> next.option(for: side).factors[k] == decision.option(for: side).factors[k]) && forall(i: int, forall(j: int, 0 <= i && i < j && j < next.option(for: side).factors.count ==> next.option(for: side).factors[i].id != next.option(for: side).factors[j].id)); case .failure(let err): (decision.option(for: side).factors.count >= DecisionLimits.maxFactorsPerOption && err == .tooManyFactors) || (decision.option(for: side).factors.count < DecisionLimits.maxFactorsPerOption && exists(k: int, 0 <= k && k < decision.option(for: side).factors.count && decision.option(for: side).factors[k].id == factor.id) && err == .duplicateFactorId) }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "On success, the chosen side had fewer than the maximum number of factors and none had the new factor's id. The result is valid, the opposite option is unchanged, the new factor is placed at the end, all earlier factors keep their positions and values, and ids on that side remain pairwise distinct. On failure, either the side was already at or above the maximum and the error is tooManyFactors, or it was below the maximum, an existing factor had the same id, and the error is duplicateFactorId. So the call must succeed when there is room and no duplicate, and the capacity error takes priority. Preservation of the decision id is not stated."
+    },
+    {
+      "specId": "DecisionEditor.updateFactor",
+      "declaration": "DecisionEditor.updateFactor",
+      "kind": "function",
+      "file": "Sources/DecisionCore/DecisionEditor.swift",
+      "line": 86,
+      "assumed": false,
+      "requirement": "Replaces the factor at in-bounds index on side of a valid decision while preserving validity, UUID uniqueness, untouched items, and the opposite side; throws indexOutOfBounds or duplicateFactorId on invalid input.",
+      "spec": {
+        "signature": "public static func updateFactor(\n    at index: Int,\n    on side: OptionSide,\n    with factor: DecisionFactor,\n    in decision: Decision\n  ) throws(DecisionError) -> Decision",
+        "requires": [
+          "decision.isValid",
+          "forall(i: int, forall(j: int, 0 <= i && i < j && j < decision.option(for: side).factors.count ==> decision.option(for: side).factors[i].id != decision.option(for: side).factors[j].id))"
+        ],
+        "ensures": [
+          "switch \\result { case .success(let next): 0 <= index && index < decision.option(for: side).factors.count && next.isValid && next.option(for: side.opposite) == decision.option(for: side.opposite) && next.option(for: side).factors.count == decision.option(for: side).factors.count && next.option(for: side).factors[index] == factor && forall(k: int, 0 <= k && k < decision.option(for: side).factors.count && k != index ==> next.option(for: side).factors[k] == decision.option(for: side).factors[k]) && forall(i: int, forall(j: int, 0 <= i && i < j && j < next.option(for: side).factors.count ==> next.option(for: side).factors[i].id != next.option(for: side).factors[j].id)); case .failure(let err): ((index < 0 || index >= decision.option(for: side).factors.count) && err == .indexOutOfBounds) || (0 <= index && index < decision.option(for: side).factors.count && exists(k: int, 0 <= k && k < decision.option(for: side).factors.count && k != index && decision.option(for: side).factors[k].id == factor.id) && err == .duplicateFactorId) }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "On success, the index was in bounds, the result is valid, the opposite option is unchanged, the factor count is unchanged, the entry at the index is the supplied factor, all other entries are unchanged, and ids are unique. On failure, either the index was out of bounds (indexOutOfBounds), or it was in bounds and a factor at a different position already had the new factor's id (duplicateFactorId). Preservation of the decision id is not stated."
+    },
+    {
+      "specId": "DecisionEditor.setImportance",
+      "declaration": "DecisionEditor.setImportance",
+      "kind": "function",
+      "file": "Sources/DecisionCore/DecisionEditor.swift",
+      "line": 118,
+      "assumed": false,
+      "requirement": "Updates the importance tier of the factor at in-bounds index on side via withImportance into canonical form while leaving all other factors and the opposite side unchanged; throws indexOutOfBounds if index is out of range.",
+      "spec": {
+        "signature": "public static func setImportance(\n    at index: Int,\n    on side: OptionSide,\n    to importance: Importance,\n    in decision: Decision\n  ) throws(DecisionError) -> Decision",
+        "requires": [
+          "decision.isValid",
+          "forall(i: int, forall(j: int, 0 <= i && i < j && j < decision.option(for: side).factors.count ==> decision.option(for: side).factors[i].id != decision.option(for: side).factors[j].id))"
+        ],
+        "ensures": [
+          "switch \\result { case .success(let next): 0 <= index && index < decision.option(for: side).factors.count && next.isValid && next.option(for: side).factors.count == decision.option(for: side).factors.count && next.option(for: side).factors[index] == decision.option(for: side).factors[index].withImportance(importance) && next.option(for: side).factors[index].importance == importance && next.option(for: side).factors[index].isCanonical && next.option(for: side).factors[index].id == decision.option(for: side).factors[index].id && forall(k: int, 0 <= k && k < decision.option(for: side).factors.count && k != index ==> next.option(for: side).factors[k] == decision.option(for: side).factors[k]) && next.option(for: side.opposite) == decision.option(for: side.opposite); case .failure(let err): (index < 0 || index >= decision.option(for: side).factors.count) && err == .indexOutOfBounds }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "On success, the index was in bounds and the result is valid. The factor at the index equals the original with withImportance(importance) applied, so it has that importance, is canonical and keeps its id. All other factors on that side, the count and the opposite option are unchanged. The only possible failure is an out-of-bounds index with indexOutOfBounds, so any in-bounds index succeeds. Preservation of the decision id is not stated. The importance, canonical and id clauses largely repeat what the withImportance equality and contract already give."
+    },
+    {
+      "specId": "DecisionEditor.toggleKind",
+      "declaration": "DecisionEditor.toggleKind",
+      "kind": "function",
+      "file": "Sources/DecisionCore/DecisionEditor.swift",
+      "line": 140,
+      "assumed": false,
+      "requirement": "Flips the kind of the factor at in-bounds index on side via toggledKind into canonical form while leaving all other factors and the opposite side unchanged; throws indexOutOfBounds if index is out of range.",
+      "spec": {
+        "signature": "public static func toggleKind(\n    at index: Int,\n    on side: OptionSide,\n    in decision: Decision\n  ) throws(DecisionError) -> Decision",
+        "requires": [
+          "decision.isValid",
+          "forall(i: int, forall(j: int, 0 <= i && i < j && j < decision.option(for: side).factors.count ==> decision.option(for: side).factors[i].id != decision.option(for: side).factors[j].id))"
+        ],
+        "ensures": [
+          "switch \\result { case .success(let next): 0 <= index && index < decision.option(for: side).factors.count && next.isValid && next.option(for: side).factors.count == decision.option(for: side).factors.count && next.option(for: side).factors[index] == decision.option(for: side).factors[index].toggledKind() && next.option(for: side).factors[index].kind != decision.option(for: side).factors[index].kind && next.option(for: side).factors[index].isCanonical && next.option(for: side).factors[index].id == decision.option(for: side).factors[index].id && forall(k: int, 0 <= k && k < decision.option(for: side).factors.count && k != index ==> next.option(for: side).factors[k] == decision.option(for: side).factors[k]) && next.option(for: side.opposite) == decision.option(for: side.opposite); case .failure(let err): (index < 0 || index >= decision.option(for: side).factors.count) && err == .indexOutOfBounds }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "On success, the index was in bounds and the result is valid. The factor at the index equals the original's toggledKind(), so its kind differs, it is canonical and its id is unchanged. All other factors on that side, the count and the opposite option are unchanged. The only possible failure is an out-of-bounds index with indexOutOfBounds. Preservation of the decision id is not stated."
+    },
+    {
+      "specId": "DecisionEditor.removeFactor",
+      "declaration": "DecisionEditor.removeFactor",
+      "kind": "function",
+      "file": "Sources/DecisionCore/DecisionEditor.swift",
+      "line": 161,
+      "assumed": false,
+      "requirement": "Removes the factor at in-bounds index from side, preserving validity, UUID uniqueness, the relative order of remaining factors, and the opposite side; throws indexOutOfBounds if index is out of range.",
+      "spec": {
+        "signature": "public static func removeFactor(\n    at index: Int,\n    from side: OptionSide,\n    in decision: Decision\n  ) throws(DecisionError) -> Decision",
+        "requires": [
+          "decision.isValid",
+          "forall(i: int, forall(j: int, 0 <= i && i < j && j < decision.option(for: side).factors.count ==> decision.option(for: side).factors[i].id != decision.option(for: side).factors[j].id))"
+        ],
+        "ensures": [
+          "switch \\result { case .success(let next): 0 <= index && index < decision.option(for: side).factors.count && next.isValid && next.option(for: side.opposite) == decision.option(for: side.opposite) && next.option(for: side).factors.count == decision.option(for: side).factors.count - 1 && forall(k: int, 0 <= k && k < index ==> next.option(for: side).factors[k] == decision.option(for: side).factors[k]) && forall(k: int, index <= k && k < next.option(for: side).factors.count ==> next.option(for: side).factors[k] == decision.option(for: side).factors[k + 1]) && forall(i: int, forall(j: int, 0 <= i && i < j && j < next.option(for: side).factors.count ==> next.option(for: side).factors[i].id != next.option(for: side).factors[j].id)); case .failure(let err): (index < 0 || index >= decision.option(for: side).factors.count) && err == .indexOutOfBounds }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "On success, the index was in bounds, the result is valid, the opposite option is unchanged, and the chosen side has one fewer factor. Factors before the index stay in place, later factors shift down by one, and ids remain unique. The only possible failure is an out-of-bounds index with indexOutOfBounds. Preservation of the decision id is not stated."
+    },
+    {
+      "specId": "DecisionEditor.swapAdjacent",
+      "declaration": "DecisionEditor.swapAdjacent",
+      "kind": "function",
+      "file": "Sources/DecisionCore/DecisionEditor.swift",
+      "line": 197,
+      "assumed": false,
+      "requirement": "Swaps factors[index] and factors[index + 1] while leaving all other indices unchanged, producing a same-length multiset permutation with pairwise distinct IDs.",
+      "spec": {
+        "signature": "public static func swapAdjacent(_ factors: [DecisionFactor], at index: Int) -> [DecisionFactor]",
+        "requires": [
+          "0 <= index && index + 1 < factors.count",
+          "forall(i: int, forall(j: int, 0 <= i && i < j && j < factors.count ==> factors[i].id != factors[j].id))"
+        ],
+        "ensures": [
+          "\\result.count == factors.count",
+          "\\result[index] == factors[index + 1] && \\result[index + 1] == factors[index]",
+          "forall(k: int, 0 <= k && k < factors.count && k != index && k != index + 1 ==> \\result[k] == factors[k])",
+          "perm(\\result, factors)",
+          "forall(i: int, forall(j: int, 0 <= i && i < j && j < \\result.count ==> \\result[i].id != \\result[j].id))"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The result has the same length as the input, the elements at index and index+1 are exchanged, every other position is unchanged, the result is a permutation of the input, and ids remain pairwise distinct. The permutation and uniqueness clauses follow from the positional clauses and the precondition."
+    },
+    {
+      "specId": "DecisionEditor.moveFactor",
+      "declaration": "DecisionEditor.moveFactor",
+      "kind": "function",
+      "file": "Sources/DecisionCore/DecisionEditor.swift",
+      "line": 214,
+      "assumed": false,
+      "requirement": "Moves the factor from sourceIndex to destinationIndex on side, returning a valid decision whose side factors are a multiset permutation with the moved item at destinationIndex, distinct IDs, and opposite side unchanged; throws indexOutOfBounds if either index is out of range.",
+      "spec": {
+        "signature": "public static func moveFactor(\n    from sourceIndex: Int,\n    to destinationIndex: Int,\n    on side: OptionSide,\n    in decision: Decision\n  ) throws(DecisionError) -> Decision",
+        "requires": [
+          "decision.isValid",
+          "forall(i: int, forall(j: int, 0 <= i && i < j && j < decision.option(for: side).factors.count ==> decision.option(for: side).factors[i].id != decision.option(for: side).factors[j].id))"
+        ],
+        "ensures": [
+          "switch \\result { case .success(let next): 0 <= sourceIndex && sourceIndex < decision.option(for: side).factors.count && 0 <= destinationIndex && destinationIndex < decision.option(for: side).factors.count && next.isValid && next.option(for: side.opposite) == decision.option(for: side.opposite) && next.option(for: side).factors.count == decision.option(for: side).factors.count && next.option(for: side).factors[destinationIndex] == decision.option(for: side).factors[sourceIndex] && perm(next.option(for: side).factors, decision.option(for: side).factors) && forall(i: int, forall(j: int, 0 <= i && i < j && j < next.option(for: side).factors.count ==> next.option(for: side).factors[i].id != next.option(for: side).factors[j].id)); case .failure(let err): (sourceIndex < 0 || sourceIndex >= decision.option(for: side).factors.count || destinationIndex < 0 || destinationIndex >= decision.option(for: side).factors.count) && err == .indexOutOfBounds }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "On success, both indices were in bounds, the result is valid, the opposite option is unchanged, the count is unchanged, the element originally at sourceIndex is now at destinationIndex, the new list is a permutation of the old one, and ids are unique. The contract does NOT specify where any other element goes. Their relative order may be arbitrarily scrambled, even when sourceIndex equals destinationIndex, so this does not pin down a 'move' operation. The only possible failure is that either index is out of bounds, with indexOutOfBounds."
+    },
+    {
+      "specId": "DecisionEditor.swapOptions",
+      "declaration": "DecisionEditor.swapOptions",
+      "kind": "function",
+      "file": "Sources/DecisionCore/DecisionEditor.swift",
+      "line": 266,
+      "assumed": false,
+      "requirement": "Swaps optionA and optionB on a valid decision while preserving validity and id.",
+      "spec": {
+        "signature": "public static func swapOptions(in decision: Decision) -> Decision",
+        "requires": [
+          "decision.isValid"
+        ],
+        "ensures": [
+          "\\result.isValid",
+          "\\result.id == decision.id",
+          "\\result.optionA == decision.optionB",
+          "\\result.optionB == decision.optionA"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For a valid decision, the result is valid, has the same id, its optionA is the old optionB and its optionB is the old optionA. Other decision fields are not mentioned."
+    },
+    {
+      "specId": "DecisionHistory.make",
+      "declaration": "DecisionHistory.make",
+      "kind": "function",
+      "file": "Sources/DecisionCore/DecisionHistory.swift",
+      "line": 50,
+      "assumed": false,
+      "requirement": "Creates a valid DecisionHistory with current == initial, empty past and future stacks, and maxDepth clamped into 1...maxHistoryEntries.",
+      "spec": {
+        "signature": "public static func make(initial: State, maxDepth: Int) -> DecisionHistory<State>",
+        "requires": [],
+        "ensures": [
+          "\\result.isValid",
+          "\\result.current == initial",
+          "\\result.past.isEmpty && \\result.future.isEmpty",
+          "maxDepth < 1 ==> \\result.maxDepth == 1",
+          "maxDepth > DecisionLimits.maxHistoryEntries ==> \\result.maxDepth == DecisionLimits.maxHistoryEntries",
+          "(1 <= maxDepth && maxDepth <= DecisionLimits.maxHistoryEntries) ==> \\result.maxDepth == maxDepth"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For any initial state and any maxDepth, the new history is valid, its current state is the initial state, past and future are empty, and maxDepth is clamped to the range from 1 to maxHistoryEntries."
+    },
+    {
+      "specId": "DecisionHistory.record",
+      "declaration": "DecisionHistory.record",
+      "kind": "function",
+      "file": "Sources/DecisionCore/DecisionHistory.swift",
+      "line": 71,
+      "assumed": false,
+      "requirement": "Preserves validity and maxDepth; leaves self unchanged if nextState == current, otherwise sets current to nextState, clears future, and pushes old current onto past (appending without dropping entries when past had room).",
+      "spec": {
+        "signature": "public mutating func record(_ nextState: State)",
+        "requires": [
+          "isValid"
+        ],
+        "ensures": [
+          "isValid",
+          "maxDepth == \\old(maxDepth)",
+          "nextState == \\old(current) ==> self == \\old(self)",
+          "nextState != \\old(current) ==> (current == nextState && future.isEmpty && !past.isEmpty && past[past.count - 1] == \\old(current))",
+          "(nextState != \\old(current) && \\old(past).count < maxDepth) ==> (past.count == \\old(past).count + 1 && Array(past[0 ..< \\old(past).count]) == \\old(past))"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Recording on a valid history keeps it valid with the same maxDepth. If the new state equals the current one, nothing changes, including future. Otherwise the new state becomes current, future is cleared, and the old current state is the last entry of past. If past had fewer than maxDepth entries, it grows by exactly one and its earlier entries are preserved. When past was already at or above maxDepth, the contract does not say which entries are kept or dropped, or how long past is, beyond being non-empty and whatever isValid implies."
+    },
+    {
+      "specId": "DecisionHistory.undo",
+      "declaration": "DecisionHistory.undo",
+      "kind": "function",
+      "file": "Sources/DecisionCore/DecisionHistory.swift",
+      "line": 94,
+      "assumed": false,
+      "requirement": "Preserves validity and maxDepth; returns false without changing self when past is empty, otherwise returns true, pops the last past state into current, and pushes old current onto future (without dropping entries when future had room).",
+      "spec": {
+        "signature": "public mutating func undo() -> Bool",
+        "requires": [
+          "isValid"
+        ],
+        "ensures": [
+          "isValid",
+          "maxDepth == \\old(maxDepth)",
+          "\\old(past).isEmpty ==> (!\\result && self == \\old(self))",
+          "!\\old(past).isEmpty ==> (\\result && current == \\old(past)[\\old(past).count - 1] && past == Array(\\old(past)[0 ..< (\\old(past).count - 1)]) && !future.isEmpty && future[future.count - 1] == \\old(current))",
+          "(!\\old(past).isEmpty && \\old(future).count < maxDepth) ==> (future.count == \\old(future).count + 1 && Array(future[0 ..< \\old(future).count]) == \\old(future))"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Undo keeps the history valid with the same maxDepth. With an empty past it returns false and changes nothing. Otherwise it returns true, the last past entry becomes current, past loses exactly that entry, and the old current state is the last entry of future. If future had fewer than maxDepth entries, it grows by exactly one with earlier entries preserved. Otherwise the earlier contents of future are not specified."
+    },
+    {
+      "specId": "DecisionHistory.redo",
+      "declaration": "DecisionHistory.redo",
+      "kind": "function",
+      "file": "Sources/DecisionCore/DecisionHistory.swift",
+      "line": 120,
+      "assumed": false,
+      "requirement": "Preserves validity and maxDepth; returns false without changing self when future is empty, otherwise returns true, pops the last future state into current, and pushes old current onto past (without dropping entries when past had room).",
+      "spec": {
+        "signature": "public mutating func redo() -> Bool",
+        "requires": [
+          "isValid"
+        ],
+        "ensures": [
+          "isValid",
+          "maxDepth == \\old(maxDepth)",
+          "\\old(future).isEmpty ==> (!\\result && self == \\old(self))",
+          "!\\old(future).isEmpty ==> (\\result && current == \\old(future)[\\old(future).count - 1] && future == Array(\\old(future)[0 ..< (\\old(future).count - 1)]) && !past.isEmpty && past[past.count - 1] == \\old(current))",
+          "(!\\old(future).isEmpty && \\old(past).count < maxDepth) ==> (past.count == \\old(past).count + 1 && Array(past[0 ..< \\old(past).count]) == \\old(past))"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Redo keeps the history valid with the same maxDepth. With an empty future it returns false and changes nothing. Otherwise it returns true, the last future entry becomes current, future loses exactly that entry, and the old current state is the last entry of past. If past had fewer than maxDepth entries, it grows by exactly one with earlier entries preserved. Otherwise the earlier contents of past are not specified."
+    },
+    {
+      "specId": "Importance.weight",
+      "declaration": "Importance.weight",
+      "kind": "computedProperty",
+      "file": "Sources/DecisionCore/DecisionModels.swift",
+      "line": 34,
+      "assumed": false,
+      "requirement": "Returns the positive numeric weight magnitude for this importance tier in 1...DecisionLimits.maxFactorWeight.",
+      "spec": {
+        "signature": "public var weight: Int",
+        "requires": [],
+        "ensures": [
+          "\\result >= 1 && \\result <= DecisionLimits.maxFactorWeight"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Every importance level has a weight between 1 and maxFactorWeight inclusive. The contract does not give the weight of any particular level, and does not require distinct or increasing weights."
+    },
+    {
+      "specId": "OptionSide.opposite",
+      "declaration": "OptionSide.opposite",
+      "kind": "computedProperty",
+      "file": "Sources/DecisionCore/DecisionModels.swift",
+      "line": 60,
+      "assumed": false,
+      "requirement": "Returns the opposing OptionSide, never equal to self.",
+      "spec": {
+        "signature": "public var opposite: OptionSide",
+        "requires": [],
+        "ensures": [
+          "\\result != self"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The opposite of a side is never the side itself. The contract does not say that applying opposite twice returns the original, although that follows if OptionSide has only two cases, which is not shown here."
+    },
+    {
+      "specId": "DecisionFactor.signedWeight",
+      "declaration": "DecisionFactor.signedWeight",
+      "kind": "computedProperty",
+      "file": "Sources/DecisionCore/DecisionModels.swift",
+      "line": 131,
+      "assumed": false,
+      "requirement": "Returns the signed score contribution in -maxFactorWeight...maxFactorWeight: +importance.weight for .pro and -importance.weight for .con.",
+      "spec": {
+        "signature": "public var signedWeight: Int",
+        "requires": [],
+        "ensures": [
+          "\\result >= -DecisionLimits.maxFactorWeight",
+          "\\result <= DecisionLimits.maxFactorWeight",
+          "kind == .pro ==> \\result == importance.weight",
+          "kind == .con ==> \\result == -importance.weight"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The signed weight lies between -maxFactorWeight and maxFactorWeight. It equals the importance weight for a pro and the negated importance weight for a con. The range clauses follow from these equalities and the bounds on weight, given that kind is only pro or con."
+    },
+    {
+      "specId": "DecisionFactor.withImportance",
+      "declaration": "DecisionFactor.withImportance",
+      "kind": "function",
+      "file": "Sources/DecisionCore/DecisionModels.swift",
+      "line": 154,
+      "assumed": false,
+      "requirement": "Returns a canonical factor preserving id, text, and notes with importance set to newImportance, aligning dealBreaker to .con (veto) and must to .pro (must-have) while preserving kind for low/medium/high.",
+      "spec": {
+        "signature": "public func withImportance(_ newImportance: Importance) -> DecisionFactor",
+        "requires": [],
+        "ensures": [
+          "\\result.id == self.id",
+          "\\result.text == self.text",
+          "\\result.notes == self.notes",
+          "\\result.importance == newImportance",
+          "\\result.isCanonical",
+          "newImportance == .dealBreaker ==> (\\result.kind == .con && \\result.isDealBreakerVeto)",
+          "newImportance == .must ==> (\\result.kind == .pro && \\result.isMustHave)",
+          "(newImportance == .low || newImportance == .medium || newImportance == .high) ==> \\result.kind == self.kind"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Setting an importance keeps id, text and notes, sets the new importance, and yields a canonical factor. dealBreaker forces kind con and makes the factor a deal-breaker veto. must forces kind pro and makes it a must-have. low, medium and high keep the original kind."
+    },
+    {
+      "specId": "DecisionFactor.toggledKind",
+      "declaration": "DecisionFactor.toggledKind",
+      "kind": "function",
+      "file": "Sources/DecisionCore/DecisionModels.swift",
+      "line": 186,
+      "assumed": false,
+      "requirement": "Flips kind between .pro and .con while preserving id, text, and notes, mapping .dealBreaker <-> .must and keeping low/medium/high importance unchanged so the result is canonical.",
+      "spec": {
+        "signature": "public func toggledKind() -> DecisionFactor",
+        "requires": [],
+        "ensures": [
+          "\\result.id == self.id",
+          "\\result.text == self.text",
+          "\\result.notes == self.notes",
+          "\\result.kind != self.kind",
+          "\\result.isCanonical",
+          "(self.kind == .con && self.importance == .dealBreaker) ==> \\result.importance == .must",
+          "(self.kind == .pro && self.importance == .must) ==> \\result.importance == .dealBreaker",
+          "(self.importance == .low || self.importance == .medium || self.importance == .high) ==> \\result.importance == self.importance"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Toggling keeps id, text and notes, changes the kind, and yields a canonical factor. A con deal-breaker becomes importance must, a pro must becomes dealBreaker, and low, medium and high are unchanged. The importance outcome for a pro dealBreaker or a con must input is not stated explicitly, and is constrained only by canonicality."
+    },
+    {
+      "specId": "OptionTally.totalFactorCount",
+      "declaration": "OptionTally.totalFactorCount",
+      "kind": "computedProperty",
+      "file": "Sources/DecisionCore/ScoringEngine.swift",
+      "line": 47,
+      "assumed": false,
+      "requirement": "Returns the total number of factors (proCount + conCount) for valid non-negative counts within maxFactorsPerOption.",
+      "spec": {
+        "signature": "public var totalFactorCount: Int",
+        "requires": [
+          "proCount >= 0 && conCount >= 0",
+          "proCount + conCount <= DecisionLimits.maxFactorsPerOption"
+        ],
+        "ensures": [
+          "\\result == proCount + conCount"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The total factor count equals proCount plus conCount. This only restates the computed definition one would expect. The preconditions (non-negative counts, bounded sum) are not needed for the equality itself."
+    },
+    {
+      "specId": "OptionTally.totalWeight",
+      "declaration": "OptionTally.totalWeight",
+      "kind": "computedProperty",
+      "file": "Sources/DecisionCore/ScoringEngine.swift",
+      "line": 58,
+      "assumed": false,
+      "requirement": "For a valid tally, returns proPoints + conPoints in 0...DecisionLimits.maxOptionScore.",
+      "spec": {
+        "signature": "public var totalWeight: Int",
+        "requires": [
+          "isValidTally"
+        ],
+        "ensures": [
+          "\\result == proPoints + conPoints",
+          "\\result >= 0 && \\result <= DecisionLimits.maxOptionScore"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For a valid tally, total weight equals proPoints plus conPoints and lies between 0 and maxOptionScore. The equality is definitional, and the bounds rest on whatever isValidTally guarantees."
+    },
+    {
+      "specId": "DecisionComparison.balancePercentB",
+      "declaration": "DecisionComparison.balancePercentB",
+      "kind": "computedProperty",
+      "file": "Sources/DecisionCore/ScoringEngine.swift",
+      "line": 154,
+      "assumed": false,
+      "requirement": "Given balancePercentA in 0...100, returns the complementary balance percentage for Option B in 0...100 summing with balancePercentA to 100.",
+      "spec": {
+        "signature": "public var balancePercentB: Int",
+        "requires": [
+          "balancePercentA >= 0 && balancePercentA <= 100"
+        ],
+        "ensures": [
+          "\\result >= 0 && \\result <= 100",
+          "balancePercentA + \\result == 100"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "If balancePercentA is between 0 and 100, then balancePercentB is between 0 and 100 and the two sum to 100. In other words B = 100 - A, and the range follows directly from the precondition."
+    },
+    {
+      "specId": "ScoringEngine.evaluateOption",
+      "declaration": "ScoringEngine.evaluateOption",
+      "kind": "function",
+      "file": "Sources/DecisionCore/ScoringEngine.swift",
+      "line": 223,
+      "assumed": false,
+      "requirement": "Evaluates at most maxFactorsPerOption factors into a valid OptionTally accounting for every factor (proCount + conCount == factors.count) and matching tallyPrefix(factors, count: factors.count).",
+      "spec": {
+        "signature": "public static func evaluateOption(_ factors: [DecisionFactor]) -> OptionTally",
+        "requires": [
+          "factors.count <= DecisionLimits.maxFactorsPerOption"
+        ],
+        "ensures": [
+          "\\result.isValidTally",
+          "\\result.proCount + \\result.conCount == factors.count",
+          "\\result == ScoringEngine.tallyPrefix(factors, count: factors.count)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For a factor list within the size limit, the tally is valid, its pro and con counts sum to the number of factors, and it equals tallyPrefix over the whole list. Correctness of points and other fields is only as meaningful as tallyPrefix, whose definition is not shown."
+    },
+    {
+      "specId": "ScoringEngine.compareTallies",
+      "declaration": "ScoringEngine.compareTallies",
+      "kind": "function",
+      "file": "Sources/DecisionCore/ScoringEngine.swift",
+      "line": 246,
+      "assumed": false,
+      "requirement": "Compares two valid option tallies into a DecisionComparison preserving both tallies, non-negative scoreMargin, balancePercentA in 0...100 directionally matching winner (>50 for optionA, <50 for optionB, ==50 for tie), reason == .tied iff winner == .tie, and bothHaveDealBreakers matching both tallies having deal breakers.",
+      "spec": {
+        "signature": "public static func compareTallies(\n    _ tallyA: OptionTally,\n    _ tallyB: OptionTally\n  ) -> DecisionComparison",
+        "requires": [
+          "tallyA.isValidTally",
+          "tallyB.isValidTally"
+        ],
+        "ensures": [
+          "\\result.tallyA == tallyA",
+          "\\result.tallyB == tallyB",
+          "\\result.scoreMargin >= 0",
+          "\\result.balancePercentA >= 0 && \\result.balancePercentA <= 100",
+          "\\result.winner == .optionA ==> \\result.balancePercentA > 50",
+          "\\result.winner == .optionB ==> \\result.balancePercentA < 50",
+          "\\result.winner == .tie ==> \\result.balancePercentA == 50",
+          "(\\result.winner == .tie) == (\\result.reason == .tied)",
+          "\\result.bothHaveDealBreakers == (tallyA.dealBreakerCount > 0 && tallyB.dealBreakerCount > 0)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The comparison stores both input tallies unchanged, has a non-negative score margin and a balance for A between 0 and 100. A winning A implies balance above 50, a winning B implies below 50, and a tie implies exactly 50. The winner is tie exactly when the reason is tied. The both-have-deal-breakers flag is true exactly when both tallies have a positive deal-breaker count. Suspiciously, nothing ties the winner, margin or balance to the tallies' scores or deal-breakers: always reporting a tie with balance 50 and margin 0 would satisfy those clauses."
+    },
+    {
+      "specId": "ScoringEngine.evaluateDecision",
+      "declaration": "ScoringEngine.evaluateDecision",
+      "kind": "function",
+      "file": "Sources/DecisionCore/ScoringEngine.swift",
+      "line": 356,
+      "assumed": false,
+      "requirement": "Evaluates both options of a valid Decision into valid tallies accounting for all factors on each side and a directionally consistent balancePercentA in 0...100.",
+      "spec": {
+        "signature": "public static func evaluateDecision(_ decision: Decision) -> DecisionComparison",
+        "requires": [
+          "decision.isValid"
+        ],
+        "ensures": [
+          "\\result.tallyA.isValidTally && \\result.tallyB.isValidTally",
+          "\\result.tallyA.proCount + \\result.tallyA.conCount == decision.optionA.factors.count",
+          "\\result.tallyB.proCount + \\result.tallyB.conCount == decision.optionB.factors.count",
+          "\\result.balancePercentA >= 0 && \\result.balancePercentA <= 100",
+          "\\result.winner == .optionA ==> \\result.balancePercentA > 50",
+          "\\result.winner == .optionB ==> \\result.balancePercentA < 50",
+          "\\result.winner == .tie ==> \\result.balancePercentA == 50"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For a valid decision, both tallies in the result are valid and each tally's pro plus con count equals that option's number of factors. The balance for A is in 0..100 and agrees in direction with the winner. The contract does not say the tallies are computed from the factors beyond their counts, does not relate the result to compareTallies, and does not determine the winner. Always returning a tie at balance 50 would satisfy the winner and balance clauses."
+    },
+    {
+      "specId": "SensitivityAnalyzer.minimalWeightCombo",
+      "declaration": "SensitivityAnalyzer.minimalWeightCombo",
+      "kind": "function",
+      "file": "Sources/DecisionCore/SensitivityAnalyzer.swift",
+      "line": 123,
+      "assumed": false,
+      "requirement": "Decomposes points in 0...1001 into non-negative counts (high, medium, low) satisfying high*3 + medium*2 + low == points with at most 1 medium and at most 1 low.",
+      "spec": {
+        "signature": "public static func minimalWeightCombo(for points: Int) -> (Int, Int, Int)",
+        "requires": [
+          "points >= 0 && points <= 1_001"
+        ],
+        "ensures": [
+          "\\result.0 >= 0 && \\result.1 >= 0 && \\result.2 >= 0",
+          "\\result.0 * 3 + \\result.1 * 2 + \\result.2 == points",
+          "\\result.1 <= 1 && \\result.2 <= 1"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For points from 0 to 1001, the result is three non-negative integers (a, b, c) with 3a + 2b + c = points, b at most 1 and c at most 1. Despite the function's name, minimality is not guaranteed. The contract allows b = c = 1, for example (0,1,1) for 3 points where (1,0,0) uses fewer items, so the result is not uniquely determined."
+    },
+    {
+      "specId": "SensitivityAnalyzer.withoutIndex",
+      "declaration": "SensitivityAnalyzer.withoutIndex",
+      "kind": "function",
+      "file": "Sources/DecisionCore/SensitivityAnalyzer.swift",
+      "line": 152,
+      "assumed": false,
+      "requirement": "Removes the element at valid index from factors (within maxFactorsPerOption), returning an array of length count - 1 preserving the order of all other elements.",
+      "spec": {
+        "signature": "public static func withoutIndex(_ index: Int, in factors: [DecisionFactor]) -> [DecisionFactor]",
+        "requires": [
+          "0 <= index && index < factors.count",
+          "factors.count <= DecisionLimits.maxFactorsPerOption"
+        ],
+        "ensures": [
+          "\\result.count == factors.count - 1",
+          "forall(k: int, 0 <= k && k < index ==> \\result[k] == factors[k])",
+          "forall(k: int, index <= k && k < \\result.count ==> \\result[k] == factors[k + 1])",
+          "\\result == SensitivityAnalyzer.removingIndex(index, from: factors)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The result is the input list with the element at index removed: one shorter, earlier elements unchanged, later elements shifted down by one. It also equals removingIndex(index, factors)."
+    },
+    {
+      "specId": "SensitivityAnalyzer.analyze",
+      "declaration": "SensitivityAnalyzer.analyze",
+      "kind": "function",
+      "file": "Sources/DecisionCore/SensitivityAnalyzer.swift",
+      "line": 180,
+      "assumed": false,
+      "requirement": "Analyzes a valid Decision, returning the baseline comparison from evaluating both options and a list of SingleFactorFlips where each flip points to a valid in-bounds factor with matching ID on its side whose removal produces newWinner != baseline.winner.",
+      "spec": {
+        "signature": "public static func analyze(_ decision: Decision) -> SensitivityReport",
+        "requires": [
+          "decision.isValid"
+        ],
+        "ensures": [
+          "\\result.baseline.tallyA.isValidTally && \\result.baseline.tallyB.isValidTally",
+          "\\result.baseline == ScoringEngine.compareTallies(ScoringEngine.tallyPrefix(decision.optionA.factors, count: decision.optionA.factors.count), ScoringEngine.tallyPrefix(decision.optionB.factors, count: decision.optionB.factors.count))",
+          "forall(k: int, 0 <= k && k < \\result.singleFactorFlips.count ==> \\result.singleFactorFlips[k].newWinner != \\result.baseline.winner)",
+          "forall(k: int, 0 <= k && k < \\result.singleFactorFlips.count ==> (\\result.singleFactorFlips[k].side == .optionA ==> (0 <= \\result.singleFactorFlips[k].factorIndex && \\result.singleFactorFlips[k].factorIndex < decision.optionA.factors.count && \\result.singleFactorFlips[k].factorId == decision.optionA.factors[\\result.singleFactorFlips[k].factorIndex].id && ScoringEngine.compareTallies(ScoringEngine.tallyPrefix(SensitivityAnalyzer.removingIndex(\\result.singleFactorFlips[k].factorIndex, from: decision.optionA.factors), count: decision.optionA.factors.count - 1), \\result.baseline.tallyB).winner == \\result.singleFactorFlips[k].newWinner)))",
+          "forall(k: int, 0 <= k && k < \\result.singleFactorFlips.count ==> (\\result.singleFactorFlips[k].side == .optionB ==> (0 <= \\result.singleFactorFlips[k].factorIndex && \\result.singleFactorFlips[k].factorIndex < decision.optionB.factors.count && \\result.singleFactorFlips[k].factorId == decision.optionB.factors[\\result.singleFactorFlips[k].factorIndex].id && ScoringEngine.compareTallies(\\result.baseline.tallyA, ScoringEngine.tallyPrefix(SensitivityAnalyzer.removingIndex(\\result.singleFactorFlips[k].factorIndex, from: decision.optionB.factors), count: decision.optionB.factors.count - 1)).winner == \\result.singleFactorFlips[k].newWinner)))"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For a valid decision, the report's baseline has valid tallies and equals compareTallies of the full tallyPrefix of options A and B. Every listed single-factor flip has a winner different from the baseline's, a valid index on its side and the matching factor id, and removing that factor and recomparing against the other side's baseline tally yields the reported new winner. This is soundness only. Nothing requires all winner-changing removals to be listed, so an empty list satisfies the flip clauses. Duplicates and any other report fields are also unconstrained."
+    }
+  ],
+  "assumed": [],
+  "gaps": []
+}

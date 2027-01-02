@@ -6,6 +6,7 @@
 // - Shuffle-bag deck rotation guarantees fair coverage and avoids back-to-back repeats.
 
 // Pure Park-Miller multiplicative PRNG step over [1, 2147483646].
+//@ contract Returns a normalized PRNG seed in the inclusive range [1, 2147483646] for any integer seed.
 //@ verify
 //@ pure
 //@ ensures 1 <= \result && \result < 2147483647
@@ -15,6 +16,7 @@ public func nextPrngSeed(_ seed: Int) -> Int {
   return stepped == 0 ? 1 : stepped
 }
 
+//@ contract Given a positive bound, returns a pseudo-random index in the range [0, bound).
 //@ verify
 //@ pure
 //@ requires bound > 0
@@ -24,15 +26,18 @@ public func prngIndex(_ seed: Int, bound: Int) -> Int {
   return next % bound
 }
 
+//@ contract Maps a non-negative epoch minute to minute % 1440 in [0, 1440).
 //@ verify
 //@ pure
 //@ requires minute >= 0
 //@ ensures 0 <= \result && \result < 1440
+//@ ensures \result == minute % 1440
 public func minuteOfDay(_ minute: Int) -> Int {
   return minute % 1440
 }
 
 // Push a candidate epoch minute forward out of quiet hours if needed.
+//@ contract Projects a non-negative candidate minute forward by less than one day (1440 minutes) so the resulting minute is >= candidateMinute and falls outside the valid quiet window.
 //@ verify
 //@ pure
 //@ requires candidateMinute >= 0
@@ -60,6 +65,7 @@ public func projectOutOfQuietHours(_ candidateMinute: Int, quiet: QuietWindow) -
 // Window k covers [anchorMinute + k * interval, anchorMinute + (k + 1) * interval).
 // Within that window, the target lies inside [center - halfSpan, center + halfSpan],
 // where halfSpan = (interval * jitterPercent) / 100.
+//@ contract Computes a fire minute (and next PRNG seed) for the given non-negative window index under a valid policy, guaranteeing the fire minute is at or after the window start, outside quiet hours, and at least minGapMinutes after lastScheduledAt when present.
 //@ verify
 //@ pure
 //@ requires policy.isValid

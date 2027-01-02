@@ -79,6 +79,7 @@ by method {
 lemma minuteOfDay_ensures(minute: int)
   requires (minute >= 0)
   ensures ((0 <= minuteOfDay(minute)) && (minuteOfDay(minute) < 1440))
+  ensures (minuteOfDay(minute) == JSRem(minute, 1440))
 {
 }
 

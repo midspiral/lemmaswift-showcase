@@ -6,15 +6,15 @@
       "compilation" : {
         "arguments" : [
           "-sdk",
-          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
           "-working-directory",
           "."
         ],
         "dependencyHashes" : {
-          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.json" : "0f3c1fc8bfe9a562bd8c9b60f6d0d7ea11b55e787441f2ddff4d08764b414a3b",
-          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.plist" : "8a8f1c2d5f35a67571b780501884a00202a9cf1d336e648f8d2bf66e536e3cdf"
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json" : "cfc042626fab6c51bb4eceb6f584015c0531d3decb7d0f0b8145f28a0b46c914",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.plist" : "eb1a84a21f5f446966fe08516c9d23d10ae4bfdfde4adcdce96f6e1d4dc6f6d6"
         },
-        "toolchain" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\nApple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)\nTarget: arm64-apple-macosx26.0"
+        "toolchain" : "/Library/Developer/CommandLineTools/usr/bin/swiftc\nApple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx26.0"
       },
       "configuration" : {
         "integerModel" : "mathematical",
@@ -27,17 +27,17 @@
         "textProfile" : "opaque"
       },
       "generatedHashes" : {
-        "BrzozowskiEngine.dfy" : "610f5d0dab54573caeb5405b5d5e877b4a778b59a14ce07b0a6715064893d75e",
+        "BrzozowskiEngine.dfy" : "a80964bef0606a342ed3e017a2969d2fabf1b72a273c21ead26f081ab9452f11",
         "__LemmaSwiftSupport.dfy" : "5523006123ee68f5b1a3058409fc84c0d233c1f7cc2d32abd55c48bbd84c4e05"
       },
       "projectHash" : "2d0eb1b6a9bdb792005698e61bd7ff1a8ebfe73a23e0fa89bc372e139f52084e",
       "proofHashes" : {
-        "BrzozowskiEngine.dfy" : "610f5d0dab54573caeb5405b5d5e877b4a778b59a14ce07b0a6715064893d75e",
+        "BrzozowskiEngine.dfy" : "a80964bef0606a342ed3e017a2969d2fabf1b72a273c21ead26f081ab9452f11",
         "BrzozowskiProofs.dfy" : "51d0107be3709a0cfa898b873cbd410d686b52f7505467a42addcb9fe0af90b5",
         "__LemmaSwiftSupport.dfy" : "5523006123ee68f5b1a3058409fc84c0d233c1f7cc2d32abd55c48bbd84c4e05"
       },
       "sourceHashes" : {
-        "BrzozowskiEngine.swift" : "53202e6d729080ea258417a801021918bf2cccfd0f02c90f077723ecb7c6dba0",
+        "BrzozowskiEngine.swift" : "7edc78b55bed9af06a8d9674e6e6a8e5bf41a2dcb7eef0551e41cff7c1259e76",
         "RegexTypes.swift" : "a7c45e6d61c3ada7729c41356b7d8d860b66e2a8ad72982f9b22780201fecd7d"
       },
       "verified" : true

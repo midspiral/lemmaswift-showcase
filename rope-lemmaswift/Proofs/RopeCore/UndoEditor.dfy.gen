@@ -28,6 +28,13 @@ by method {
   assert false;
 }
 
+lemma UndoEditor_insert_ensures<Element>(self: UndoEditor<Element>, chunk: seq<Element>, index: int)
+  requires ((UndoEditor_isValid(self) && (0 <= index)) && (index <= Rope_length((self).current)))
+  ensures ((!(|chunk| == 0)) || (UndoEditor_insert<Element>(self, chunk, index) == self))
+  ensures ((!(!(|chunk| == 0))) || (((((UndoEditor_insert<Element>(self, chunk, index)).current == Rope_insert((self).current, chunk, index)) && ((UndoEditor_insert<Element>(self, chunk, index)).undoStack == ((self).undoStack + [(self).current]))) && (|(UndoEditor_insert<Element>(self, chunk, index)).redoStack| == 0)) && ((UndoEditor_insert<Element>(self, chunk, index)).cursor == (index + |chunk|))))
+{
+}
+
 // Swift: delete
 function UndoEditor_delete<Element(==)>(self: UndoEditor<Element>, start: int, count: int): UndoEditor<Element>
   requires (((UndoEditor_isValid(self) && (0 <= start)) && (0 <= count)) && ((start + count) <= Rope_length((self).current)))
@@ -51,6 +58,13 @@ by method {
   var tmp9: UndoEditor<Element> := MakeUndoEditor(next, tmp7, tmp8, start);
   return tmp9;
   assert false;
+}
+
+lemma UndoEditor_delete_ensures<Element>(self: UndoEditor<Element>, start: int, count: int)
+  requires (((UndoEditor_isValid(self) && (0 <= start)) && (0 <= count)) && ((start + count) <= Rope_length((self).current)))
+  ensures ((!(count == 0)) || (UndoEditor_delete<Element>(self, start, count) == self))
+  ensures ((!(count > 0)) || (((((UndoEditor_delete<Element>(self, start, count)).current == Rope_delete((self).current, start, count)) && ((UndoEditor_delete<Element>(self, start, count)).undoStack == ((self).undoStack + [(self).current]))) && (|(UndoEditor_delete<Element>(self, start, count)).redoStack| == 0)) && ((UndoEditor_delete<Element>(self, start, count)).cursor == start)))
+{
 }
 
 // Swift: undo
@@ -103,6 +117,14 @@ by method {
   assert false;
 }
 
+lemma UndoEditor_undo_ensures<Element>(self: UndoEditor<Element>)
+  requires UndoEditor_isValid(self)
+  ensures UndoEditor_isValid(UndoEditor_undo<Element>(self))
+  ensures ((!(|(self).undoStack| == 0)) || (UndoEditor_undo<Element>(self) == self))
+  ensures ((!(!(|(self).undoStack| == 0))) || (((((UndoEditor_undo<Element>(self)).current == (self).undoStack[(|(self).undoStack| - 1)]) && ((UndoEditor_undo<Element>(self)).undoStack == (self).undoStack[0..(|(self).undoStack| - 1)])) && ((UndoEditor_undo<Element>(self)).redoStack == ((self).redoStack + [(self).current]))) && ((UndoEditor_undo<Element>(self)).cursor == (if ((self).cursor <= Rope_length((self).undoStack[(|(self).undoStack| - 1)])) then (self).cursor else Rope_length((self).undoStack[(|(self).undoStack| - 1)])))))
+{
+}
+
 // Swift: redo
 function UndoEditor_redo<Element(==)>(self: UndoEditor<Element>): UndoEditor<Element>
   requires UndoEditor_isValid(self)
@@ -153,6 +175,14 @@ by method {
   assert false;
 }
 
+lemma UndoEditor_redo_ensures<Element>(self: UndoEditor<Element>)
+  requires UndoEditor_isValid(self)
+  ensures UndoEditor_isValid(UndoEditor_redo<Element>(self))
+  ensures ((!(|(self).redoStack| == 0)) || (UndoEditor_redo<Element>(self) == self))
+  ensures ((!(!(|(self).redoStack| == 0))) || (((((UndoEditor_redo<Element>(self)).current == (self).redoStack[(|(self).redoStack| - 1)]) && ((UndoEditor_redo<Element>(self)).redoStack == (self).redoStack[0..(|(self).redoStack| - 1)])) && ((UndoEditor_redo<Element>(self)).undoStack == ((self).undoStack + [(self).current]))) && ((UndoEditor_redo<Element>(self)).cursor == (if ((self).cursor <= Rope_length((self).redoStack[(|(self).redoStack| - 1)])) then (self).cursor else Rope_length((self).redoStack[(|(self).redoStack| - 1)])))))
+{
+}
+
 // Swift: empty
 function UndoEditor_empty<Element(==)>(): UndoEditor<Element>
 {
@@ -166,6 +196,11 @@ by method {
   var tmp5: UndoEditor<Element> := MakeUndoEditor(tmp1, tmp2, tmp3, tmp4);
   return tmp5;
   assert false;
+}
+
+lemma UndoEditor_empty_ensures<Element>()
+  ensures ((((UndoEditor_isValid(UndoEditor_empty<Element>()) && ((UndoEditor_empty<Element>()).current == empty())) && (|(UndoEditor_empty<Element>()).undoStack| == 0)) && (|(UndoEditor_empty<Element>()).redoStack| == 0)) && ((UndoEditor_empty<Element>()).cursor == 0))
+{
 }
 
 // Swift: isValid
@@ -241,6 +276,11 @@ by method {
   assert false;
 }
 
+lemma UndoEditor_canUndo_ensures<Element>(self: UndoEditor<Element>)
+  ensures (UndoEditor_canUndo<Element>(self) == (!(|(self).undoStack| == 0)))
+{
+}
+
 // Swift: canRedo
 function UndoEditor_canRedo<Element(==)>(self: UndoEditor<Element>): bool
 {
@@ -251,4 +291,9 @@ by method {
   var tmp2: bool := (|tmp1| == 0);
   return (!tmp2);
   assert false;
+}
+
+lemma UndoEditor_canRedo_ensures<Element>(self: UndoEditor<Element>)
+  ensures (UndoEditor_canRedo<Element>(self) == (!(|(self).redoStack| == 0)))
+{
 }

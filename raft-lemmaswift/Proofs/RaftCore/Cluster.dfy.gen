@@ -39,6 +39,12 @@ by method {
   assert false;
 }
 
+lemma ClusterState_initial_ensures(size: int)
+  requires (size > 0)
+  ensures (((ClusterState_initial(size)).nodes == buildInitialNodes(size, 0)) && (|(ClusterState_initial(size)).network| == 0))
+{
+}
+
 // Swift: triggerElection
 function ClusterState_triggerElection(self: ClusterState, nodeIndex: int): ClusterState
   requires (((|(self).nodes| > 0) && (0 <= nodeIndex)) && (nodeIndex < |(self).nodes|))
@@ -165,6 +171,12 @@ by method {
   assert false;
 }
 
+lemma ClusterState_duplicatePacket_ensures(self: ClusterState, packetIndex: int)
+  requires ((0 <= packetIndex) && (packetIndex < |(self).network|))
+  ensures (((ClusterState_duplicatePacket(self, packetIndex)).nodes == (self).nodes) && ((ClusterState_duplicatePacket(self, packetIndex)).network == ((self).network + [(self).network[packetIndex]])))
+{
+}
+
 // Swift: dropPacket
 function ClusterState_dropPacket(self: ClusterState, packetIndex: int): ClusterState
   requires ((0 <= packetIndex) && (packetIndex < |(self).network|))
@@ -190,4 +202,10 @@ by method {
   var tmp12: ClusterState := MakeClusterState(tmp10, tmp11);
   return tmp12;
   assert false;
+}
+
+lemma ClusterState_dropPacket_ensures(self: ClusterState, packetIndex: int)
+  requires ((0 <= packetIndex) && (packetIndex < |(self).network|))
+  ensures (((ClusterState_dropPacket(self, packetIndex)).nodes == (self).nodes) && ((ClusterState_dropPacket(self, packetIndex)).network == ((self).network[0..packetIndex] + (self).network[(packetIndex + 1)..|(self).network|])))
+{
 }

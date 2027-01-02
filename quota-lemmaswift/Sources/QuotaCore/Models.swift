@@ -115,8 +115,10 @@ extension Slot {
     return next
   }
 
+  //@ contract Updates the slot's status to newStatus without changing any other field.
   //@ verify
   //@ ensures self.status == newStatus
+  //@ ensures self.id == \old(self).id && self.title == \old(self).title && self.capacity == \old(self).capacity && self.tags == \old(self).tags
   public mutating func setStatus(_ newStatus: SlotStatus) {
     self.status = newStatus
   }
@@ -141,27 +143,33 @@ extension History {
     return !future.isEmpty
   }
 
+  //@ contract Commits nextState as the new present state, pushing the prior present state onto past and clearing future.
   //@ verify
   //@ pure
   //@ ensures \result.present == nextState
+  //@ ensures \result.past == self.past + [self.present]
   //@ ensures \result.past.count == self.past.count + 1
   //@ ensures \result.future.isEmpty
   public func commit(_ nextState: State) -> History<State> {
     return History(past: past + [present], present: nextState, future: [])
   }
 
+  //@ contract Steps back to the most recent past state (moving present onto future), or returns self unchanged when undo is unavailable.
   //@ verify
   //@ pure
   //@ ensures !self.canUndo ==> \result == self
+  //@ ensures self.canUndo ==> (\result.present == self.past[self.past.count - 1] && \result.past == Array(self.past.prefix(self.past.count - 1)) && \result.future == [self.present] + self.future)
   public func undo() -> History<State> {
     guard let prev = past.last else { return self }
     let remaining = Array(past.prefix(past.count - 1))
     return History(past: remaining, present: prev, future: [present] + future)
   }
 
+  //@ contract Steps forward to the next future state (moving present onto past), or returns self unchanged when redo is unavailable.
   //@ verify
   //@ pure
   //@ ensures !self.canRedo ==> \result == self
+  //@ ensures self.canRedo ==> (\result.present == self.future[0] && \result.future == Array(self.future.dropFirst()) && \result.past == self.past + [self.present])
   public func redo() -> History<State> {
     guard let next = future.first else { return self }
     let remaining = Array(future.dropFirst())
@@ -170,6 +178,7 @@ extension History {
 }
 
 // Generic Equatable helper using T: Equatable -> Dafny <T(==)>
+//@ contract Returns true if and only if items contains an element equal to target.
 //@ verify
 //@ pure
 //@ ensures \result == items.contains(target)

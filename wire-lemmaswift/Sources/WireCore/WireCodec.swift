@@ -1,3 +1,4 @@
+//@ contract Encodes an integer in 0...65535 into its 2-byte big-endian UInt16 representation; throws valueOutOfRange for any value outside 0...65535.
 //@ verify
 //@ pure
 //@ ensures 0 <= value && value <= 65535 ==> \result == .success([UInt8(value / 256), UInt8(value % 256)])
@@ -11,6 +12,7 @@ public func encodeUInt16BE(_ value: Int) throws(WireError) -> [UInt8] {
   return [hi, lo]
 }
 
+//@ contract Decodes a 2-byte big-endian UInt16 starting at a non-negative offset in bytes; throws truncated when fewer than 2 bytes remain.
 //@ verify
 //@ pure
 //@ requires offset >= 0

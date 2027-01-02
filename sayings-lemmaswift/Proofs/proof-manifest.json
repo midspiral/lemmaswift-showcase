@@ -6,15 +6,15 @@
       "compilation" : {
         "arguments" : [
           "-sdk",
-          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
           "-working-directory",
           "."
         ],
         "dependencyHashes" : {
-          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.json" : "0f3c1fc8bfe9a562bd8c9b60f6d0d7ea11b55e787441f2ddff4d08764b414a3b",
-          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.plist" : "8a8f1c2d5f35a67571b780501884a00202a9cf1d336e648f8d2bf66e536e3cdf"
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json" : "cfc042626fab6c51bb4eceb6f584015c0531d3decb7d0f0b8145f28a0b46c914",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.plist" : "eb1a84a21f5f446966fe08516c9d23d10ae4bfdfde4adcdce96f6e1d4dc6f6d6"
         },
-        "toolchain" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\nApple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)\nTarget: arm64-apple-macosx26.0"
+        "toolchain" : "/Library/Developer/CommandLineTools/usr/bin/swiftc\nApple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx26.0"
       },
       "configuration" : {
         "integerModel" : "mathematical",
@@ -32,23 +32,23 @@
         "textProfile" : "opaque"
       },
       "generatedHashes" : {
-        "AppReducer.dfy" : "34f895667acbb6432661787c2ca35570f0d484a7206dd516b6d6e20626ae35ed",
-        "Models.dfy" : "28755a538893e086e20f9aba3deea8f2daec92da1b751b4aeed58603907433d1",
-        "Scheduler.dfy" : "a9af0ece9e8df836452d588fabfac63f714c6ea5fb5e208705848cc5a9a13ac5",
+        "AppReducer.dfy" : "9d9f7b753b8143ff191fc44fee4ca83aa2bb1b7b086fe1bda3af49f52699f078",
+        "Models.dfy" : "ff3f134e564990634098f76d21a8252bf6b229fb9a7b79f2bc427cbd12ff32ed",
+        "Scheduler.dfy" : "3b507d500701f6042c63542b8bb1e92885b1e0ff6b40c48974ea20de34feae8b",
         "__LemmaSwiftSupport.dfy" : "c655f463612e7e8dea9c6f92c9e9507488419e15eb7f8593daaf256566535bfc"
       },
       "projectHash" : "5b99b8ae6d322f7f826be20376d5fd833721b872a19ef4146c85a3ea023ea245",
       "proofHashes" : {
-        "AppReducer.dfy" : "ec7995069f1fd3b6f9bd21b6520774931d0dcbb5d2273edec85b49809f45adeb",
-        "Models.dfy" : "28755a538893e086e20f9aba3deea8f2daec92da1b751b4aeed58603907433d1",
+        "AppReducer.dfy" : "759f7f9bcce3b0a45f020168729a38f81b649ae7987edd53fb9c4c1f6acc71b3",
+        "Models.dfy" : "ff3f134e564990634098f76d21a8252bf6b229fb9a7b79f2bc427cbd12ff32ed",
         "ScheduleProofs.dfy" : "701af3527bede7bd859b3811af09d64d18ccecf51a8f1bb439cc99bac9da3998",
-        "Scheduler.dfy" : "a9af0ece9e8df836452d588fabfac63f714c6ea5fb5e208705848cc5a9a13ac5",
+        "Scheduler.dfy" : "3b507d500701f6042c63542b8bb1e92885b1e0ff6b40c48974ea20de34feae8b",
         "__LemmaSwiftSupport.dfy" : "c655f463612e7e8dea9c6f92c9e9507488419e15eb7f8593daaf256566535bfc"
       },
       "sourceHashes" : {
-        "AppReducer.swift" : "884e925ada607db1f1e005a4e283ae77642a0f3184e89728a2a0f666d9691d28",
-        "Models.swift" : "d856eba0e526dfaa9c443c7bfe594e98fbac5e244bfaa07214f3bbca5512c835",
-        "Scheduler.swift" : "7ca84f02b457b26a12fe7610cf4df5f2310c8c9de165d00b2f9aab8c1351efd4"
+        "AppReducer.swift" : "ae55221e5b3fc4e2344ec4d07f8464835e5e4e38e91ce4ea764305d4d9b1c904",
+        "Models.swift" : "cd60d7490a4ddbd9b0deda5081c9a2f6e666db586aa009773698fecf2a14fdfc",
+        "Scheduler.swift" : "b1769efa31bc199b4b351a82dc2861f586218770771cec48376ecc093074c056"
       },
       "verified" : true
     }

@@ -27,6 +27,7 @@ public enum Importance: String, Codable, Equatable, Hashable, CaseIterable, Send
   case must
 
   /// Positive numeric weight magnitude for this importance tier.
+  //@ contract Returns the positive numeric weight magnitude for this importance tier in 1...DecisionLimits.maxFactorWeight.
   //@ verify
   //@ pure
   //@ ensures \result >= 1 && \result <= DecisionLimits.maxFactorWeight
@@ -52,6 +53,7 @@ public enum OptionSide: String, Codable, Equatable, Hashable, CaseIterable, Send
   case optionB
 
   /// Returns the opposing side.
+  //@ contract Returns the opposing OptionSide, never equal to self.
   //@ verify
   //@ pure
   //@ ensures \result != self
@@ -119,6 +121,7 @@ public struct DecisionFactor: Codable, Equatable, Hashable, Sendable {
   }
 
   /// Signed score contribution (`+weight` for pros, `-weight` for cons).
+  //@ contract Returns the signed score contribution in -maxFactorWeight...maxFactorWeight: +importance.weight for .pro and -importance.weight for .con.
   //@ verify
   //@ pure
   //@ ensures \result >= -DecisionLimits.maxFactorWeight
@@ -137,6 +140,7 @@ public struct DecisionFactor: Codable, Equatable, Hashable, Sendable {
   /// Returns an updated factor with the requested importance tier, automatically
   /// aligning `dealBreaker` to `.con` and `must` to `.pro` while preserving
   /// the existing polarity for `low`, `medium`, and `high`.
+  //@ contract Returns a canonical factor preserving id, text, and notes with importance set to newImportance, aligning dealBreaker to .con (veto) and must to .pro (must-have) while preserving kind for low/medium/high.
   //@ verify
   //@ pure
   //@ ensures \result.id == self.id
@@ -144,8 +148,9 @@ public struct DecisionFactor: Codable, Equatable, Hashable, Sendable {
   //@ ensures \result.notes == self.notes
   //@ ensures \result.importance == newImportance
   //@ ensures \result.isCanonical
-  //@ ensures newImportance == .dealBreaker ==> \result.isDealBreakerVeto
-  //@ ensures newImportance == .must ==> \result.isMustHave
+  //@ ensures newImportance == .dealBreaker ==> (\result.kind == .con && \result.isDealBreakerVeto)
+  //@ ensures newImportance == .must ==> (\result.kind == .pro && \result.isMustHave)
+  //@ ensures (newImportance == .low || newImportance == .medium || newImportance == .high) ==> \result.kind == self.kind
   public func withImportance(_ newImportance: Importance) -> DecisionFactor {
     let resolvedKind: FactorKind
     switch newImportance {
@@ -167,6 +172,7 @@ public struct DecisionFactor: Codable, Equatable, Hashable, Sendable {
 
   /// Flips `.pro` <-> `.con`, mapping `.dealBreaker` <-> `.must` cleanly so the
   /// resulting factor remains canonical.
+  //@ contract Flips kind between .pro and .con while preserving id, text, and notes, mapping .dealBreaker <-> .must and keeping low/medium/high importance unchanged so the result is canonical.
   //@ verify
   //@ pure
   //@ ensures \result.id == self.id
@@ -174,6 +180,9 @@ public struct DecisionFactor: Codable, Equatable, Hashable, Sendable {
   //@ ensures \result.notes == self.notes
   //@ ensures \result.kind != self.kind
   //@ ensures \result.isCanonical
+  //@ ensures (self.kind == .con && self.importance == .dealBreaker) ==> \result.importance == .must
+  //@ ensures (self.kind == .pro && self.importance == .must) ==> \result.importance == .dealBreaker
+  //@ ensures (self.importance == .low || self.importance == .medium || self.importance == .high) ==> \result.importance == self.importance
   public func toggledKind() -> DecisionFactor {
     let nextKind: FactorKind = kind == .pro ? .con : .pro
     let nextImportance: Importance

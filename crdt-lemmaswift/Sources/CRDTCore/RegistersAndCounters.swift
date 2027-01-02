@@ -78,10 +78,12 @@ public struct GCounter: Codable, Equatable, Hashable, Sendable {
     counts[replicaId] ?? 0
   }
 
+  //@ contract Increments the counter for replicaId by a non-negative delta, leaving all other replicas' counts unchanged.
   //@ verify
   //@ pure
   //@ requires delta >= 0
   //@ ensures \result.count(for: replicaId) == count(for: replicaId) + delta
+  //@ ensures forall(r: int, r != replicaId ==> \result.count(for: r) == count(for: r))
   public func increment(replicaId: Int, by delta: Int) -> GCounter {
     var updated = counts
     let current = counts[replicaId] ?? 0

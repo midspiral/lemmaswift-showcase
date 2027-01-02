@@ -230,6 +230,7 @@ public struct PlaybackSession: Equatable, Hashable, Sendable {
   }
 
   /// Creates a fresh idle `PlaybackSession` for a valid `TalkPlan`.
+  //@ contract Creates a valid PlaybackSession in .idle phase with totalElapsedSeconds == 0 for a valid TalkPlan.
   //@ verify
   //@ requires plan.isValid
   //@ ensures \result.isValid
@@ -274,6 +275,7 @@ public struct PlaybackSession: Equatable, Hashable, Sendable {
   }
 
   /// Effective budget of the currently active part (or `nil` when finished).
+  //@ contract On a valid session, returns nil when phase is .finished and a non-nil effective part budget otherwise.
   //@ verify
   //@ pure
   //@ requires isValid
@@ -343,10 +345,13 @@ public struct PlaybackSession: Equatable, Hashable, Sendable {
 
   /// Live projected finish duration (in seconds) assuming remaining parts match plan.
   /// Always `>= totalElapsedSeconds`.
+  //@ contract On a valid session, returns totalElapsedSeconds when finished or when planned duration would exceed totalPlannedSeconds, and PacingEngine.projectedTotalSeconds otherwise; always >= totalElapsedSeconds.
   //@ verify
   //@ pure
   //@ requires isValid
   //@ ensures \result >= totalElapsedSeconds
+  //@ ensures (phase == .finished || completedPlannedSeconds + plan.parts[activePartIndex].plannedSeconds > totalPlannedSeconds) ==> \result == totalElapsedSeconds
+  //@ ensures (phase != .finished && completedPlannedSeconds + plan.parts[activePartIndex].plannedSeconds <= totalPlannedSeconds) ==> \result == PacingEngine.projectedTotalSeconds(totalPlannedSeconds: totalPlannedSeconds, completedPlannedSeconds: completedPlannedSeconds, completedActualSeconds: completedActualSeconds, currentElapsedSeconds: currentPartElapsedSeconds, currentPlannedSeconds: plan.parts[activePartIndex].plannedSeconds)
   public func currentProjectedTotalSeconds() -> Int {
     if phase == .finished {
       return totalElapsedSeconds
@@ -365,6 +370,7 @@ public struct PlaybackSession: Equatable, Hashable, Sendable {
   }
 
   /// Starts playback from `.idle` at monotonic timestamp `nowSeconds`.
+  //@ contract Preserves validity; transitions .idle to .running with lastClockSeconds == nowSeconds and totalElapsedSeconds == 0, and leaves non-idle sessions unchanged.
   //@ verify
   //@ requires isValid
   //@ requires nowSeconds >= 0
@@ -385,6 +391,7 @@ public struct PlaybackSession: Equatable, Hashable, Sendable {
   /// - Pausing/idle/finished states never advance time or emit alerts.
   /// - Once a threshold latch (`firedPartWrapUp`, `firedPartOvertime`, `firedTalkWrapUp`,
   ///   `firedTalkOvertime`) is set, that alert is never emitted again within the same part/talk.
+  //@ contract Advances a valid session at non-negative nowSeconds preserving validity, plan, phase, activePartIndex, and completed-part state while monotonically advancing totalElapsedSeconds, emitting at most 2 alerts, doing nothing when not .running, and never re-firing an already latched part/talk alert.
   //@ verify
   //@ requires isValid
   //@ requires nowSeconds >= 0
@@ -465,11 +472,12 @@ public struct PlaybackSession: Equatable, Hashable, Sendable {
   }
 
   /// Pauses a running session after flushing any elapsed time up to `nowSeconds`.
+  //@ contract Preserves validity; transitions a .running session to .paused while preserving plan, activePartIndex, and completedParts, advancing totalElapsedSeconds monotonically, and returning at most 2 alerts; leaves non-running sessions unchanged with no alerts.
   //@ verify
   //@ requires isValid
   //@ requires nowSeconds >= 0
   //@ ensures isValid
-  //@ ensures \old(phase) == .running ==> phase == .paused
+  //@ ensures \old(phase) == .running ==> (phase == .paused && plan == \old(plan) && activePartIndex == \old(activePartIndex) && completedParts == \old(completedParts) && totalElapsedSeconds >= \old(totalElapsedSeconds) && \result.count <= 2)
   //@ ensures \old(phase) != .running ==> (self == \old(self) && \result.isEmpty)
   public mutating func pause(at nowSeconds: Int) -> [PlaybackAlert] {
     if phase != .running {
@@ -481,6 +489,7 @@ public struct PlaybackSession: Equatable, Hashable, Sendable {
   }
 
   /// Resumes a paused session at `nowSeconds` without adding paused wall-clock time.
+  //@ contract Preserves validity, totalElapsedSeconds, and currentPartElapsedSeconds; transitions .paused to .running with lastClockSeconds == nowSeconds, and leaves non-paused sessions unchanged.
   //@ verify
   //@ requires isValid
   //@ requires nowSeconds >= 0
@@ -498,14 +507,20 @@ public struct PlaybackSession: Equatable, Hashable, Sendable {
   }
 
   /// Builds a validated `CompletedPartRecord` and optional under-time alert for a finished part.
+  //@ contract Builds a valid CompletedPartRecord with part.id, part.title, part.plannedSeconds, budget, actual, and completionVerdict, plus .partUnderTime when actual < part.minExpectedSeconds or nil otherwise.
   //@ verify
   //@ requires part.isValid
   //@ requires budget >= TalkLimits.minPartDurationSeconds
   //@ requires budget <= TalkLimits.maxPartCount * TalkLimits.maxPartDurationSeconds + TalkLimits.maxBonusSeconds
   //@ requires actual >= 0 && actual <= TalkLimits.maxElapsedSeconds
   //@ ensures \result.0.isValid
+  //@ ensures \result.0.id == part.id && \result.0.title == part.title
   //@ ensures \result.0.plannedSeconds == part.plannedSeconds
+  //@ ensures \result.0.effectiveTargetSeconds == budget
   //@ ensures \result.0.actualSeconds == actual
+  //@ ensures \result.0.verdict == PacingEngine.completionVerdict(actualSeconds: actual, minExpectedSeconds: part.minExpectedSeconds, effectiveBudgetSeconds: budget)
+  //@ ensures actual < part.minExpectedSeconds ==> \result.1 == .partUnderTime(partId: part.id, shortBySeconds: part.minExpectedSeconds - actual)
+  //@ ensures actual >= part.minExpectedSeconds ==> \result.1 == nil
   public static func makeCompletedRecord(
     part: TalkPart,
     budget: Int,
@@ -535,6 +550,7 @@ public struct PlaybackSession: Equatable, Hashable, Sendable {
 
   /// Commits the currently active part into `completedParts`, resets per-part counters
   /// and alert latches, and either advances to the next part or transitions to `.finished`.
+  //@ contract On a running or paused valid session, commits the active part (preserving validity, plan, totalElapsedSeconds, and prior completedParts, appending a record for plan.parts[old(activePartIndex)] with old(currentPartElapsedSeconds), resetting currentPartElapsedSeconds to 0) and either finishes when forceFinish or on the last part, or advances activePartIndex by 1 keeping the same phase.
   //@ verify
   //@ requires isValid
   //@ requires phase == .running || phase == .paused
@@ -542,6 +558,8 @@ public struct PlaybackSession: Equatable, Hashable, Sendable {
   //@ ensures plan == \old(plan)
   //@ ensures totalElapsedSeconds == \old(totalElapsedSeconds)
   //@ ensures completedParts.count == \old(completedParts.count) + 1
+  //@ ensures Array(completedParts[0 ..< \old(completedParts.count)]) == \old(completedParts)
+  //@ ensures completedParts[\old(completedParts.count)].id == \old(plan).parts[\old(activePartIndex)].id && completedParts[\old(completedParts.count)].actualSeconds == \old(currentPartElapsedSeconds)
   //@ ensures currentPartElapsedSeconds == 0
   //@ ensures forceFinish ==> (phase == .finished && completedActualSeconds == totalElapsedSeconds)
   //@ ensures (!forceFinish && \old(activePartIndex) + 1 < \old(plan).parts.count) ==> (activePartIndex == \old(activePartIndex) + 1 && phase == \old(phase))
@@ -596,6 +614,7 @@ public struct PlaybackSession: Equatable, Hashable, Sendable {
   /// Advances from the active part to the next part (or `.finished` on the last part).
   /// Emits `.partUnderTime` if the speaker finished significantly early (`actual < minExpectedSeconds`).
   /// Strictly conserves `totalElapsedSeconds` across the transition.
+  //@ contract Preserves validity, plan, and monotonic totalElapsedSeconds; on running/paused sessions commits the active part (incrementing completedParts, resetting currentPartElapsedSeconds to 0, advancing activePartIndex or transitioning to .finished on the last part); leaves idle/finished sessions unchanged with no alerts.
   //@ verify
   //@ requires isValid
   //@ requires nowSeconds >= 0
@@ -623,12 +642,16 @@ public struct PlaybackSession: Equatable, Hashable, Sendable {
 
   /// Undoes an accidental advance by returning to the previous part and folding any seconds
   /// spent on the accidental part back into the previous part so zero seconds are lost.
+  //@ contract Preserves validity, plan, phase, and monotonic totalElapsedSeconds; leaves idle, finished, or part-0 sessions unchanged; when running or paused past part 0, decrements activePartIndex, pops the last completedPart, resets currentPartBonusSeconds to 0, and sets currentPartElapsedSeconds to the popped part's actualSeconds plus old currentPartElapsedSeconds plus any newly accrued elapsed seconds (0 when paused).
   //@ verify
   //@ requires isValid
   //@ requires nowSeconds >= 0
   //@ ensures isValid
+  //@ ensures plan == \old(plan) && phase == \old(phase)
   //@ ensures totalElapsedSeconds >= \old(totalElapsedSeconds)
-  //@ ensures ((\old(phase) == .running || \old(phase) == .paused) && \old(activePartIndex) > 0) ==> (activePartIndex == \old(activePartIndex) - 1 && completedParts.count == \old(completedParts.count) - 1)
+  //@ ensures \old(phase) == .paused ==> totalElapsedSeconds == \old(totalElapsedSeconds)
+  //@ ensures ((\old(phase) != .running && \old(phase) != .paused) || \old(activePartIndex) <= 0) ==> self == \old(self)
+  //@ ensures ((\old(phase) == .running || \old(phase) == .paused) && \old(activePartIndex) > 0) ==> (activePartIndex == \old(activePartIndex) - 1 && completedParts == Array(\old(completedParts)[0 ..< (\old(completedParts.count) - 1)]) && currentPartBonusSeconds == 0 && currentPartElapsedSeconds == \old(completedParts)[\old(completedParts.count) - 1].actualSeconds + \old(currentPartElapsedSeconds) + (totalElapsedSeconds - \old(totalElapsedSeconds)))
   public mutating func rewindPart(at nowSeconds: Int) {
     if (phase != .running && phase != .paused) || activePartIndex <= 0 {
       return
@@ -673,11 +696,15 @@ public struct PlaybackSession: Equatable, Hashable, Sendable {
 
   /// Grants extra seconds to the active part (e.g., `+30s` live button) up to `maxBonusSeconds`.
   /// Re-arms `firedPartOvertime` if the extension moves the speaker strictly back under budget.
+  //@ contract Preserves validity and totalElapsedSeconds; leaves idle/finished sessions unchanged; when running or paused adds extraSeconds to currentPartBonusSeconds capped at maxBonusSeconds and clears firedPartOvertime if currentPartElapsedSeconds falls strictly below the new effective budget.
   //@ verify
   //@ requires isValid
   //@ requires extraSeconds > 0 && extraSeconds <= TalkLimits.maxBonusSeconds
   //@ ensures isValid
   //@ ensures totalElapsedSeconds == \old(totalElapsedSeconds)
+  //@ ensures (\old(phase) != .running && \old(phase) != .paused) ==> self == \old(self)
+  //@ ensures (\old(phase) == .running || \old(phase) == .paused) ==> currentPartBonusSeconds == (\old(currentPartBonusSeconds) + extraSeconds <= TalkLimits.maxBonusSeconds ? \old(currentPartBonusSeconds) + extraSeconds : TalkLimits.maxBonusSeconds)
+  //@ ensures ((\old(phase) == .running || \old(phase) == .paused) && currentPartEffectiveBudget() != nil && currentPartElapsedSeconds < currentPartEffectiveBudget()!) ==> !firedPartOvertime
   public mutating func extendCurrentPart(by extraSeconds: Int) {
     if phase != .running && phase != .paused {
       return
@@ -702,6 +729,7 @@ public struct PlaybackSession: Equatable, Hashable, Sendable {
   }
 
   /// Ends the talk early, recording the active part's elapsed time and transitioning to `.finished`.
+  //@ contract Preserves validity; on running/paused sessions transitions to .finished with currentPartElapsedSeconds == 0 and completedActualSeconds == totalElapsedSeconds; leaves idle/finished sessions unchanged with no alerts.
   //@ verify
   //@ requires isValid
   //@ requires nowSeconds >= 0
@@ -724,6 +752,7 @@ public struct PlaybackSession: Equatable, Hashable, Sendable {
   }
 
   /// Resets the session back to `.idle` for another rehearsal.
+  //@ contract Resets a valid session back to a valid .idle state with totalElapsedSeconds == 0 and empty completedParts.
   //@ verify
   //@ requires isValid
   //@ ensures isValid

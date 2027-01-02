@@ -21,22 +21,28 @@ public struct CapabilityGraph: Codable, Equatable, Hashable, Sendable {
     self.revoked = revoked
   }
 
+  //@ contract Returns an empty CapabilityGraph with no tuples and no revoked entities.
   //@ verify
   //@ pure
+  //@ ensures \result.tuples.isEmpty && \result.revoked.isEmpty
   public static var empty: CapabilityGraph {
     CapabilityGraph(tuples: [], revoked: [])
   }
 
+  //@ contract Returns a copy of this CapabilityGraph with entity added to revoked and tuples unchanged.
   //@ verify
   //@ pure
+  //@ ensures \result.tuples == tuples && \result.revoked == revoked.union([entity])
   public func revoking(_ entity: String) -> CapabilityGraph {
     var next = revoked
     next.insert(entity)
     return CapabilityGraph(tuples: tuples, revoked: next)
   }
 
+  //@ contract Returns a copy of this CapabilityGraph with all occurrences of target removed from tuples and revoked unchanged.
   //@ verify
   //@ pure
+  //@ ensures \result.tuples == tuples.filter { $0 != target } && \result.revoked == revoked
   public func removingTuple(_ target: RelationTuple) -> CapabilityGraph {
     CapabilityGraph(
       tuples: tuples.filter { $0 != target },
@@ -104,9 +110,12 @@ public struct CapabilityGraph: Codable, Equatable, Hashable, Sendable {
   // 1. Revoked principals are unconditionally forbidden (fail-closed kill-switch).
   // 2. Computes transitive non-revoked roles up to `maxHops`.
   // 3. Evaluates policy set under Deny-Overrides, failing closed (.notApplicable -> .forbid).
+  //@ contract Authorizes request with non-negative maxHops fail-closed: unconditionally returns .forbid when request.principal is revoked, and otherwise returns .permit if and only if evaluatePolicySet returns .permit on reachableRoles(from: request.principal, maxHops: maxHops) (and .forbid otherwise).
   //@ verify
   //@ pure
   //@ requires maxHops >= 0
+  //@ ensures revoked.contains(request.principal) ==> \result == .forbid
+  //@ ensures !revoked.contains(request.principal) ==> (\result == (evaluatePolicySet(rules, request: request, roles: reachableRoles(from: request.principal, maxHops: maxHops)) == .permit ? .permit : .forbid))
   public func authorize(
     rules: [PolicyRule],
     request: AccessRequest,

@@ -74,6 +74,8 @@ by method {
 lemma AppState_initial_ensures(anchorMinute: int, seed: int)
   requires (anchorMinute >= 0)
   ensures AppState_isValid(AppState_initial(anchorMinute, seed))
+  ensures ((AppState_initial(anchorMinute, seed)).anchorMinute == anchorMinute)
+  ensures ((((|(AppState_initial(anchorMinute, seed)).sayings| == 0) && (|(AppState_initial(anchorMinute, seed)).order| == 0)) && (|(AppState_initial(anchorMinute, seed)).deck| == 0)) && (|(AppState_initial(anchorMinute, seed)).upcoming| == 0))
 {
 }
 
@@ -167,6 +169,7 @@ by method {
 lemma AppState_scheduleOne_ensures(self: AppState, nowMinute: int)
   requires AppState_isValid(self)
   ensures AppState_isValid((AppState_scheduleOne(self, nowMinute)).0)
+  ensures (var tmp1 := (AppState_scheduleOne(self, nowMinute)).1; if tmp1.Some? then (((|((AppState_scheduleOne(self, nowMinute)).0).upcoming| == (|(self).upcoming| + 1)) && (((AppState_scheduleOne(self, nowMinute)).0).upcoming[0..|(self).upcoming|] == (self).upcoming)) && (((AppState_scheduleOne(self, nowMinute)).0).upcoming[|(self).upcoming|] == tmp1.value)) else ((AppState_scheduleOne(self, nowMinute)).0 == self))
 {
   DrawNextSayingProperties(self.deck, self.order, self.sayings, self.policy.activeTags, self.lastShownId, self.rngSeed);
   var draw := drawNextSaying(self.deck, self.order, self.sayings, self.policy.activeTags, self.lastShownId, self.rngSeed);
@@ -198,6 +201,7 @@ method AppState_planUpcomingBatch(self: AppState, nowMinute: int, count: int) re
   ensures AppState_isValid(res0)
   ensures (|(res0).upcoming| >= |(self).upcoming|)
   ensures (|(res0).upcoming| <= (|(self).upcoming| + count))
+  ensures ((res0).upcoming[0..|(self).upcoming|] == (self).upcoming)
 {
   var current: AppState := self;
   ghost var baseCount: int := |(self).upcoming|;
@@ -209,6 +213,7 @@ method AppState_planUpcomingBatch(self: AppState, nowMinute: int, count: int) re
     invariant AppState_isValid(current)
     invariant (|(current).upcoming| >= baseCount)
     invariant (|(current).upcoming| <= (baseCount + step))
+    invariant ((current).upcoming[0..baseCount] == (self).upcoming)
   {
     AppState_scheduleOne_ensures(current, nowMinute);
     var tmp4: (AppState, Option<ScheduledReminder>) := AppState_scheduleOne(current, nowMinute);

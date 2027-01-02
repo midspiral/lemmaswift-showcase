@@ -166,6 +166,41 @@ lemma SensitivityAnalyzer_minimalWeightCombo_ensures(points: SwiftInt)
 {
 }
 
+// Swift: removingIndex
+function SensitivityAnalyzer_removingIndex(index: SwiftInt, factors: SwiftArray<DecisionFactor>): SwiftArray<DecisionFactor>
+  requires (-9223372036854775808 <= index <= 9223372036854775807)
+  requires (|factors| <= 9223372036854775807)
+  requires ((0 <= index) && (index < |factors|))
+{
+  (factors[0..index] + factors[((index as int) + (1 as int))..|factors|])
+}
+by method {
+  var tmp1: int := 0;
+  assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
+  assert 0 <= tmp1 && tmp1 <= index && index <= |factors|;
+  var tmp2: SwiftArray<DecisionFactor> := factors[tmp1..index];
+  var tmp3: int := 1;
+  assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
+  var tmp4: int := (index + tmp3);
+  assert -9223372036854775808 <= tmp4 <= 9223372036854775807;
+  var tmp5: int := |factors|;
+  assert -9223372036854775808 <= tmp5 <= 9223372036854775807;
+  assert 0 <= tmp4 && tmp4 <= tmp5 && tmp5 <= |factors|;
+  var tmp6: SwiftArray<DecisionFactor> := factors[tmp4..tmp5];
+  assert |tmp2| + |tmp6| <= 9223372036854775807;
+  var tmp7: SwiftArray<DecisionFactor> := (tmp2 + tmp6);
+  return tmp7;
+  assert false;
+}
+
+lemma SensitivityAnalyzer_removingIndex_ensures(index: SwiftInt, factors: SwiftArray<DecisionFactor>)
+  requires (-9223372036854775808 <= index <= 9223372036854775807)
+  requires (|factors| <= 9223372036854775807)
+  requires ((0 <= index) && (index < |factors|))
+  ensures (|SensitivityAnalyzer_removingIndex(index, factors)| <= 9223372036854775807)
+{
+}
+
 // Swift: withoutIndex
 method SensitivityAnalyzer_withoutIndex(index: SwiftInt, factors: SwiftArray<DecisionFactor>) returns (res0: SwiftArray<DecisionFactor>)
   requires (-9223372036854775808 <= index <= 9223372036854775807)
@@ -176,6 +211,7 @@ method SensitivityAnalyzer_withoutIndex(index: SwiftInt, factors: SwiftArray<Dec
   ensures (|res0| == ((|factors| as int) - (1 as int)))
   ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < index))) || (res0[q0] == factors[q0])))
   ensures (forall q0: int {:nowarn} :: ((!((index <= q0) && (q0 < |res0|))) || (res0[q0] == factors[((q0 as int) + (1 as int))])))
+  ensures (res0 == SensitivityAnalyzer_removingIndex(index, factors))
 {
   var tmp1: SwiftArray<DecisionFactor> := [];
   var result: SwiftArray<DecisionFactor> := tmp1;
@@ -221,9 +257,10 @@ method SensitivityAnalyzer_analyze(decision: Decision) returns (res0: Sensitivit
   requires Decision_isValid(decision)
   ensures ((|(res0).singleFactorFlips| <= 9223372036854775807))
   ensures (OptionTally_isValidTally(((res0).baseline).tallyA) && OptionTally_isValidTally(((res0).baseline).tallyB))
+  ensures ((res0).baseline == ScoringEngine_compareTallies(ScoringEngine_tallyPrefix(((decision).optionA).factors, |((decision).optionA).factors|), ScoringEngine_tallyPrefix(((decision).optionB).factors, |((decision).optionB).factors|)))
   ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(res0).singleFactorFlips|))) || (((res0).singleFactorFlips[q0]).newWinner != ((res0).baseline).winner)))
-  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(res0).singleFactorFlips|))) || ((!(((res0).singleFactorFlips[q0]).side == optionA())) || (((0 <= ((res0).singleFactorFlips[q0]).factorIndex) && (((res0).singleFactorFlips[q0]).factorIndex < |((decision).optionA).factors|)) && (((res0).singleFactorFlips[q0]).factorId == (((decision).optionA).factors[((res0).singleFactorFlips[q0]).factorIndex]).id)))))
-  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(res0).singleFactorFlips|))) || ((!(((res0).singleFactorFlips[q0]).side == optionB())) || (((0 <= ((res0).singleFactorFlips[q0]).factorIndex) && (((res0).singleFactorFlips[q0]).factorIndex < |((decision).optionB).factors|)) && (((res0).singleFactorFlips[q0]).factorId == (((decision).optionB).factors[((res0).singleFactorFlips[q0]).factorIndex]).id)))))
+  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(res0).singleFactorFlips|))) || ((!(((res0).singleFactorFlips[q0]).side == optionA())) || ((((0 <= ((res0).singleFactorFlips[q0]).factorIndex) && (((res0).singleFactorFlips[q0]).factorIndex < |((decision).optionA).factors|)) && (((res0).singleFactorFlips[q0]).factorId == (((decision).optionA).factors[((res0).singleFactorFlips[q0]).factorIndex]).id)) && ((ScoringEngine_compareTallies(ScoringEngine_tallyPrefix(SensitivityAnalyzer_removingIndex(((res0).singleFactorFlips[q0]).factorIndex, ((decision).optionA).factors), ((|((decision).optionA).factors| as int) - (1 as int))), ((res0).baseline).tallyB)).winner == ((res0).singleFactorFlips[q0]).newWinner)))))
+  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(res0).singleFactorFlips|))) || ((!(((res0).singleFactorFlips[q0]).side == optionB())) || ((((0 <= ((res0).singleFactorFlips[q0]).factorIndex) && (((res0).singleFactorFlips[q0]).factorIndex < |((decision).optionB).factors|)) && (((res0).singleFactorFlips[q0]).factorId == (((decision).optionB).factors[((res0).singleFactorFlips[q0]).factorIndex]).id)) && ((ScoringEngine_compareTallies(((res0).baseline).tallyA, ScoringEngine_tallyPrefix(SensitivityAnalyzer_removingIndex(((res0).singleFactorFlips[q0]).factorIndex, ((decision).optionB).factors), ((|((decision).optionB).factors| as int) - (1 as int))))).winner == ((res0).singleFactorFlips[q0]).newWinner)))))
 {
   var tmp1: DecisionOption := (decision).optionA;
   var tmp2: SwiftArray<DecisionFactor> := (tmp1).factors;
@@ -246,7 +283,7 @@ method SensitivityAnalyzer_analyze(decision: Decision) returns (res0: Sensitivit
     invariant ((0 <= i) && (i <= |((decision).optionA).factors|))
     invariant (|flips| <= i)
     invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |flips|))) || ((flips[q0]).newWinner != (baseline).winner)))
-    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |flips|))) || (((((flips[q0]).side == optionA()) && (0 <= (flips[q0]).factorIndex)) && ((flips[q0]).factorIndex < |((decision).optionA).factors|)) && ((flips[q0]).factorId == (((decision).optionA).factors[(flips[q0]).factorIndex]).id))))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |flips|))) || ((((((flips[q0]).side == optionA()) && (0 <= (flips[q0]).factorIndex)) && ((flips[q0]).factorIndex < |((decision).optionA).factors|)) && ((flips[q0]).factorId == (((decision).optionA).factors[(flips[q0]).factorIndex]).id)) && ((ScoringEngine_compareTallies(ScoringEngine_tallyPrefix(SensitivityAnalyzer_removingIndex((flips[q0]).factorIndex, ((decision).optionA).factors), ((|((decision).optionA).factors| as int) - (1 as int))), (baseline).tallyB)).winner == (flips[q0]).newWinner))))
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant (|flips| <= 9223372036854775807)
     invariant (((|((decision).optionA).factors| <= 9223372036854775807)) && ((|((decision).optionB).factors| <= 9223372036854775807)))
@@ -303,8 +340,8 @@ method SensitivityAnalyzer_analyze(decision: Decision) returns (res0: Sensitivit
     invariant ((0 <= j) && (j <= |((decision).optionB).factors|))
     invariant (|flips| <= ((|((decision).optionA).factors| as int) + (j as int)))
     invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |flips|))) || ((flips[q0]).newWinner != (baseline).winner)))
-    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |flips|))) || ((!((flips[q0]).side == optionA())) || (((0 <= (flips[q0]).factorIndex) && ((flips[q0]).factorIndex < |((decision).optionA).factors|)) && ((flips[q0]).factorId == (((decision).optionA).factors[(flips[q0]).factorIndex]).id)))))
-    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |flips|))) || ((!((flips[q0]).side == optionB())) || (((0 <= (flips[q0]).factorIndex) && ((flips[q0]).factorIndex < |((decision).optionB).factors|)) && ((flips[q0]).factorId == (((decision).optionB).factors[(flips[q0]).factorIndex]).id)))))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |flips|))) || ((!((flips[q0]).side == optionA())) || ((((0 <= (flips[q0]).factorIndex) && ((flips[q0]).factorIndex < |((decision).optionA).factors|)) && ((flips[q0]).factorId == (((decision).optionA).factors[(flips[q0]).factorIndex]).id)) && ((ScoringEngine_compareTallies(ScoringEngine_tallyPrefix(SensitivityAnalyzer_removingIndex((flips[q0]).factorIndex, ((decision).optionA).factors), ((|((decision).optionA).factors| as int) - (1 as int))), (baseline).tallyB)).winner == (flips[q0]).newWinner)))))
+    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |flips|))) || ((!((flips[q0]).side == optionB())) || ((((0 <= (flips[q0]).factorIndex) && ((flips[q0]).factorIndex < |((decision).optionB).factors|)) && ((flips[q0]).factorId == (((decision).optionB).factors[(flips[q0]).factorIndex]).id)) && ((ScoringEngine_compareTallies((baseline).tallyA, ScoringEngine_tallyPrefix(SensitivityAnalyzer_removingIndex((flips[q0]).factorIndex, ((decision).optionB).factors), ((|((decision).optionB).factors| as int) - (1 as int))))).winner == (flips[q0]).newWinner)))))
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant (-9223372036854775808 <= j <= 9223372036854775807)
     invariant (|flips| <= 9223372036854775807)

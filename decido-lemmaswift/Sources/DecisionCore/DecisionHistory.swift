@@ -39,10 +39,14 @@ public struct DecisionHistory<State: Equatable>: Equatable {
   }
 
   /// Creates a fresh history rooted at `initial`, clamping `maxDepth` into `1...maxHistoryEntries`.
+  //@ contract Creates a valid DecisionHistory with current == initial, empty past and future stacks, and maxDepth clamped into 1...maxHistoryEntries.
   //@ verify
   //@ ensures \result.isValid
   //@ ensures \result.current == initial
   //@ ensures \result.past.isEmpty && \result.future.isEmpty
+  //@ ensures maxDepth < 1 ==> \result.maxDepth == 1
+  //@ ensures maxDepth > DecisionLimits.maxHistoryEntries ==> \result.maxDepth == DecisionLimits.maxHistoryEntries
+  //@ ensures (1 <= maxDepth && maxDepth <= DecisionLimits.maxHistoryEntries) ==> \result.maxDepth == maxDepth
   public static func make(initial: State, maxDepth: Int) -> DecisionHistory<State> {
     let clampedDepth: Int
     if maxDepth < 1 {
@@ -56,6 +60,7 @@ public struct DecisionHistory<State: Equatable>: Equatable {
   }
 
   /// Records a new snapshot, pushing `current` onto `past` and clearing `future`.
+  //@ contract Preserves validity and maxDepth; leaves self unchanged if nextState == current, otherwise sets current to nextState, clears future, and pushes old current onto past (appending without dropping entries when past had room).
   //@ verify
   //@ requires isValid
   //@ ensures isValid
@@ -78,6 +83,7 @@ public struct DecisionHistory<State: Equatable>: Equatable {
   }
 
   /// Steps backward to the previous state, pushing `current` onto `future`.
+  //@ contract Preserves validity and maxDepth; returns false without changing self when past is empty, otherwise returns true, pops the last past state into current, and pushes old current onto future (without dropping entries when future had room).
   //@ verify
   //@ requires isValid
   //@ ensures isValid
@@ -103,6 +109,7 @@ public struct DecisionHistory<State: Equatable>: Equatable {
   }
 
   /// Steps forward to the next undone state, pushing `current` back onto `past`.
+  //@ contract Preserves validity and maxDepth; returns false without changing self when future is empty, otherwise returns true, pops the last future state into current, and pushes old current onto past (without dropping entries when past had room).
   //@ verify
   //@ requires isValid
   //@ ensures isValid

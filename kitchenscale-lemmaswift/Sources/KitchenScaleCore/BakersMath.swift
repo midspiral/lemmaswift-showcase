@@ -103,6 +103,7 @@ public struct SolvedBakersFormula: Equatable, Hashable, Codable, Sendable {
 }
 
 public enum BakersMathSolver {
+    //@ contract Adds two canonical Rationals into their exact canonical sum, throwing BakersMathError.arithmeticOverflow on overflow.
     //@ verify
     //@ requires a.isCanonical && b.isCanonical
     //@ ensures switch \result { case .success(let r): r.isCanonical && r.numerator * a.denominator * b.denominator == (a.numerator * b.denominator + b.numerator * a.denominator) * r.denominator; case .failure(let e): e == .arithmeticOverflow }
@@ -114,6 +115,7 @@ public enum BakersMathSolver {
         }
     }
 
+    //@ contract Subtracts canonical b from canonical a into their exact canonical difference, throwing BakersMathError.arithmeticOverflow on overflow.
     //@ verify
     //@ requires a.isCanonical && b.isCanonical
     //@ ensures switch \result { case .success(let r): r.isCanonical && r.numerator * a.denominator * b.denominator == (a.numerator * b.denominator - b.numerator * a.denominator) * r.denominator; case .failure(let e): e == .arithmeticOverflow }
@@ -125,6 +127,7 @@ public enum BakersMathSolver {
         }
     }
 
+    //@ contract Multiplies two canonical Rationals into their exact canonical product, throwing BakersMathError.arithmeticOverflow on overflow.
     //@ verify
     //@ requires a.isCanonical && b.isCanonical
     //@ ensures switch \result { case .success(let r): r.isCanonical && r.numerator * a.denominator * b.denominator == a.numerator * b.numerator * r.denominator; case .failure(let e): e == .arithmeticOverflow }
@@ -136,6 +139,7 @@ public enum BakersMathSolver {
         }
     }
 
+    //@ contract Divides canonical a by positive canonical b into their exact canonical quotient, throwing BakersMathError.arithmeticOverflow on overflow.
     //@ verify
     //@ requires a.isCanonical && b.isPositive
     //@ ensures switch \result { case .success(let r): r.isCanonical && r.numerator * a.denominator * b.numerator == a.numerator * b.denominator * r.denominator; case .failure(let e): e == .arithmeticOverflow }
@@ -148,6 +152,7 @@ public enum BakersMathSolver {
     }
 
     /// Validates all Baker's Formula preconditions, including exact 100% flour blend sum.
+    //@ contract On success, guarantees the formula has non-empty positive flour shares, positive targetHydration, non-negative levain/salt/enrichment, positive starterHydration when levain > 0, and returns Rational.one; may throw BakersMathError on validation failure or overflow.
     //@ verify
     //@ ensures switch \result { case .success(let shareSum): !formula.flourBlend.isEmpty && shareSum == Rational.one && formula.targetHydration.isPositive && formula.levainFraction.isNonNegative && (formula.levainFraction.numerator > 0 ==> formula.starterHydration.isPositive) && formula.saltFraction.isNonNegative && formula.enrichmentFraction.isNonNegative && forall(i: int, 0 <= i && i < formula.flourBlend.count ==> formula.flourBlend[i].share.isPositive); case .failure: true }
     public static func validateFormula(_ formula: BakersFormula) throws(BakersMathError) -> Rational {
@@ -190,6 +195,7 @@ public enum BakersMathSolver {
     }
 
     /// Mode 1: Solve all exact dough component weights from `totalFlourGrams > 0`.
+    //@ contract Solves all exact non-negative dough component weights (water, levain split by starter hydration, added flour distributed across flourBlend shares, added water, salt, enrichment, and totalDoughWeight) from positive totalFlourGrams, or throws BakersMathError on invalid input, negative added flour/water, or overflow.
     //@ verify
     //@ ensures switch \result { case .success(let s): totalFlourGrams.isPositive && !formula.flourBlend.isEmpty && s.formula == formula && s.totalFlour == totalFlourGrams && s.totalWater.isPositive && s.levain.isNonNegative && s.levainFlour.isNonNegative && s.levainWater.isNonNegative && s.addedFlour.isNonNegative && s.addedWater.isNonNegative && s.salt.isNonNegative && s.enrichment.isNonNegative && s.totalDoughWeight.isPositive && s.addedFlours.count == formula.flourBlend.count; case .failure: true }
     //@ ensures switch \result { case .success(let s): s.totalWater.numerator * totalFlourGrams.denominator * formula.targetHydration.denominator == totalFlourGrams.numerator * formula.targetHydration.numerator * s.totalWater.denominator && s.levain.numerator * totalFlourGrams.denominator * formula.levainFraction.denominator == totalFlourGrams.numerator * formula.levainFraction.numerator * s.levain.denominator && s.salt.numerator * totalFlourGrams.denominator * formula.saltFraction.denominator == totalFlourGrams.numerator * formula.saltFraction.numerator * s.salt.denominator && s.enrichment.numerator * totalFlourGrams.denominator * formula.enrichmentFraction.denominator == totalFlourGrams.numerator * formula.enrichmentFraction.numerator * s.enrichment.denominator; case .failure: true }
@@ -271,8 +277,14 @@ public enum BakersMathSolver {
     }
 
     /// Mode 2: Solve all exact dough component weights from `targetDoughWeightGrams > 0`.
+    //@ contract On success, solves all exact non-negative dough component weights (water, levain split by starter hydration, added flour distributed across flourBlend shares, added water, salt, enrichment) from positive targetDoughWeightGrams so that totalDoughWeight == targetDoughWeightGrams and totalFlour > 0; may throw BakersMathError on invalid input, negative added flour/water, or overflow.
     //@ verify
-    //@ ensures switch \result { case .success(let s): targetDoughWeightGrams.isPositive && s.formula == formula && s.totalFlour.isPositive && s.totalDoughWeight == targetDoughWeightGrams && s.addedFlour.isNonNegative && s.addedWater.isNonNegative && s.addedFlours.count == formula.flourBlend.count; case .failure: true }
+    //@ ensures switch \result { case .success(let s): targetDoughWeightGrams.isPositive && !formula.flourBlend.isEmpty && s.formula == formula && s.totalFlour.isPositive && s.totalWater.isPositive && s.levain.isNonNegative && s.levainFlour.isNonNegative && s.levainWater.isNonNegative && s.addedFlour.isNonNegative && s.addedWater.isNonNegative && s.salt.isNonNegative && s.enrichment.isNonNegative && s.totalDoughWeight == targetDoughWeightGrams && s.addedFlours.count == formula.flourBlend.count; case .failure: true }
+    //@ ensures switch \result { case .success(let s): s.totalWater.numerator * s.totalFlour.denominator * formula.targetHydration.denominator == s.totalFlour.numerator * formula.targetHydration.numerator * s.totalWater.denominator && s.levain.numerator * s.totalFlour.denominator * formula.levainFraction.denominator == s.totalFlour.numerator * formula.levainFraction.numerator * s.levain.denominator && s.salt.numerator * s.totalFlour.denominator * formula.saltFraction.denominator == s.totalFlour.numerator * formula.saltFraction.numerator * s.salt.denominator && s.enrichment.numerator * s.totalFlour.denominator * formula.enrichmentFraction.denominator == s.totalFlour.numerator * formula.enrichmentFraction.numerator * s.enrichment.denominator; case .failure: true }
+    //@ ensures switch \result { case .success(let s): s.levainFlour.numerator * s.levainWater.denominator * s.levain.denominator + s.levainWater.numerator * s.levainFlour.denominator * s.levain.denominator == s.levain.numerator * s.levainFlour.denominator * s.levainWater.denominator && (s.levain.numerator > 0 ==> s.levainWater.numerator * s.levainFlour.denominator * formula.starterHydration.denominator == s.levainFlour.numerator * formula.starterHydration.numerator * s.levainWater.denominator); case .failure: true }
+    //@ ensures switch \result { case .success(let s): s.addedFlour.numerator * s.totalFlour.denominator * s.levainFlour.denominator == (s.totalFlour.numerator * s.levainFlour.denominator - s.levainFlour.numerator * s.totalFlour.denominator) * s.addedFlour.denominator && s.addedWater.numerator * s.totalWater.denominator * s.levainWater.denominator == (s.totalWater.numerator * s.levainWater.denominator - s.levainWater.numerator * s.totalWater.denominator) * s.addedWater.denominator; case .failure: true }
+    //@ ensures switch \result { case .success(let s): forall(i: int, 0 <= i && i < formula.flourBlend.count ==> s.addedFlours[i].id == formula.flourBlend[i].id && s.addedFlours[i].name == formula.flourBlend[i].name && s.addedFlours[i].share == formula.flourBlend[i].share && s.addedFlours[i].grams.isNonNegative && s.addedFlours[i].grams.numerator * s.addedFlour.denominator * formula.flourBlend[i].share.denominator == s.addedFlour.numerator * formula.flourBlend[i].share.numerator * s.addedFlours[i].grams.denominator); case .failure: true }
+    //@ ensures switch \result { case .success(let s): s.totalDoughWeight.numerator * s.totalFlour.denominator * formula.targetHydration.denominator * formula.saltFraction.denominator * formula.enrichmentFraction.denominator == s.totalFlour.numerator * (formula.targetHydration.denominator * formula.saltFraction.denominator * formula.enrichmentFraction.denominator + formula.targetHydration.numerator * formula.saltFraction.denominator * formula.enrichmentFraction.denominator + formula.saltFraction.numerator * formula.targetHydration.denominator * formula.enrichmentFraction.denominator + formula.enrichmentFraction.numerator * formula.targetHydration.denominator * formula.saltFraction.denominator) * s.totalDoughWeight.denominator; case .failure: true }
     public static func solveFromTotalDoughWeight(
         _ formula: BakersFormula,
         targetDoughWeightGrams: Rational
@@ -289,6 +301,7 @@ public enum BakersMathSolver {
     }
 
     /// One-tap conversion of a solved baker's formula into a valid `Recipe` in the Recipe Library.
+    //@ contract Exports a valid solved baker's formula with positive baseServings into a valid Recipe carrying recipeID, solved.formula.title, and baseServings.
     //@ verify
     //@ requires baseServings.isPositive
     //@ requires solved.addedFlours.count <= 1_000_000

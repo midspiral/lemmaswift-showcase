@@ -8,6 +8,7 @@ public enum CadencePreset: String, Codable, Equatable, Hashable, Sendable, CaseI
   case fewDays
   case weekly
 
+  //@ contract Returns a strictly positive default reminder interval in minutes for this cadence preset.
   //@ verify
   //@ pure
   //@ ensures \result > 0
@@ -70,6 +71,7 @@ public struct Saying: Identifiable, Codable, Equatable, Hashable, Sendable {
     !archived && matchesTags(activeTags)
   }
 
+  //@ contract Records a delivery at nowMinute on a valid saying, returning a valid saying with shownCount incremented by 1 and lastShownAt set to nowMinute.
   //@ verify
   //@ pure
   //@ requires isValid
@@ -122,10 +124,14 @@ public struct QuietWindow: Codable, Equatable, Hashable, Sendable {
     }
   }
 
+  //@ contract Returns the duration in minutes of a valid quiet window in [0, 1440): 0 if startMinute == endMinute, endMinute - startMinute if startMinute < endMinute, and (1440 - startMinute) + endMinute if wrapping overnight.
   //@ verify
   //@ pure
   //@ requires isValid
   //@ ensures 0 <= \result && \result < 1440
+  //@ ensures startMinute == endMinute ==> \result == 0
+  //@ ensures startMinute < endMinute ==> \result == endMinute - startMinute
+  //@ ensures startMinute > endMinute ==> \result == (1440 - startMinute) + endMinute
   public var quietLengthMinutes: Int {
     if startMinute == endMinute {
       return 0
@@ -167,6 +173,7 @@ public struct SchedulePolicy: Codable, Equatable, Hashable, Sendable {
       && quietWindow.isValid
   }
 
+  //@ contract Returns a valid default SchedulePolicy.
   //@ verify
   //@ pure
   //@ ensures \result.isValid

@@ -118,10 +118,13 @@ public struct AppState: Codable, Equatable, Hashable, Sendable {
     }
   }
 
+  //@ contract Creates a valid initial AppState anchored at non-negative anchorMinute with empty sayings, order, deck, and upcoming lists.
   //@ verify
   //@ pure
   //@ requires anchorMinute >= 0
   //@ ensures \result.isValid
+  //@ ensures \result.anchorMinute == anchorMinute
+  //@ ensures \result.sayings.isEmpty && \result.order.isEmpty && \result.deck.isEmpty && \result.upcoming.isEmpty
   public static func initial(anchorMinute: Int, seed: Int) -> AppState {
     AppState(
       sayings: [:],
@@ -139,10 +142,12 @@ public struct AppState: Codable, Equatable, Hashable, Sendable {
     )
   }
 
+  //@ contract Schedules one upcoming reminder from a valid AppState, returning a valid state: either nil (leaving state unchanged when no saying is drawn) or a newly scheduled reminder appended to upcoming.
   //@ verify
   //@ pure
   //@ requires isValid
   //@ ensures \result.0.isValid
+  //@ ensures switch \result.1 { case .some(let rem): \result.0.upcoming.count == upcoming.count + 1 && Array(\result.0.upcoming[0 ..< upcoming.count]) == upcoming && \result.0.upcoming[upcoming.count] == rem; case .none: \result.0 == self }
   public func scheduleOne(nowMinute: Int) -> (AppState, ScheduledReminder?) {
     let draw = drawNextSaying(
       deck: deck,
@@ -187,12 +192,14 @@ public struct AppState: Codable, Equatable, Hashable, Sendable {
     return (next, reminder)
   }
 
+  //@ contract Plans up to count (non-negative) upcoming reminders from a valid AppState, preserving validity and all existing upcoming reminders as a prefix while appending between 0 and count reminders.
   //@ verify
   //@ requires isValid
   //@ requires count >= 0
   //@ ensures \result.isValid
   //@ ensures \result.upcoming.count >= upcoming.count
   //@ ensures \result.upcoming.count <= upcoming.count + count
+  //@ ensures Array(\result.upcoming[0 ..< upcoming.count]) == upcoming
   public func planUpcomingBatch(nowMinute: Int, count: Int) -> AppState {
     var current = self
     //@ ghost let baseCount = upcoming.count
@@ -200,12 +207,14 @@ public struct AppState: Codable, Equatable, Hashable, Sendable {
       //@ invariant current.isValid
       //@ invariant current.upcoming.count >= baseCount
       //@ invariant current.upcoming.count <= baseCount + step
+      //@ invariant Array(current.upcoming[0 ..< baseCount]) == upcoming
       let stepped = current.scheduleOne(nowMinute: nowMinute)
       current = stepped.0
     }
     return current
   }
 
+  //@ contract Applies an AppAction to a valid AppState and returns a valid next state together with its side effects.
   //@ verify
   //@ pure
   //@ requires isValid

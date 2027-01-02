@@ -83,6 +83,12 @@ function SeqFirstIndex<T>(s: seq<T>, p: T -> bool): Option<int>
 }
 datatype Option<+T> = None | Some(value: T)
 datatype SwiftResult<+T, +E> = Ok(value: T) | Err(error: E)
+function SeqToSet<T>(s: seq<T>): set<T>
+  ensures |SeqToSet(s)| <= |s|
+  ensures SeqToSet(s) == (set x | x in s)
+{
+  if |s| == 0 then {} else {s[0]} + SeqToSet(s[1..])
+}
 function AsciiDigitValue(c: char, radix: int): Option<nat>
   requires 2 <= radix <= 36
   ensures AsciiDigitValue(c, radix).Some? ==> AsciiDigitValue(c, radix).value < radix

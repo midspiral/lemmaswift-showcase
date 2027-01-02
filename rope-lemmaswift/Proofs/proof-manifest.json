@@ -6,15 +6,15 @@
       "compilation" : {
         "arguments" : [
           "-sdk",
-          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
           "-working-directory",
           "."
         ],
         "dependencyHashes" : {
-          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.json" : "0f3c1fc8bfe9a562bd8c9b60f6d0d7ea11b55e787441f2ddff4d08764b414a3b",
-          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.plist" : "8a8f1c2d5f35a67571b780501884a00202a9cf1d336e648f8d2bf66e536e3cdf"
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json" : "cfc042626fab6c51bb4eceb6f584015c0531d3decb7d0f0b8145f28a0b46c914",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.plist" : "eb1a84a21f5f446966fe08516c9d23d10ae4bfdfde4adcdce96f6e1d4dc6f6d6"
         },
-        "toolchain" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\nApple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)\nTarget: arm64-apple-macosx26.0"
+        "toolchain" : "/Library/Developer/CommandLineTools/usr/bin/swiftc\nApple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx26.0"
       },
       "configuration" : {
         "integerModel" : "mathematical",
@@ -31,20 +31,20 @@
         "textProfile" : "opaque"
       },
       "generatedHashes" : {
-        "Rope.dfy" : "36465bae8040bca5f6d0c1014614cb230af70a429f56cd9f7c8bd152755c6b27",
-        "UndoEditor.dfy" : "27148c6fbb32b49452578ae40c3b1b1aabd8b97dee0a46c5f6260fb53d043228",
+        "Rope.dfy" : "222a996e35b2291d01183270fc3540f804e1b2bbdda3cb7f1861d5b95a3f8eaa",
+        "UndoEditor.dfy" : "03136be0e055d2221889a9f82f4eb38928fa07e62ed514ec615420da5ec32e13",
         "__LemmaSwiftSupport.dfy" : "0195d2cf427ffb4225ef4736b4a7e09bdfb5e7adaf804e39a42a9c5e6dae1375"
       },
       "projectHash" : "153110ba6d80de2c06f09d031c4d43e3e75d0a92cdb7e3efc426fc2db024981f",
       "proofHashes" : {
-        "Rope.dfy" : "36465bae8040bca5f6d0c1014614cb230af70a429f56cd9f7c8bd152755c6b27",
+        "Rope.dfy" : "222a996e35b2291d01183270fc3540f804e1b2bbdda3cb7f1861d5b95a3f8eaa",
         "RopeRefinementProofs.dfy" : "6a0c6a415bc9d5c693c1729c678d5fbde7219960201a8fe0f2e2e152ba6739a3",
-        "UndoEditor.dfy" : "27148c6fbb32b49452578ae40c3b1b1aabd8b97dee0a46c5f6260fb53d043228",
+        "UndoEditor.dfy" : "03136be0e055d2221889a9f82f4eb38928fa07e62ed514ec615420da5ec32e13",
         "__LemmaSwiftSupport.dfy" : "0195d2cf427ffb4225ef4736b4a7e09bdfb5e7adaf804e39a42a9c5e6dae1375"
       },
       "sourceHashes" : {
-        "Rope.swift" : "aba4a458f61ad3f39b8678f7e5d23eda55f6510c6b25b512dd5dff44a9accc76",
-        "UndoEditor.swift" : "e0200f345dd7c54fe760afc4e2c6f7f8b1d6728b585f2f67364a626725711d5b"
+        "Rope.swift" : "e406858c790aa2d7c13d0816f2e5d1b9acdfc0c3a22fe9b2ec5bec8fe398eef1",
+        "UndoEditor.swift" : "84630b91317a24b1a3cc91bcdde57ad95c5ed620e9af590b162baaf9ec0ed6f7"
       },
       "verified" : true
     }

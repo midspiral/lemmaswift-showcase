@@ -1,5 +1,7 @@
+//@ contract Returns true if and only if regex r accepts the empty string: false for empty/atom/anyAtom, true for epsilon/star, conjunction for concat, and disjunction for alt.
 //@ verify
 //@ pure
+//@ ensures switch r { case .empty, .atom, .anyAtom: !\result; case .epsilon, .star: \result; case .concat(let a, let b): \result == (nullable(a) && nullable(b)); case .alt(let a, let b): \result == (nullable(a) || nullable(b)) }
 public func nullable(_ r: Regex) -> Bool {
   switch r {
   case .empty, .atom(_), .anyAtom:
@@ -13,8 +15,13 @@ public func nullable(_ r: Regex) -> Bool {
   }
 }
 
+//@ contract Smart constructor for concatenation: annihilates with .empty, eliminates .epsilon identities on either side, and returns .concat(a, b) otherwise.
 //@ verify
 //@ pure
+//@ ensures (a == .empty || b == .empty) ==> \result == .empty
+//@ ensures (a == .epsilon && b != .empty) ==> \result == b
+//@ ensures (a != .empty && a != .epsilon && b == .epsilon) ==> \result == a
+//@ ensures (a != .empty && a != .epsilon && b != .empty && b != .epsilon) ==> \result == .concat(a, b)
 public func mkConcat(_ a: Regex, _ b: Regex) -> Regex {
   switch a {
   case .empty:
@@ -33,8 +40,13 @@ public func mkConcat(_ a: Regex, _ b: Regex) -> Regex {
   }
 }
 
+//@ contract Smart constructor for alternation: eliminates .empty identities on either side, collapses identical branches (a == b ==> a), and returns .alt(a, b) otherwise.
 //@ verify
 //@ pure
+//@ ensures a == .empty ==> \result == b
+//@ ensures (a != .empty && b == .empty) ==> \result == a
+//@ ensures (a != .empty && b != .empty && a == b) ==> \result == a
+//@ ensures (a != .empty && b != .empty && a != b) ==> \result == .alt(a, b)
 public func mkAlt(_ a: Regex, _ b: Regex) -> Regex {
   switch a {
   case .empty:
@@ -49,8 +61,10 @@ public func mkAlt(_ a: Regex, _ b: Regex) -> Regex {
   }
 }
 
+//@ contract Smart constructor for Kleene star: maps .empty and .epsilon to .epsilon, is idempotent on .star(inner), and returns .star(a) otherwise.
 //@ verify
 //@ pure
+//@ ensures switch a { case .empty, .epsilon: \result == .epsilon; case .star(let inner): \result == .star(inner); case .atom, .anyAtom, .concat, .alt: \result == .star(a) }
 public func mkStar(_ a: Regex) -> Regex {
   switch a {
   case .empty, .epsilon:
@@ -93,8 +107,11 @@ public func matchesFrom(_ r: Regex, _ input: [Int], _ index: Int) -> Bool {
   return matchesFrom(derivative(r, by: input[index]), input, index + 1)
 }
 
+//@ contract Matches input against regex r from index 0 via matchesFrom(r, input, 0), reducing to nullable(r) when input is empty.
 //@ verify
 //@ pure
+//@ ensures \result == matchesFrom(r, input, 0)
+//@ ensures input.isEmpty ==> \result == nullable(r)
 public func matches(_ r: Regex, _ input: [Int]) -> Bool {
   matchesFrom(r, input, 0)
 }

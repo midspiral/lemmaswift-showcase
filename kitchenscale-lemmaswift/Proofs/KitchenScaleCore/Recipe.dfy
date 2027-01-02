@@ -146,13 +146,82 @@ method RecipeEngine_scaleByServings(recipe: Recipe, targetServings: Rational) re
   assert false;
 }
 
+// Swift: firstIngredientIndex
+function {:opaque} RecipeEngine_firstIngredientIndex(ingredients: SwiftArray<Ingredient>, id: SwiftUUID, start: SwiftInt): SwiftInt
+  requires (|ingredients| <= 9223372036854775807)
+  requires (-9223372036854775808 <= start <= 9223372036854775807)
+  requires ((0 <= start) && (start <= |ingredients|))
+  decreases ((|ingredients| as int) - (start as int))
+  ensures (-9223372036854775808 <= RecipeEngine_firstIngredientIndex(ingredients, id, start) <= 9223372036854775807)
+  ensures ((RecipeEngine_firstIngredientIndex(ingredients, id, start) == (-1)) || (((start <= RecipeEngine_firstIngredientIndex(ingredients, id, start)) && (RecipeEngine_firstIngredientIndex(ingredients, id, start) < |ingredients|)) && ((ingredients[RecipeEngine_firstIngredientIndex(ingredients, id, start)]).id == id)))
+  ensures ((!(RecipeEngine_firstIngredientIndex(ingredients, id, start) == (-1))) || (forall q0: int {:nowarn} :: ((!((start <= q0) && (q0 < |ingredients|))) || ((ingredients[q0]).id != id))))
+  ensures ((!(RecipeEngine_firstIngredientIndex(ingredients, id, start) >= 0)) || (forall q0: int {:nowarn} :: ((!((start <= q0) && (q0 < RecipeEngine_firstIngredientIndex(ingredients, id, start)))) || ((ingredients[q0]).id != id))))
+{
+  (if (start >= |ingredients|) then (-1) else (if ((ingredients[start]).id == id) then start else RecipeEngine_firstIngredientIndex(ingredients, id, ((start as int) + (1 as int)))))
+}
+by method {
+  reveal RecipeEngine_firstIngredientIndex();
+  var tmp1: int := |ingredients|;
+  assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
+  if (start >= tmp1) {
+    var tmp2: int := (-1);
+    assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
+    return tmp2;
+  } else {
+  }
+  assert 0 <= start < |ingredients|;
+  var tmp3: Ingredient := ingredients[start];
+  var tmp4: SwiftUUID := (tmp3).id;
+  if (tmp4 == id) {
+    return start;
+  } else {
+  }
+  var tmp5: int := 1;
+  assert -9223372036854775808 <= tmp5 <= 9223372036854775807;
+  var tmp6: int := (start + tmp5);
+  assert -9223372036854775808 <= tmp6 <= 9223372036854775807;
+  var tmp7: SwiftInt := RecipeEngine_firstIngredientIndex(ingredients, id, tmp6);
+  return tmp7;
+  assert false;
+}
+
+// Swift: firstIngredient
+function {:opaque} RecipeEngine_firstIngredient(ingredients: SwiftArray<Ingredient>, id: SwiftUUID): Option<Ingredient>
+  requires (|ingredients| <= 9223372036854775807)
+  ensures (var tmp1 := RecipeEngine_firstIngredient(ingredients, id); if tmp1.Some? then (((RecipeEngine_firstIngredientIndex(ingredients, id, 0) >= 0) && (tmp1.value == ingredients[RecipeEngine_firstIngredientIndex(ingredients, id, 0)])) && ((tmp1.value).id == id)) else (RecipeEngine_firstIngredientIndex(ingredients, id, 0) == (-1)))
+{
+  (var idx0 := RecipeEngine_firstIngredientIndex(ingredients, id, 0); (if (idx0 < 0) then None else Some(ingredients[idx0])))
+}
+by method {
+  reveal RecipeEngine_firstIngredient();
+  var tmp1: int := 0;
+  assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
+  var tmp2: SwiftInt := RecipeEngine_firstIngredientIndex(ingredients, id, tmp1);
+  var idx: SwiftInt := tmp2;
+  var tmp3: int := 0;
+  assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
+  if (idx < tmp3) {
+    var tmp4: Option<Ingredient> := None;
+    return tmp4;
+  } else {
+  }
+  assert 0 <= idx < |ingredients|;
+  var tmp5: Ingredient := ingredients[idx];
+  var tmp6: Option<Ingredient> := Some(tmp5);
+  return tmp6;
+  assert false;
+}
+
 // Swift: scaleByLimitingIngredient
 method RecipeEngine_scaleByLimitingIngredient(recipe: Recipe, ingredientID: SwiftUUID, availableQuantity: Rational, availableUnit: CulinaryUnit) returns (res0: SwiftResult<ScaledRecipeResult, KitchenScaleError>)
   requires ((|(recipe).ingredients| <= 9223372036854775807))
   ensures (((res0).Ok? ==> (((|(((res0).value).recipe).ingredients| <= 9223372036854775807)))))
   ensures (match res0 { case Ok(tmp1) => ((((((Recipe_isValid(recipe) && Rational_isPositive(availableQuantity)) && Recipe_isValid((tmp1).recipe)) && Rational_isPositive((tmp1).scaleFactor)) && (|((tmp1).recipe).ingredients| == |(recipe).ingredients|)) && ((tmp1).limitingQuantityInRecipeUnit).Some?) && Rational_isPositive(((tmp1).limitingQuantityInRecipeUnit).value)) case Err(tmp1) => true })
-  ensures (match res0 { case Ok(tmp1) => (exists q0: int {:nowarn} :: ((((0 <= q0) && (q0 < |(recipe).ingredients|)) && (((recipe).ingredients[q0]).id == ingredientID)) && (((((((tmp1).recipe).ingredients[q0]).quantity).numerator as int) * ((((tmp1).limitingQuantityInRecipeUnit).value).denominator as int)) == (((((tmp1).limitingQuantityInRecipeUnit).value).numerator as int) * (((((tmp1).recipe).ingredients[q0]).quantity).denominator as int))))) case Err(tmp1) => true })
-  ensures (match res0 { case Ok(tmp1) => (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(recipe).ingredients|))) || (((((((((tmp1).recipe).ingredients[q0]).quantity).numerator as int) * ((((recipe).ingredients[q0]).quantity).denominator as int)) as int) * (((tmp1).scaleFactor).denominator as int)) == (((((((recipe).ingredients[q0]).quantity).numerator as int) * (((tmp1).scaleFactor).numerator as int)) as int) * (((((tmp1).recipe).ingredients[q0]).quantity).denominator as int))))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => ((RecipeEngine_firstIngredientIndex((recipe).ingredients, ingredientID, 0) >= 0) && (((((((tmp1).recipe).ingredients[RecipeEngine_firstIngredientIndex((recipe).ingredients, ingredientID, 0)]).quantity).numerator as int) * ((((tmp1).limitingQuantityInRecipeUnit).value).denominator as int)) == (((((tmp1).limitingQuantityInRecipeUnit).value).numerator as int) * (((((tmp1).recipe).ingredients[RecipeEngine_firstIngredientIndex((recipe).ingredients, ingredientID, 0)]).quantity).denominator as int)))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (var tmp2 := RecipeEngine_firstIngredient((recipe).ingredients, ingredientID); if tmp2.Some? then ((((!(availableUnit != (tmp2.value).unit)) || ((CulinaryUnit_family(availableUnit) != count()) && (CulinaryUnit_family((tmp2.value).unit) != count()))) && ((!(availableUnit == (tmp2.value).unit)) || (((tmp1).limitingQuantityInRecipeUnit).value == availableQuantity))) && ((!((CulinaryUnit_family(availableUnit) == CulinaryUnit_family((tmp2.value).unit)) && (availableUnit != (tmp2.value).unit))) || ((((((((((tmp1).limitingQuantityInRecipeUnit).value).numerator as int) * ((CulinaryUnit_baseFactor((tmp2.value).unit)).numerator as int)) as int) * ((availableQuantity).denominator as int)) as int) * ((CulinaryUnit_baseFactor(availableUnit)).denominator as int)) == (((((((availableQuantity).numerator as int) * ((CulinaryUnit_baseFactor(availableUnit)).numerator as int)) as int) * ((((tmp1).limitingQuantityInRecipeUnit).value).denominator as int)) as int) * ((CulinaryUnit_baseFactor((tmp2.value).unit)).denominator as int))))) else false) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (var tmp2 := RecipeEngine_firstIngredient((recipe).ingredients, ingredientID); if tmp2.Some? then ((!((CulinaryUnit_family(availableUnit) == volume()) && (CulinaryUnit_family((tmp2.value).unit) == weight()))) || ((((tmp2.value).gramsPerMl).Some? && Rational_isPositive(((tmp2.value).gramsPerMl).value)) && ((((((((((((tmp1).limitingQuantityInRecipeUnit).value).numerator as int) * ((CulinaryUnit_baseFactor((tmp2.value).unit)).numerator as int)) as int) * ((availableQuantity).denominator as int)) as int) * ((CulinaryUnit_baseFactor(availableUnit)).denominator as int)) as int) * ((((tmp2.value).gramsPerMl).value).denominator as int)) == (((((((((availableQuantity).numerator as int) * ((CulinaryUnit_baseFactor(availableUnit)).numerator as int)) as int) * ((((tmp2.value).gramsPerMl).value).numerator as int)) as int) * ((((tmp1).limitingQuantityInRecipeUnit).value).denominator as int)) as int) * ((CulinaryUnit_baseFactor((tmp2.value).unit)).denominator as int))))) else false) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (var tmp2 := RecipeEngine_firstIngredient((recipe).ingredients, ingredientID); if tmp2.Some? then ((!((CulinaryUnit_family(availableUnit) == weight()) && (CulinaryUnit_family((tmp2.value).unit) == volume()))) || ((((tmp2.value).gramsPerMl).Some? && Rational_isPositive(((tmp2.value).gramsPerMl).value)) && ((((((((((((tmp1).limitingQuantityInRecipeUnit).value).numerator as int) * ((CulinaryUnit_baseFactor((tmp2.value).unit)).numerator as int)) as int) * ((((tmp2.value).gramsPerMl).value).numerator as int)) as int) * ((availableQuantity).denominator as int)) as int) * ((CulinaryUnit_baseFactor(availableUnit)).denominator as int)) == (((((((((availableQuantity).numerator as int) * ((CulinaryUnit_baseFactor(availableUnit)).numerator as int)) as int) * ((((tmp1).limitingQuantityInRecipeUnit).value).denominator as int)) as int) * ((CulinaryUnit_baseFactor((tmp2.value).unit)).denominator as int)) as int) * ((((tmp2.value).gramsPerMl).value).denominator as int))))) else false) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(recipe).ingredients|))) || ((((((((tmp1).recipe).ingredients[q0]).id == ((recipe).ingredients[q0]).id) && ((((tmp1).recipe).ingredients[q0]).name == ((recipe).ingredients[q0]).name)) && ((((tmp1).recipe).ingredients[q0]).unit == ((recipe).ingredients[q0]).unit)) && ((((tmp1).recipe).ingredients[q0]).gramsPerMl == ((recipe).ingredients[q0]).gramsPerMl)) && (((((((((tmp1).recipe).ingredients[q0]).quantity).numerator as int) * ((((recipe).ingredients[q0]).quantity).denominator as int)) as int) * (((tmp1).scaleFactor).denominator as int)) == (((((((recipe).ingredients[q0]).quantity).numerator as int) * (((tmp1).scaleFactor).numerator as int)) as int) * (((((tmp1).recipe).ingredients[q0]).quantity).denominator as int)))))) case Err(tmp1) => true })
 {
   var tmp1: bool := Recipe_isValid(recipe);
   if (!tmp1) {
@@ -168,81 +237,53 @@ method RecipeEngine_scaleByLimitingIngredient(recipe: Recipe, ingredientID: Swif
     return;
   } else {
   }
-  var tmp5: int := (-1);
-  assert -9223372036854775808 <= tmp5 <= 9223372036854775807;
-  var foundIndex: SwiftInt := tmp5;
+  var tmp5: SwiftArray<Ingredient> := (recipe).ingredients;
   var tmp6: int := 0;
   assert -9223372036854775808 <= tmp6 <= 9223372036854775807;
-  var i: SwiftInt := tmp6;
-  while true
-    invariant ((0 <= i) && (i <= |(recipe).ingredients|))
-    invariant ((foundIndex == (-1)) || (((0 <= foundIndex) && (foundIndex < i)) && (((recipe).ingredients[foundIndex]).id == ingredientID)))
-    invariant (-9223372036854775808 <= foundIndex <= 9223372036854775807)
-    invariant (-9223372036854775808 <= i <= 9223372036854775807)
-    invariant ((|(recipe).ingredients| <= 9223372036854775807))
-    decreases ((|(recipe).ingredients| as int) - (i as int))
-  {
-    var tmp7: SwiftArray<Ingredient> := (recipe).ingredients;
-    var tmp8: int := |tmp7|;
-    assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
-    if !((i < tmp8)) { break; }
-    var tmp9: SwiftArray<Ingredient> := (recipe).ingredients;
-    assert 0 <= i < |tmp9|;
-    var tmp10: Ingredient := tmp9[i];
-    var tmp11: SwiftUUID := (tmp10).id;
-    if (tmp11 == ingredientID) {
-      foundIndex := i;
-      break;
-    } else {
-    }
-    var tmp12: int := 1;
-    assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
-    var tmp13: int := (i + tmp12);
-    assert -9223372036854775808 <= tmp13 <= 9223372036854775807;
-    i := tmp13;
-  }
-  var tmp14: int := 0;
-  assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
-  if (foundIndex < tmp14) {
-    var tmp15: KitchenScaleError := ingredientNotFound();
-    res0 := Err(tmp15);
+  var tmp7: SwiftInt := RecipeEngine_firstIngredientIndex(tmp5, ingredientID, tmp6);
+  var foundIndex: SwiftInt := tmp7;
+  var tmp8: int := 0;
+  assert -9223372036854775808 <= tmp8 <= 9223372036854775807;
+  if (foundIndex < tmp8) {
+    var tmp9: KitchenScaleError := ingredientNotFound();
+    res0 := Err(tmp9);
     return;
   } else {
   }
-  var tmp16: SwiftArray<Ingredient> := (recipe).ingredients;
-  assert 0 <= foundIndex < |tmp16|;
-  var tmp17: Ingredient := tmp16[foundIndex];
-  var limiting: Ingredient := tmp17;
-  var tmp18: CulinaryUnit := (limiting).unit;
-  var tmp19: Option<Rational> := (limiting).gramsPerMl;
-  var tmp20: SwiftResult<Rational, KitchenScaleError> := UnitConverter_convert(availableQuantity, availableUnit, tmp18, tmp19);
-  if (tmp20).Err? {
-    res0 := Err((tmp20).error);
+  var tmp10: SwiftArray<Ingredient> := (recipe).ingredients;
+  assert 0 <= foundIndex < |tmp10|;
+  var tmp11: Ingredient := tmp10[foundIndex];
+  var limiting: Ingredient := tmp11;
+  var tmp12: CulinaryUnit := (limiting).unit;
+  var tmp13: Option<Rational> := (limiting).gramsPerMl;
+  var tmp14: SwiftResult<Rational, KitchenScaleError> := UnitConverter_convert(availableQuantity, availableUnit, tmp12, tmp13);
+  if (tmp14).Err? {
+    res0 := Err((tmp14).error);
     return;
   }
-  var tmp21: Rational := (tmp20).value;
-  var availInRecipeUnit: Rational := tmp21;
-  var tmp22: Rational := (limiting).quantity;
-  var tmp23: SwiftResult<Rational, KitchenScaleError> := Rational_dividing(availInRecipeUnit, tmp22);
-  if (tmp23).Err? {
-    res0 := Err((tmp23).error);
+  var tmp15: Rational := (tmp14).value;
+  var availInRecipeUnit: Rational := tmp15;
+  var tmp16: Rational := (limiting).quantity;
+  var tmp17: SwiftResult<Rational, KitchenScaleError> := Rational_dividing(availInRecipeUnit, tmp16);
+  if (tmp17).Err? {
+    res0 := Err((tmp17).error);
     return;
   }
-  var tmp24: Rational := (tmp23).value;
-  var factor: Rational := tmp24;
-  RatValFromDiv(availInRecipeUnit, tmp22, factor);
+  var tmp18: Rational := (tmp17).value;
+  var factor: Rational := tmp18;
+  RatValFromDiv(availInRecipeUnit, tmp16, factor);
   assert RatVal(factor) > 0.0;
-  var tmp25: SwiftResult<Recipe, KitchenScaleError> := RecipeEngine_scaleByFactor(recipe, factor);
-  if (tmp25).Err? {
-    res0 := Err((tmp25).error);
+  var tmp19: SwiftResult<Recipe, KitchenScaleError> := RecipeEngine_scaleByFactor(recipe, factor);
+  if (tmp19).Err? {
+    res0 := Err((tmp19).error);
     return;
   }
-  var tmp26: Recipe := (tmp25).value;
-  var scaled: Recipe := tmp26;
+  var tmp20: Recipe := (tmp19).value;
+  var scaled: Recipe := tmp20;
   RecipeLimitingExactnessTheorem(recipe, scaled, factor, availInRecipeUnit, foundIndex);
-  var tmp27: Option<Rational> := Some(availInRecipeUnit);
-  var tmp28: ScaledRecipeResult := MakeScaledRecipeResult(scaled, factor, tmp27);
-  res0 := Ok(tmp28);
+  var tmp21: Option<Rational> := Some(availInRecipeUnit);
+  var tmp22: ScaledRecipeResult := MakeScaledRecipeResult(scaled, factor, tmp21);
+  res0 := Ok(tmp22);
   return;
   assert false;
 }
@@ -251,7 +292,11 @@ method RecipeEngine_scaleByLimitingIngredient(recipe: Recipe, ingredientID: Swif
 method RecipeEngine_convertIngredientUnit(recipe: Recipe, ingredientID: SwiftUUID, targetUnit: CulinaryUnit) returns (res0: SwiftResult<Recipe, KitchenScaleError>)
   requires ((|(recipe).ingredients| <= 9223372036854775807))
   ensures (((res0).Ok? ==> ((|((res0).value).ingredients| <= 9223372036854775807))))
-  ensures (match res0 { case Ok(tmp1) => ((Recipe_isValid(recipe) && Recipe_isValid(tmp1)) && (|(tmp1).ingredients| == |(recipe).ingredients|)) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (((((((Recipe_isValid(recipe) && Recipe_isValid(tmp1)) && ((tmp1).id == (recipe).id)) && ((tmp1).title == (recipe).title)) && ((tmp1).baseServings == (recipe).baseServings)) && ((tmp1).notes == (recipe).notes)) && (|(tmp1).ingredients| == |(recipe).ingredients|)) && (RecipeEngine_firstIngredientIndex((recipe).ingredients, ingredientID, 0) >= 0)) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (var tmp2 := RecipeEngine_firstIngredient((recipe).ingredients, ingredientID); if tmp2.Some? then (var tmp3 := RecipeEngine_firstIngredient((tmp1).ingredients, ingredientID); if tmp3.Some? then ((((((((tmp3.value).id == (tmp2.value).id) && ((tmp3.value).name == (tmp2.value).name)) && ((tmp3.value).unit == targetUnit)) && ((tmp3.value).gramsPerMl == (tmp2.value).gramsPerMl)) && ((!((tmp2.value).unit != targetUnit)) || ((CulinaryUnit_family((tmp2.value).unit) != count()) && (CulinaryUnit_family(targetUnit) != count())))) && ((!((tmp2.value).unit == targetUnit)) || ((tmp3.value).quantity == (tmp2.value).quantity))) && ((!((CulinaryUnit_family((tmp2.value).unit) == CulinaryUnit_family(targetUnit)) && ((tmp2.value).unit != targetUnit))) || (((((((((tmp3.value).quantity).numerator as int) * ((CulinaryUnit_baseFactor(targetUnit)).numerator as int)) as int) * (((tmp2.value).quantity).denominator as int)) as int) * ((CulinaryUnit_baseFactor((tmp2.value).unit)).denominator as int)) == ((((((((tmp2.value).quantity).numerator as int) * ((CulinaryUnit_baseFactor((tmp2.value).unit)).numerator as int)) as int) * (((tmp3.value).quantity).denominator as int)) as int) * ((CulinaryUnit_baseFactor(targetUnit)).denominator as int))))) else false) else false) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (var tmp2 := RecipeEngine_firstIngredient((recipe).ingredients, ingredientID); if tmp2.Some? then (var tmp3 := RecipeEngine_firstIngredient((tmp1).ingredients, ingredientID); if tmp3.Some? then ((!((CulinaryUnit_family((tmp2.value).unit) == volume()) && (CulinaryUnit_family(targetUnit) == weight()))) || ((((tmp2.value).gramsPerMl).Some? && Rational_isPositive(((tmp2.value).gramsPerMl).value)) && (((((((((((tmp3.value).quantity).numerator as int) * ((CulinaryUnit_baseFactor(targetUnit)).numerator as int)) as int) * (((tmp2.value).quantity).denominator as int)) as int) * ((CulinaryUnit_baseFactor((tmp2.value).unit)).denominator as int)) as int) * ((((tmp2.value).gramsPerMl).value).denominator as int)) == ((((((((((tmp2.value).quantity).numerator as int) * ((CulinaryUnit_baseFactor((tmp2.value).unit)).numerator as int)) as int) * ((((tmp2.value).gramsPerMl).value).numerator as int)) as int) * (((tmp3.value).quantity).denominator as int)) as int) * ((CulinaryUnit_baseFactor(targetUnit)).denominator as int))))) else false) else false) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (var tmp2 := RecipeEngine_firstIngredient((recipe).ingredients, ingredientID); if tmp2.Some? then (var tmp3 := RecipeEngine_firstIngredient((tmp1).ingredients, ingredientID); if tmp3.Some? then ((!((CulinaryUnit_family((tmp2.value).unit) == weight()) && (CulinaryUnit_family(targetUnit) == volume()))) || ((((tmp2.value).gramsPerMl).Some? && Rational_isPositive(((tmp2.value).gramsPerMl).value)) && (((((((((((tmp3.value).quantity).numerator as int) * ((CulinaryUnit_baseFactor(targetUnit)).numerator as int)) as int) * ((((tmp2.value).gramsPerMl).value).numerator as int)) as int) * (((tmp2.value).quantity).denominator as int)) as int) * ((CulinaryUnit_baseFactor((tmp2.value).unit)).denominator as int)) == ((((((((((tmp2.value).quantity).numerator as int) * ((CulinaryUnit_baseFactor((tmp2.value).unit)).numerator as int)) as int) * (((tmp3.value).quantity).denominator as int)) as int) * ((CulinaryUnit_baseFactor(targetUnit)).denominator as int)) as int) * ((((tmp2.value).gramsPerMl).value).denominator as int))))) else false) else false) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < |(recipe).ingredients|)) && (q0 != RecipeEngine_firstIngredientIndex((recipe).ingredients, ingredientID, 0)))) || ((tmp1).ingredients[q0] == (recipe).ingredients[q0]))) case Err(tmp1) => true })
 {
   var tmp1: bool := Recipe_isValid(recipe);
   if (!tmp1) {
@@ -260,74 +305,81 @@ method RecipeEngine_convertIngredientUnit(recipe: Recipe, ingredientID: SwiftUUI
     return;
   } else {
   }
-  var found: bool := false;
-  var tmp3: SwiftArray<Ingredient> := [];
-  var updatedList: SwiftArray<Ingredient> := tmp3;
+  var tmp3: SwiftArray<Ingredient> := (recipe).ingredients;
   var tmp4: int := 0;
   assert -9223372036854775808 <= tmp4 <= 9223372036854775807;
-  var i: SwiftInt := tmp4;
+  var tmp5: SwiftInt := RecipeEngine_firstIngredientIndex(tmp3, ingredientID, tmp4);
+  var targetIdx: SwiftInt := tmp5;
+  var tmp6: int := 0;
+  assert -9223372036854775808 <= tmp6 <= 9223372036854775807;
+  if (targetIdx < tmp6) {
+    var tmp7: KitchenScaleError := ingredientNotFound();
+    res0 := Err(tmp7);
+    return;
+  } else {
+  }
+  var tmp8: SwiftArray<Ingredient> := (recipe).ingredients;
+  assert 0 <= targetIdx < |tmp8|;
+  var tmp9: Ingredient := tmp8[targetIdx];
+  var targetItem: Ingredient := tmp9;
+  var tmp10: Rational := (targetItem).quantity;
+  var tmp11: CulinaryUnit := (targetItem).unit;
+  var tmp12: Option<Rational> := (targetItem).gramsPerMl;
+  var tmp13: SwiftResult<Rational, KitchenScaleError> := UnitConverter_convert(tmp10, tmp11, targetUnit, tmp12);
+  if (tmp13).Err? {
+    res0 := Err((tmp13).error);
+    return;
+  }
+  var tmp14: Rational := (tmp13).value;
+  var convertedQty: Rational := tmp14;
+  var tmp15: SwiftUUID := (targetItem).id;
+  var tmp16: SwiftText := (targetItem).name;
+  var tmp17: Option<Rational> := (targetItem).gramsPerMl;
+  var tmp18: Ingredient := MakeIngredient(tmp15, tmp16, convertedQty, targetUnit, tmp17);
+  var convertedItem: Ingredient := tmp18;
+  var tmp19: SwiftArray<Ingredient> := [];
+  var updatedList: SwiftArray<Ingredient> := tmp19;
+  var tmp20: int := 0;
+  assert -9223372036854775808 <= tmp20 <= 9223372036854775807;
+  var i: SwiftInt := tmp20;
   while true
     invariant ((0 <= i) && (i <= |(recipe).ingredients|))
     invariant (|updatedList| == i)
+    invariant (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < i)) && (q0 != targetIdx))) || (updatedList[q0] == (recipe).ingredients[q0])))
+    invariant ((!(targetIdx < i)) || (updatedList[targetIdx] == convertedItem))
     invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < i))) || Ingredient_isValid(updatedList[q0])))
     invariant (|updatedList| <= 9223372036854775807)
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant ((|(recipe).ingredients| <= 9223372036854775807))
+    invariant (-9223372036854775808 <= targetIdx <= 9223372036854775807)
     decreases ((|(recipe).ingredients| as int) - (i as int))
   {
-    var tmp5: SwiftArray<Ingredient> := (recipe).ingredients;
-    var tmp6: int := |tmp5|;
-    assert -9223372036854775808 <= tmp6 <= 9223372036854775807;
-    if !((i < tmp6)) { break; }
-    var tmp7: SwiftArray<Ingredient> := (recipe).ingredients;
-    assert 0 <= i < |tmp7|;
-    var tmp8: Ingredient := tmp7[i];
-    var item: Ingredient := tmp8;
-    var tmp9: SwiftUUID := (item).id;
-    var tmp10: bool := (tmp9 == ingredientID);
-    if tmp10 {
-      tmp10 := (!found);
-    }
-    if tmp10 {
-      var tmp11: Rational := (item).quantity;
-      var tmp12: CulinaryUnit := (item).unit;
-      var tmp13: Option<Rational> := (item).gramsPerMl;
-      var tmp14: SwiftResult<Rational, KitchenScaleError> := UnitConverter_convert(tmp11, tmp12, targetUnit, tmp13);
-      if (tmp14).Err? {
-        res0 := Err((tmp14).error);
-        return;
-      }
-      var tmp15: Rational := (tmp14).value;
-      var convertedQty: Rational := tmp15;
-      var tmp16: SwiftUUID := (item).id;
-      var tmp17: SwiftText := (item).name;
-      var tmp18: Option<Rational> := (item).gramsPerMl;
-      var tmp19: Ingredient := MakeIngredient(tmp16, tmp17, convertedQty, targetUnit, tmp18);
+    var tmp21: SwiftArray<Ingredient> := (recipe).ingredients;
+    var tmp22: int := |tmp21|;
+    assert -9223372036854775808 <= tmp22 <= 9223372036854775807;
+    if !((i < tmp22)) { break; }
+    if (i == targetIdx) {
       assert |updatedList| < 9223372036854775807;
-      updatedList := updatedList + [tmp19];
-      found := true;
+      updatedList := updatedList + [convertedItem];
     } else {
+      var tmp23: SwiftArray<Ingredient> := (recipe).ingredients;
+      assert 0 <= i < |tmp23|;
+      var tmp24: Ingredient := tmp23[i];
       assert |updatedList| < 9223372036854775807;
-      updatedList := updatedList + [item];
+      updatedList := updatedList + [tmp24];
     }
-    var tmp20: int := 1;
-    assert -9223372036854775808 <= tmp20 <= 9223372036854775807;
-    var tmp21: int := (i + tmp20);
-    assert -9223372036854775808 <= tmp21 <= 9223372036854775807;
-    i := tmp21;
+    var tmp25: int := 1;
+    assert -9223372036854775808 <= tmp25 <= 9223372036854775807;
+    var tmp26: int := (i + tmp25);
+    assert -9223372036854775808 <= tmp26 <= 9223372036854775807;
+    i := tmp26;
   }
-  if (!found) {
-    var tmp22: KitchenScaleError := ingredientNotFound();
-    res0 := Err(tmp22);
-    return;
-  } else {
-  }
-  var tmp23: SwiftUUID := (recipe).id;
-  var tmp24: SwiftText := (recipe).title;
-  var tmp25: Rational := (recipe).baseServings;
-  var tmp26: SwiftText := (recipe).notes;
-  var tmp27: Recipe := MakeRecipe(tmp23, tmp24, tmp25, tmp26, updatedList);
-  res0 := Ok(tmp27);
+  var tmp27: SwiftUUID := (recipe).id;
+  var tmp28: SwiftText := (recipe).title;
+  var tmp29: Rational := (recipe).baseServings;
+  var tmp30: SwiftText := (recipe).notes;
+  var tmp31: Recipe := MakeRecipe(tmp27, tmp28, tmp29, tmp30, updatedList);
+  res0 := Ok(tmp31);
   return;
   assert false;
 }
@@ -342,6 +394,10 @@ method RecipeEngine_moveIngredient(ingredients: SwiftArray<Ingredient>, fromInde
   ensures (|res0| <= 9223372036854775807)
   ensures (|res0| == |ingredients|)
   ensures Perm(res0, ingredients)
+  ensures (res0[toIndex] == ingredients[fromIndex])
+  ensures ((!(fromIndex == toIndex)) || (res0 == ingredients))
+  ensures ((!(fromIndex < toIndex)) || (((forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < fromIndex))) || (res0[q0] == ingredients[q0]))) && (forall q0: int {:nowarn} :: ((!((fromIndex <= q0) && (q0 < toIndex))) || (res0[q0] == ingredients[((q0 as int) + (1 as int))])))) && (forall q0: int {:nowarn} :: ((!((toIndex < q0) && (q0 < |ingredients|))) || (res0[q0] == ingredients[q0])))))
+  ensures ((!(fromIndex > toIndex)) || (((forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < toIndex))) || (res0[q0] == ingredients[q0]))) && (forall q0: int {:nowarn} :: ((!((toIndex < q0) && (q0 <= fromIndex))) || (res0[q0] == ingredients[((q0 as int) - (1 as int))])))) && (forall q0: int {:nowarn} :: ((!((fromIndex < q0) && (q0 < |ingredients|))) || (res0[q0] == ingredients[q0])))))
 {
   if (fromIndex == toIndex) {
     res0 := ingredients;

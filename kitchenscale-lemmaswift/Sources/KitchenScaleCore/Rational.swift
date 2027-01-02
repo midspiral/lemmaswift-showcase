@@ -19,6 +19,7 @@ public struct Rational: Equatable, Hashable, Codable, Sendable {
         self.denominator = uncheckedDenominator
     }
 
+    //@ contract Returns the canonical non-negative rational zero (0/1).
     //@ verify
     //@ pure
     //@ opaque
@@ -28,6 +29,7 @@ public struct Rational: Equatable, Hashable, Codable, Sendable {
         return Rational(uncheckedNumerator: 0, uncheckedDenominator: 1)
     }
 
+    //@ contract Returns the canonical positive rational one (1/1).
     //@ verify
     //@ pure
     //@ opaque
@@ -37,6 +39,7 @@ public struct Rational: Equatable, Hashable, Codable, Sendable {
         return Rational(uncheckedNumerator: 1, uncheckedDenominator: 1)
     }
 
+    //@ contract Positivity contract for gcd: given non-negative integers a and b (not both zero), returns a strictly positive integer.
     //@ verify
     //@ pure
     //@ opaque
@@ -51,6 +54,7 @@ public struct Rational: Equatable, Hashable, Codable, Sendable {
         return gcd(b, a % b)
     }
 
+    //@ contract Returns the non-negative absolute value of x for x >= -Int.max (excluding Int.min).
     //@ verify
     //@ pure
     //@ requires x >= -9_223_372_036_854_775_807
@@ -64,6 +68,7 @@ public struct Rational: Equatable, Hashable, Codable, Sendable {
         return x
     }
 
+    //@ contract Returns true if and only if denominator > 0, numerator >= -Int.max, and gcd(|numerator|, denominator) == 1.
     //@ verify
     //@ pure
     //@ ensures \result == (denominator > 0 && numerator >= -9_223_372_036_854_775_807 && Rational.gcd(Rational.absSafe(numerator), denominator) == 1)
@@ -77,6 +82,7 @@ public struct Rational: Equatable, Hashable, Codable, Sendable {
         return Rational.gcd(Rational.absSafe(numerator), denominator) == 1
     }
 
+    //@ contract Returns true if and only if self is canonical and numerator > 0.
     //@ verify
     //@ pure
     //@ ensures \result == (isCanonical && numerator > 0)
@@ -84,6 +90,7 @@ public struct Rational: Equatable, Hashable, Codable, Sendable {
         return isCanonical && numerator > 0
     }
 
+    //@ contract Returns true if and only if self is canonical and numerator >= 0.
     //@ verify
     //@ pure
     //@ ensures \result == (isCanonical && numerator >= 0)
@@ -91,6 +98,7 @@ public struct Rational: Equatable, Hashable, Codable, Sendable {
         return isCanonical && numerator >= 0
     }
 
+    //@ contract Returns a + b when the sum lies in [-Int.max, Int.max], or nil if it overflows that range.
     //@ verify
     //@ pure
     //@ opaque
@@ -119,6 +127,7 @@ public struct Rational: Equatable, Hashable, Codable, Sendable {
         }
     }
 
+    //@ contract For non-negative a and b, returns a * b when it fits in 0...Int.max, or nil on overflow.
     //@ verify
     //@ pure
     //@ opaque
@@ -135,6 +144,7 @@ public struct Rational: Equatable, Hashable, Codable, Sendable {
         return a * b
     }
 
+    //@ contract For a and b >= -Int.max, returns a * b when it lies in [-Int.max, Int.max], or nil on overflow.
     //@ verify
     //@ pure
     //@ opaque
@@ -153,8 +163,9 @@ public struct Rational: Equatable, Hashable, Codable, Sendable {
         return mag
     }
 
+    //@ contract Constructs the canonical Rational equal to numerator/denominator when denominator != 0 and both inputs are >= -Int.max; throws zeroDenominator when denominator == 0 or arithmeticOverflow when either input is Int.min.
     //@ verify
-    //@ ensures switch \result { case .success(let r): denominator != 0 && r.isCanonical && r.numerator * denominator == numerator * r.denominator; case .failure(let e): (denominator == 0 && e == .zeroDenominator) || ((numerator < -9_223_372_036_854_775_807 || denominator < -9_223_372_036_854_775_807) && e == .arithmeticOverflow) }
+    //@ ensures switch \result { case .success(let r): denominator != 0 && numerator >= -9_223_372_036_854_775_807 && denominator >= -9_223_372_036_854_775_807 && r.isCanonical && r.numerator * denominator == numerator * r.denominator; case .failure(let e): (denominator == 0 && e == .zeroDenominator) || (denominator != 0 && (numerator < -9_223_372_036_854_775_807 || denominator < -9_223_372_036_854_775_807) && e == .arithmeticOverflow) }
     public static func make(_ numerator: Int, _ denominator: Int) throws(KitchenScaleError) -> Rational {
         if denominator == 0 {
             throw .zeroDenominator
@@ -175,8 +186,9 @@ public struct Rational: Equatable, Hashable, Codable, Sendable {
         return Rational(uncheckedNumerator: redNum, uncheckedDenominator: redDen)
     }
 
+    //@ contract Constructs a strictly positive canonical Rational equal to numerator/denominator when both inputs are >= -Int.max and have the same non-zero sign; throws zeroDenominator when denominator == 0, arithmeticOverflow when either input is Int.min, or nonPositiveQuantity when the ratio is <= 0.
     //@ verify
-    //@ ensures switch \result { case .success(let r): r.isPositive && denominator != 0 && r.numerator * denominator == numerator * r.denominator; case .failure: true }
+    //@ ensures switch \result { case .success(let r): r.isPositive && denominator != 0 && numerator >= -9_223_372_036_854_775_807 && denominator >= -9_223_372_036_854_775_807 && r.numerator * denominator == numerator * r.denominator; case .failure(let e): (denominator == 0 && e == .zeroDenominator) || (denominator != 0 && (numerator < -9_223_372_036_854_775_807 || denominator < -9_223_372_036_854_775_807) && e == .arithmeticOverflow) || (denominator != 0 && numerator >= -9_223_372_036_854_775_807 && denominator >= -9_223_372_036_854_775_807 && ((numerator <= 0 && denominator > 0) || (numerator >= 0 && denominator < 0)) && e == .nonPositiveQuantity) }
     public static func makePositive(_ numerator: Int, _ denominator: Int) throws(KitchenScaleError) -> Rational {
         let r = try make(numerator, denominator)
         if r.numerator <= 0 {
@@ -185,6 +197,7 @@ public struct Rational: Equatable, Hashable, Codable, Sendable {
         return r
     }
 
+    //@ contract Constructs the canonical Rational value/1 for any value >= -Int.max, throwing arithmeticOverflow when value is Int.min.
     //@ verify
     //@ ensures switch \result { case .success(let r): r.isCanonical && r.numerator == value && r.denominator == 1; case .failure(let e): value < -9_223_372_036_854_775_807 && e == .arithmeticOverflow }
     public static func whole(_ value: Int) throws(KitchenScaleError) -> Rational {
@@ -194,6 +207,7 @@ public struct Rational: Equatable, Hashable, Codable, Sendable {
         return Rational(uncheckedNumerator: value, uncheckedDenominator: 1)
     }
 
+    //@ contract Returns the canonical negation (-numerator / denominator) of a canonical Rational.
     //@ verify
     //@ pure
     //@ requires isCanonical
@@ -203,6 +217,7 @@ public struct Rational: Equatable, Hashable, Codable, Sendable {
         return Rational(uncheckedNumerator: -numerator, uncheckedDenominator: denominator)
     }
 
+    //@ contract Returns the canonical reciprocal of a non-zero canonical Rational, or throws zeroDenominator when numerator == 0.
     //@ verify
     //@ requires isCanonical
     //@ ensures switch \result { case .success(let r): numerator != 0 && r.isCanonical && r.numerator * numerator == r.denominator * denominator; case .failure(let e): numerator == 0 && e == .zeroDenominator }
@@ -216,6 +231,7 @@ public struct Rational: Equatable, Hashable, Codable, Sendable {
         return Rational(uncheckedNumerator: denominator, uncheckedDenominator: numerator)
     }
 
+    //@ contract Adds two canonical Rationals into their exact canonical sum, throwing arithmeticOverflow if intermediate arithmetic overflows.
     //@ verify
     //@ requires isCanonical && other.isCanonical
     //@ ensures switch \result { case .success(let r): r.isCanonical && r.numerator * denominator * other.denominator == (numerator * other.denominator + other.numerator * denominator) * r.denominator; case .failure(let e): e == .arithmeticOverflow }
@@ -238,6 +254,7 @@ public struct Rational: Equatable, Hashable, Codable, Sendable {
         return try Rational.make(sumNum, commonDen)
     }
 
+    //@ contract Subtracts canonical other from canonical self into their exact canonical difference, throwing arithmeticOverflow on overflow.
     //@ verify
     //@ requires isCanonical && other.isCanonical
     //@ ensures switch \result { case .success(let r): r.isCanonical && r.numerator * denominator * other.denominator == (numerator * other.denominator - other.numerator * denominator) * r.denominator; case .failure(let e): e == .arithmeticOverflow }
@@ -245,6 +262,7 @@ public struct Rational: Equatable, Hashable, Codable, Sendable {
         return try adding(other.negated())
     }
 
+    //@ contract Multiplies two canonical Rationals into their exact canonical product, throwing arithmeticOverflow on overflow.
     //@ verify
     //@ requires isCanonical && other.isCanonical
     //@ ensures switch \result { case .success(let r): r.isCanonical && r.numerator * denominator * other.denominator == numerator * other.numerator * r.denominator; case .failure(let e): e == .arithmeticOverflow }
@@ -271,14 +289,16 @@ public struct Rational: Equatable, Hashable, Codable, Sendable {
         return try Rational.make(signedNum, den)
     }
 
+    //@ contract Divides canonical self by canonical other into their exact canonical quotient, throwing zeroDenominator when other is zero or arithmeticOverflow on overflow when other is non-zero.
     //@ verify
     //@ requires isCanonical && other.isCanonical
-    //@ ensures switch \result { case .success(let r): other.numerator != 0 && r.isCanonical && r.numerator * denominator * other.numerator == numerator * other.denominator * r.denominator; case .failure(let e): (other.numerator == 0 && e == .zeroDenominator) || e == .arithmeticOverflow }
+    //@ ensures switch \result { case .success(let r): other.numerator != 0 && r.isCanonical && r.numerator * denominator * other.numerator == numerator * other.denominator * r.denominator; case .failure(let e): (other.numerator == 0 && e == .zeroDenominator) || (other.numerator != 0 && e == .arithmeticOverflow) }
     public func dividing(by other: Rational) throws(KitchenScaleError) -> Rational {
         let inv = try other.reciprocal()
         return try multiplying(inv)
     }
 
+    //@ contract Divides a canonical percentage value by 100 into its exact canonical fraction, throwing arithmeticOverflow on overflow.
     //@ verify
     //@ requires isCanonical
     //@ ensures switch \result { case .success(let r): r.isCanonical && r.numerator * denominator * 100 == numerator * r.denominator; case .failure(let e): e == .arithmeticOverflow }
@@ -287,6 +307,7 @@ public struct Rational: Equatable, Hashable, Codable, Sendable {
         return try dividing(by: hundred)
     }
 
+    //@ contract Compares two positive fractions a/b and c/d without overflow, returning -1 if a/b < c/d, 0 if equal, and 1 if a/b > c/d.
     //@ verify
     //@ pure
     //@ opaque
@@ -319,6 +340,7 @@ public struct Rational: Equatable, Hashable, Codable, Sendable {
         return comparePositive(d, r2, b, r1)
     }
 
+    //@ contract Compares two canonical Rationals without overflow, returning -1 if self < other, 0 if equal, and 1 if self > other.
     //@ verify
     //@ pure
     //@ opaque
@@ -350,6 +372,7 @@ public struct Rational: Equatable, Hashable, Codable, Sendable {
         return Rational.comparePositive(Rational.absSafe(other.numerator), other.denominator, Rational.absSafe(numerator), denominator)
     }
 
+    //@ contract Decomposes a non-negative canonical Rational into (whole, remainderNumerator, denominator) with whole >= 0, 0 <= remainderNumerator < denominator, same denominator, and whole * denominator + remainderNumerator == numerator.
     //@ verify
     //@ pure
     //@ requires isCanonical && numerator >= 0

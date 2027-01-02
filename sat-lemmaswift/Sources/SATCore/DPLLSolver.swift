@@ -1,5 +1,7 @@
+//@ contract Evaluates a literal under assignment: returns nil when lit.variable is unassigned, the assigned Bool when lit.positive is true, and its negation when lit.positive is false.
 //@ verify
 //@ pure
+//@ ensures switch assignment[lit.variable] { case .some(let v): \result == (lit.positive ? v : !v); case .none: \result == nil }
 public func evalLiteral(_ lit: Literal, _ assignment: [Int: Bool]) -> Bool? {
   if let value = assignment[lit.variable] {
     return lit.positive ? value : !value
@@ -7,14 +9,18 @@ public func evalLiteral(_ lit: Literal, _ assignment: [Int: Bool]) -> Bool? {
   return nil
 }
 
+//@ contract Returns true if and only if at least one literal in clause evaluates to true under assignment.
 //@ verify
 //@ pure
+//@ ensures \result == clause.contains(where: { evalLiteral($0, assignment) == true })
 public func evalClause(_ clause: [Literal], _ assignment: [Int: Bool]) -> Bool {
   clause.contains(where: { evalLiteral($0, assignment) == true })
 }
 
+//@ contract Returns true if and only if every clause in cnf is satisfied under assignment.
 //@ verify
 //@ pure
+//@ ensures \result == cnf.allSatisfy { evalClause($0, assignment) }
 public func evalCNF(_ cnf: [[Literal]], _ assignment: [Int: Bool]) -> Bool {
   cnf.allSatisfy { evalClause($0, assignment) }
 }
@@ -92,8 +98,12 @@ public func findUnassignedVar(_ cnf: [[Literal]], _ index: Int, _ assignment: [I
   return findUnassignedVar(cnf, index + 1, assignment)
 }
 
+//@ contract Returns a copy of assignment with variable mapped to value, preserving all other variable bindings and adding variable to the key set.
 //@ verify
 //@ pure
+//@ ensures \result[variable] == value
+//@ ensures Set<Int>(\result.keys) == Set<Int>(assignment.keys).union([variable])
+//@ ensures forall(v: int, v != variable ==> \result[v] == assignment[v])
 public func assignVar(_ assignment: [Int: Bool], _ variable: Int, _ value: Bool) -> [Int: Bool] {
   var next = assignment
   next[variable] = value
@@ -134,9 +144,13 @@ public func dpllSearch(_ cnf: [[Literal]], _ assignment: [Int: Bool], fuel: Int)
   return .unsat
 }
 
+//@ contract Solves cnf from the empty assignment with non-negative fuel by delegating to dpllSearch(cnf, [:], fuel: fuel); immediately returns .unsat if cnf has a conflict under [:] and .sat([:]) if conflict-free and already satisfied under [:].
 //@ verify
 //@ pure
 //@ requires fuel >= 0
+//@ ensures \result == dpllSearch(cnf, [:], fuel: fuel)
+//@ ensures hasConflict(cnf, [:]) ==> \result == .unsat
+//@ ensures (!hasConflict(cnf, [:]) && evalCNF(cnf, [:])) ==> \result == .sat([:])
 public func solveSAT(_ cnf: [[Literal]], fuel: Int) -> SatResult? {
   dpllSearch(cnf, [:], fuel: fuel)
 }

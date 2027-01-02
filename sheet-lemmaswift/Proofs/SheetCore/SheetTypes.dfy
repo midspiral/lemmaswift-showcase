@@ -289,7 +289,7 @@ by method {
 }
 
 lemma CellRef_columnIndex_ensures(ch: SwiftCharacter)
-  ensures (var tmp1 := CellRef_columnIndex(ch); if tmp1.Some? then ((tmp1.value < 26) && (CellRef_columnLetter(tmp1.value) == ch)) else true)
+  ensures (var tmp1 := CellRef_columnIndex(ch); if tmp1.Some? then ((tmp1.value < 26) && (CellRef_columnLetter(tmp1.value) == ch)) else ((((((((((((((((((((((((((ch != (("A")[0] as SwiftCharacter)) && (ch != (("B")[0] as SwiftCharacter))) && (ch != (("C")[0] as SwiftCharacter))) && (ch != (("D")[0] as SwiftCharacter))) && (ch != (("E")[0] as SwiftCharacter))) && (ch != (("F")[0] as SwiftCharacter))) && (ch != (("G")[0] as SwiftCharacter))) && (ch != (("H")[0] as SwiftCharacter))) && (ch != (("I")[0] as SwiftCharacter))) && (ch != (("J")[0] as SwiftCharacter))) && (ch != (("K")[0] as SwiftCharacter))) && (ch != (("L")[0] as SwiftCharacter))) && (ch != (("M")[0] as SwiftCharacter))) && (ch != (("N")[0] as SwiftCharacter))) && (ch != (("O")[0] as SwiftCharacter))) && (ch != (("P")[0] as SwiftCharacter))) && (ch != (("Q")[0] as SwiftCharacter))) && (ch != (("R")[0] as SwiftCharacter))) && (ch != (("S")[0] as SwiftCharacter))) && (ch != (("T")[0] as SwiftCharacter))) && (ch != (("U")[0] as SwiftCharacter))) && (ch != (("V")[0] as SwiftCharacter))) && (ch != (("W")[0] as SwiftCharacter))) && (ch != (("X")[0] as SwiftCharacter))) && (ch != (("Y")[0] as SwiftCharacter))) && (ch != (("Z")[0] as SwiftCharacter))))
 {
 }
 
@@ -325,6 +325,9 @@ method CellRef_format(self: CellRef) returns (res0: SwiftText)
   requires CellRef_isValid(self)
   ensures ((2 <= |res0|) && (|res0| <= 4))
   ensures ((if |res0| == 0 then None else Some(res0[0] as SwiftCharacter)) == Some(CellRef_columnLetter((self).col)))
+  ensures ((!((self).row < 10)) || (|res0| == 2))
+  ensures ((!((10 <= (self).row) && ((self).row < 100))) || (|res0| == 3))
+  ensures ((!((self).row >= 100)) || (|res0| == 4))
 {
   var out: SwiftText := "";
   var tmp1: SwiftUInt8 := (self).col;
@@ -412,7 +415,7 @@ method CellRef_format(self: CellRef) returns (res0: SwiftText)
 // Swift: parse
 method CellRef_parse(raw: SwiftText) returns (res0: Option<CellRef>)
   requires (|raw| <= 32)
-  ensures (var tmp1 := res0; if tmp1.Some? then CellRef_isValid(tmp1.value) else true)
+  ensures (var tmp1 := res0; if tmp1.Some? then ((CellRef_isValid(tmp1.value) && (2 <= |raw|)) && (|raw| <= 4)) else true)
 {
   var tmp1: SwiftText := AsciiUppercased(raw);
   var norm: SwiftText := tmp1;
@@ -839,7 +842,7 @@ lemma CellRange_maxRow_ensures(self: CellRange)
 function CellRange_cellCount(self: CellRange): SwiftInt
   requires CellRange_isValid(self)
 {
-  (((((((CellRange_maxRow(self) as int) as int) - ((CellRange_minRow(self) as int) as int)) as int) + (1 as int)) as int) * ((((((CellRange_maxCol(self) as int) as int) - ((CellRange_minCol(self) as int) as int)) as int) + (1 as int)) as int))
+  (var rows0 := (((((CellRange_maxRow(self) as int) as int) - ((CellRange_minRow(self) as int) as int)) as int) + (1 as int)); (var cols0 := (((((CellRange_maxCol(self) as int) as int) - ((CellRange_minCol(self) as int) as int)) as int) + (1 as int)); (if ((((rows0 < 1) || (rows0 > 999)) || (cols0 < 1)) || (cols0 > 26)) then 1 else ((rows0 as int) * (cols0 as int)))))
 }
 by method {
   var tmp1: SwiftUInt16 := CellRange_maxRow(self);
@@ -864,9 +867,35 @@ by method {
   var tmp14: int := (tmp12 + tmp13);
   assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
   var cols: SwiftInt := tmp14;
-  var tmp15: int := (rows * cols);
+  var tmp15: int := 1;
   assert -9223372036854775808 <= tmp15 <= 9223372036854775807;
-  return tmp15;
+  var tmp16: bool := (rows < tmp15);
+  if !tmp16 {
+    var tmp17: int := 999;
+    assert -9223372036854775808 <= tmp17 <= 9223372036854775807;
+    tmp16 := (rows > tmp17);
+  }
+  var tmp18: bool := tmp16;
+  if !tmp18 {
+    var tmp19: int := 1;
+    assert -9223372036854775808 <= tmp19 <= 9223372036854775807;
+    tmp18 := (cols < tmp19);
+  }
+  var tmp20: bool := tmp18;
+  if !tmp20 {
+    var tmp21: int := 26;
+    assert -9223372036854775808 <= tmp21 <= 9223372036854775807;
+    tmp20 := (cols > tmp21);
+  }
+  if tmp20 {
+    var tmp22: int := 1;
+    assert -9223372036854775808 <= tmp22 <= 9223372036854775807;
+    return tmp22;
+  } else {
+  }
+  var tmp23: int := (rows * cols);
+  assert -9223372036854775808 <= tmp23 <= 9223372036854775807;
+  return tmp23;
   assert false;
 }
 

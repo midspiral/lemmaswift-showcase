@@ -48,10 +48,14 @@ public struct EditHistory<State: Equatable>: Equatable {
   }
 
   /// Creates a fresh history rooted at `initial`, clamping `maxDepth` into `1...200`.
+  //@ contract Creates a valid EditHistory with current == initial, empty past and future stacks, and maxDepth clamped into HistoryLimits.minDepth...HistoryLimits.maxDepth.
   //@ verify
   //@ ensures \result.isValid
   //@ ensures \result.current == initial
   //@ ensures \result.past.isEmpty && \result.future.isEmpty
+  //@ ensures maxDepth < HistoryLimits.minDepth ==> \result.maxDepth == HistoryLimits.minDepth
+  //@ ensures maxDepth > HistoryLimits.maxDepth ==> \result.maxDepth == HistoryLimits.maxDepth
+  //@ ensures (HistoryLimits.minDepth <= maxDepth && maxDepth <= HistoryLimits.maxDepth) ==> \result.maxDepth == maxDepth
   public static func make(initial: State, maxDepth: Int) -> EditHistory<State> {
     let clampedDepth: Int
     if maxDepth < HistoryLimits.minDepth {
@@ -66,6 +70,7 @@ public struct EditHistory<State: Equatable>: Equatable {
 
   /// Records a new state snapshot, pushing `current` onto `past` and clearing `future`.
   /// Recording an identical state (`nextState == current`) is a guaranteed no-op.
+  //@ contract Preserves validity and maxDepth; leaves self unchanged if nextState == current, otherwise sets current to nextState, clears future, and pushes old current onto past (appending without dropping entries when past had room).
   //@ verify
   //@ requires isValid
   //@ ensures isValid
@@ -88,6 +93,7 @@ public struct EditHistory<State: Equatable>: Equatable {
   }
 
   /// Steps backward to the most recent state in `past`, pushing the displaced state onto `future`.
+  //@ contract Preserves validity and maxDepth; returns false without changing self when past is empty, otherwise returns true, pops the last past state into current, and pushes old current onto future (without dropping entries when future had room).
   //@ verify
   //@ requires isValid
   //@ ensures isValid
@@ -113,6 +119,7 @@ public struct EditHistory<State: Equatable>: Equatable {
   }
 
   /// Steps forward to the most recent undone state in `future`, pushing `current` back onto `past`.
+  //@ contract Preserves validity and maxDepth; returns false without changing self when future is empty, otherwise returns true, pops the last future state into current, and pushes old current onto past (without dropping entries when past had room).
   //@ verify
   //@ requires isValid
   //@ ensures isValid

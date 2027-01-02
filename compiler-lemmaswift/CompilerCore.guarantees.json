@@ -1,0 +1,103 @@
+{
+  "target": "CompilerCore",
+  "files": [
+    "Sources/CompilerCore/AST.swift",
+    "Sources/CompilerCore/BytecodeVM.swift"
+  ],
+  "generated": "2027-01-02",
+  "assumesVerified": true,
+  "summary": {
+    "contracts": 4,
+    "confirmed": 4,
+    "disputed": 0,
+    "errors": 0,
+    "assumed": 0,
+    "assumedConfirmed": 0,
+    "assumedDisputed": 0,
+    "assumedErrors": 0,
+    "gaps": 0
+  },
+  "guarantees": [
+    {
+      "specId": "compileOptimized",
+      "declaration": "compileOptimized",
+      "kind": "function",
+      "file": "Sources/CompilerCore/BytecodeVM.swift",
+      "line": 80,
+      "assumed": false,
+      "requirement": "Compiles an expression after constant-folding it, returning compile(expr.constantFold()).",
+      "spec": {
+        "signature": "public func compileOptimized(_ expr: Expr) -> [OpCode]",
+        "requires": [],
+        "ensures": [
+          "\\result == compile(expr.constantFold())"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For any expression `expr`, `compileOptimized(expr)` returns exactly the opcode list that `compile` produces for `expr.constantFold()`. The contract says nothing about whether constant folding preserves the expression's meaning, whether the compiled code evaluates correctly, or whether the output is shorter or faster than `compile(expr)`.\n\nNote: the ensures clause reads like a definition of the function (constant-fold, then compile). The body isn't shown, but if it does exactly that, the guarantee follows directly from it."
+    },
+    {
+      "specId": "stepVM",
+      "declaration": "stepVM",
+      "kind": "function",
+      "file": "Sources/CompilerCore/BytecodeVM.swift",
+      "line": 91,
+      "assumed": false,
+      "requirement": "Out-of-bounds guard contract for stepVM: returns nil whenever state.pc is outside 0..<program.count, and whenever it returns a non-nil next VMState, state.pc was in bounds 0..<program.count (may also return nil on stack/env underflow).",
+      "spec": {
+        "signature": "public func stepVM(program: [OpCode], state: VMState) -> VMState?",
+        "requires": [],
+        "ensures": [
+          "(state.pc < 0 || state.pc >= program.count) ==> \\result == nil",
+          "switch \\result { case .some: 0 <= state.pc && state.pc < program.count; case .none: true }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "If the program counter is negative or at least the program length, `stepVM` returns nil. If it returns a state, the program counter of the input state was within `[0, program.count)`. The contract does not say that an in-range program counter yields a state, and it says nothing about the contents of a returned state (pc, stack, env or envStack).\n\nSuspicious points: the second ensures is the contrapositive of the first, so it adds no information. Its `.none` branch is just `true`. An implementation that always returned nil would satisfy this contract."
+    },
+    {
+      "specId": "execVM",
+      "declaration": "execVM",
+      "kind": "function",
+      "file": "Sources/CompilerCore/BytecodeVM.swift",
+      "line": 183,
+      "assumed": false,
+      "requirement": "Base-case contract for execVM with non-negative fuel: returns state immediately when state.pc == program.count, returns nil when state.pc != program.count and fuel == 0, and otherwise steps once via stepVM and recurses with fuel - 1 (returning nil if stepVM returns nil).",
+      "spec": {
+        "signature": "public func execVM(program: [OpCode], state: VMState, fuel: Int) -> VMState?",
+        "requires": [
+          "fuel >= 0"
+        ],
+        "ensures": [
+          "state.pc == program.count ==> \\result == state",
+          "(state.pc != program.count && fuel == 0) ==> \\result == nil",
+          "switch stepVM(program: program, state: state) { case .some(let next): (state.pc != program.count && fuel > 0) ==> \\result == execVM(program: program, state: next, fuel: fuel - 1); case .none: (state.pc != program.count && fuel > 0) ==> \\result == nil }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "With non-negative fuel:\n- If `state.pc` equals the program length, the result is the input state unchanged, whatever the fuel.\n- Otherwise, if fuel is 0, the result is nil.\n- Otherwise (fuel > 0), if `stepVM` returns a next state, the result is that of `execVM` on the next state with `fuel - 1`.\n- If `stepVM` returns nil, the result is nil.\n\nTogether these cases determine the result completely in terms of `stepVM`. They are a recursive unfolding that probably mirrors the implementation (body not shown). What a step actually does is left to `stepVM`, whose contract does not specify it. The contract does not separately state that a non-nil result has `pc == program.count`; that would need an inductive argument over these clauses."
+    },
+    {
+      "specId": "runVM",
+      "declaration": "runVM",
+      "kind": "function",
+      "file": "Sources/CompilerCore/BytecodeVM.swift",
+      "line": 204,
+      "assumed": false,
+      "requirement": "Runs program from initial VMState(pc: 0, stack: [], env: env, envStack: []) with non-negative fuel via execVM, returning the sole stack element if and only if execVM halts at pc == program.count with stack.count == 1, and nil otherwise.",
+      "spec": {
+        "signature": "public func runVM(program: [OpCode], env: [String: Int], fuel: Int) -> Int?",
+        "requires": [
+          "fuel >= 0"
+        ],
+        "ensures": [
+          "switch execVM(program: program, state: VMState(pc: 0, stack: [], env: env, envStack: []), fuel: fuel) { case .some(let s): (s.pc == program.count && s.stack.count == 1) ? (\\result == s.stack[0]) : (\\result == nil); case .none: \\result == nil }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "With non-negative fuel, `runVM` runs `execVM` from pc 0 with an empty stack, the given environment and an empty environment stack. It returns `stack[0]` if execution yields a state whose pc equals the program length and whose stack has exactly one element. In every other case, including `execVM` returning nil, it returns nil.\n\nThis fully determines the result in terms of `execVM`. It does not claim that running a compiled expression gives that expression's value: `compile`, `compileOptimized` and expression evaluation are not mentioned. The final environment and environment stack are not constrained or checked."
+    }
+  ],
+  "assumed": [],
+  "gaps": []
+}

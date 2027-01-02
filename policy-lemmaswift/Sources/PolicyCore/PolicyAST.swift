@@ -152,14 +152,18 @@ public struct PolicyRule: Codable, Equatable, Hashable, Sendable {
     self.condition = condition
   }
 
+  //@ contract Returns true if and only if this rule's condition evaluates to true for request and roles.
   //@ verify
   //@ pure
+  //@ ensures \result == condition.evaluate(request: request, roles: roles)
   public func matches(request: AccessRequest, roles: Set<String>) -> Bool {
     condition.evaluate(request: request, roles: roles)
   }
 
+  //@ contract Returns a copy of this rule with the same id and effect and its condition simplified via condition.simplify().
   //@ verify
   //@ pure
+  //@ ensures \result.id == id && \result.effect == effect && \result.condition == condition.simplify()
   public func compiled() -> PolicyRule {
     PolicyRule(id: id, effect: effect, condition: condition.simplify())
   }
@@ -167,8 +171,12 @@ public struct PolicyRule: Codable, Equatable, Hashable, Sendable {
 
 // Deny-Overrides Policy Set Evaluator (AWS IAM / Cedar semantics).
 // Explicit deny always overrides any allow; if no rule matches, returns .notApplicable.
+//@ contract Evaluates rules under deny-overrides semantics: returns .forbid if any matching .deny rule exists, else .permit if any matching .allow rule exists, else .notApplicable.
 //@ verify
 //@ pure
+//@ ensures rules.contains { $0.effect == .deny && $0.matches(request: request, roles: roles) } ==> \result == .forbid
+//@ ensures (!rules.contains { $0.effect == .deny && $0.matches(request: request, roles: roles) } && rules.contains { $0.effect == .allow && $0.matches(request: request, roles: roles) }) ==> \result == .permit
+//@ ensures (!rules.contains { $0.effect == .deny && $0.matches(request: request, roles: roles) } && !rules.contains { $0.effect == .allow && $0.matches(request: request, roles: roles) }) ==> \result == .notApplicable
 public func evaluatePolicySet(
   _ rules: [PolicyRule],
   request: AccessRequest,
@@ -186,8 +194,10 @@ public func evaluatePolicySet(
 }
 
 // Policy Compiler: simplifies every rule's AST and eliminates dead (.never) rules.
+//@ contract Compiles every rule via compiled() and filters out dead rules whose compiled condition is .never.
 //@ verify
 //@ pure
+//@ ensures \result == rules.map { $0.compiled() }.filter { $0.condition != .never }
 public func compilePolicySet(_ rules: [PolicyRule]) -> [PolicyRule] {
   rules
     .map { $0.compiled() }

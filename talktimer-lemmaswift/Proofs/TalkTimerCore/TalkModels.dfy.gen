@@ -38,6 +38,8 @@ lemma TalkPart_defaultMinExpected_ensures(plannedSeconds: SwiftInt)
   requires (plannedSeconds <= 14400)
   ensures (-9223372036854775808 <= TalkPart_defaultMinExpected(plannedSeconds) <= 9223372036854775807)
   ensures ((TalkPart_defaultMinExpected(plannedSeconds) >= 0) && (TalkPart_defaultMinExpected(plannedSeconds) <= plannedSeconds))
+  ensures ((!(plannedSeconds >= 20)) || (TalkPart_defaultMinExpected(plannedSeconds) == JSTruncDiv(((plannedSeconds as int) * (3 as int)), 4)))
+  ensures ((!(plannedSeconds < 20)) || (TalkPart_defaultMinExpected(plannedSeconds) == 0))
 {
 }
 
@@ -78,6 +80,7 @@ lemma TalkPart_defaultWarnBefore_ensures(plannedSeconds: SwiftInt)
   ensures (-9223372036854775808 <= TalkPart_defaultWarnBefore(plannedSeconds) <= 9223372036854775807)
   ensures ((TalkPart_defaultWarnBefore(plannedSeconds) >= 0) && (TalkPart_defaultWarnBefore(plannedSeconds) <= plannedSeconds))
   ensures (TalkPart_defaultWarnBefore(plannedSeconds) <= 30)
+  ensures (TalkPart_defaultWarnBefore(plannedSeconds) == (if (JSTruncDiv(plannedSeconds, 4) < 30) then JSTruncDiv(plannedSeconds, 4) else 30))
 {
 }
 
@@ -136,6 +139,8 @@ lemma TalkPart_clampedThresholds_ensures(plannedSeconds: SwiftInt, minExpectedSe
   requires (plannedSeconds <= 14400)
   ensures (((TalkPart_clampedThresholds(plannedSeconds, minExpectedSeconds, warnBeforeSeconds)).0 >= 0) && ((TalkPart_clampedThresholds(plannedSeconds, minExpectedSeconds, warnBeforeSeconds)).1 >= 0))
   ensures ((((TalkPart_clampedThresholds(plannedSeconds, minExpectedSeconds, warnBeforeSeconds)).0 as int) + ((TalkPart_clampedThresholds(plannedSeconds, minExpectedSeconds, warnBeforeSeconds)).1 as int)) <= plannedSeconds)
+  ensures ((TalkPart_clampedThresholds(plannedSeconds, minExpectedSeconds, warnBeforeSeconds)).1 == (if (warnBeforeSeconds < 0) then 0 else (if (warnBeforeSeconds > plannedSeconds) then plannedSeconds else warnBeforeSeconds)))
+  ensures ((TalkPart_clampedThresholds(plannedSeconds, minExpectedSeconds, warnBeforeSeconds)).0 == (if (minExpectedSeconds < 0) then 0 else (if (minExpectedSeconds > ((plannedSeconds as int) - ((TalkPart_clampedThresholds(plannedSeconds, minExpectedSeconds, warnBeforeSeconds)).1 as int))) then ((plannedSeconds as int) - ((TalkPart_clampedThresholds(plannedSeconds, minExpectedSeconds, warnBeforeSeconds)).1 as int)) else minExpectedSeconds)))
 {
 }
 
@@ -144,7 +149,7 @@ method TalkPart_make(id: SwiftUUID, title: SwiftText, notes: SwiftText, plannedS
   requires (-9223372036854775808 <= plannedSeconds <= 9223372036854775807)
   requires (-9223372036854775808 <= minExpectedSeconds <= 9223372036854775807)
   requires (-9223372036854775808 <= warnBeforeSeconds <= 9223372036854775807)
-  ensures (match res0 { case Ok(tmp1) => ((TalkPart_isValid(tmp1) && ((tmp1).id == id)) && ((tmp1).plannedSeconds == plannedSeconds)) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (((((((TalkPart_isValid(tmp1) && ((tmp1).id == id)) && ((tmp1).title == title)) && ((tmp1).notes == notes)) && ((tmp1).plannedSeconds == plannedSeconds)) && ((tmp1).minExpectedSeconds == minExpectedSeconds)) && ((tmp1).warnBeforeSeconds == warnBeforeSeconds)) && ((tmp1).accent == accent)) case Err(tmp1) => ((((plannedSeconds < 1) || (plannedSeconds > 14400)) && (tmp1 == invalidDuration())) || ((((plannedSeconds >= 1) && (plannedSeconds <= 14400)) && ((((minExpectedSeconds < 0) || (warnBeforeSeconds < 0)) || (minExpectedSeconds > plannedSeconds)) || (warnBeforeSeconds > ((plannedSeconds as int) - (minExpectedSeconds as int))))) && (tmp1 == invalidThresholds()))) })
 {
   var tmp1: int := 1;
   assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
@@ -195,7 +200,7 @@ method TalkPart_make(id: SwiftUUID, title: SwiftText, notes: SwiftText, plannedS
 // Swift: makeWithDefaults
 method TalkPart_makeWithDefaults(id: SwiftUUID, title: SwiftText, notes: SwiftText, plannedSeconds: SwiftInt, accent: PartAccent) returns (res0: SwiftResult<TalkPart, TalkTimerError>)
   requires (-9223372036854775808 <= plannedSeconds <= 9223372036854775807)
-  ensures (match res0 { case Ok(tmp1) => ((TalkPart_isValid(tmp1) && ((tmp1).id == id)) && ((tmp1).plannedSeconds == plannedSeconds)) case Err(tmp1) => ((plannedSeconds < 1) || (plannedSeconds > 14400)) })
+  ensures (match res0 { case Ok(tmp1) => (((((((TalkPart_isValid(tmp1) && ((tmp1).id == id)) && ((tmp1).title == title)) && ((tmp1).notes == notes)) && ((tmp1).plannedSeconds == plannedSeconds)) && ((tmp1).minExpectedSeconds == TalkPart_defaultMinExpected(plannedSeconds))) && ((tmp1).warnBeforeSeconds == TalkPart_defaultWarnBefore(plannedSeconds))) && ((tmp1).accent == accent)) case Err(tmp1) => (((plannedSeconds < 1) || (plannedSeconds > 14400)) && (tmp1 == invalidDuration())) })
 {
   var tmp1: int := 1;
   assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
@@ -289,7 +294,7 @@ method TalkPlan_make(id: SwiftUUID, title: SwiftText, parts: SwiftArray<TalkPart
   requires (|parts| <= 9223372036854775807)
   requires (-9223372036854775808 <= scheduleToleranceSeconds <= 9223372036854775807)
   ensures (((res0).Ok? ==> ((|((res0).value).parts| <= 9223372036854775807))))
-  ensures (match res0 { case Ok(tmp1) => (TalkPlan_isValid(tmp1) && (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |(tmp1).parts|))) || (((tmp1).parts[q0]).id != ((tmp1).parts[q1]).id))))) case Err(tmp1) => true })
+  ensures (match res0 { case Ok(tmp1) => (((((((TalkPlan_isValid(tmp1) && ((tmp1).id == id)) && ((tmp1).title == title)) && ((tmp1).parts == parts)) && ((tmp1).targetSlotSeconds == targetSlotSeconds)) && ((tmp1).pacingMode == pacingMode)) && ((tmp1).scheduleToleranceSeconds == scheduleToleranceSeconds)) && (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |(tmp1).parts|))) || (((tmp1).parts[q0]).id != ((tmp1).parts[q1]).id))))) case Err(tmp1) => (((((((|parts| == 0) && (tmp1 == emptyPartList())) || ((|parts| > 100) && (tmp1 == tooManyParts()))) || ((((!(|parts| == 0)) && (|parts| <= 100)) && (!(forall i0: int {:nowarn} :: 0 <= i0 < |parts| ==> TalkPart_isValid((parts)[i0])))) && (tmp1 == invalidDuration()))) || (((((!(|parts| == 0)) && (|parts| <= 100)) && (forall i0: int {:nowarn} :: 0 <= i0 < |parts| ==> TalkPart_isValid((parts)[i0]))) && (exists q0: int {:nowarn} :: (exists q1: int {:nowarn} :: ((((0 <= q0) && (q0 < q1)) && (q1 < |parts|)) && ((parts[q0]).id == (parts[q1]).id))))) && (tmp1 == duplicatePartId()))) || (((targetSlotSeconds).Some? && (((targetSlotSeconds).value < 1) || ((targetSlotSeconds).value > ((100 as int) * (14400 as int))))) && (tmp1 == invalidTargetSlot()))) || (((scheduleToleranceSeconds < 0) || (scheduleToleranceSeconds > 3600)) && (tmp1 == invalidTolerance()))) })
 {
   var tmp1: bool := (|parts| == 0);
   if tmp1 {
@@ -369,6 +374,77 @@ method TalkPlan_make(id: SwiftUUID, title: SwiftText, parts: SwiftArray<TalkPart
   assert false;
 }
 
+// Swift: plannedPrefixSpec
+function TalkPlan_plannedPrefixSpec(parts: SwiftArray<TalkPart>, count: SwiftInt): SwiftInt
+  requires (|parts| <= 9223372036854775807)
+  requires (-9223372036854775808 <= count <= 9223372036854775807)
+  requires (|parts| <= 100)
+  requires ((0 <= count) && (count <= |parts|))
+  requires (forall i0: int {:nowarn} :: 0 <= i0 < |parts| ==> TalkPart_isValid((parts)[i0]))
+  decreases count
+{
+  (if (count == 0) then 0 else (var prev0 := TalkPlan_plannedPrefixSpec(parts, ((count as int) - (1 as int))); (if ((prev0 < 0) || (prev0 > ((((count as int) - (1 as int)) as int) * (14400 as int)))) then 0 else ((prev0 as int) + ((parts[((count as int) - (1 as int))]).plannedSeconds as int)))))
+}
+by method {
+  var tmp1: int := 0;
+  assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
+  if (count == tmp1) {
+    var tmp2: int := 0;
+    assert -9223372036854775808 <= tmp2 <= 9223372036854775807;
+    return tmp2;
+  } else {
+  }
+  var tmp3: int := 1;
+  assert -9223372036854775808 <= tmp3 <= 9223372036854775807;
+  var tmp4: int := (count - tmp3);
+  assert -9223372036854775808 <= tmp4 <= 9223372036854775807;
+  var tmp5: SwiftInt := TalkPlan_plannedPrefixSpec(parts, tmp4);
+  var prev: SwiftInt := tmp5;
+  var tmp6: int := 1;
+  assert -9223372036854775808 <= tmp6 <= 9223372036854775807;
+  var tmp7: int := (count - tmp6);
+  assert -9223372036854775808 <= tmp7 <= 9223372036854775807;
+  assert 0 <= tmp7 < |parts|;
+  var tmp8: TalkPart := parts[tmp7];
+  var tmp9: SwiftInt := (tmp8).plannedSeconds;
+  var cur: SwiftInt := tmp9;
+  var tmp10: int := 1;
+  assert -9223372036854775808 <= tmp10 <= 9223372036854775807;
+  var tmp11: int := (count - tmp10);
+  assert -9223372036854775808 <= tmp11 <= 9223372036854775807;
+  var tmp12: int := 14400;
+  assert -9223372036854775808 <= tmp12 <= 9223372036854775807;
+  var tmp13: int := (tmp11 * tmp12);
+  assert -9223372036854775808 <= tmp13 <= 9223372036854775807;
+  var maxPrev: SwiftInt := tmp13;
+  var tmp14: int := 0;
+  assert -9223372036854775808 <= tmp14 <= 9223372036854775807;
+  var tmp15: bool := (prev < tmp14);
+  if !tmp15 {
+    tmp15 := (prev > maxPrev);
+  }
+  if tmp15 {
+    var tmp16: int := 0;
+    assert -9223372036854775808 <= tmp16 <= 9223372036854775807;
+    return tmp16;
+  } else {
+  }
+  var tmp17: int := (prev + cur);
+  assert -9223372036854775808 <= tmp17 <= 9223372036854775807;
+  return tmp17;
+  assert false;
+}
+
+lemma TalkPlan_plannedPrefixSpec_ensures(parts: SwiftArray<TalkPart>, count: SwiftInt)
+  requires (|parts| <= 9223372036854775807)
+  requires (-9223372036854775808 <= count <= 9223372036854775807)
+  requires (|parts| <= 100)
+  requires ((0 <= count) && (count <= |parts|))
+  requires (forall i0: int {:nowarn} :: 0 <= i0 < |parts| ==> TalkPart_isValid((parts)[i0]))
+  ensures (-9223372036854775808 <= TalkPlan_plannedPrefixSpec(parts, count) <= 9223372036854775807)
+{
+}
+
 // Swift: sumPlannedPrefix
 method TalkPlan_sumPlannedPrefix(parts: SwiftArray<TalkPart>, count: SwiftInt) returns (res0: SwiftInt)
   requires (|parts| <= 9223372036854775807)
@@ -379,6 +455,7 @@ method TalkPlan_sumPlannedPrefix(parts: SwiftArray<TalkPart>, count: SwiftInt) r
   ensures (-9223372036854775808 <= res0 <= 9223372036854775807)
   ensures (res0 >= ((count as int) * (1 as int)))
   ensures (res0 <= ((count as int) * (14400 as int)))
+  ensures (res0 == TalkPlan_plannedPrefixSpec(parts, count))
 {
   var tmp1: int := 0;
   assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
@@ -390,6 +467,7 @@ method TalkPlan_sumPlannedPrefix(parts: SwiftArray<TalkPart>, count: SwiftInt) r
     invariant ((0 <= i) && (i <= count))
     invariant (total >= ((i as int) * (1 as int)))
     invariant (total <= ((i as int) * (14400 as int)))
+    invariant (total == TalkPlan_plannedPrefixSpec(parts, i))
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant (|parts| <= 9223372036854775807)
     invariant (-9223372036854775808 <= total <= 9223372036854775807)
@@ -421,6 +499,7 @@ method TalkPlan_totalPlannedSeconds(self: TalkPlan) returns (res0: SwiftInt)
   ensures (-9223372036854775808 <= res0 <= 9223372036854775807)
   ensures (res0 >= ((|(self).parts| as int) * (1 as int)))
   ensures (res0 <= ((|(self).parts| as int) * (14400 as int)))
+  ensures (res0 == TalkPlan_plannedPrefixSpec((self).parts, |(self).parts|))
 {
   var tmp1: SwiftArray<TalkPart> := (self).parts;
   var tmp2: SwiftArray<TalkPart> := (self).parts;

@@ -149,6 +149,7 @@ public enum TimelineScheduler {
         return intervalsOverlap(a.startMinute, a.endMinute, b.startMinute, b.endMinute)
     }
 
+    //@ contract Bounds contract for activeOvenCountPrefix: for 0 <= count <= entries.count, returns an integer in 0...count.
     //@ verify
     //@ pure
     //@ opaque
@@ -167,6 +168,7 @@ public enum TimelineScheduler {
         return prev
     }
 
+    //@ contract Bounds contract for ovenStartBeforeCount: for 0 <= count <= entries.count, returns an integer in 0...count.
     //@ verify
     //@ pure
     //@ opaque
@@ -185,6 +187,7 @@ public enum TimelineScheduler {
         return prev
     }
 
+    //@ contract Bounds contract for ovenEndAfterCount: for 0 <= count <= entries.count, returns an integer in 0...count.
     //@ verify
     //@ pure
     //@ opaque
@@ -204,9 +207,10 @@ public enum TimelineScheduler {
     }
 
     /// Computes active oven count and maximum `startMinute` among active oven steps at `minute`.
+    //@ contract Returns the active oven count at minute (matching activeOvenCountPrefix) and, when count > 0, sets hasMax to true with maxStart <= minute equal to the maximum startMinute among all active oven steps at minute.
     //@ verify
     //@ ensures \result.count == activeOvenCountPrefix(entries, minute: minute, count: entries.count)
-    //@ ensures \result.count > 0 ==> (\result.hasMax && \result.maxStart <= minute && exists(k: int, 0 <= k && k < entries.count && usesOven(entries[k].step.resource) && entries[k].startMinute <= minute && minute < entries[k].endMinute && entries[k].startMinute == \result.maxStart))
+    //@ ensures \result.count > 0 ==> (\result.hasMax && \result.maxStart <= minute && exists(k: int, 0 <= k && k < entries.count && usesOven(entries[k].step.resource) && entries[k].startMinute <= minute && minute < entries[k].endMinute && entries[k].startMinute == \result.maxStart) && forall(k: int, 0 <= k && k < entries.count && usesOven(entries[k].step.resource) && entries[k].startMinute <= minute && minute < entries[k].endMinute ==> entries[k].startMinute <= \result.maxStart))
     static func ovenOccupancyWithMaxStart(
         _ entries: [ScheduledStep],
         at minute: Int
@@ -218,8 +222,9 @@ public enum TimelineScheduler {
         while i < entries.count {
             //@ invariant 0 <= i && i <= entries.count
             //@ invariant count == activeOvenCountPrefix(entries, minute: minute, count: i)
-            //@ invariant count == 0 ==> !hasMax
+            //@ invariant count == 0 ==> (!hasMax && forall(k: int, 0 <= k && k < i ==> !(usesOven(entries[k].step.resource) && entries[k].startMinute <= minute && minute < entries[k].endMinute)))
             //@ invariant count > 0 ==> (hasMax && maxStart <= minute && exists(k: int, 0 <= k && k < i && usesOven(entries[k].step.resource) && entries[k].startMinute <= minute && minute < entries[k].endMinute && entries[k].startMinute == maxStart))
+            //@ invariant count > 0 ==> forall(k: int, 0 <= k && k < i && usesOven(entries[k].step.resource) && entries[k].startMinute <= minute && minute < entries[k].endMinute ==> entries[k].startMinute <= maxStart)
             //@ decreases entries.count - i
             let e = entries[i]
             if usesOven(e.step.resource) && e.startMinute <= minute && minute < e.endMinute {
@@ -235,9 +240,10 @@ public enum TimelineScheduler {
     }
 
     /// Computes active oven count and minimum `endMinute` among active oven steps at `minute`.
+    //@ contract Returns the active oven count at minute (matching activeOvenCountPrefix) and, when count > 0, sets hasMin to true with minEnd > minute equal to the minimum endMinute among all active oven steps at minute.
     //@ verify
     //@ ensures \result.count == activeOvenCountPrefix(entries, minute: minute, count: entries.count)
-    //@ ensures \result.count > 0 ==> (\result.hasMin && \result.minEnd > minute && exists(k: int, 0 <= k && k < entries.count && usesOven(entries[k].step.resource) && entries[k].startMinute <= minute && minute < entries[k].endMinute && entries[k].endMinute == \result.minEnd))
+    //@ ensures \result.count > 0 ==> (\result.hasMin && \result.minEnd > minute && exists(k: int, 0 <= k && k < entries.count && usesOven(entries[k].step.resource) && entries[k].startMinute <= minute && minute < entries[k].endMinute && entries[k].endMinute == \result.minEnd) && forall(k: int, 0 <= k && k < entries.count && usesOven(entries[k].step.resource) && entries[k].startMinute <= minute && minute < entries[k].endMinute ==> \result.minEnd <= entries[k].endMinute))
     static func ovenOccupancyWithMinEnd(
         _ entries: [ScheduledStep],
         at minute: Int
@@ -249,8 +255,9 @@ public enum TimelineScheduler {
         while i < entries.count {
             //@ invariant 0 <= i && i <= entries.count
             //@ invariant count == activeOvenCountPrefix(entries, minute: minute, count: i)
-            //@ invariant count == 0 ==> !hasMin
+            //@ invariant count == 0 ==> (!hasMin && forall(k: int, 0 <= k && k < i ==> !(usesOven(entries[k].step.resource) && entries[k].startMinute <= minute && minute < entries[k].endMinute)))
             //@ invariant count > 0 ==> (hasMin && minEnd > minute && exists(k: int, 0 <= k && k < i && usesOven(entries[k].step.resource) && entries[k].startMinute <= minute && minute < entries[k].endMinute && entries[k].endMinute == minEnd))
+            //@ invariant count > 0 ==> forall(k: int, 0 <= k && k < i && usesOven(entries[k].step.resource) && entries[k].startMinute <= minute && minute < entries[k].endMinute ==> minEnd <= entries[k].endMinute)
             //@ decreases entries.count - i
             let e = entries[i]
             if usesOven(e.step.resource) && e.startMinute <= minute && minute < e.endMinute {
@@ -267,6 +274,7 @@ public enum TimelineScheduler {
 
     /// Finds the latest valid `endMinute <= latestEnd` for an oven step of length `duration` at `tempF`
     /// that avoids all different-temperature overlaps and satisfies `ovenRackCapacity` at every minute.
+    //@ contract Returns a valid endMinute in minBound...latestEnd for an oven step of length duration at tempF that avoids all different-temperature oven overlaps with existing steps and keeps active oven occupancy strictly below capacity at every minute in [end - duration, end).
     //@ verify
     //@ requires capacity >= 1 && duration > 0 && duration <= 1_000_000_000 && tempF > 0
     //@ requires minBound >= -2_000_000_000 && minBound <= latestEnd && latestEnd <= 1_000_000_000
@@ -339,6 +347,7 @@ public enum TimelineScheduler {
 
     /// Finds the earliest valid `startMinute >= earliestStart` for an oven step of length `duration` at `tempF`
     /// that avoids all different-temperature overlaps and satisfies `ovenRackCapacity` at every minute.
+    //@ contract Returns a valid startMinute in earliestStart...maxBound for an oven step of length duration at tempF that avoids all different-temperature oven overlaps with existing steps and keeps active oven occupancy strictly below capacity at every minute in [start, start + duration).
     //@ verify
     //@ requires capacity >= 1 && duration > 0 && duration <= 1_000_000_000 && tempF > 0
     //@ requires earliestStart >= -3_000_000_000 && earliestStart <= maxBound && maxBound <= 3_000_000_000
@@ -409,6 +418,7 @@ public enum TimelineScheduler {
         }
     }
 
+    //@ contract Sorts entries in non-decreasing order of startMinute, returning a same-length multiset permutation containing the exact same elements.
     //@ verify
     //@ ensures \result.count == entries.count
     //@ ensures perm(\result, entries)
@@ -442,8 +452,10 @@ public enum TimelineScheduler {
 
     /// Computes a backward-scheduled cooking timeline satisfying exact duration, deadline,
     /// DAG precedence, single-oven temperature exclusivity, and rack capacity at every minute.
+    //@ contract On success, builds a CookingSchedule containing every step of plan.steps (via containsStepPrefix) and only steps from plan.steps (via containsPlanStepPrefix) as pending entries with unique IDs, exact positive durations, finishing at or before targetServeMinute, respecting DAG dependencies, avoiding oven temperature conflicts, and staying within ovenRackCapacity at every minute; may throw TimelineError on invalid plan or cycle.
     //@ verify
     //@ ensures switch \result { case .success(let s): plan.ovenRackCapacity >= 1 && s.planID == plan.id && s.title == plan.title && s.targetServeMinute == plan.targetServeMinute && s.projectedServeMinute == plan.targetServeMinute && s.ovenRackCapacity == plan.ovenRackCapacity && s.entries.count == plan.steps.count; case .failure: true }
+    //@ ensures switch \result { case .success(let s): forall(i: int, 0 <= i && i < s.entries.count ==> containsPlanStepPrefix(plan.steps, step: s.entries[i].step, count: plan.steps.count)) && forall(j: int, 0 <= j && j < plan.steps.count ==> containsStepPrefix(s.entries, step: plan.steps[j], count: s.entries.count)); case .failure: true }
     //@ ensures switch \result { case .success(let s): forall(i: int, 0 <= i && i < s.entries.count ==> s.entries[i].id == s.entries[i].step.id && s.entries[i].endMinute - s.entries[i].startMinute == s.entries[i].step.durationMinutes && s.entries[i].step.durationMinutes > 0 && s.entries[i].endMinute <= plan.targetServeMinute && s.entries[i].status == .pending); case .failure: true }
     //@ ensures switch \result { case .success(let s): forall(i: int, forall(j: int, 0 <= i && i < s.entries.count && 0 <= j && j < s.entries.count && i != j ==> s.entries[i].id != s.entries[j].id)); case .failure: true }
     //@ ensures switch \result { case .success(let s): forall(i: int, forall(j: int, 0 <= i && i < s.entries.count && 0 <= j && j < s.entries.count && s.entries[i].step.dependencies.contains(s.entries[j].id) ==> s.entries[j].endMinute <= s.entries[i].startMinute)); case .failure: true }
@@ -646,8 +658,9 @@ public enum TimelineScheduler {
 
     /// Live Cooking Mode: updates a step's status (`.pending`, `.inProgress`, `.completed`)
     /// without altering any scheduled times or invariants.
+    //@ contract Updates the status of the step matching stepID to newStatus while preserving planID, title, scheduled times, metadata, and all other steps' statuses; throws unknownStep if and only if stepID is not present in schedule.entries.
     //@ verify
-    //@ ensures switch \result { case .success(let updated): updated.entries.count == schedule.entries.count && updated.projectedServeMinute == schedule.projectedServeMinute && updated.targetServeMinute == schedule.targetServeMinute && updated.ovenRackCapacity == schedule.ovenRackCapacity && forall(i: int, 0 <= i && i < schedule.entries.count ==> updated.entries[i].id == schedule.entries[i].id && updated.entries[i].step == schedule.entries[i].step && updated.entries[i].startMinute == schedule.entries[i].startMinute && updated.entries[i].endMinute == schedule.entries[i].endMinute && (updated.entries[i].id == stepID ==> updated.entries[i].status == newStatus) && (updated.entries[i].id != stepID ==> updated.entries[i].status == schedule.entries[i].status)); case .failure: true }
+    //@ ensures switch \result { case .success(let updated): exists(i: int, 0 <= i && i < schedule.entries.count && schedule.entries[i].id == stepID) && updated.planID == schedule.planID && updated.title == schedule.title && updated.entries.count == schedule.entries.count && updated.projectedServeMinute == schedule.projectedServeMinute && updated.targetServeMinute == schedule.targetServeMinute && updated.ovenRackCapacity == schedule.ovenRackCapacity && forall(i: int, 0 <= i && i < schedule.entries.count ==> updated.entries[i].id == schedule.entries[i].id && updated.entries[i].step == schedule.entries[i].step && updated.entries[i].startMinute == schedule.entries[i].startMinute && updated.entries[i].endMinute == schedule.entries[i].endMinute && (updated.entries[i].id == stepID ==> updated.entries[i].status == newStatus) && (updated.entries[i].id != stepID ==> updated.entries[i].status == schedule.entries[i].status)); case .failure(let e): e == .unknownStep && forall(i: int, 0 <= i && i < schedule.entries.count ==> schedule.entries[i].id != stepID) }
     public static func setStepStatus(
         _ schedule: CookingSchedule,
         stepID: UUID,
@@ -659,6 +672,7 @@ public enum TimelineScheduler {
         while i < schedule.entries.count {
             //@ invariant 0 <= i && i <= schedule.entries.count
             //@ invariant updated.count == i
+            //@ invariant found <==> exists(k: int, 0 <= k && k < i && schedule.entries[k].id == stepID)
             //@ invariant forall(k: int, 0 <= k && k < i ==> updated[k].id == schedule.entries[k].id && updated[k].step == schedule.entries[k].step && updated[k].startMinute == schedule.entries[k].startMinute && updated[k].endMinute == schedule.entries[k].endMinute && (updated[k].id == stepID ==> updated[k].status == newStatus) && (updated[k].id != stepID ==> updated[k].status == schedule.entries[k].status))
             //@ decreases schedule.entries.count - i
             let e = schedule.entries[i]
@@ -691,9 +705,11 @@ public enum TimelineScheduler {
         )
     }
 
+    //@ contract On success, validates schedule bounds, distinct step IDs, positive extraMinutes, and existence of a non-completed target stepID, returning base entries with only the target step's duration and endMinute extended by extraMinutes (preserving dishName, title, dependencies, resource, status, and all other entries); may throw TimelineError on invalid input.
     //@ verify
-    //@ ensures switch \result { case .success(let baseEntries): extraMinutes > 0 && extraMinutes <= 1_000_000_000 && schedule.ovenRackCapacity >= 1 && schedule.targetServeMinute >= -1_000_000_000 && schedule.targetServeMinute <= 1_000_000_000 && schedule.projectedServeMinute >= -1_000_000_000 && schedule.projectedServeMinute <= 1_000_000_000 && baseEntries.count == schedule.entries.count && baseEntries.count <= 10_000; case .failure: true }
-    //@ ensures switch \result { case .success(let baseEntries): forall(k: int, 0 <= k && k < schedule.entries.count ==> schedule.entries[k].id == schedule.entries[k].step.id && baseEntries[k].id == schedule.entries[k].id && baseEntries[k].id == baseEntries[k].step.id && baseEntries[k].status == schedule.entries[k].status && baseEntries[k].step.dependencies == schedule.entries[k].step.dependencies && baseEntries[k].step.resource == schedule.entries[k].step.resource && baseEntries[k].startMinute == schedule.entries[k].startMinute && baseEntries[k].startMinute >= -2_000_000_000 && baseEntries[k].startMinute <= schedule.projectedServeMinute && baseEntries[k].step.durationMinutes > 0 && baseEntries[k].step.durationMinutes <= 1_000_000_000 && baseEntries[k].endMinute - baseEntries[k].startMinute == baseEntries[k].step.durationMinutes && baseEntries[k].endMinute >= schedule.entries[k].endMinute && baseEntries[k].endMinute <= 2_000_000_000 && (!usesOven(baseEntries[k].step.resource) || ovenTemp(baseEntries[k].step.resource) > 0)); case .failure: true }
+    //@ ensures switch \result { case .success(let baseEntries): extraMinutes > 0 && extraMinutes <= 1_000_000_000 && schedule.ovenRackCapacity >= 1 && schedule.targetServeMinute >= -1_000_000_000 && schedule.targetServeMinute <= 1_000_000_000 && schedule.projectedServeMinute >= -1_000_000_000 && schedule.projectedServeMinute <= 1_000_000_000 && baseEntries.count == schedule.entries.count && baseEntries.count <= 10_000 && exists(t: int, 0 <= t && t < schedule.entries.count && schedule.entries[t].id == stepID && schedule.entries[t].status != .completed); case .failure: true }
+    //@ ensures switch \result { case .success(let baseEntries): forall(k: int, 0 <= k && k < schedule.entries.count ==> schedule.entries[k].id == schedule.entries[k].step.id && baseEntries[k].id == schedule.entries[k].id && baseEntries[k].id == baseEntries[k].step.id && baseEntries[k].step.dishName == schedule.entries[k].step.dishName && baseEntries[k].step.title == schedule.entries[k].step.title && baseEntries[k].status == schedule.entries[k].status && baseEntries[k].step.dependencies == schedule.entries[k].step.dependencies && baseEntries[k].step.resource == schedule.entries[k].step.resource); case .failure: true }
+    //@ ensures switch \result { case .success(let baseEntries): forall(k: int, 0 <= k && k < schedule.entries.count ==> baseEntries[k].startMinute == schedule.entries[k].startMinute && baseEntries[k].startMinute >= -2_000_000_000 && baseEntries[k].startMinute <= schedule.projectedServeMinute && baseEntries[k].step.durationMinutes > 0 && baseEntries[k].step.durationMinutes <= 1_000_000_000 && baseEntries[k].endMinute - baseEntries[k].startMinute == baseEntries[k].step.durationMinutes && baseEntries[k].endMinute >= schedule.entries[k].endMinute && baseEntries[k].endMinute <= 2_000_000_000 && (!usesOven(baseEntries[k].step.resource) || ovenTemp(baseEntries[k].step.resource) > 0)); case .failure: true }
     //@ ensures switch \result { case .success(let baseEntries): forall(a: int, forall(b: int, 0 <= a && a < schedule.entries.count && 0 <= b && b < schedule.entries.count && a != b ==> schedule.entries[a].id != schedule.entries[b].id && baseEntries[a].id != baseEntries[b].id)); case .failure: true }
     //@ ensures switch \result { case .success(let baseEntries): forall(k: int, 0 <= k && k < schedule.entries.count ==> (schedule.entries[k].id == stepID ==> schedule.entries[k].status != .completed && baseEntries[k].endMinute == schedule.entries[k].endMinute + extraMinutes && baseEntries[k].step.durationMinutes == schedule.entries[k].step.durationMinutes + extraMinutes) && (schedule.entries[k].id != stepID ==> baseEntries[k] == schedule.entries[k])); case .failure: true }
     private static func delayValidateAndBuildBase(
@@ -770,7 +786,8 @@ public enum TimelineScheduler {
         var bi = 0
         while bi < n {
             //@ invariant 0 <= bi && bi <= n && baseEntries.count == bi
-            //@ invariant forall(k: int, 0 <= k && k < bi ==> baseEntries[k].id == schedule.entries[k].id && baseEntries[k].id == baseEntries[k].step.id && baseEntries[k].status == schedule.entries[k].status && baseEntries[k].step.dependencies == schedule.entries[k].step.dependencies && baseEntries[k].step.resource == schedule.entries[k].step.resource && baseEntries[k].startMinute == schedule.entries[k].startMinute && baseEntries[k].startMinute >= -2_000_000_000 && baseEntries[k].startMinute <= schedule.projectedServeMinute && baseEntries[k].step.durationMinutes > 0 && baseEntries[k].step.durationMinutes <= 1_000_000_000 && baseEntries[k].endMinute - baseEntries[k].startMinute == baseEntries[k].step.durationMinutes && baseEntries[k].endMinute >= schedule.entries[k].endMinute && baseEntries[k].endMinute <= 2_000_000_000 && (!usesOven(baseEntries[k].step.resource) || ovenTemp(baseEntries[k].step.resource) > 0))
+            //@ invariant forall(k: int, 0 <= k && k < bi ==> baseEntries[k].id == schedule.entries[k].id && baseEntries[k].id == baseEntries[k].step.id && baseEntries[k].step.dishName == schedule.entries[k].step.dishName && baseEntries[k].step.title == schedule.entries[k].step.title && baseEntries[k].status == schedule.entries[k].status && baseEntries[k].step.dependencies == schedule.entries[k].step.dependencies && baseEntries[k].step.resource == schedule.entries[k].step.resource)
+            //@ invariant forall(k: int, 0 <= k && k < bi ==> baseEntries[k].startMinute == schedule.entries[k].startMinute && baseEntries[k].startMinute >= -2_000_000_000 && baseEntries[k].startMinute <= schedule.projectedServeMinute && baseEntries[k].step.durationMinutes > 0 && baseEntries[k].step.durationMinutes <= 1_000_000_000 && baseEntries[k].endMinute - baseEntries[k].startMinute == baseEntries[k].step.durationMinutes && baseEntries[k].endMinute >= schedule.entries[k].endMinute && baseEntries[k].endMinute <= 2_000_000_000 && (!usesOven(baseEntries[k].step.resource) || ovenTemp(baseEntries[k].step.resource) > 0))
             //@ invariant forall(k: int, 0 <= k && k < bi ==> (schedule.entries[k].id == stepID ==> baseEntries[k].endMinute == schedule.entries[k].endMinute + extraMinutes && baseEntries[k].step.durationMinutes == schedule.entries[k].step.durationMinutes + extraMinutes) && (schedule.entries[k].id != stepID ==> baseEntries[k] == schedule.entries[k]))
             //@ decreases n - bi
             let e = schedule.entries[bi]
@@ -804,8 +821,9 @@ public enum TimelineScheduler {
         return baseEntries
     }
 
+    //@ contract On success, computes a forward topological permutation of indices 0..<baseEntries.count where every dependency present in baseEntries appears earlier than its dependent; may throw dependencyCycle if a cycle exists.
     //@ verify
-    //@ ensures switch \result { case .success(let fwdTopo): fwdTopo.count == baseEntries.count && forall(k: int, 0 <= k && k < fwdTopo.count ==> 0 <= fwdTopo[k] && fwdTopo[k] < baseEntries.count) && forall(a: int, forall(b: int, 0 <= a && a < fwdTopo.count && 0 <= b && b < fwdTopo.count && a != b ==> fwdTopo[a] != fwdTopo[b])); case .failure: true }
+    //@ ensures switch \result { case .success(let fwdTopo): fwdTopo.count == baseEntries.count && forall(k: int, 0 <= k && k < fwdTopo.count ==> 0 <= fwdTopo[k] && fwdTopo[k] < baseEntries.count) && forall(a: int, forall(b: int, 0 <= a && a < fwdTopo.count && 0 <= b && b < fwdTopo.count && a != b ==> fwdTopo[a] != fwdTopo[b])) && forall(a: int, forall(b: int, 0 <= a && a < fwdTopo.count && 0 <= b && b < fwdTopo.count && baseEntries[fwdTopo[a]].step.dependencies.contains(baseEntries[fwdTopo[b]].id) ==> b < a)); case .failure(let e): e == .dependencyCycle }
     private static func delayComputeForwardTopo(
         _ baseEntries: [ScheduledStep]
     ) throws(TimelineError) -> [Int] {
@@ -825,18 +843,21 @@ public enum TimelineScheduler {
             //@ invariant forall(k: int, 0 <= k && k < fwdTopo.count ==> 0 <= fwdTopo[k] && fwdTopo[k] < n && isPlacedTopo[fwdTopo[k]])
             //@ invariant forall(k: int, 0 <= k && k < n ==> (isPlacedTopo[k] <==> exists(p: int, 0 <= p && p < fwdTopo.count && fwdTopo[p] == k)))
             //@ invariant forall(a: int, forall(b: int, 0 <= a && a < fwdTopo.count && 0 <= b && b < fwdTopo.count && a != b ==> fwdTopo[a] != fwdTopo[b]))
+            //@ invariant forall(a: int, forall(b: int, 0 <= a && a < fwdTopo.count && 0 <= b && b < fwdTopo.count && baseEntries[fwdTopo[a]].step.dependencies.contains(baseEntries[fwdTopo[b]].id) ==> b < a))
+            //@ invariant forall(u: int, forall(v: int, 0 <= u && u < n && 0 <= v && v < n && isPlacedTopo[u] && !isPlacedTopo[v] ==> !baseEntries[u].step.dependencies.contains(baseEntries[v].id)))
             //@ decreases n - fwdTopo.count
             var chosen = -1
             var cand = 0
             while cand < n {
                 //@ invariant 0 <= cand && cand <= n
-                //@ invariant chosen == -1 || (0 <= chosen && chosen < cand && !isPlacedTopo[chosen])
+                //@ invariant chosen == -1 || (0 <= chosen && chosen < cand && !isPlacedTopo[chosen] && forall(v: int, 0 <= v && v < n && !isPlacedTopo[v] ==> !baseEntries[chosen].step.dependencies.contains(baseEntries[v].id)))
                 //@ decreases n - cand
                 if !isPlacedTopo[cand] {
                     var hasUnplacedDep = false
                     var depIdx = 0
                     while depIdx < n {
                         //@ invariant 0 <= depIdx && depIdx <= n
+                        //@ invariant !hasUnplacedDep ==> forall(v: int, 0 <= v && v < depIdx && !isPlacedTopo[v] ==> !baseEntries[cand].step.dependencies.contains(baseEntries[v].id))
                         //@ decreases n - depIdx
                         if !isPlacedTopo[depIdx] && baseEntries[cand].step.dependencies.contains(baseEntries[depIdx].id) {
                             hasUnplacedDep = true
@@ -860,6 +881,7 @@ public enum TimelineScheduler {
         return fwdTopo
     }
 
+    //@ contract Returns true if and only if some entry in the first count elements of entries has id equal to id.
     //@ verify
     //@ pure
     //@ opaque
@@ -876,15 +898,50 @@ public enum TimelineScheduler {
         return containsStepIDPrefix(entries, id: id, count: count - 1)
     }
 
+    //@ contract Returns true if and only if some entry in the first count elements of entries has step equal to step.
+    //@ verify
+    //@ pure
+    //@ opaque
+    //@ requires 0 <= count && count <= entries.count
+    //@ ensures \result <==> exists(i: int, 0 <= i && i < count && entries[i].step == step)
+    //@ decreases count
+    public static func containsStepPrefix(_ entries: [ScheduledStep], step: CookingStep, count: Int) -> Bool {
+        if count == 0 {
+            return false
+        }
+        if entries[count - 1].step == step {
+            return true
+        }
+        return containsStepPrefix(entries, step: step, count: count - 1)
+    }
+
+    //@ contract Returns true if and only if some element in the first count elements of steps equals step.
+    //@ verify
+    //@ pure
+    //@ opaque
+    //@ requires 0 <= count && count <= steps.count
+    //@ ensures \result <==> exists(i: int, 0 <= i && i < count && steps[i] == step)
+    //@ decreases count
+    public static func containsPlanStepPrefix(_ steps: [CookingStep], step: CookingStep, count: Int) -> Bool {
+        if count == 0 {
+            return false
+        }
+        if steps[count - 1] == step {
+            return true
+        }
+        return containsPlanStepPrefix(steps, step: step, count: count - 1)
+    }
+
+    //@ contract On success, collects every non-pending (completed/inProgress) step from baseEntries into placed (in strictly increasing sourceIndices order, with maxEnd >= initialMaxEnd and >= every placed endMinute) while verifying no temperature conflicts and oven occupancy <= capacity; throws delayConflictsWithActiveStep on conflict.
     //@ verify
     //@ requires capacity >= 1
     //@ requires initialMaxEnd >= -1_000_000_000 && initialMaxEnd <= 1_000_000_000
     //@ requires forall(k: int, 0 <= k && k < baseEntries.count ==> baseEntries[k].id == baseEntries[k].step.id && baseEntries[k].step.durationMinutes > 0 && baseEntries[k].endMinute - baseEntries[k].startMinute == baseEntries[k].step.durationMinutes && baseEntries[k].endMinute <= 2_000_000_000 && (!usesOven(baseEntries[k].step.resource) || ovenTemp(baseEntries[k].step.resource) > 0))
     //@ requires forall(a: int, forall(b: int, 0 <= a && a < baseEntries.count && 0 <= b && b < baseEntries.count && a != b ==> baseEntries[a].id != baseEntries[b].id))
-    //@ ensures switch \result { case .success(let out): out.placed.count <= baseEntries.count && out.sourceIndices.count == out.placed.count && out.maxEnd >= initialMaxEnd && out.maxEnd <= 2_000_000_000; case .failure: true }
+    //@ ensures switch \result { case .success(let out): out.placed.count <= baseEntries.count && out.sourceIndices.count == out.placed.count && out.maxEnd >= initialMaxEnd && out.maxEnd <= 2_000_000_000; case .failure(let e): e == .delayConflictsWithActiveStep }
     //@ ensures switch \result { case .success(let out): forall(a: int, 0 <= a && a < out.placed.count ==> out.placed[a].id == out.placed[a].step.id && out.placed[a].step.durationMinutes > 0 && out.placed[a].endMinute - out.placed[a].startMinute == out.placed[a].step.durationMinutes && out.placed[a].endMinute <= out.maxEnd && out.placed[a].status != .pending); case .failure: true }
     //@ ensures switch \result { case .success(let out): forall(a: int, forall(b: int, 0 <= a && a < out.placed.count && 0 <= b && b < out.placed.count && a != b ==> out.placed[a].id != out.placed[b].id && !hasTemperatureConflict(out.placed[a], out.placed[b]))); case .failure: true }
-    //@ ensures switch \result { case .success(let out): forall(p: int, 0 <= p && p < out.placed.count ==> 0 <= out.sourceIndices[p] && out.sourceIndices[p] < baseEntries.count && baseEntries[out.sourceIndices[p]].status != .pending && out.placed[p] == baseEntries[out.sourceIndices[p]]); case .failure: true }
+    //@ ensures switch \result { case .success(let out): forall(p: int, 0 <= p && p < out.placed.count ==> 0 <= out.sourceIndices[p] && out.sourceIndices[p] < baseEntries.count && baseEntries[out.sourceIndices[p]].status != .pending && out.placed[p] == baseEntries[out.sourceIndices[p]]) && forall(p: int, 0 <= p && p + 1 < out.sourceIndices.count ==> out.sourceIndices[p] < out.sourceIndices[p + 1]) && forall(k: int, 0 <= k && k < baseEntries.count && baseEntries[k].status != .pending ==> exists(p: int, 0 <= p && p < out.placed.count && out.sourceIndices[p] == k)); case .failure: true }
     //@ ensures switch \result { case .success(let out): forall(t: int, -9_223_372_036_854_775_808 <= t && t <= 9_223_372_036_854_775_807 ==> activeOvenCountPrefix(out.placed, minute: t, count: out.placed.count) <= capacity); case .failure: true }
     private static func delayPlaceFixedSteps(
         _ baseEntries: [ScheduledStep],
@@ -902,6 +959,8 @@ public enum TimelineScheduler {
             //@ invariant forall(a: int, 0 <= a && a < placed.count ==> placed[a].id == placed[a].step.id && placed[a].step.durationMinutes > 0 && placed[a].endMinute - placed[a].startMinute == placed[a].step.durationMinutes && placed[a].endMinute <= maxEndSoFar && placed[a].status != .pending)
             //@ invariant forall(a: int, forall(b: int, 0 <= a && a < placed.count && 0 <= b && b < placed.count && a != b ==> placed[a].id != placed[b].id && !hasTemperatureConflict(placed[a], placed[b])))
             //@ invariant forall(p: int, 0 <= p && p < placed.count ==> 0 <= sourceIndices[p] && sourceIndices[p] < fi && baseEntries[sourceIndices[p]].status != .pending && placed[p] == baseEntries[sourceIndices[p]])
+            //@ invariant forall(p: int, 0 <= p && p + 1 < sourceIndices.count ==> sourceIndices[p] < sourceIndices[p + 1])
+            //@ invariant forall(k: int, 0 <= k && k < fi && baseEntries[k].status != .pending ==> exists(p: int, 0 <= p && p < placed.count && sourceIndices[p] == k))
             //@ invariant forall(t: int, -9_223_372_036_854_775_808 <= t && t <= 9_223_372_036_854_775_807 ==> activeOvenCountPrefix(placed, minute: t, count: placed.count) <= capacity)
             //@ decreases n - fi
             let entry = baseEntries[fi]
@@ -953,8 +1012,9 @@ public enum TimelineScheduler {
     /// - already-started in-progress steps (unchanged `startMinute`, non-delayed steps unmoved),
     /// - exact durations, DAG precedence, single-oven temperature & rack capacity at every minute,
     /// - monotonic `projectedServeMinute >= schedule.projectedServeMinute`.
+    //@ contract On success, delays an existing non-completed target stepID by extraMinutes > 0 (extending its duration by extraMinutes while keeping every other step's duration, dependencies, resource, and metadata identical) and ripple-shifts pending steps forward while keeping completed and non-delayed inProgress steps unmoved, preserving all step IDs and statuses, DAG precedence, oven temperature/rack constraints, and monotonic projectedServeMinute; may throw TimelineError on invalid input or conflict.
     //@ verify
-    //@ ensures switch \result { case .success(let s): extraMinutes > 0 && s.entries.count == schedule.entries.count && s.ovenRackCapacity == schedule.ovenRackCapacity && s.targetServeMinute == schedule.targetServeMinute && s.projectedServeMinute >= schedule.projectedServeMinute && s.projectedServeMinute >= s.targetServeMinute; case .failure: true }
+    //@ ensures switch \result { case .success(let s): extraMinutes > 0 && exists(t: int, 0 <= t && t < schedule.entries.count && schedule.entries[t].id == stepID && schedule.entries[t].status != .completed) && s.entries.count == schedule.entries.count && s.ovenRackCapacity == schedule.ovenRackCapacity && s.targetServeMinute == schedule.targetServeMinute && s.projectedServeMinute >= schedule.projectedServeMinute && s.projectedServeMinute >= s.targetServeMinute; case .failure: true }
     //@ ensures switch \result { case .success(let s): forall(i: int, 0 <= i && i < s.entries.count ==> s.entries[i].id == s.entries[i].step.id && s.entries[i].endMinute - s.entries[i].startMinute == s.entries[i].step.durationMinutes && s.entries[i].step.durationMinutes > 0 && s.entries[i].endMinute <= s.projectedServeMinute); case .failure: true }
     //@ ensures switch \result { case .success(let s): forall(i: int, forall(j: int, 0 <= i && i < s.entries.count && 0 <= j && j < s.entries.count && i != j ==> s.entries[i].id != s.entries[j].id)); case .failure: true }
     //@ ensures switch \result { case .success(let s): forall(i: int, forall(j: int, 0 <= i && i < s.entries.count && 0 <= j && j < s.entries.count && s.entries[i].step.dependencies.contains(s.entries[j].id) ==> s.entries[j].endMinute <= s.entries[i].startMinute)); case .failure: true }
@@ -962,6 +1022,7 @@ public enum TimelineScheduler {
     //@ ensures switch \result { case .success(let s): forall(t: int, -9_223_372_036_854_775_808 <= t && t <= 9_223_372_036_854_775_807 ==> activeOvenCountPrefix(s.entries, minute: t, count: s.entries.count) <= schedule.ovenRackCapacity); case .failure: true }
     //@ ensures switch \result { case .success(let s): forall(a: int, 0 <= a && a < schedule.entries.count ==> containsStepIDPrefix(s.entries, id: schedule.entries[a].id, count: s.entries.count)); case .failure: true }
     //@ ensures switch \result { case .success(let s): forall(a: int, forall(b: int, 0 <= a && a < schedule.entries.count && 0 <= b && b < s.entries.count && s.entries[b].id == schedule.entries[a].id ==> s.entries[b].status == schedule.entries[a].status && s.entries[b].startMinute >= schedule.entries[a].startMinute && s.entries[b].endMinute >= schedule.entries[a].endMinute && (schedule.entries[a].status == .completed ==> s.entries[b].startMinute == schedule.entries[a].startMinute && s.entries[b].endMinute == schedule.entries[a].endMinute) && (schedule.entries[a].status == .inProgress && schedule.entries[a].id != stepID ==> s.entries[b].startMinute == schedule.entries[a].startMinute && s.entries[b].endMinute == schedule.entries[a].endMinute) && (schedule.entries[a].status == .inProgress && schedule.entries[a].id == stepID ==> s.entries[b].startMinute == schedule.entries[a].startMinute && s.entries[b].endMinute == schedule.entries[a].endMinute + extraMinutes))); case .failure: true }
+    //@ ensures switch \result { case .success(let s): forall(a: int, forall(b: int, 0 <= a && a < schedule.entries.count && 0 <= b && b < s.entries.count && s.entries[b].id == schedule.entries[a].id ==> s.entries[b].step.dependencies == schedule.entries[a].step.dependencies && s.entries[b].step.resource == schedule.entries[a].step.resource && s.entries[b].step.dishName == schedule.entries[a].step.dishName && s.entries[b].step.title == schedule.entries[a].step.title && (schedule.entries[a].id == stepID ==> s.entries[b].step.durationMinutes == schedule.entries[a].step.durationMinutes + extraMinutes) && (schedule.entries[a].id != stepID ==> s.entries[b].step.durationMinutes == schedule.entries[a].step.durationMinutes))); case .failure: true }
     public static func delayStep(
         _ schedule: CookingSchedule,
         stepID: UUID,
@@ -995,7 +1056,7 @@ public enum TimelineScheduler {
             //@ invariant maxEndSoFar >= schedule.targetServeMinute && maxEndSoFar >= schedule.projectedServeMinute && maxEndSoFar <= 3_000_000_000
             //@ invariant forall(a: int, 0 <= a && a < placed.count ==> placed[a].id == placed[a].step.id && placed[a].step.durationMinutes > 0 && placed[a].endMinute - placed[a].startMinute == placed[a].step.durationMinutes && placed[a].endMinute <= maxEndSoFar)
             //@ invariant forall(a: int, forall(b: int, 0 <= a && a < placed.count && 0 <= b && b < placed.count && a != b ==> placed[a].id != placed[b].id && !hasTemperatureConflict(placed[a], placed[b])))
-            //@ invariant forall(p: int, 0 <= p && p < placed.count ==> 0 <= placedIndices[p] && placedIndices[p] < n && placed[p].id == baseEntries[placedIndices[p]].id && placed[p].status == baseEntries[placedIndices[p]].status && placed[p].startMinute >= baseEntries[placedIndices[p]].startMinute && placed[p].endMinute >= baseEntries[placedIndices[p]].endMinute && (baseEntries[placedIndices[p]].status != .pending ==> placed[p] == baseEntries[placedIndices[p]]) && (baseEntries[placedIndices[p]].status == .pending ==> 0 <= placedTopoPos[p] && placedTopoPos[p] < mi && fwdTopo[placedTopoPos[p]] == placedIndices[p]))
+            //@ invariant forall(p: int, 0 <= p && p < placed.count ==> 0 <= placedIndices[p] && placedIndices[p] < n && placed[p].id == baseEntries[placedIndices[p]].id && placed[p].step == baseEntries[placedIndices[p]].step && placed[p].status == baseEntries[placedIndices[p]].status && placed[p].startMinute >= baseEntries[placedIndices[p]].startMinute && placed[p].endMinute >= baseEntries[placedIndices[p]].endMinute && (baseEntries[placedIndices[p]].status != .pending ==> placed[p] == baseEntries[placedIndices[p]]) && (baseEntries[placedIndices[p]].status == .pending ==> 0 <= placedTopoPos[p] && placedTopoPos[p] < mi && fwdTopo[placedTopoPos[p]] == placedIndices[p]))
             //@ invariant forall(t: int, -9_223_372_036_854_775_808 <= t && t <= 9_223_372_036_854_775_807 ==> activeOvenCountPrefix(placed, minute: t, count: placed.count) <= schedule.ovenRackCapacity)
             //@ decreases n - mi
             let idx = fwdTopo[mi]
@@ -1089,6 +1150,7 @@ public enum TimelineScheduler {
     }
 
     /// Exact floor-division time decomposition supporting previous-day negative minutes.
+    //@ contract Decomposes minute in [-2_000_000_000, 2_000_000_000] into (dayOffset, hour24, minuteOfHour) with 0 <= hour24 < 24, 0 <= minuteOfHour < 60, and dayOffset*1440 + hour24*60 + minuteOfHour == minute.
     //@ verify
     //@ pure
     //@ requires minute >= -2_000_000_000 && minute <= 2_000_000_000

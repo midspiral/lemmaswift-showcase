@@ -42,6 +42,7 @@ public func isAsciiUpper(_ c: Character) -> Bool {
   return CellRef.columnIndex(c) != nil
 }
 
+//@ contract Attempts to tokenize a formula string of length <= 256; if it succeeds, produces at most input.count tokens (may throw SheetError on invalid input).
 //@ verify
 //@ requires input.count <= 256
 //@ ensures switch \result { case .success(let toks): toks.count <= input.count; case .failure: true }
@@ -182,6 +183,7 @@ public func tokenToCmpOp(_ tok: Token) -> CmpOp? {
   }
 }
 
+//@ contract Progress contract for additive parsing: given bounded tokens, pos, and fuel, if parsing succeeds then node.nextPos strictly advances past pos and stays within tokens.count (may throw SheetError on failure).
 //@ verify
 //@ requires 0 <= pos && pos <= tokens.count
 //@ requires tokens.count <= 256
@@ -215,6 +217,7 @@ public func parseAddSub(_ tokens: [Token], at pos: Int, fuel: Int) throws(SheetE
   return ParsedNode(expr: expr, nextPos: cur)
 }
 
+//@ contract Progress contract for multiplicative parsing: given bounded tokens, pos, and fuel, if parsing succeeds then node.nextPos strictly advances past pos and stays within tokens.count (may throw SheetError on failure).
 //@ verify
 //@ requires 0 <= pos && pos <= tokens.count
 //@ requires tokens.count <= 256
@@ -248,6 +251,7 @@ public func parseMulDiv(_ tokens: [Token], at pos: Int, fuel: Int) throws(SheetE
   return ParsedNode(expr: expr, nextPos: cur)
 }
 
+//@ contract Progress contract for unary parsing: given bounded tokens, pos, and fuel, if parsing succeeds then node.nextPos strictly advances past pos and stays within tokens.count (may throw SheetError on failure).
 //@ verify
 //@ requires 0 <= pos && pos <= tokens.count
 //@ requires tokens.count <= 256
@@ -265,6 +269,7 @@ public func parseUnary(_ tokens: [Token], at pos: Int, fuel: Int) throws(SheetEr
   return try parsePrimary(tokens, at: pos, fuel: fuel)
 }
 
+//@ contract Progress contract for primary parsing: given bounded tokens, pos, and fuel, if parsing succeeds then node.nextPos strictly advances past pos and stays within tokens.count (may throw SheetError on failure).
 //@ verify
 //@ requires 0 <= pos && pos <= tokens.count
 //@ requires tokens.count <= 256

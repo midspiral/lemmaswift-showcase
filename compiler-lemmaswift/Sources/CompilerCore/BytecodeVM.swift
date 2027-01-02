@@ -73,16 +73,21 @@ public func compile(_ expr: Expr) -> [OpCode] {
   }
 }
 
+//@ contract Compiles an expression after constant-folding it, returning compile(expr.constantFold()).
 //@ verify
 //@ pure
+//@ ensures \result == compile(expr.constantFold())
 public func compileOptimized(_ expr: Expr) -> [OpCode] {
   compile(expr.constantFold())
 }
 
 // Small-step VM semantics: executes one instruction at `state.pc`.
 // Returns `nil` on any out-of-bounds pc or stack/env underflow.
+//@ contract Out-of-bounds guard contract for stepVM: returns nil whenever state.pc is outside 0..<program.count, and whenever it returns a non-nil next VMState, state.pc was in bounds 0..<program.count (may also return nil on stack/env underflow).
 //@ verify
 //@ pure
+//@ ensures (state.pc < 0 || state.pc >= program.count) ==> \result == nil
+//@ ensures switch \result { case .some: 0 <= state.pc && state.pc < program.count; case .none: true }
 public func stepVM(program: [OpCode], state: VMState) -> VMState? {
   if state.pc < 0 || state.pc >= program.count {
     return nil
@@ -167,9 +172,13 @@ public func stepVM(program: [OpCode], state: VMState) -> VMState? {
 }
 
 // Multi-step bounded VM executor.
+//@ contract Base-case contract for execVM with non-negative fuel: returns state immediately when state.pc == program.count, returns nil when state.pc != program.count and fuel == 0, and otherwise steps once via stepVM and recurses with fuel - 1 (returning nil if stepVM returns nil).
 //@ verify
 //@ pure
 //@ requires fuel >= 0
+//@ ensures state.pc == program.count ==> \result == state
+//@ ensures (state.pc != program.count && fuel == 0) ==> \result == nil
+//@ ensures switch stepVM(program: program, state: state) { case .some(let next): (state.pc != program.count && fuel > 0) ==> \result == execVM(program: program, state: next, fuel: fuel - 1); case .none: (state.pc != program.count && fuel > 0) ==> \result == nil }
 //@ decreases fuel
 public func execVM(program: [OpCode], state: VMState, fuel: Int) -> VMState? {
   if state.pc == program.count {
@@ -187,9 +196,11 @@ public func execVM(program: [OpCode], state: VMState, fuel: Int) -> VMState? {
 
 // Top-level VM entry point: returns the final result iff execution halts cleanly
 // at `pc == program.count` with a single value on the stack.
+//@ contract Runs program from initial VMState(pc: 0, stack: [], env: env, envStack: []) with non-negative fuel via execVM, returning the sole stack element if and only if execVM halts at pc == program.count with stack.count == 1, and nil otherwise.
 //@ verify
 //@ pure
 //@ requires fuel >= 0
+//@ ensures switch execVM(program: program, state: VMState(pc: 0, stack: [], env: env, envStack: []), fuel: fuel) { case .some(let s): (s.pc == program.count && s.stack.count == 1) ? (\result == s.stack[0]) : (\result == nil); case .none: \result == nil }
 public func runVM(program: [OpCode], env: [String: Int], fuel: Int) -> Int? {
   let initial = VMState(pc: 0, stack: [], env: env, envStack: [])
   if let finalState = execVM(program: program, state: initial, fuel: fuel) {

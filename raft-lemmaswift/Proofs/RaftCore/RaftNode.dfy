@@ -77,6 +77,13 @@ by method {
   assert false;
 }
 
+lemma NodeState_startElection_ensures(self: NodeState)
+  requires (((((self).clusterSize > 0) && (0 <= (self).id)) && ((self).id < (self).clusterSize)) && ((self).currentTerm >= 0))
+  ensures ((((((((((NodeState_startElection(self)).0).id == (self).id) && (((NodeState_startElection(self)).0).clusterSize == (self).clusterSize)) && (((NodeState_startElection(self)).0).currentTerm == ((self).currentTerm + 1))) && (((NodeState_startElection(self)).0).votedFor == Some((self).id))) && (((NodeState_startElection(self)).0).votesGranted == {(self).id})) && (((NodeState_startElection(self)).0).role == (if (1 >= NodeState_quorumSize(self)) then leader() else candidate()))) && (((NodeState_startElection(self)).0).log == (self).log)) && (((NodeState_startElection(self)).0).commitIndex == (self).commitIndex))
+  ensures ((NodeState_startElection(self)).1 == broadcastPackets((self).id, (self).clusterSize, 0, requestVote(((self).currentTerm + 1), (self).id, NodeState_lastLogIndex(self), NodeState_lastLogTerm(self))))
+{
+}
+
 // Swift: handleRequestVote
 function NodeState_handleRequestVote(self: NodeState, sender: int, term: int, candidateId: int, candidateLastIndex: int, candidateLastTerm: int): (NodeState, seq<Packet>)
   requires (((((self).clusterSize > 0) && (0 <= (self).id)) && ((self).id < (self).clusterSize)) && ((self).currentTerm >= 0))
@@ -251,6 +258,15 @@ by method {
   assert false;
 }
 
+lemma NodeState_handleRequestVoteReply_ensures(self: NodeState, term: int, voterId: int, granted: bool)
+  requires (((((self).clusterSize > 0) && (0 <= (self).id)) && ((self).id < (self).clusterSize)) && ((self).currentTerm >= 0))
+  ensures ((((((|(NodeState_handleRequestVoteReply(self, term, voterId, granted)).1| == 0) && (((NodeState_handleRequestVoteReply(self, term, voterId, granted)).0).id == (self).id)) && (((NodeState_handleRequestVoteReply(self, term, voterId, granted)).0).clusterSize == (self).clusterSize)) && (((NodeState_handleRequestVoteReply(self, term, voterId, granted)).0).log == (self).log)) && (((NodeState_handleRequestVoteReply(self, term, voterId, granted)).0).commitIndex == (self).commitIndex)) && (((NodeState_handleRequestVoteReply(self, term, voterId, granted)).0).currentTerm >= (self).currentTerm))
+  ensures ((!(term > (self).currentTerm)) || ((((((NodeState_handleRequestVoteReply(self, term, voterId, granted)).0).currentTerm == term) && (((NodeState_handleRequestVoteReply(self, term, voterId, granted)).0).role == follower())) && (!(((NodeState_handleRequestVoteReply(self, term, voterId, granted)).0).votedFor).Some?)) && (|((NodeState_handleRequestVoteReply(self, term, voterId, granted)).0).votesGranted| == 0)))
+  ensures ((!((term < (self).currentTerm) || ((term == (self).currentTerm) && (((((self).role != candidate()) || (!granted)) || (voterId < 0)) || (voterId >= (self).clusterSize))))) || ((NodeState_handleRequestVoteReply(self, term, voterId, granted)).0 == self))
+  ensures ((!(((((term == (self).currentTerm) && ((self).role == candidate())) && granted) && (0 <= voterId)) && (voterId < (self).clusterSize))) || ((((((NodeState_handleRequestVoteReply(self, term, voterId, granted)).0).currentTerm == (self).currentTerm) && (((NodeState_handleRequestVoteReply(self, term, voterId, granted)).0).votedFor == (self).votedFor)) && (((NodeState_handleRequestVoteReply(self, term, voterId, granted)).0).votesGranted == ((self).votesGranted + {voterId}))) && (((NodeState_handleRequestVoteReply(self, term, voterId, granted)).0).role == (if (|((self).votesGranted + {voterId})| >= NodeState_quorumSize(self)) then leader() else candidate()))))
+{
+}
+
 // Swift: clientAppend
 function NodeState_clientAppend(self: NodeState, command: SwiftText): (NodeState, seq<Packet>)
   requires (((((self).clusterSize > 0) && (0 <= (self).id)) && ((self).id < (self).clusterSize)) && ((self).currentTerm >= 0))
@@ -300,6 +316,13 @@ by method {
   var tmp29: (NodeState, seq<Packet>) := (nextState, packets);
   return tmp29;
   assert false;
+}
+
+lemma NodeState_clientAppend_ensures(self: NodeState, command: SwiftText)
+  requires (((((self).clusterSize > 0) && (0 <= (self).id)) && ((self).id < (self).clusterSize)) && ((self).currentTerm >= 0))
+  ensures ((!((self).role != leader())) || (((NodeState_clientAppend(self, command)).0 == self) && (|(NodeState_clientAppend(self, command)).1| == 0)))
+  ensures ((!((self).role == leader())) || (((((((((((NodeState_clientAppend(self, command)).0).id == (self).id) && (((NodeState_clientAppend(self, command)).0).clusterSize == (self).clusterSize)) && (((NodeState_clientAppend(self, command)).0).currentTerm == (self).currentTerm)) && (((NodeState_clientAppend(self, command)).0).votedFor == (self).votedFor)) && (((NodeState_clientAppend(self, command)).0).role == leader())) && (((NodeState_clientAppend(self, command)).0).votesGranted == (self).votesGranted)) && (((NodeState_clientAppend(self, command)).0).commitIndex == (self).commitIndex)) && (((NodeState_clientAppend(self, command)).0).log == ((self).log + [MakeLogEntry((self).currentTerm, command)]))) && ((NodeState_clientAppend(self, command)).1 == broadcastPackets((self).id, (self).clusterSize, 0, appendEntries((self).currentTerm, (self).id, NodeState_lastLogIndex(self), NodeState_lastLogTerm(self), Some(MakeLogEntry((self).currentTerm, command)), (self).commitIndex)))))
+{
 }
 
 // Swift: handleAppendEntries
@@ -471,6 +494,14 @@ by method {
   var tmp13: (NodeState, seq<Packet>) := (self, tmp12);
   return tmp13;
   assert false;
+}
+
+lemma NodeState_handleAppendEntriesReply_ensures(self: NodeState, term: int)
+  requires (((((self).clusterSize > 0) && (0 <= (self).id)) && ((self).id < (self).clusterSize)) && ((self).currentTerm >= 0))
+  ensures (|(NodeState_handleAppendEntriesReply(self, term)).1| == 0)
+  ensures ((!(term > (self).currentTerm)) || ((((((((((NodeState_handleAppendEntriesReply(self, term)).0).id == (self).id) && (((NodeState_handleAppendEntriesReply(self, term)).0).clusterSize == (self).clusterSize)) && (((NodeState_handleAppendEntriesReply(self, term)).0).currentTerm == term)) && (!(((NodeState_handleAppendEntriesReply(self, term)).0).votedFor).Some?)) && (((NodeState_handleAppendEntriesReply(self, term)).0).role == follower())) && (|((NodeState_handleAppendEntriesReply(self, term)).0).votesGranted| == 0)) && (((NodeState_handleAppendEntriesReply(self, term)).0).log == (self).log)) && (((NodeState_handleAppendEntriesReply(self, term)).0).commitIndex == (self).commitIndex)))
+  ensures ((!(term <= (self).currentTerm)) || ((NodeState_handleAppendEntriesReply(self, term)).0 == self))
+{
 }
 
 // Swift: step

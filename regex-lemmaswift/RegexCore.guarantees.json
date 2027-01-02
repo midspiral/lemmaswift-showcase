@@ -1,0 +1,121 @@
+{
+  "target": "RegexCore",
+  "files": [
+    "Sources/RegexCore/BrzozowskiEngine.swift",
+    "Sources/RegexCore/RegexTypes.swift"
+  ],
+  "generated": "2027-01-02",
+  "assumesVerified": true,
+  "summary": {
+    "contracts": 5,
+    "confirmed": 5,
+    "disputed": 0,
+    "errors": 0,
+    "assumed": 0,
+    "assumedConfirmed": 0,
+    "assumedDisputed": 0,
+    "assumedErrors": 0,
+    "gaps": 0
+  },
+  "guarantees": [
+    {
+      "specId": "nullable",
+      "declaration": "nullable",
+      "kind": "function",
+      "file": "Sources/RegexCore/BrzozowskiEngine.swift",
+      "line": 5,
+      "assumed": false,
+      "requirement": "Returns true if and only if regex r accepts the empty string: false for empty/atom/anyAtom, true for epsilon/star, conjunction for concat, and disjunction for alt.",
+      "spec": {
+        "signature": "public func nullable(_ r: Regex) -> Bool",
+        "requires": [],
+        "ensures": [
+          "switch r { case .empty, .atom, .anyAtom: !\\result; case .epsilon, .star: \\result; case .concat(let a, let b): \\result == (nullable(a) && nullable(b)); case .alt(let a, let b): \\result == (nullable(a) || nullable(b)) }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For any regex r, the Bool returned by nullable(r) is determined by r's top-level constructor. It is false for empty, atom and anyAtom. It is true for epsilon and star. For concat(a, b) it equals nullable(a) AND nullable(b). For alt(a, b) it equals nullable(a) OR nullable(b). Note: the contract fixes the result in every listed case, so it is a complete recursive definition and probably mirrors the function body. It does not itself state that the result means r accepts the empty input."
+    },
+    {
+      "specId": "mkConcat",
+      "declaration": "mkConcat",
+      "kind": "function",
+      "file": "Sources/RegexCore/BrzozowskiEngine.swift",
+      "line": 25,
+      "assumed": false,
+      "requirement": "Smart constructor for concatenation: annihilates with .empty, eliminates .epsilon identities on either side, and returns .concat(a, b) otherwise.",
+      "spec": {
+        "signature": "public func mkConcat(_ a: Regex, _ b: Regex) -> Regex",
+        "requires": [],
+        "ensures": [
+          "(a == .empty || b == .empty) ==> \\result == .empty",
+          "(a == .epsilon && b != .empty) ==> \\result == b",
+          "(a != .empty && a != .epsilon && b == .epsilon) ==> \\result == a",
+          "(a != .empty && a != .epsilon && b != .empty && b != .epsilon) ==> \\result == .concat(a, b)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For any regexes a and b: if either is empty, the result is empty. Otherwise, if a is epsilon, the result is b. Otherwise, if b is epsilon, the result is a. Otherwise the result is concat(a, b). The four clauses cover all inputs without conflicting, so the output is completely determined. The contract is purely structural: it says nothing about which inputs the result matches, and it does not claim any simplification beyond these cases."
+    },
+    {
+      "specId": "mkAlt",
+      "declaration": "mkAlt",
+      "kind": "function",
+      "file": "Sources/RegexCore/BrzozowskiEngine.swift",
+      "line": 50,
+      "assumed": false,
+      "requirement": "Smart constructor for alternation: eliminates .empty identities on either side, collapses identical branches (a == b ==> a), and returns .alt(a, b) otherwise.",
+      "spec": {
+        "signature": "public func mkAlt(_ a: Regex, _ b: Regex) -> Regex",
+        "requires": [],
+        "ensures": [
+          "a == .empty ==> \\result == b",
+          "(a != .empty && b == .empty) ==> \\result == a",
+          "(a != .empty && b != .empty && a == b) ==> \\result == a",
+          "(a != .empty && b != .empty && a != b) ==> \\result == .alt(a, b)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For any regexes a and b: if a is empty, the result is b. Otherwise, if b is empty, the result is a. Otherwise, if a equals b, the result is a. Otherwise the result is alt(a, b). The clauses cover all inputs, so the output is completely determined. Duplicates are removed only when a == b as whole values; the contract does not require flattening, reordering or detecting duplicates nested inside alternations. It makes no statement about matching behaviour."
+    },
+    {
+      "specId": "mkStar",
+      "declaration": "mkStar",
+      "kind": "function",
+      "file": "Sources/RegexCore/BrzozowskiEngine.swift",
+      "line": 68,
+      "assumed": false,
+      "requirement": "Smart constructor for Kleene star: maps .empty and .epsilon to .epsilon, is idempotent on .star(inner), and returns .star(a) otherwise.",
+      "spec": {
+        "signature": "public func mkStar(_ a: Regex) -> Regex",
+        "requires": [],
+        "ensures": [
+          "switch a { case .empty, .epsilon: \\result == .epsilon; case .star(let inner): \\result == .star(inner); case .atom, .anyAtom, .concat, .alt: \\result == .star(a) }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For any regex a: if a is empty or epsilon, the result is epsilon. If a is already star(inner), the result is star(inner), which is a unchanged, so no second star is added. If a is an atom, anyAtom, concat or alt, the result is star(a). Every constructor is covered, so the output is completely determined. The contract is structural only and does not state that the result matches the same inputs as star(a)."
+    },
+    {
+      "specId": "matches",
+      "declaration": "matches",
+      "kind": "function",
+      "file": "Sources/RegexCore/BrzozowskiEngine.swift",
+      "line": 115,
+      "assumed": false,
+      "requirement": "Matches input against regex r from index 0 via matchesFrom(r, input, 0), reducing to nullable(r) when input is empty.",
+      "spec": {
+        "signature": "public func matches(_ r: Regex, _ input: [Int]) -> Bool",
+        "requires": [],
+        "ensures": [
+          "\\result == matchesFrom(r, input, 0)",
+          "input.isEmpty ==> \\result == nullable(r)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For any regex r and integer list input, matches(r, input) returns the same Bool as matchesFrom(r, input, 0). When input is empty, that Bool also equals nullable(r). Note: the first clause only defers to matchesFrom, whose behaviour is not specified in this contract, and may simply mirror the function body. So for non-empty input, this contract alone does not say what counts as a match, and it does not say whether matching is of the whole input or only part of it."
+    }
+  ],
+  "assumed": [],
+  "gaps": []
+}

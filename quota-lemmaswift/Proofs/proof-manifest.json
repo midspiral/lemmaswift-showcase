@@ -6,15 +6,15 @@
       "compilation" : {
         "arguments" : [
           "-sdk",
-          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
           "-working-directory",
           "."
         ],
         "dependencyHashes" : {
-          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.json" : "0f3c1fc8bfe9a562bd8c9b60f6d0d7ea11b55e787441f2ddff4d08764b414a3b",
-          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.plist" : "8a8f1c2d5f35a67571b780501884a00202a9cf1d336e648f8d2bf66e536e3cdf"
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json" : "cfc042626fab6c51bb4eceb6f584015c0531d3decb7d0f0b8145f28a0b46c914",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.plist" : "eb1a84a21f5f446966fe08516c9d23d10ae4bfdfde4adcdce96f6e1d4dc6f6d6"
         },
-        "toolchain" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\nApple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)\nTarget: arm64-apple-macosx26.0"
+        "toolchain" : "/Library/Developer/CommandLineTools/usr/bin/swiftc\nApple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx26.0"
       },
       "configuration" : {
         "integerModel" : "mathematical",
@@ -27,20 +27,20 @@
         "textProfile" : "asciiNoCR"
       },
       "generatedHashes" : {
-        "BookingEngine.dfy" : "0e0e78ab54af10551a19d850b236a4a30dc99f8220a30aec1f85eadbb24202d3",
-        "Models.dfy" : "e01d0511f3ef6f554a76a71ad4d177c36b44ecfc65bc7f9c9c714e3aa95671db",
+        "BookingEngine.dfy" : "7c138f46eb3b4a8eb5bf4cf6fa27268e9e08f3de028ba78d00026aea9250e976",
+        "Models.dfy" : "14027a28e56054a776d33137d4ba6635ceffb82e008a75411cc6892488a05bcd",
         "__LemmaSwiftSupport.dfy" : "5a227d2201209d2abd3b2e69cff6d2e6a169019a5c5b0b4600643e0dc3aaa65c"
       },
       "projectHash" : "9859243b11b0fc7d50f30f1cebf96f09dbbff7180e61db391f3dec09fc04165d",
       "proofHashes" : {
-        "BookingEngine.dfy" : "2bd35fa3395d17168e998fdf093da82485ba235dde9e213659b3c5aa9b1f9922",
+        "BookingEngine.dfy" : "e58e1896c8832898d8e8b185f560b61e1e1340778876e8571fc92741d2aae83d",
         "BookingProofs.dfy" : "ff01652cf0d536536bb40cbb33e8151f6eefe3223cd75aab70e0da3121adacb4",
-        "Models.dfy" : "e01d0511f3ef6f554a76a71ad4d177c36b44ecfc65bc7f9c9c714e3aa95671db",
+        "Models.dfy" : "14027a28e56054a776d33137d4ba6635ceffb82e008a75411cc6892488a05bcd",
         "__LemmaSwiftSupport.dfy" : "5a227d2201209d2abd3b2e69cff6d2e6a169019a5c5b0b4600643e0dc3aaa65c"
       },
       "sourceHashes" : {
-        "BookingEngine.swift" : "4503dc2be794355b25280f4c4a67e995505997d8b16174b9770e1ed1d3caee25",
-        "Models.swift" : "7a685dcc99e5188c8ba34d7e9103447affe77a7310351e3f19c0fa1932d76744"
+        "BookingEngine.swift" : "8ff0c8395bf2c1adc16bdc6e09fd843d05fa89e5a505288c645bccdda7ed7224",
+        "Models.swift" : "40512be1d60da1250505be7b2a21b6abb63366cbbe4b310e15a02f08d64361cd"
       },
       "verified" : true
     }

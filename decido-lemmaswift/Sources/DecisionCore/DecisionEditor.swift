@@ -3,6 +3,7 @@ import Foundation
 /// Pure, formally verified editing operations on a `Decision`'s mixed pro/con lists.
 public enum DecisionEditor {
   /// Replaces the factor list on the chosen side without touching the opposite side.
+  //@ contract Replaces the factor list on side (within capacity) on a valid decision, returning a valid decision with the same id, updated factors on side, and the opposite side unchanged.
   //@ verify
   //@ pure
   //@ requires decision.isValid
@@ -47,10 +48,11 @@ public enum DecisionEditor {
   }
 
   /// Appends a new factor to `side`, enforcing capacity and UUID uniqueness on that side.
+  //@ contract Appends factor to side of a valid decision with distinct factor IDs, preserving validity, prior factors, UUID uniqueness, and the opposite side; throws tooManyFactors when full or duplicateFactorId on ID collision.
   //@ verify
   //@ requires decision.isValid
   //@ requires forall(i: int, forall(j: int, 0 <= i && i < j && j < decision.option(for: side).factors.count ==> decision.option(for: side).factors[i].id != decision.option(for: side).factors[j].id))
-  //@ ensures switch \result { case .success(let next): next.isValid && next.option(for: side.opposite) == decision.option(for: side.opposite) && next.option(for: side).factors.count == decision.option(for: side).factors.count + 1 && next.option(for: side).factors[decision.option(for: side).factors.count] == factor && forall(k: int, 0 <= k && k < decision.option(for: side).factors.count ==> next.option(for: side).factors[k] == decision.option(for: side).factors[k]) && forall(i: int, forall(j: int, 0 <= i && i < j && j < next.option(for: side).factors.count ==> next.option(for: side).factors[i].id != next.option(for: side).factors[j].id)); case .failure: true }
+  //@ ensures switch \result { case .success(let next): decision.option(for: side).factors.count < DecisionLimits.maxFactorsPerOption && forall(k: int, 0 <= k && k < decision.option(for: side).factors.count ==> decision.option(for: side).factors[k].id != factor.id) && next.isValid && next.option(for: side.opposite) == decision.option(for: side.opposite) && next.option(for: side).factors.count == decision.option(for: side).factors.count + 1 && next.option(for: side).factors[decision.option(for: side).factors.count] == factor && forall(k: int, 0 <= k && k < decision.option(for: side).factors.count ==> next.option(for: side).factors[k] == decision.option(for: side).factors[k]) && forall(i: int, forall(j: int, 0 <= i && i < j && j < next.option(for: side).factors.count ==> next.option(for: side).factors[i].id != next.option(for: side).factors[j].id)); case .failure(let err): (decision.option(for: side).factors.count >= DecisionLimits.maxFactorsPerOption && err == .tooManyFactors) || (decision.option(for: side).factors.count < DecisionLimits.maxFactorsPerOption && exists(k: int, 0 <= k && k < decision.option(for: side).factors.count && decision.option(for: side).factors[k].id == factor.id) && err == .duplicateFactorId) }
   public static func appendFactor(
     _ factor: DecisionFactor,
     to side: OptionSide,
@@ -76,10 +78,11 @@ public enum DecisionEditor {
   }
 
   /// Replaces the factor at `index` on `side`, preserving UUID uniqueness and untouched items.
+  //@ contract Replaces the factor at in-bounds index on side of a valid decision while preserving validity, UUID uniqueness, untouched items, and the opposite side; throws indexOutOfBounds or duplicateFactorId on invalid input.
   //@ verify
   //@ requires decision.isValid
   //@ requires forall(i: int, forall(j: int, 0 <= i && i < j && j < decision.option(for: side).factors.count ==> decision.option(for: side).factors[i].id != decision.option(for: side).factors[j].id))
-  //@ ensures switch \result { case .success(let next): 0 <= index && index < decision.option(for: side).factors.count && next.isValid && next.option(for: side.opposite) == decision.option(for: side.opposite) && next.option(for: side).factors.count == decision.option(for: side).factors.count && next.option(for: side).factors[index] == factor && forall(k: int, 0 <= k && k < decision.option(for: side).factors.count && k != index ==> next.option(for: side).factors[k] == decision.option(for: side).factors[k]) && forall(i: int, forall(j: int, 0 <= i && i < j && j < next.option(for: side).factors.count ==> next.option(for: side).factors[i].id != next.option(for: side).factors[j].id)); case .failure: true }
+  //@ ensures switch \result { case .success(let next): 0 <= index && index < decision.option(for: side).factors.count && next.isValid && next.option(for: side.opposite) == decision.option(for: side.opposite) && next.option(for: side).factors.count == decision.option(for: side).factors.count && next.option(for: side).factors[index] == factor && forall(k: int, 0 <= k && k < decision.option(for: side).factors.count && k != index ==> next.option(for: side).factors[k] == decision.option(for: side).factors[k]) && forall(i: int, forall(j: int, 0 <= i && i < j && j < next.option(for: side).factors.count ==> next.option(for: side).factors[i].id != next.option(for: side).factors[j].id)); case .failure(let err): ((index < 0 || index >= decision.option(for: side).factors.count) && err == .indexOutOfBounds) || (0 <= index && index < decision.option(for: side).factors.count && exists(k: int, 0 <= k && k < decision.option(for: side).factors.count && k != index && decision.option(for: side).factors[k].id == factor.id) && err == .duplicateFactorId) }
   public static func updateFactor(
     at index: Int,
     on side: OptionSide,
@@ -107,10 +110,11 @@ public enum DecisionEditor {
 
   /// Updates the importance tier of the factor at `index` on `side`, aligning
   /// `dealBreaker` to `.con` and `must` to `.pro`.
+  //@ contract Updates the importance tier of the factor at in-bounds index on side via withImportance into canonical form while leaving all other factors and the opposite side unchanged; throws indexOutOfBounds if index is out of range.
   //@ verify
   //@ requires decision.isValid
   //@ requires forall(i: int, forall(j: int, 0 <= i && i < j && j < decision.option(for: side).factors.count ==> decision.option(for: side).factors[i].id != decision.option(for: side).factors[j].id))
-  //@ ensures switch \result { case .success(let next): 0 <= index && index < decision.option(for: side).factors.count && next.isValid && next.option(for: side).factors.count == decision.option(for: side).factors.count && next.option(for: side).factors[index].importance == importance && next.option(for: side).factors[index].isCanonical && next.option(for: side).factors[index].id == decision.option(for: side).factors[index].id && next.option(for: side.opposite) == decision.option(for: side.opposite); case .failure: true }
+  //@ ensures switch \result { case .success(let next): 0 <= index && index < decision.option(for: side).factors.count && next.isValid && next.option(for: side).factors.count == decision.option(for: side).factors.count && next.option(for: side).factors[index] == decision.option(for: side).factors[index].withImportance(importance) && next.option(for: side).factors[index].importance == importance && next.option(for: side).factors[index].isCanonical && next.option(for: side).factors[index].id == decision.option(for: side).factors[index].id && forall(k: int, 0 <= k && k < decision.option(for: side).factors.count && k != index ==> next.option(for: side).factors[k] == decision.option(for: side).factors[k]) && next.option(for: side.opposite) == decision.option(for: side.opposite); case .failure(let err): (index < 0 || index >= decision.option(for: side).factors.count) && err == .indexOutOfBounds }
   public static func setImportance(
     at index: Int,
     on side: OptionSide,
@@ -128,10 +132,11 @@ public enum DecisionEditor {
   }
 
   /// Toggles a factor between `.pro` and `.con` (mapping `.dealBreaker` <-> `.must`).
+  //@ contract Flips the kind of the factor at in-bounds index on side via toggledKind into canonical form while leaving all other factors and the opposite side unchanged; throws indexOutOfBounds if index is out of range.
   //@ verify
   //@ requires decision.isValid
   //@ requires forall(i: int, forall(j: int, 0 <= i && i < j && j < decision.option(for: side).factors.count ==> decision.option(for: side).factors[i].id != decision.option(for: side).factors[j].id))
-  //@ ensures switch \result { case .success(let next): 0 <= index && index < decision.option(for: side).factors.count && next.isValid && next.option(for: side).factors.count == decision.option(for: side).factors.count && next.option(for: side).factors[index].kind != decision.option(for: side).factors[index].kind && next.option(for: side).factors[index].isCanonical && next.option(for: side).factors[index].id == decision.option(for: side).factors[index].id && next.option(for: side.opposite) == decision.option(for: side.opposite); case .failure: true }
+  //@ ensures switch \result { case .success(let next): 0 <= index && index < decision.option(for: side).factors.count && next.isValid && next.option(for: side).factors.count == decision.option(for: side).factors.count && next.option(for: side).factors[index] == decision.option(for: side).factors[index].toggledKind() && next.option(for: side).factors[index].kind != decision.option(for: side).factors[index].kind && next.option(for: side).factors[index].isCanonical && next.option(for: side).factors[index].id == decision.option(for: side).factors[index].id && forall(k: int, 0 <= k && k < decision.option(for: side).factors.count && k != index ==> next.option(for: side).factors[k] == decision.option(for: side).factors[k]) && next.option(for: side.opposite) == decision.option(for: side.opposite); case .failure(let err): (index < 0 || index >= decision.option(for: side).factors.count) && err == .indexOutOfBounds }
   public static func toggleKind(
     at index: Int,
     on side: OptionSide,
@@ -148,10 +153,11 @@ public enum DecisionEditor {
   }
 
   /// Removes the factor at `index` from `side`, preserving the relative order of all remaining factors.
+  //@ contract Removes the factor at in-bounds index from side, preserving validity, UUID uniqueness, the relative order of remaining factors, and the opposite side; throws indexOutOfBounds if index is out of range.
   //@ verify
   //@ requires decision.isValid
   //@ requires forall(i: int, forall(j: int, 0 <= i && i < j && j < decision.option(for: side).factors.count ==> decision.option(for: side).factors[i].id != decision.option(for: side).factors[j].id))
-  //@ ensures switch \result { case .success(let next): 0 <= index && index < decision.option(for: side).factors.count && next.isValid && next.option(for: side.opposite) == decision.option(for: side.opposite) && next.option(for: side).factors.count == decision.option(for: side).factors.count - 1 && forall(k: int, 0 <= k && k < index ==> next.option(for: side).factors[k] == decision.option(for: side).factors[k]) && forall(k: int, index <= k && k < next.option(for: side).factors.count ==> next.option(for: side).factors[k] == decision.option(for: side).factors[k + 1]) && forall(i: int, forall(j: int, 0 <= i && i < j && j < next.option(for: side).factors.count ==> next.option(for: side).factors[i].id != next.option(for: side).factors[j].id)); case .failure: true }
+  //@ ensures switch \result { case .success(let next): 0 <= index && index < decision.option(for: side).factors.count && next.isValid && next.option(for: side.opposite) == decision.option(for: side.opposite) && next.option(for: side).factors.count == decision.option(for: side).factors.count - 1 && forall(k: int, 0 <= k && k < index ==> next.option(for: side).factors[k] == decision.option(for: side).factors[k]) && forall(k: int, index <= k && k < next.option(for: side).factors.count ==> next.option(for: side).factors[k] == decision.option(for: side).factors[k + 1]) && forall(i: int, forall(j: int, 0 <= i && i < j && j < next.option(for: side).factors.count ==> next.option(for: side).factors[i].id != next.option(for: side).factors[j].id)); case .failure(let err): (index < 0 || index >= decision.option(for: side).factors.count) && err == .indexOutOfBounds }
   public static func removeFactor(
     at index: Int,
     from side: OptionSide,
@@ -179,6 +185,7 @@ public enum DecisionEditor {
   }
 
   /// Swaps two adjacent factors at `index` and `index + 1`, proving multiset permutation.
+  //@ contract Swaps factors[index] and factors[index + 1] while leaving all other indices unchanged, producing a same-length multiset permutation with pairwise distinct IDs.
   //@ verify
   //@ requires 0 <= index && index + 1 < factors.count
   //@ requires forall(i: int, forall(j: int, 0 <= i && i < j && j < factors.count ==> factors[i].id != factors[j].id))
@@ -199,10 +206,11 @@ public enum DecisionEditor {
   /// Reorders a factor from `sourceIndex` to `destinationIndex` on `side` via adjacent swaps.
   /// Proves the result is an exact multiset permutation (`perm`), which guarantees in
   /// `DecisionProofs.dfy` that reordering never changes scores, counts, or the verdict.
+  //@ contract Moves the factor from sourceIndex to destinationIndex on side, returning a valid decision whose side factors are a multiset permutation with the moved item at destinationIndex, distinct IDs, and opposite side unchanged; throws indexOutOfBounds if either index is out of range.
   //@ verify
   //@ requires decision.isValid
   //@ requires forall(i: int, forall(j: int, 0 <= i && i < j && j < decision.option(for: side).factors.count ==> decision.option(for: side).factors[i].id != decision.option(for: side).factors[j].id))
-  //@ ensures switch \result { case .success(let next): 0 <= sourceIndex && sourceIndex < decision.option(for: side).factors.count && 0 <= destinationIndex && destinationIndex < decision.option(for: side).factors.count && next.isValid && next.option(for: side.opposite) == decision.option(for: side.opposite) && next.option(for: side).factors.count == decision.option(for: side).factors.count && next.option(for: side).factors[destinationIndex] == decision.option(for: side).factors[sourceIndex] && perm(next.option(for: side).factors, decision.option(for: side).factors) && forall(i: int, forall(j: int, 0 <= i && i < j && j < next.option(for: side).factors.count ==> next.option(for: side).factors[i].id != next.option(for: side).factors[j].id)); case .failure: true }
+  //@ ensures switch \result { case .success(let next): 0 <= sourceIndex && sourceIndex < decision.option(for: side).factors.count && 0 <= destinationIndex && destinationIndex < decision.option(for: side).factors.count && next.isValid && next.option(for: side.opposite) == decision.option(for: side.opposite) && next.option(for: side).factors.count == decision.option(for: side).factors.count && next.option(for: side).factors[destinationIndex] == decision.option(for: side).factors[sourceIndex] && perm(next.option(for: side).factors, decision.option(for: side).factors) && forall(i: int, forall(j: int, 0 <= i && i < j && j < next.option(for: side).factors.count ==> next.option(for: side).factors[i].id != next.option(for: side).factors[j].id)); case .failure(let err): (sourceIndex < 0 || sourceIndex >= decision.option(for: side).factors.count || destinationIndex < 0 || destinationIndex >= decision.option(for: side).factors.count) && err == .indexOutOfBounds }
   public static func moveFactor(
     from sourceIndex: Int,
     to destinationIndex: Int,
@@ -247,6 +255,7 @@ public enum DecisionEditor {
   }
 
   /// Swaps Option A and Option B in a decision (verified involution).
+  //@ contract Swaps optionA and optionB on a valid decision while preserving validity and id.
   //@ verify
   //@ pure
   //@ requires decision.isValid

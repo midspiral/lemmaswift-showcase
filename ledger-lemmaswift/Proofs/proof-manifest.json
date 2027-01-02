@@ -6,15 +6,15 @@
       "compilation" : {
         "arguments" : [
           "-sdk",
-          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
           "-working-directory",
           "."
         ],
         "dependencyHashes" : {
-          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.json" : "0f3c1fc8bfe9a562bd8c9b60f6d0d7ea11b55e787441f2ddff4d08764b414a3b",
-          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.plist" : "8a8f1c2d5f35a67571b780501884a00202a9cf1d336e648f8d2bf66e536e3cdf"
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json" : "cfc042626fab6c51bb4eceb6f584015c0531d3decb7d0f0b8145f28a0b46c914",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.plist" : "eb1a84a21f5f446966fe08516c9d23d10ae4bfdfde4adcdce96f6e1d4dc6f6d6"
         },
-        "toolchain" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\nApple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)\nTarget: arm64-apple-macosx26.0"
+        "toolchain" : "/Library/Developer/CommandLineTools/usr/bin/swiftc\nApple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx26.0"
       },
       "configuration" : {
         "integerModel" : "swiftChecked",
@@ -31,20 +31,20 @@
         "textProfile" : "opaque"
       },
       "generatedHashes" : {
-        "DoubleEntryLedger.dfy" : "a2bbb6d08b6e162a81e53e920248161c3115fb3d643ec0e94fed091908a1137f",
-        "OrderBook.dfy" : "da8b17917e5db2d65e027b4cf82e8a7454b6c3a29b47cec177b3337fc8fdd404",
+        "DoubleEntryLedger.dfy" : "1cdbae483362f596255aad6b1a64c82615a2094e60d6d80a554fdd88f7633781",
+        "OrderBook.dfy" : "b66f17eca05928c4dedb6aa4c270bd57fc96bf35e21515e7bb65ff8fbd286fea",
         "__LemmaSwiftSupport.dfy" : "4e8f7ba1f137545a9d76acf2ea4b0fae321a3d84a5021ac1159903a659cff4aa"
       },
       "projectHash" : "b5618cc86a95a653e42e7713dfc6e4302ac5ce85e830108b448aed25d48e14c3",
       "proofHashes" : {
         "ConservationAndPriorityProofs.dfy" : "d2cb141a8efa95f6c0624992d7b71951865f1b70748d07f5633ba5fed1a97fdf",
-        "DoubleEntryLedger.dfy" : "a2bbb6d08b6e162a81e53e920248161c3115fb3d643ec0e94fed091908a1137f",
-        "OrderBook.dfy" : "da8b17917e5db2d65e027b4cf82e8a7454b6c3a29b47cec177b3337fc8fdd404",
+        "DoubleEntryLedger.dfy" : "1cdbae483362f596255aad6b1a64c82615a2094e60d6d80a554fdd88f7633781",
+        "OrderBook.dfy" : "b66f17eca05928c4dedb6aa4c270bd57fc96bf35e21515e7bb65ff8fbd286fea",
         "__LemmaSwiftSupport.dfy" : "4e8f7ba1f137545a9d76acf2ea4b0fae321a3d84a5021ac1159903a659cff4aa"
       },
       "sourceHashes" : {
-        "DoubleEntryLedger.swift" : "9bc31d892263fb329dccfab04913d247d2b7375501adef84793ccbd4c92357c0",
-        "OrderBook.swift" : "56c419f489c23179db8f9252cd3865b0735e72f76493bb52b603cb18ece3d1ad"
+        "DoubleEntryLedger.swift" : "e830e16e65f9b55295143106b6138f59b1638b2119f7ea7c14d869ea00a4d64c",
+        "OrderBook.swift" : "9f1bb3fe14a9d92e7ab81328714af6ee064198b6af27d59d98708d76f2b47b7e"
       },
       "verified" : true
     }

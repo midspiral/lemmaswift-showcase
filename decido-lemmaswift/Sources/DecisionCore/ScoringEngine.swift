@@ -38,6 +38,7 @@ public struct OptionTally: Equatable, Hashable, Sendable {
   }
 
   /// Total number of factors evaluated for this option.
+  //@ contract Returns the total number of factors (proCount + conCount) for valid non-negative counts within maxFactorsPerOption.
   //@ verify
   //@ pure
   //@ requires proCount >= 0 && conCount >= 0
@@ -48,9 +49,11 @@ public struct OptionTally: Equatable, Hashable, Sendable {
   }
 
   /// Total absolute weight magnitude (`proPoints + conPoints`).
+  //@ contract For a valid tally, returns proPoints + conPoints in 0...DecisionLimits.maxOptionScore.
   //@ verify
   //@ pure
   //@ requires isValidTally
+  //@ ensures \result == proPoints + conPoints
   //@ ensures \result >= 0 && \result <= DecisionLimits.maxOptionScore
   public var totalWeight: Int {
     proPoints + conPoints
@@ -142,6 +145,7 @@ public struct DecisionComparison: Equatable, Hashable, Sendable {
   }
 
   /// Complementary balance percentage for Option B (`100 - balancePercentA`).
+  //@ contract Given balancePercentA in 0...100, returns the complementary balance percentage for Option B in 0...100 summing with balancePercentA to 100.
   //@ verify
   //@ pure
   //@ requires balancePercentA >= 0 && balancePercentA <= 100
@@ -154,77 +158,70 @@ public struct DecisionComparison: Equatable, Hashable, Sendable {
 
 /// Verified weighted scoring and comparison engine for Decido.
 public enum ScoringEngine {
+  //@ verify
+  //@ pure
+  //@ opaque
+  //@ requires factors.count <= DecisionLimits.maxFactorsPerOption
+  //@ requires 0 <= count && count <= factors.count
+  //@ decreases count
+  //@ ensures \result.isValidTally
+  //@ ensures \result.proCount + \result.conCount == count
+  public static func tallyPrefix(_ factors: [DecisionFactor], count: Int) -> OptionTally {
+    if count == 0 {
+      return OptionTally(
+        proCount: 0, conCount: 0, proPoints: 0, conPoints: 0, netScore: 0,
+        dealBreakerCount: 0, mustCount: 0, lowCount: 0, mediumCount: 0, highCount: 0
+      )
+    }
+    let prev = tallyPrefix(factors, count: count - 1)
+    let factor = factors[count - 1]
+    let w = factor.importance.weight
+    let lc = prev.lowCount + (factor.importance == .low ? 1 : 0)
+    let mc = prev.mediumCount + (factor.importance == .medium ? 1 : 0)
+    let hc = prev.highCount + (factor.importance == .high ? 1 : 0)
+    switch factor.kind {
+    case .pro:
+      let pp = prev.proPoints + w
+      let mustC = prev.mustCount + (factor.importance == .must ? 1 : 0)
+      return OptionTally(
+        proCount: prev.proCount + 1,
+        conCount: prev.conCount,
+        proPoints: pp,
+        conPoints: prev.conPoints,
+        netScore: pp - prev.conPoints,
+        dealBreakerCount: prev.dealBreakerCount,
+        mustCount: mustC,
+        lowCount: lc,
+        mediumCount: mc,
+        highCount: hc
+      )
+    case .con:
+      let cp = prev.conPoints + w
+      let dbC = prev.dealBreakerCount + (factor.importance == .dealBreaker ? 1 : 0)
+      return OptionTally(
+        proCount: prev.proCount,
+        conCount: prev.conCount + 1,
+        proPoints: prev.proPoints,
+        conPoints: cp,
+        netScore: prev.proPoints - cp,
+        dealBreakerCount: dbC,
+        mustCount: prev.mustCount,
+        lowCount: lc,
+        mediumCount: mc,
+        highCount: hc
+      )
+    }
+  }
+
   /// Evaluates a mixed list of pros and cons into a verified `OptionTally`.
+  //@ contract Evaluates at most maxFactorsPerOption factors into a valid OptionTally accounting for every factor (proCount + conCount == factors.count) and matching tallyPrefix(factors, count: factors.count).
   //@ verify
   //@ requires factors.count <= DecisionLimits.maxFactorsPerOption
   //@ ensures \result.isValidTally
   //@ ensures \result.proCount + \result.conCount == factors.count
+  //@ ensures \result == ScoringEngine.tallyPrefix(factors, count: factors.count)
   public static func evaluateOption(_ factors: [DecisionFactor]) -> OptionTally {
-    var proCount = 0
-    var conCount = 0
-    var proPoints = 0
-    var conPoints = 0
-    var dealBreakerCount = 0
-    var mustCount = 0
-    var lowCount = 0
-    var mediumCount = 0
-    var highCount = 0
-
-    var i = 0
-    while i < factors.count {
-      //@ invariant 0 <= i && i <= factors.count
-      //@ invariant proCount >= 0 && conCount >= 0 && proCount + conCount == i
-      //@ invariant 0 <= proPoints && proPoints <= proCount * DecisionLimits.maxFactorWeight
-      //@ invariant 0 <= conPoints && conPoints <= conCount * DecisionLimits.maxFactorWeight
-      //@ invariant 0 <= dealBreakerCount && dealBreakerCount <= conCount
-      //@ invariant 0 <= mustCount && mustCount <= proCount
-      //@ invariant 0 <= lowCount && 0 <= mediumCount && 0 <= highCount
-      //@ invariant lowCount + mediumCount + highCount <= i
-      //@ decreases factors.count - i
-      let factor = factors[i]
-      let w = factor.importance.weight
-
-      switch factor.kind {
-      case .pro:
-        proCount += 1
-        proPoints += w
-        if factor.importance == .must {
-          mustCount += 1
-        }
-      case .con:
-        conCount += 1
-        conPoints += w
-        if factor.importance == .dealBreaker {
-          dealBreakerCount += 1
-        }
-      }
-
-      switch factor.importance {
-      case .low:
-        lowCount += 1
-      case .medium:
-        mediumCount += 1
-      case .high:
-        highCount += 1
-      case .dealBreaker, .must:
-        break
-      }
-
-      i += 1
-    }
-
-    return OptionTally(
-      proCount: proCount,
-      conCount: conCount,
-      proPoints: proPoints,
-      conPoints: conPoints,
-      netScore: proPoints - conPoints,
-      dealBreakerCount: dealBreakerCount,
-      mustCount: mustCount,
-      lowCount: lowCount,
-      mediumCount: mediumCount,
-      highCount: highCount
-    )
+    return ScoringEngine.tallyPrefix(factors, count: factors.count)
   }
 
   /// Pure, strictly symmetric lexicographic comparison of two option tallies:
@@ -232,6 +229,7 @@ public enum ScoringEngine {
   /// 2. More Must-have pros wins (`mustHaveAdvantage`).
   /// 3. Higher net weighted score wins (`weightedScoreLead`).
   /// 4. Otherwise `tied`.
+  //@ contract Compares two valid option tallies into a DecisionComparison preserving both tallies, non-negative scoreMargin, balancePercentA in 0...100 directionally matching winner (>50 for optionA, <50 for optionB, ==50 for tie), reason == .tied iff winner == .tie, and bothHaveDealBreakers matching both tallies having deal breakers.
   //@ verify
   //@ pure
   //@ requires tallyA.isValidTally
@@ -345,6 +343,7 @@ public enum ScoringEngine {
   }
 
   /// Evaluates both options of a `Decision` and returns the full verified comparison.
+  //@ contract Evaluates both options of a valid Decision into valid tallies accounting for all factors on each side and a directionally consistent balancePercentA in 0...100.
   //@ verify
   //@ requires decision.isValid
   //@ ensures \result.tallyA.isValidTally && \result.tallyB.isValidTally

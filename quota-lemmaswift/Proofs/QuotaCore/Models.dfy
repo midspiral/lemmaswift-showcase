@@ -49,6 +49,7 @@ by method {
 // Swift: setStatus
 method Slot_setStatus(self_in0: Slot, newStatus: SlotStatus) returns (self: Slot)
   ensures ((self).status == newStatus)
+  ensures (((((self).id == (self_in0).id) && ((self).title == (self_in0).title)) && ((self).capacity == (self_in0).capacity)) && ((self).tags == (self_in0).tags))
 {
   self := self_in0;
   self := (self).(status := newStatus);
@@ -85,6 +86,7 @@ by method {
 
 lemma History_commit_ensures<State>(self: History<State>, nextState: State)
   ensures ((History_commit<State>(self, nextState)).present == nextState)
+  ensures ((History_commit<State>(self, nextState)).past == ((self).past + [(self).present]))
   ensures (|(History_commit<State>(self, nextState)).past| == (|(self).past| + 1))
   ensures (|(History_commit<State>(self, nextState)).future| == 0)
 {
@@ -123,6 +125,7 @@ by method {
 
 lemma History_undo_ensures<State>(self: History<State>)
   ensures ((!(!History_canUndo(self))) || (History_undo<State>(self) == self))
+  ensures ((!History_canUndo(self)) || ((((History_undo<State>(self)).present == (self).past[(|(self).past| - 1)]) && ((History_undo<State>(self)).past == PrefixSeq((self).past, (|(self).past| - 1)))) && ((History_undo<State>(self)).future == ([(self).present] + (self).future))))
 {
 }
 
@@ -156,6 +159,7 @@ by method {
 
 lemma History_redo_ensures<State>(self: History<State>)
   ensures ((!(!History_canRedo(self))) || (History_redo<State>(self) == self))
+  ensures ((!History_canRedo(self)) || ((((History_redo<State>(self)).present == (self).future[0]) && ((History_redo<State>(self)).future == DropFirst((self).future, 1))) && ((History_redo<State>(self)).past == ((self).past + [(self).present]))))
 {
 }
 

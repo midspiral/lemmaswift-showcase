@@ -1,0 +1,70 @@
+{
+  "target": "CRDTCore",
+  "files": [
+    "Sources/CRDTCore/Clock.swift",
+    "Sources/CRDTCore/ORSet.swift",
+    "Sources/CRDTCore/RegistersAndCounters.swift",
+    "Sources/CRDTCore/SyncedLibrary.swift"
+  ],
+  "generated": "2027-01-02",
+  "assumesVerified": true,
+  "summary": {
+    "contracts": 2,
+    "confirmed": 2,
+    "disputed": 0,
+    "errors": 0,
+    "assumed": 0,
+    "assumedConfirmed": 0,
+    "assumedDisputed": 0,
+    "assumedErrors": 0,
+    "gaps": 0
+  },
+  "guarantees": [
+    {
+      "specId": "Timestamp.next",
+      "declaration": "Timestamp.next",
+      "kind": "function",
+      "file": "Sources/CRDTCore/Clock.swift",
+      "line": 32,
+      "assumed": false,
+      "requirement": "Given a valid timestamp and non-negative replicaId, returns a valid next Lamport timestamp strictly after self with logical == logical + 1 and the given replicaId.",
+      "spec": {
+        "signature": "public func next(for replicaId: Int) -> Timestamp",
+        "requires": [
+          "isValid && replicaId >= 0"
+        ],
+        "ensures": [
+          "\\result.isValid",
+          "isBefore(\\result)",
+          "\\result.logical == logical + 1",
+          "\\result.replicaId == replicaId"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For any valid timestamp and any non-negative replica ID, next(for: replicaId) returns a timestamp that is valid, that the original timestamp is before (according to isBefore), whose logical value is exactly the original logical value plus 1, and whose replica ID is the supplied replicaId. The contract places no requirement on how replicaId relates to the original timestamp's replica ID. Note: this is a function contract rather than a standalone lemma. The meanings of isValid and isBefore are not shown, so it is unknown whether the validity and ordering guarantees follow directly from the other facts."
+    },
+    {
+      "specId": "GCounter.increment",
+      "declaration": "GCounter.increment",
+      "kind": "function",
+      "file": "Sources/CRDTCore/RegistersAndCounters.swift",
+      "line": 87,
+      "assumed": false,
+      "requirement": "Increments the counter for replicaId by a non-negative delta, leaving all other replicas' counts unchanged.",
+      "spec": {
+        "signature": "public func increment(replicaId: Int, by delta: Int) -> GCounter",
+        "requires": [
+          "delta >= 0"
+        ],
+        "ensures": [
+          "\\result.count(for: replicaId) == count(for: replicaId) + delta",
+          "forall(r: int, r != replicaId ==> \\result.count(for: r) == count(for: r))"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "For any GCounter, any replicaId and any non-negative delta, increment(replicaId, by: delta) returns a counter in which the count for replicaId equals its previous count plus delta, and the count for every other integer replica ID is unchanged. A delta of 0 is allowed, in which case every per-replica count is the same as before. replicaId is not required to be non-negative. The contract is stated only in terms of count(for:). It says nothing directly about any total value or other properties of the counter. Note: this is a function contract rather than a standalone lemma."
+    }
+  ],
+  "assumed": [],
+  "gaps": []
+}

@@ -1,0 +1,970 @@
+{
+  "target": "TalkTimerCore",
+  "files": [
+    "Sources/TalkTimerCore/EditorHistory.swift",
+    "Sources/TalkTimerCore/PacingEngine.swift",
+    "Sources/TalkTimerCore/PlaybackSession.swift",
+    "Sources/TalkTimerCore/TalkEditor.swift",
+    "Sources/TalkTimerCore/TalkModels.swift"
+  ],
+  "generated": "2027-01-02",
+  "assumesVerified": true,
+  "summary": {
+    "contracts": 40,
+    "confirmed": 40,
+    "disputed": 0,
+    "errors": 0,
+    "assumed": 0,
+    "assumedConfirmed": 0,
+    "assumedDisputed": 0,
+    "assumedErrors": 0,
+    "gaps": 0
+  },
+  "guarantees": [
+    {
+      "specId": "EditHistory.make",
+      "declaration": "EditHistory.make",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/EditorHistory.swift",
+      "line": 59,
+      "assumed": false,
+      "requirement": "Creates a valid EditHistory with current == initial, empty past and future stacks, and maxDepth clamped into HistoryLimits.minDepth...HistoryLimits.maxDepth.",
+      "spec": {
+        "signature": "public static func make(initial: State, maxDepth: Int) -> EditHistory<State>",
+        "requires": [],
+        "ensures": [
+          "\\result.isValid",
+          "\\result.current == initial",
+          "\\result.past.isEmpty && \\result.future.isEmpty",
+          "maxDepth < HistoryLimits.minDepth ==> \\result.maxDepth == HistoryLimits.minDepth",
+          "maxDepth > HistoryLimits.maxDepth ==> \\result.maxDepth == HistoryLimits.maxDepth",
+          "(HistoryLimits.minDepth <= maxDepth && maxDepth <= HistoryLimits.maxDepth) ==> \\result.maxDepth == maxDepth"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Creating a history from any initial state and depth gives a valid, empty history at that state, with the depth clamped to the allowed limits."
+    },
+    {
+      "specId": "EditHistory.record",
+      "declaration": "EditHistory.record",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/EditorHistory.swift",
+      "line": 81,
+      "assumed": false,
+      "requirement": "Preserves validity and maxDepth; leaves self unchanged if nextState == current, otherwise sets current to nextState, clears future, and pushes old current onto past (appending without dropping entries when past had room).",
+      "spec": {
+        "signature": "public mutating func record(_ nextState: State)",
+        "requires": [
+          "isValid"
+        ],
+        "ensures": [
+          "isValid",
+          "maxDepth == \\old(maxDepth)",
+          "nextState == \\old(current) ==> self == \\old(self)",
+          "nextState != \\old(current) ==> (current == nextState && future.isEmpty && !past.isEmpty && past[past.count - 1] == \\old(current))",
+          "(nextState != \\old(current) && \\old(past).count < maxDepth) ==> (past.count == \\old(past).count + 1 && Array(past[0 ..< \\old(past).count]) == \\old(past))"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Recording a different state makes it current, pushes the old current onto past and clears future. Recording an equal state does nothing. Flag: when past already holds maxDepth or more entries, the contract fixes only its last element. It says nothing about its length or which older entries are kept, beyond what isValid may impose."
+    },
+    {
+      "specId": "EditHistory.undo",
+      "declaration": "EditHistory.undo",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/EditorHistory.swift",
+      "line": 104,
+      "assumed": false,
+      "requirement": "Preserves validity and maxDepth; returns false without changing self when past is empty, otherwise returns true, pops the last past state into current, and pushes old current onto future (without dropping entries when future had room).",
+      "spec": {
+        "signature": "public mutating func undo() -> Bool",
+        "requires": [
+          "isValid"
+        ],
+        "ensures": [
+          "isValid",
+          "maxDepth == \\old(maxDepth)",
+          "\\old(past).isEmpty ==> (!\\result && self == \\old(self))",
+          "!\\old(past).isEmpty ==> (\\result && current == \\old(past)[\\old(past).count - 1] && past == Array(\\old(past)[0 ..< (\\old(past).count - 1)]) && !future.isEmpty && future[future.count - 1] == \\old(current))",
+          "(!\\old(past).isEmpty && \\old(future).count < maxDepth) ==> (future.count == \\old(future).count + 1 && Array(future[0 ..< \\old(future).count]) == \\old(future))"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Undo moves one step back and saves the old current state at the end of future. It does nothing and returns false when there is no past. Flag: if future was already at or above maxDepth, its length and older entries are not specified here."
+    },
+    {
+      "specId": "EditHistory.redo",
+      "declaration": "EditHistory.redo",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/EditorHistory.swift",
+      "line": 130,
+      "assumed": false,
+      "requirement": "Preserves validity and maxDepth; returns false without changing self when future is empty, otherwise returns true, pops the last future state into current, and pushes old current onto past (without dropping entries when past had room).",
+      "spec": {
+        "signature": "public mutating func redo() -> Bool",
+        "requires": [
+          "isValid"
+        ],
+        "ensures": [
+          "isValid",
+          "maxDepth == \\old(maxDepth)",
+          "\\old(future).isEmpty ==> (!\\result && self == \\old(self))",
+          "!\\old(future).isEmpty ==> (\\result && current == \\old(future)[\\old(future).count - 1] && future == Array(\\old(future)[0 ..< (\\old(future).count - 1)]) && !past.isEmpty && past[past.count - 1] == \\old(current))",
+          "(!\\old(future).isEmpty && \\old(past).count < maxDepth) ==> (past.count == \\old(past).count + 1 && Array(past[0 ..< \\old(past).count]) == \\old(past))"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Redo moves one step forward and saves the old current state at the end of past. It does nothing and returns false when there is no future. Flag: if past was already at or above maxDepth, its length and older entries are not specified here."
+    },
+    {
+      "specId": "PacingEngine.effectivePartBudget",
+      "declaration": "PacingEngine.effectivePartBudget",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/PacingEngine.swift",
+      "line": 112,
+      "assumed": false,
+      "requirement": "Bounds contract for effectivePartBudget: given valid bounded inputs, returns a budget in minPartDurationSeconds...(maxPartCount * maxPartDurationSeconds + maxBonusSeconds).",
+      "spec": {
+        "signature": "public static func effectivePartBudget(\n    plannedSeconds: Int,\n    completedDriftSeconds: Int,\n    remainingPartCount: Int,\n    isCurrentPart: Bool,\n    bonusSeconds: Int,\n    mode: PacingMode\n  ) -> Int",
+        "requires": [
+          "plannedSeconds >= TalkLimits.minPartDurationSeconds",
+          "plannedSeconds <= TalkLimits.maxPartDurationSeconds",
+          "remainingPartCount >= 1 && remainingPartCount <= TalkLimits.maxPartCount",
+          "completedDriftSeconds >= -(TalkLimits.maxPartCount * TalkLimits.maxPartDurationSeconds)",
+          "completedDriftSeconds <= TalkLimits.maxElapsedSeconds",
+          "bonusSeconds >= 0 && bonusSeconds <= TalkLimits.maxBonusSeconds"
+        ],
+        "ensures": [
+          "\\result >= TalkLimits.minPartDurationSeconds",
+          "\\result <= TalkLimits.maxPartCount * TalkLimits.maxPartDurationSeconds + TalkLimits.maxBonusSeconds"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The effective budget stays within fixed global bounds. Flag: nothing relates the result to plannedSeconds, drift, remaining count, isCurrentPart, bonus or mode. Any constant in range would satisfy this contract."
+    },
+    {
+      "specId": "PacingEngine.partRemainingSeconds",
+      "declaration": "PacingEngine.partRemainingSeconds",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/PacingEngine.swift",
+      "line": 152,
+      "assumed": false,
+      "requirement": "Returns effectiveBudgetSeconds - elapsedSeconds for bounded elapsed and effective budget values.",
+      "spec": {
+        "signature": "public static func partRemainingSeconds(\n    elapsedSeconds: Int,\n    effectiveBudgetSeconds: Int\n  ) -> Int",
+        "requires": [
+          "elapsedSeconds >= 0 && elapsedSeconds <= TalkLimits.maxElapsedSeconds",
+          "effectiveBudgetSeconds >= TalkLimits.minPartDurationSeconds",
+          "effectiveBudgetSeconds <= TalkLimits.maxPartCount * TalkLimits.maxPartDurationSeconds + TalkLimits.maxBonusSeconds"
+        ],
+        "ensures": [
+          "\\result == effectiveBudgetSeconds - elapsedSeconds"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Remaining time is the budget minus the elapsed time, and may be negative. The contract fully determines the output but essentially restates the function's definition."
+    },
+    {
+      "specId": "PacingEngine.partPaceStatus",
+      "declaration": "PacingEngine.partPaceStatus",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/PacingEngine.swift",
+      "line": 170,
+      "assumed": false,
+      "requirement": "Classifies elapsedSeconds into .overtime (>= effectiveBudgetSeconds), .wrapUp (within the clamped warnBeforeSeconds window before effectiveBudgetSeconds), or .onTrack (strictly earlier).",
+      "spec": {
+        "signature": "public static func partPaceStatus(\n    elapsedSeconds: Int,\n    effectiveBudgetSeconds: Int,\n    warnBeforeSeconds: Int\n  ) -> PartPaceStatus",
+        "requires": [
+          "elapsedSeconds >= 0 && elapsedSeconds <= TalkLimits.maxElapsedSeconds",
+          "effectiveBudgetSeconds >= TalkLimits.minPartDurationSeconds",
+          "effectiveBudgetSeconds <= TalkLimits.maxPartCount * TalkLimits.maxPartDurationSeconds + TalkLimits.maxBonusSeconds",
+          "warnBeforeSeconds >= 0 && warnBeforeSeconds <= TalkLimits.maxPartDurationSeconds"
+        ],
+        "ensures": [
+          "(\\result == .overtime) <==> (elapsedSeconds >= effectiveBudgetSeconds)",
+          "(\\result == .wrapUp) <==> (elapsedSeconds < effectiveBudgetSeconds && elapsedSeconds >= effectiveBudgetSeconds - (warnBeforeSeconds < effectiveBudgetSeconds ? warnBeforeSeconds : effectiveBudgetSeconds))",
+          "(\\result == .onTrack) <==> (elapsedSeconds < effectiveBudgetSeconds - (warnBeforeSeconds < effectiveBudgetSeconds ? warnBeforeSeconds : effectiveBudgetSeconds))"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The pace status is fully determined by three non-overlapping time ranges that cover all in-range elapsed values. Reaching the budget exactly counts as overtime."
+    },
+    {
+      "specId": "PacingEngine.completionVerdict",
+      "declaration": "PacingEngine.completionVerdict",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/PacingEngine.swift",
+      "line": 197,
+      "assumed": false,
+      "requirement": "Classifies actualSeconds as .underTime iff actualSeconds < minExpectedSeconds, .overTime iff actualSeconds >= minExpectedSeconds and > effectiveBudgetSeconds, and .onTarget otherwise.",
+      "spec": {
+        "signature": "public static func completionVerdict(\n    actualSeconds: Int,\n    minExpectedSeconds: Int,\n    effectiveBudgetSeconds: Int\n  ) -> PartCompletionVerdict",
+        "requires": [
+          "actualSeconds >= 0 && actualSeconds <= TalkLimits.maxElapsedSeconds",
+          "minExpectedSeconds >= 0 && minExpectedSeconds <= TalkLimits.maxPartDurationSeconds",
+          "effectiveBudgetSeconds >= TalkLimits.minPartDurationSeconds",
+          "effectiveBudgetSeconds <= TalkLimits.maxPartCount * TalkLimits.maxPartDurationSeconds + TalkLimits.maxBonusSeconds"
+        ],
+        "ensures": [
+          "(\\result == .underTime) <==> (actualSeconds < minExpectedSeconds)",
+          "(\\result == .overTime) <==> (actualSeconds >= minExpectedSeconds && actualSeconds > effectiveBudgetSeconds)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Under-time takes priority over over-time. Finishing exactly at the budget is not over-time. Every other input yields some verdict other than these two, and the contract does not name it."
+    },
+    {
+      "specId": "PacingEngine.liveProjectedDrift",
+      "declaration": "PacingEngine.liveProjectedDrift",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/PacingEngine.swift",
+      "line": 223,
+      "assumed": false,
+      "requirement": "Computes live projected drift as completedDriftSeconds plus max(0, currentElapsedSeconds - currentPlannedSeconds), always >= completedDriftSeconds.",
+      "spec": {
+        "signature": "public static func liveProjectedDrift(\n    completedDriftSeconds: Int,\n    currentElapsedSeconds: Int,\n    currentPlannedSeconds: Int\n  ) -> Int",
+        "requires": [
+          "completedDriftSeconds >= -(TalkLimits.maxPartCount * TalkLimits.maxPartDurationSeconds)",
+          "completedDriftSeconds <= TalkLimits.maxElapsedSeconds",
+          "currentElapsedSeconds >= 0 && currentElapsedSeconds <= TalkLimits.maxElapsedSeconds",
+          "currentPlannedSeconds >= TalkLimits.minPartDurationSeconds",
+          "currentPlannedSeconds <= TalkLimits.maxPartDurationSeconds"
+        ],
+        "ensures": [
+          "\\result >= completedDriftSeconds",
+          "\\result == completedDriftSeconds + (currentElapsedSeconds > currentPlannedSeconds ? currentElapsedSeconds - currentPlannedSeconds : 0)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Live drift is the completed drift plus only the current part's overrun. Being under plan on the current part does not reduce it. The lower-bound clause follows from the equality."
+    },
+    {
+      "specId": "PacingEngine.schedulePaceStatus",
+      "declaration": "PacingEngine.schedulePaceStatus",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/PacingEngine.swift",
+      "line": 242,
+      "assumed": false,
+      "requirement": "Classifies liveDriftSeconds against toleranceSeconds as .ahead(-liveDriftSeconds) when < -tolerance, .behind(liveDriftSeconds) when > tolerance, and .onSchedule when within [-tolerance, +tolerance].",
+      "spec": {
+        "signature": "public static func schedulePaceStatus(\n    liveDriftSeconds: Int,\n    toleranceSeconds: Int\n  ) -> SchedulePaceStatus",
+        "requires": [
+          "liveDriftSeconds >= -(TalkLimits.maxPartCount * TalkLimits.maxPartDurationSeconds)",
+          "liveDriftSeconds <= 2 * TalkLimits.maxElapsedSeconds",
+          "toleranceSeconds >= 0 && toleranceSeconds <= TalkLimits.maxToleranceSeconds"
+        ],
+        "ensures": [
+          "switch \\result { case .ahead(let s): s == -liveDriftSeconds && s > toleranceSeconds; case .behind(let s): s == liveDriftSeconds && s > toleranceSeconds; case .onSchedule: liveDriftSeconds >= -toleranceSeconds && liveDriftSeconds <= toleranceSeconds }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The schedule status classifies drift as ahead, behind or on schedule against a symmetric, inclusive tolerance, reporting the magnitude as s. Since the three conditions are mutually exclusive, this determines the result."
+    },
+    {
+      "specId": "PacingEngine.projectedTotalSeconds",
+      "declaration": "PacingEngine.projectedTotalSeconds",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/PacingEngine.swift",
+      "line": 272,
+      "assumed": false,
+      "requirement": "Projects total talk duration as totalPlannedSeconds plus liveProjectedDrift, guaranteed to be at least completedActualSeconds + currentElapsedSeconds.",
+      "spec": {
+        "signature": "public static func projectedTotalSeconds(\n    totalPlannedSeconds: Int,\n    completedPlannedSeconds: Int,\n    completedActualSeconds: Int,\n    currentElapsedSeconds: Int,\n    currentPlannedSeconds: Int\n  ) -> Int",
+        "requires": [
+          "totalPlannedSeconds >= TalkLimits.minPartDurationSeconds",
+          "totalPlannedSeconds <= TalkLimits.maxPartCount * TalkLimits.maxPartDurationSeconds",
+          "completedPlannedSeconds >= 0 && completedPlannedSeconds <= totalPlannedSeconds",
+          "completedActualSeconds >= 0 && completedActualSeconds <= TalkLimits.maxElapsedSeconds",
+          "currentElapsedSeconds >= 0 && currentElapsedSeconds <= TalkLimits.maxElapsedSeconds",
+          "currentPlannedSeconds >= TalkLimits.minPartDurationSeconds",
+          "currentPlannedSeconds <= TalkLimits.maxPartDurationSeconds",
+          "completedPlannedSeconds + currentPlannedSeconds <= totalPlannedSeconds"
+        ],
+        "ensures": [
+          "\\result >= completedActualSeconds + currentElapsedSeconds",
+          "\\result == totalPlannedSeconds + PacingEngine.liveProjectedDrift(completedDriftSeconds: completedActualSeconds - completedPlannedSeconds, currentElapsedSeconds: currentElapsedSeconds, currentPlannedSeconds: currentPlannedSeconds)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The projected total is the planned total adjusted by the completed drift and any current overrun. It is never less than the time already spent."
+    },
+    {
+      "specId": "PlaybackSession.make",
+      "declaration": "PlaybackSession.make",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/PlaybackSession.swift",
+      "line": 239,
+      "assumed": false,
+      "requirement": "Creates a valid PlaybackSession in .idle phase with totalElapsedSeconds == 0 for a valid TalkPlan.",
+      "spec": {
+        "signature": "public static func make(plan: TalkPlan, talkWarnBeforeSeconds: Int) -> PlaybackSession",
+        "requires": [
+          "plan.isValid"
+        ],
+        "ensures": [
+          "\\result.isValid",
+          "\\result.phase == .idle",
+          "\\result.totalElapsedSeconds == 0"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "A new session is valid, idle and has no elapsed time. Flag: nothing says the session holds the given plan, starts at part 0, has no completed parts, or uses talkWarnBeforeSeconds, which is also unconstrained."
+    },
+    {
+      "specId": "PlaybackSession.currentPartEffectiveBudget",
+      "declaration": "PlaybackSession.currentPartEffectiveBudget",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/PlaybackSession.swift",
+      "line": 284,
+      "assumed": false,
+      "requirement": "On a valid session, returns nil when phase is .finished and a non-nil effective part budget otherwise.",
+      "spec": {
+        "signature": "public func currentPartEffectiveBudget() -> Int?",
+        "requires": [
+          "isValid"
+        ],
+        "ensures": [
+          "phase == .finished ==> \\result == nil",
+          "phase != .finished ==> \\result != nil"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "A current budget exists exactly when the session is not finished. Flag: the value of the budget is not constrained at all."
+    },
+    {
+      "specId": "PlaybackSession.currentProjectedTotalSeconds",
+      "declaration": "PlaybackSession.currentProjectedTotalSeconds",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/PlaybackSession.swift",
+      "line": 355,
+      "assumed": false,
+      "requirement": "On a valid session, returns totalElapsedSeconds when finished or when planned duration would exceed totalPlannedSeconds, and PacingEngine.projectedTotalSeconds otherwise; always >= totalElapsedSeconds.",
+      "spec": {
+        "signature": "public func currentProjectedTotalSeconds() -> Int",
+        "requires": [
+          "isValid"
+        ],
+        "ensures": [
+          "\\result >= totalElapsedSeconds",
+          "(phase == .finished || completedPlannedSeconds + plan.parts[activePartIndex].plannedSeconds > totalPlannedSeconds) ==> \\result == totalElapsedSeconds",
+          "(phase != .finished && completedPlannedSeconds + plan.parts[activePartIndex].plannedSeconds <= totalPlannedSeconds) ==> \\result == PacingEngine.projectedTotalSeconds(totalPlannedSeconds: totalPlannedSeconds, completedPlannedSeconds: completedPlannedSeconds, completedActualSeconds: completedActualSeconds, currentElapsedSeconds: currentPartElapsedSeconds, currentPlannedSeconds: plan.parts[activePartIndex].plannedSeconds)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The projected total is the elapsed time in the finished or inconsistent-totals case, and otherwise the pacing engine's projection. It is never below the elapsed time."
+    },
+    {
+      "specId": "PlaybackSession.start",
+      "declaration": "PlaybackSession.start",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/PlaybackSession.swift",
+      "line": 380,
+      "assumed": false,
+      "requirement": "Preserves validity; transitions .idle to .running with lastClockSeconds == nowSeconds and totalElapsedSeconds == 0, and leaves non-idle sessions unchanged.",
+      "spec": {
+        "signature": "public mutating func start(at nowSeconds: Int)",
+        "requires": [
+          "isValid",
+          "nowSeconds >= 0"
+        ],
+        "ensures": [
+          "isValid",
+          "\\old(phase) == .idle ==> (phase == .running && lastClockSeconds == nowSeconds && totalElapsedSeconds == 0)",
+          "\\old(phase) != .idle ==> self == \\old(self)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Start moves an idle session to running with its clock anchored at now and has no effect otherwise. For the idle case, other fields such as the plan and active part are not stated to be preserved."
+    },
+    {
+      "specId": "PlaybackSession.tick",
+      "declaration": "PlaybackSession.tick",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/PlaybackSession.swift",
+      "line": 412,
+      "assumed": false,
+      "requirement": "Advances a valid session at non-negative nowSeconds preserving validity, plan, phase, activePartIndex, and completed-part state while monotonically advancing totalElapsedSeconds, emitting at most 2 alerts, doing nothing when not .running, and never re-firing an already latched part/talk alert.",
+      "spec": {
+        "signature": "public mutating func tick(at nowSeconds: Int) -> [PlaybackAlert]",
+        "requires": [
+          "isValid",
+          "nowSeconds >= 0"
+        ],
+        "ensures": [
+          "isValid",
+          "plan == \\old(plan)",
+          "phase == \\old(phase)",
+          "activePartIndex == \\old(activePartIndex)",
+          "completedParts == \\old(completedParts)",
+          "completedPlannedSeconds == \\old(completedPlannedSeconds)",
+          "completedActualSeconds == \\old(completedActualSeconds)",
+          "totalElapsedSeconds >= \\old(totalElapsedSeconds)",
+          "\\result.count <= 2",
+          "\\old(phase) != .running ==> (self == \\old(self) && \\result.isEmpty)",
+          "\\old(firedPartWrapUp) ==> (firedPartWrapUp && \\result.allSatisfy { !PlaybackSession.isPartWrapUpAlert($0) })",
+          "\\old(firedPartOvertime) ==> (firedPartOvertime && \\result.allSatisfy { !PlaybackSession.isPartOvertimeAlert($0) })",
+          "\\old(firedTalkWrapUp) ==> (firedTalkWrapUp && \\result.allSatisfy { !PlaybackSession.isTalkWrapUpAlert($0) })",
+          "\\old(firedTalkOvertime) ==> (firedTalkOvertime && \\result.allSatisfy { !PlaybackSession.isTalkOvertimeAlert($0) })"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "A tick preserves the session's structure, never decreases elapsed time and never repeats an alert whose flag is already set. Flag: nothing says how much time advances, how current-part elapsed time changes, when any alert must fire, or that firing an alert sets its flag."
+    },
+    {
+      "specId": "PlaybackSession.pause",
+      "declaration": "PlaybackSession.pause",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/PlaybackSession.swift",
+      "line": 482,
+      "assumed": false,
+      "requirement": "Preserves validity; transitions a .running session to .paused while preserving plan, activePartIndex, and completedParts, advancing totalElapsedSeconds monotonically, and returning at most 2 alerts; leaves non-running sessions unchanged with no alerts.",
+      "spec": {
+        "signature": "public mutating func pause(at nowSeconds: Int) -> [PlaybackAlert]",
+        "requires": [
+          "isValid",
+          "nowSeconds >= 0"
+        ],
+        "ensures": [
+          "isValid",
+          "\\old(phase) == .running ==> (phase == .paused && plan == \\old(plan) && activePartIndex == \\old(activePartIndex) && completedParts == \\old(completedParts) && totalElapsedSeconds >= \\old(totalElapsedSeconds) && \\result.count <= 2)",
+          "\\old(phase) != .running ==> (self == \\old(self) && \\result.isEmpty)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Pausing a running session makes it paused while keeping its position and history. It has no effect in other phases. The amount of time accrued by the pause call is not specified."
+    },
+    {
+      "specId": "PlaybackSession.resume",
+      "declaration": "PlaybackSession.resume",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/PlaybackSession.swift",
+      "line": 501,
+      "assumed": false,
+      "requirement": "Preserves validity, totalElapsedSeconds, and currentPartElapsedSeconds; transitions .paused to .running with lastClockSeconds == nowSeconds, and leaves non-paused sessions unchanged.",
+      "spec": {
+        "signature": "public mutating func resume(at nowSeconds: Int)",
+        "requires": [
+          "isValid",
+          "nowSeconds >= 0"
+        ],
+        "ensures": [
+          "isValid",
+          "totalElapsedSeconds == \\old(totalElapsedSeconds)",
+          "currentPartElapsedSeconds == \\old(currentPartElapsedSeconds)",
+          "\\old(phase) == .paused ==> (phase == .running && lastClockSeconds == nowSeconds)",
+          "\\old(phase) != .paused ==> self == \\old(self)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Resume restarts a paused session from now without counting the paused interval. It has no effect in other phases. Other fields are not stated to be preserved in the paused case."
+    },
+    {
+      "specId": "PlaybackSession.makeCompletedRecord",
+      "declaration": "PlaybackSession.makeCompletedRecord",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/PlaybackSession.swift",
+      "line": 524,
+      "assumed": false,
+      "requirement": "Builds a valid CompletedPartRecord with part.id, part.title, part.plannedSeconds, budget, actual, and completionVerdict, plus .partUnderTime when actual < part.minExpectedSeconds or nil otherwise.",
+      "spec": {
+        "signature": "public static func makeCompletedRecord(\n    part: TalkPart,\n    budget: Int,\n    actual: Int\n  ) -> (CompletedPartRecord, PlaybackAlert?)",
+        "requires": [
+          "part.isValid",
+          "budget >= TalkLimits.minPartDurationSeconds",
+          "budget <= TalkLimits.maxPartCount * TalkLimits.maxPartDurationSeconds + TalkLimits.maxBonusSeconds",
+          "actual >= 0 && actual <= TalkLimits.maxElapsedSeconds"
+        ],
+        "ensures": [
+          "\\result.0.isValid",
+          "\\result.0.id == part.id && \\result.0.title == part.title",
+          "\\result.0.plannedSeconds == part.plannedSeconds",
+          "\\result.0.effectiveTargetSeconds == budget",
+          "\\result.0.actualSeconds == actual",
+          "\\result.0.verdict == PacingEngine.completionVerdict(actualSeconds: actual, minExpectedSeconds: part.minExpectedSeconds, effectiveBudgetSeconds: budget)",
+          "actual < part.minExpectedSeconds ==> \\result.1 == .partUnderTime(partId: part.id, shortBySeconds: part.minExpectedSeconds - actual)",
+          "actual >= part.minExpectedSeconds ==> \\result.1 == nil"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The completed record faithfully reflects the part, budget and actual time, and an under-time alert is produced exactly when the part fell short of its minimum."
+    },
+    {
+      "specId": "PlaybackSession.commitActivePart",
+      "declaration": "PlaybackSession.commitActivePart",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/PlaybackSession.swift",
+      "line": 567,
+      "assumed": false,
+      "requirement": "On a running or paused valid session, commits the active part (preserving validity, plan, totalElapsedSeconds, and prior completedParts, appending a record for plan.parts[old(activePartIndex)] with old(currentPartElapsedSeconds), resetting currentPartElapsedSeconds to 0) and either finishes when forceFinish or on the last part, or advances activePartIndex by 1 keeping the same phase.",
+      "spec": {
+        "signature": "public mutating func commitActivePart(forceFinish: Bool) -> PlaybackAlert?",
+        "requires": [
+          "isValid",
+          "phase == .running || phase == .paused"
+        ],
+        "ensures": [
+          "isValid",
+          "plan == \\old(plan)",
+          "totalElapsedSeconds == \\old(totalElapsedSeconds)",
+          "completedParts.count == \\old(completedParts.count) + 1",
+          "Array(completedParts[0 ..< \\old(completedParts.count)]) == \\old(completedParts)",
+          "completedParts[\\old(completedParts.count)].id == \\old(plan).parts[\\old(activePartIndex)].id && completedParts[\\old(completedParts.count)].actualSeconds == \\old(currentPartElapsedSeconds)",
+          "currentPartElapsedSeconds == 0",
+          "forceFinish ==> (phase == .finished && completedActualSeconds == totalElapsedSeconds)",
+          "(!forceFinish && \\old(activePartIndex) + 1 < \\old(plan).parts.count) ==> (activePartIndex == \\old(activePartIndex) + 1 && phase == \\old(phase))",
+          "(!forceFinish && \\old(activePartIndex) + 1 == \\old(plan).parts.count) ==> (activePartIndex == \\old(plan).parts.count && phase == .finished)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Committing records the active part and then either advances or finishes the session. Flag: the returned alert is unconstrained, and the active index under forceFinish is not specified."
+    },
+    {
+      "specId": "PlaybackSession.advancePart",
+      "declaration": "PlaybackSession.advancePart",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/PlaybackSession.swift",
+      "line": 628,
+      "assumed": false,
+      "requirement": "Preserves validity, plan, and monotonic totalElapsedSeconds; on running/paused sessions commits the active part (incrementing completedParts, resetting currentPartElapsedSeconds to 0, advancing activePartIndex or transitioning to .finished on the last part); leaves idle/finished sessions unchanged with no alerts.",
+      "spec": {
+        "signature": "public mutating func advancePart(at nowSeconds: Int) -> [PlaybackAlert]",
+        "requires": [
+          "isValid",
+          "nowSeconds >= 0"
+        ],
+        "ensures": [
+          "isValid",
+          "plan == \\old(plan)",
+          "totalElapsedSeconds >= \\old(totalElapsedSeconds)",
+          "(\\old(phase) == .running || \\old(phase) == .paused) ==> (completedParts.count == \\old(completedParts.count) + 1 && currentPartElapsedSeconds == 0)",
+          "((\\old(phase) == .running || \\old(phase) == .paused) && \\old(activePartIndex) + 1 < \\old(plan).parts.count) ==> (activePartIndex == \\old(activePartIndex) + 1 && phase == \\old(phase))",
+          "((\\old(phase) == .running || \\old(phase) == .paused) && \\old(activePartIndex) + 1 == \\old(plan).parts.count) ==> (activePartIndex == \\old(plan).parts.count && phase == .finished)",
+          "(\\old(phase) != .running && \\old(phase) != .paused) ==> (self == \\old(self) && \\result.isEmpty)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Advancing moves to the next part, or finishes after the last one, and does nothing when idle or finished. Flag: only the count of completed records is constrained. The contract does not say earlier records are preserved or what the new record contains, and alerts in the active case are unconstrained."
+    },
+    {
+      "specId": "PlaybackSession.rewindPart",
+      "declaration": "PlaybackSession.rewindPart",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/PlaybackSession.swift",
+      "line": 655,
+      "assumed": false,
+      "requirement": "Preserves validity, plan, phase, and monotonic totalElapsedSeconds; leaves idle, finished, or part-0 sessions unchanged; when running or paused past part 0, decrements activePartIndex, pops the last completedPart, resets currentPartBonusSeconds to 0, and sets currentPartElapsedSeconds to the popped part's actualSeconds plus old currentPartElapsedSeconds plus any newly accrued elapsed seconds (0 when paused).",
+      "spec": {
+        "signature": "public mutating func rewindPart(at nowSeconds: Int)",
+        "requires": [
+          "isValid",
+          "nowSeconds >= 0"
+        ],
+        "ensures": [
+          "isValid",
+          "plan == \\old(plan) && phase == \\old(phase)",
+          "totalElapsedSeconds >= \\old(totalElapsedSeconds)",
+          "\\old(phase) == .paused ==> totalElapsedSeconds == \\old(totalElapsedSeconds)",
+          "((\\old(phase) != .running && \\old(phase) != .paused) || \\old(activePartIndex) <= 0) ==> self == \\old(self)",
+          "((\\old(phase) == .running || \\old(phase) == .paused) && \\old(activePartIndex) > 0) ==> (activePartIndex == \\old(activePartIndex) - 1 && completedParts == Array(\\old(completedParts)[0 ..< (\\old(completedParts.count) - 1)]) && currentPartBonusSeconds == 0 && currentPartElapsedSeconds == \\old(completedParts)[\\old(completedParts.count) - 1].actualSeconds + \\old(currentPartElapsedSeconds) + (totalElapsedSeconds - \\old(totalElapsedSeconds)))"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Rewind reopens the previous part and merges its recorded time with the current part's time. Note that the 'nothing changes' clause also covers a running session at index 0, so even time is not accrued there."
+    },
+    {
+      "specId": "PlaybackSession.extendCurrentPart",
+      "declaration": "PlaybackSession.extendCurrentPart",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/PlaybackSession.swift",
+      "line": 708,
+      "assumed": false,
+      "requirement": "Preserves validity and totalElapsedSeconds; leaves idle/finished sessions unchanged; when running or paused adds extraSeconds to currentPartBonusSeconds capped at maxBonusSeconds and clears firedPartOvertime if currentPartElapsedSeconds falls strictly below the new effective budget.",
+      "spec": {
+        "signature": "public mutating func extendCurrentPart(by extraSeconds: Int)",
+        "requires": [
+          "isValid",
+          "extraSeconds > 0 && extraSeconds <= TalkLimits.maxBonusSeconds"
+        ],
+        "ensures": [
+          "isValid",
+          "totalElapsedSeconds == \\old(totalElapsedSeconds)",
+          "(\\old(phase) != .running && \\old(phase) != .paused) ==> self == \\old(self)",
+          "(\\old(phase) == .running || \\old(phase) == .paused) ==> currentPartBonusSeconds == (\\old(currentPartBonusSeconds) + extraSeconds <= TalkLimits.maxBonusSeconds ? \\old(currentPartBonusSeconds) + extraSeconds : TalkLimits.maxBonusSeconds)",
+          "((\\old(phase) == .running || \\old(phase) == .paused) && currentPartEffectiveBudget() != nil && currentPartElapsedSeconds < currentPartEffectiveBudget()!) ==> !firedPartOvertime"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Extending adds capped bonus time, and clears the overtime flag if the part is now within budget. Flag: nothing is said about that flag when still over budget. Plan, active part, completed records and current-part elapsed time are not stated to be preserved."
+    },
+    {
+      "specId": "PlaybackSession.finishEarly",
+      "declaration": "PlaybackSession.finishEarly",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/PlaybackSession.swift",
+      "line": 739,
+      "assumed": false,
+      "requirement": "Preserves validity; on running/paused sessions transitions to .finished with currentPartElapsedSeconds == 0 and completedActualSeconds == totalElapsedSeconds; leaves idle/finished sessions unchanged with no alerts.",
+      "spec": {
+        "signature": "public mutating func finishEarly(at nowSeconds: Int) -> [PlaybackAlert]",
+        "requires": [
+          "isValid",
+          "nowSeconds >= 0"
+        ],
+        "ensures": [
+          "isValid",
+          "(\\old(phase) == .running || \\old(phase) == .paused) ==> (phase == .finished && currentPartElapsedSeconds == 0 && completedActualSeconds == totalElapsedSeconds)",
+          "(\\old(phase) != .running && \\old(phase) != .paused) ==> (self == \\old(self) && \\result.isEmpty)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Finishing early ends an active session with all elapsed time accounted as completed actual time. Flag: plan, existing records and total elapsed time are not stated to be preserved or monotone, no record for the active part is guaranteed, and alerts are unconstrained."
+    },
+    {
+      "specId": "PlaybackSession.reset",
+      "declaration": "PlaybackSession.reset",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/PlaybackSession.swift",
+      "line": 760,
+      "assumed": false,
+      "requirement": "Resets a valid session back to a valid .idle state with totalElapsedSeconds == 0 and empty completedParts.",
+      "spec": {
+        "signature": "public mutating func reset()",
+        "requires": [
+          "isValid"
+        ],
+        "ensures": [
+          "isValid",
+          "phase == .idle && totalElapsedSeconds == 0 && completedParts.isEmpty"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Reset returns to an idle, empty-history state. Flag: the plan is not stated to be preserved, and the active index, current-part elapsed time, bonus and alert flags are not explicitly specified."
+    },
+    {
+      "specId": "TalkEditor.appendPart",
+      "declaration": "TalkEditor.appendPart",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/TalkEditor.swift",
+      "line": 11,
+      "assumed": false,
+      "requirement": "Appends part to the end of a valid plan with distinct part IDs, preserving validity, prior parts, and UUID uniqueness; throws invalidDuration if !part.isValid, tooManyParts when full, or duplicatePartId on ID collision.",
+      "spec": {
+        "signature": "public static func appendPart(\n    _ part: TalkPart,\n    to plan: TalkPlan\n  ) throws(TalkTimerError) -> TalkPlan",
+        "requires": [
+          "plan.isValid",
+          "forall(i: int, forall(j: int, 0 <= i && i < j && j < plan.parts.count ==> plan.parts[i].id != plan.parts[j].id))"
+        ],
+        "ensures": [
+          "switch \\result { case .success(let next): part.isValid && plan.parts.count < TalkLimits.maxPartCount && forall(k: int, 0 <= k && k < plan.parts.count ==> plan.parts[k].id != part.id) && next.isValid && next.parts.count == plan.parts.count + 1 && next.parts[plan.parts.count] == part && forall(k: int, 0 <= k && k < plan.parts.count ==> next.parts[k] == plan.parts[k]) && forall(i: int, forall(j: int, 0 <= i && i < j && j < next.parts.count ==> next.parts[i].id != next.parts[j].id)); case .failure(let e): (!part.isValid && e == .invalidDuration) || (part.isValid && plan.parts.count >= TalkLimits.maxPartCount && e == .tooManyParts) || (part.isValid && plan.parts.count < TalkLimits.maxPartCount && exists(k: int, 0 <= k && k < plan.parts.count && plan.parts[k].id == part.id) && e == .duplicatePartId) }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Appending succeeds only for a valid, uniquely identified part with room, and otherwise reports the matching error in that priority order. Flag: the plan's non-part fields are not stated to be preserved."
+    },
+    {
+      "specId": "TalkEditor.updatePart",
+      "declaration": "TalkEditor.updatePart",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/TalkEditor.swift",
+      "line": 49,
+      "assumed": false,
+      "requirement": "Replaces the part at in-bounds index in a valid plan while preserving validity, untouched parts, and distinct part IDs; throws indexOutOfBounds, invalidDuration, or duplicatePartId on invalid input.",
+      "spec": {
+        "signature": "public static func updatePart(\n    at index: Int,\n    with part: TalkPart,\n    in plan: TalkPlan\n  ) throws(TalkTimerError) -> TalkPlan",
+        "requires": [
+          "plan.isValid",
+          "forall(i: int, forall(j: int, 0 <= i && i < j && j < plan.parts.count ==> plan.parts[i].id != plan.parts[j].id))"
+        ],
+        "ensures": [
+          "switch \\result { case .success(let next): 0 <= index && index < plan.parts.count && part.isValid && next.isValid && next.parts.count == plan.parts.count && next.parts[index] == part && forall(k: int, 0 <= k && k < plan.parts.count && k != index ==> next.parts[k] == plan.parts[k]) && forall(i: int, forall(j: int, 0 <= i && i < j && j < next.parts.count ==> next.parts[i].id != next.parts[j].id)); case .failure(let e): ((index < 0 || index >= plan.parts.count) && e == .indexOutOfBounds) || (0 <= index && index < plan.parts.count && !part.isValid && e == .invalidDuration) || (0 <= index && index < plan.parts.count && part.isValid && exists(k: int, 0 <= k && k < plan.parts.count && k != index && plan.parts[k].id == part.id) && e == .duplicatePartId) }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Updating replaces exactly one part, or reports why it cannot. Flag: the plan's non-part fields are not stated to be preserved."
+    },
+    {
+      "specId": "TalkEditor.removePart",
+      "declaration": "TalkEditor.removePart",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/TalkEditor.swift",
+      "line": 88,
+      "assumed": false,
+      "requirement": "Removes the part at in-bounds index from a valid plan, preserving validity, remaining parts' relative order, and distinct part IDs; throws indexOutOfBounds when index is out of range or emptyPartList when the plan has only one part.",
+      "spec": {
+        "signature": "public static func removePart(\n    at index: Int,\n    from plan: TalkPlan\n  ) throws(TalkTimerError) -> TalkPlan",
+        "requires": [
+          "plan.isValid",
+          "forall(i: int, forall(j: int, 0 <= i && i < j && j < plan.parts.count ==> plan.parts[i].id != plan.parts[j].id))"
+        ],
+        "ensures": [
+          "switch \\result { case .success(let next): 0 <= index && index < plan.parts.count && plan.parts.count > 1 && next.isValid && next.parts.count == plan.parts.count - 1 && forall(k: int, 0 <= k && k < index ==> next.parts[k] == plan.parts[k]) && forall(k: int, index <= k && k < next.parts.count ==> next.parts[k] == plan.parts[k + 1]) && forall(i: int, forall(j: int, 0 <= i && i < j && j < next.parts.count ==> next.parts[i].id != next.parts[j].id)); case .failure(let e): ((index < 0 || index >= plan.parts.count) && e == .indexOutOfBounds) || (0 <= index && index < plan.parts.count && plan.parts.count <= 1 && e == .emptyPartList) }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Removing deletes exactly the indexed part, preserving order, and refuses to remove the only part. Flag: non-part fields are not stated to be preserved."
+    },
+    {
+      "specId": "TalkEditor.swapAdjacent",
+      "declaration": "TalkEditor.swapAdjacent",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/TalkEditor.swift",
+      "line": 125,
+      "assumed": false,
+      "requirement": "Swaps parts[index] and parts[index + 1] while leaving all other indices unchanged, returning a same-length valid multiset permutation with pairwise distinct IDs.",
+      "spec": {
+        "signature": "public static func swapAdjacent(_ parts: [TalkPart], at index: Int) -> [TalkPart]",
+        "requires": [
+          "parts.count <= TalkLimits.maxPartCount",
+          "0 <= index && index + 1 < parts.count",
+          "parts.allSatisfy { $0.isValid }",
+          "forall(i: int, forall(j: int, 0 <= i && i < j && j < parts.count ==> parts[i].id != parts[j].id))"
+        ],
+        "ensures": [
+          "\\result.count == parts.count",
+          "\\result[index] == parts[index + 1]",
+          "\\result[index + 1] == parts[index]",
+          "forall(k: int, 0 <= k && k < parts.count && k != index && k != index + 1 ==> \\result[k] == parts[k])",
+          "perm(\\result, parts)",
+          "\\result.allSatisfy { $0.isValid }",
+          "forall(i: int, forall(j: int, 0 <= i && i < j && j < \\result.count ==> \\result[i].id != \\result[j].id))"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Swapping exchanges two neighbouring parts and changes nothing else. The permutation, validity and distinctness clauses follow from the positional clauses and preconditions."
+    },
+    {
+      "specId": "TalkEditor.movePart",
+      "declaration": "TalkEditor.movePart",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/TalkEditor.swift",
+      "line": 142,
+      "assumed": false,
+      "requirement": "Moves the part from sourceIndex to destinationIndex in a valid plan, returning a valid plan whose parts are a multiset permutation with the moved part at destinationIndex and distinct IDs; throws indexOutOfBounds if and only if either index is out of range.",
+      "spec": {
+        "signature": "public static func movePart(\n    from sourceIndex: Int,\n    to destinationIndex: Int,\n    in plan: TalkPlan\n  ) throws(TalkTimerError) -> TalkPlan",
+        "requires": [
+          "plan.isValid",
+          "forall(i: int, forall(j: int, 0 <= i && i < j && j < plan.parts.count ==> plan.parts[i].id != plan.parts[j].id))"
+        ],
+        "ensures": [
+          "switch \\result { case .success(let next): 0 <= sourceIndex && sourceIndex < plan.parts.count && 0 <= destinationIndex && destinationIndex < plan.parts.count && next.isValid && next.parts.count == plan.parts.count && next.parts[destinationIndex] == plan.parts[sourceIndex] && perm(next.parts, plan.parts) && forall(i: int, forall(j: int, 0 <= i && i < j && j < next.parts.count ==> next.parts[i].id != next.parts[j].id)); case .failure(let e): (sourceIndex < 0 || sourceIndex >= plan.parts.count || destinationIndex < 0 || destinationIndex >= plan.parts.count) && e == .indexOutOfBounds }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "A move puts the chosen part at the destination without adding or losing parts, and fails only for bad indices. Flag: the order of the other parts is not specified, so any rearrangement of them would satisfy the contract. Non-part fields are also unconstrained."
+    },
+    {
+      "specId": "TalkEditor.syncTargetsToActuals",
+      "declaration": "TalkEditor.syncTargetsToActuals",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/TalkEditor.swift",
+      "line": 199,
+      "assumed": false,
+      "requirement": "Updates each part's plannedSeconds (clamped from records[k].actualSeconds into minPartDurationSeconds...maxPartDurationSeconds) and clamped warning thresholds while preserving part count, order of part IDs, and distinct IDs; throws invalidActualsCount if and only if records.count != plan.parts.count.",
+      "spec": {
+        "signature": "public static func syncTargetsToActuals(\n    records: [CompletedPartRecord],\n    in plan: TalkPlan\n  ) throws(TalkTimerError) -> TalkPlan",
+        "requires": [
+          "plan.isValid",
+          "forall(i: int, forall(j: int, 0 <= i && i < j && j < plan.parts.count ==> plan.parts[i].id != plan.parts[j].id))"
+        ],
+        "ensures": [
+          "switch \\result { case .success(let next): records.count == plan.parts.count && next.isValid && next.parts.count == plan.parts.count && forall(k: int, 0 <= k && k < plan.parts.count ==> next.parts[k].id == plan.parts[k].id && next.parts[k].plannedSeconds == (records[k].actualSeconds < TalkLimits.minPartDurationSeconds ? TalkLimits.minPartDurationSeconds : (records[k].actualSeconds > TalkLimits.maxPartDurationSeconds ? TalkLimits.maxPartDurationSeconds : records[k].actualSeconds)) && next.parts[k].minExpectedSeconds == TalkPart.clampedThresholds(plannedSeconds: next.parts[k].plannedSeconds, minExpectedSeconds: plan.parts[k].minExpectedSeconds, warnBeforeSeconds: plan.parts[k].warnBeforeSeconds).0 && next.parts[k].warnBeforeSeconds == TalkPart.clampedThresholds(plannedSeconds: next.parts[k].plannedSeconds, minExpectedSeconds: plan.parts[k].minExpectedSeconds, warnBeforeSeconds: plan.parts[k].warnBeforeSeconds).1) && forall(i: int, forall(j: int, 0 <= i && i < j && j < next.parts.count ==> next.parts[i].id != next.parts[j].id)); case .failure(let e): records.count != plan.parts.count && e == .invalidActualsCount }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Targets are reset to actual times, clamped, with thresholds re-clamped, and failure happens only on a count mismatch. Flag: records are matched to parts by position, with no requirement that their ids match. Title, notes, accent and non-part plan fields are not stated to be preserved."
+    },
+    {
+      "specId": "TalkPart.defaultMinExpected",
+      "declaration": "TalkPart.defaultMinExpected",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/TalkModels.swift",
+      "line": 97,
+      "assumed": false,
+      "requirement": "For a valid plannedSeconds in minPartDurationSeconds...maxPartDurationSeconds, returns (plannedSeconds * 3) / 4 when plannedSeconds >= 20 and 0 otherwise, bounded in 0...plannedSeconds.",
+      "spec": {
+        "signature": "public static func defaultMinExpected(for plannedSeconds: Int) -> Int",
+        "requires": [
+          "plannedSeconds >= TalkLimits.minPartDurationSeconds",
+          "plannedSeconds <= TalkLimits.maxPartDurationSeconds"
+        ],
+        "ensures": [
+          "\\result >= 0 && \\result <= plannedSeconds",
+          "plannedSeconds >= 20 ==> \\result == (plannedSeconds * 3) / 4",
+          "plannedSeconds < 20 ==> \\result == 0"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The default minimum is three quarters of the planned time, or zero for parts under 20 seconds."
+    },
+    {
+      "specId": "TalkPart.defaultWarnBefore",
+      "declaration": "TalkPart.defaultWarnBefore",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/TalkModels.swift",
+      "line": 113,
+      "assumed": false,
+      "requirement": "For a valid plannedSeconds, returns min(plannedSeconds / 4, 30), bounded in 0...min(30, plannedSeconds).",
+      "spec": {
+        "signature": "public static func defaultWarnBefore(for plannedSeconds: Int) -> Int",
+        "requires": [
+          "plannedSeconds >= TalkLimits.minPartDurationSeconds",
+          "plannedSeconds <= TalkLimits.maxPartDurationSeconds"
+        ],
+        "ensures": [
+          "\\result >= 0 && \\result <= plannedSeconds",
+          "\\result <= 30",
+          "\\result == (plannedSeconds / 4 < 30 ? plannedSeconds / 4 : 30)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The default warning lead is a quarter of the planned time, capped at 30 seconds. The bound clauses follow from the equality."
+    },
+    {
+      "specId": "TalkPart.clampedThresholds",
+      "declaration": "TalkPart.clampedThresholds",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/TalkModels.swift",
+      "line": 129,
+      "assumed": false,
+      "requirement": "Clamps warnBeforeSeconds into 0...plannedSeconds and then clamps minExpectedSeconds into 0...(plannedSeconds - clampedWarn), returning (clampedMin, clampedWarn) with both non-negative and summing to at most plannedSeconds.",
+      "spec": {
+        "signature": "public static func clampedThresholds(\n    plannedSeconds: Int,\n    minExpectedSeconds: Int,\n    warnBeforeSeconds: Int\n  ) -> (Int, Int)",
+        "requires": [
+          "plannedSeconds >= TalkLimits.minPartDurationSeconds",
+          "plannedSeconds <= TalkLimits.maxPartDurationSeconds"
+        ],
+        "ensures": [
+          "\\result.0 >= 0 && \\result.1 >= 0",
+          "\\result.0 + \\result.1 <= plannedSeconds",
+          "\\result.1 == (warnBeforeSeconds < 0 ? 0 : (warnBeforeSeconds > plannedSeconds ? plannedSeconds : warnBeforeSeconds))",
+          "\\result.0 == (minExpectedSeconds < 0 ? 0 : (minExpectedSeconds > plannedSeconds - \\result.1 ? plannedSeconds - \\result.1 : minExpectedSeconds))"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The thresholds are clamped to fit within the planned time, with warnBefore taking priority and minExpected getting what remains. Result order is (minExpected, warnBefore)."
+    },
+    {
+      "specId": "TalkPart.make",
+      "declaration": "TalkPart.make",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/TalkModels.swift",
+      "line": 158,
+      "assumed": false,
+      "requirement": "Constructs a valid TalkPart preserving all provided fields when plannedSeconds and thresholds are in valid range; throws invalidDuration when plannedSeconds is out of range, or invalidThresholds when thresholds are negative or sum past plannedSeconds.",
+      "spec": {
+        "signature": "public static func make(\n    id: UUID,\n    title: String,\n    notes: String,\n    plannedSeconds: Int,\n    minExpectedSeconds: Int,\n    warnBeforeSeconds: Int,\n    accent: PartAccent\n  ) throws(TalkTimerError) -> TalkPart",
+        "requires": [],
+        "ensures": [
+          "switch \\result { case .success(let p): p.isValid && p.id == id && p.title == title && p.notes == notes && p.plannedSeconds == plannedSeconds && p.minExpectedSeconds == minExpectedSeconds && p.warnBeforeSeconds == warnBeforeSeconds && p.accent == accent; case .failure(let e): ((plannedSeconds < TalkLimits.minPartDurationSeconds || plannedSeconds > TalkLimits.maxPartDurationSeconds) && e == .invalidDuration) || (plannedSeconds >= TalkLimits.minPartDurationSeconds && plannedSeconds <= TalkLimits.maxPartDurationSeconds && (minExpectedSeconds < 0 || warnBeforeSeconds < 0 || minExpectedSeconds > plannedSeconds || warnBeforeSeconds > plannedSeconds - minExpectedSeconds) && e == .invalidThresholds) }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Construction either returns a valid part with exactly the given values, or fails with an error that matches an actual input defect, with duration taking priority over thresholds."
+    },
+    {
+      "specId": "TalkPart.makeWithDefaults",
+      "declaration": "TalkPart.makeWithDefaults",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/TalkModels.swift",
+      "line": 193,
+      "assumed": false,
+      "requirement": "Constructs a valid TalkPart preserving id, title, notes, plannedSeconds, and accent with defaultMinExpected and defaultWarnBefore thresholds when plannedSeconds is in range, or throws invalidDuration otherwise.",
+      "spec": {
+        "signature": "public static func makeWithDefaults(\n    id: UUID,\n    title: String,\n    notes: String,\n    plannedSeconds: Int,\n    accent: PartAccent\n  ) throws(TalkTimerError) -> TalkPart",
+        "requires": [],
+        "ensures": [
+          "switch \\result { case .success(let p): p.isValid && p.id == id && p.title == title && p.notes == notes && p.plannedSeconds == plannedSeconds && p.minExpectedSeconds == TalkPart.defaultMinExpected(for: plannedSeconds) && p.warnBeforeSeconds == TalkPart.defaultWarnBefore(for: plannedSeconds) && p.accent == accent; case .failure(let e): (plannedSeconds < TalkLimits.minPartDurationSeconds || plannedSeconds > TalkLimits.maxPartDurationSeconds) && e == .invalidDuration }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Construction with defaults can fail only because of an out-of-range duration."
+    },
+    {
+      "specId": "TalkPlan.hasDistinctPartIds",
+      "declaration": "TalkPlan.hasDistinctPartIds",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/TalkModels.swift",
+      "line": 249,
+      "assumed": false,
+      "requirement": "Returns true if and only if all part IDs in parts (count <= maxPartCount) are pairwise distinct.",
+      "spec": {
+        "signature": "public static func hasDistinctPartIds(_ parts: [TalkPart]) -> Bool",
+        "requires": [
+          "parts.count <= TalkLimits.maxPartCount"
+        ],
+        "ensures": [
+          "\\result <==> forall(i: int, forall(j: int, 0 <= i && i < j && j < parts.count ==> parts[i].id != parts[j].id))"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The function correctly decides whether part ids are unique."
+    },
+    {
+      "specId": "TalkPlan.make",
+      "declaration": "TalkPlan.make",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/TalkModels.swift",
+      "line": 303,
+      "assumed": false,
+      "requirement": "Constructs a valid TalkPlan preserving all provided fields with pairwise distinct part IDs, throwing emptyPartList, tooManyParts, invalidDuration, duplicatePartId, invalidTargetSlot, or invalidTolerance on the corresponding validation failure.",
+      "spec": {
+        "signature": "public static func make(\n    id: UUID,\n    title: String,\n    parts: [TalkPart],\n    targetSlotSeconds: Int?,\n    pacingMode: PacingMode,\n    scheduleToleranceSeconds: Int\n  ) throws(TalkTimerError) -> TalkPlan",
+        "requires": [],
+        "ensures": [
+          "switch \\result { case .success(let plan): plan.isValid && plan.id == id && plan.title == title && plan.parts == parts && plan.targetSlotSeconds == targetSlotSeconds && plan.pacingMode == pacingMode && plan.scheduleToleranceSeconds == scheduleToleranceSeconds && forall(i: int, forall(j: int, 0 <= i && i < j && j < plan.parts.count ==> plan.parts[i].id != plan.parts[j].id)); case .failure(let e): (parts.isEmpty && e == .emptyPartList) || (parts.count > TalkLimits.maxPartCount && e == .tooManyParts) || (!parts.isEmpty && parts.count <= TalkLimits.maxPartCount && !parts.allSatisfy { $0.isValid } && e == .invalidDuration) || (!parts.isEmpty && parts.count <= TalkLimits.maxPartCount && parts.allSatisfy { $0.isValid } && exists(i: int, exists(j: int, 0 <= i && i < j && j < parts.count && parts[i].id == parts[j].id)) && e == .duplicatePartId) || (targetSlotSeconds != nil && (targetSlotSeconds! < TalkLimits.minPartDurationSeconds || targetSlotSeconds! > TalkLimits.maxPartCount * TalkLimits.maxPartDurationSeconds) && e == .invalidTargetSlot) || ((scheduleToleranceSeconds < 0 || scheduleToleranceSeconds > TalkLimits.maxToleranceSeconds) && e == .invalidTolerance) }"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "Construction returns a valid plan with the given values, or an error whose stated cause is true of the inputs. Flag: the target slot and tolerance cases are not ordered relative to the part checks or each other, so with several defects the contract allows any applicable error."
+    },
+    {
+      "specId": "TalkPlan.sumPlannedPrefix",
+      "declaration": "TalkPlan.sumPlannedPrefix",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/TalkModels.swift",
+      "line": 372,
+      "assumed": false,
+      "requirement": "Sums plannedSeconds of the first count valid parts cleanly without overflow, equaling plannedPrefixSpec(parts, count: count) and bounded in (count * minPartDurationSeconds)...(count * maxPartDurationSeconds).",
+      "spec": {
+        "signature": "public static func sumPlannedPrefix(_ parts: [TalkPart], count: Int) -> Int",
+        "requires": [
+          "parts.count <= TalkLimits.maxPartCount",
+          "0 <= count && count <= parts.count",
+          "parts.allSatisfy { $0.isValid }"
+        ],
+        "ensures": [
+          "\\result >= count * TalkLimits.minPartDurationSeconds",
+          "\\result <= count * TalkLimits.maxPartDurationSeconds",
+          "\\result == TalkPlan.plannedPrefixSpec(parts, count: count)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The prefix sum matches its specification function and lies within the per-part bounds. The meaning of the equality depends on plannedPrefixSpec, which is not shown."
+    },
+    {
+      "specId": "TalkPlan.totalPlannedSeconds",
+      "declaration": "TalkPlan.totalPlannedSeconds",
+      "kind": "function",
+      "file": "Sources/TalkTimerCore/TalkModels.swift",
+      "line": 394,
+      "assumed": false,
+      "requirement": "Returns the total planned duration in seconds across all parts of a valid TalkPlan, equaling plannedPrefixSpec(parts, count: parts.count) and bounded within (parts.count * minPartDurationSeconds)...(parts.count * maxPartDurationSeconds).",
+      "spec": {
+        "signature": "public func totalPlannedSeconds() -> Int",
+        "requires": [
+          "isValid"
+        ],
+        "ensures": [
+          "\\result >= parts.count * TalkLimits.minPartDurationSeconds",
+          "\\result <= parts.count * TalkLimits.maxPartDurationSeconds",
+          "\\result == TalkPlan.plannedPrefixSpec(parts, count: parts.count)"
+        ]
+      },
+      "status": "confirmed",
+      "backTranslation": "The total planned time matches the specification sum of all parts and lies within the per-part bounds. The meaning of the equality depends on plannedPrefixSpec, which is not shown."
+    }
+  ],
+  "assumed": [],
+  "gaps": []
+}

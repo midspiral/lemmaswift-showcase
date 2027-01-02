@@ -6,15 +6,15 @@
       "compilation" : {
         "arguments" : [
           "-sdk",
-          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
           "-working-directory",
           "."
         ],
         "dependencyHashes" : {
-          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.json" : "0f3c1fc8bfe9a562bd8c9b60f6d0d7ea11b55e787441f2ddff4d08764b414a3b",
-          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.plist" : "8a8f1c2d5f35a67571b780501884a00202a9cf1d336e648f8d2bf66e536e3cdf"
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json" : "cfc042626fab6c51bb4eceb6f584015c0531d3decb7d0f0b8145f28a0b46c914",
+          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.plist" : "eb1a84a21f5f446966fe08516c9d23d10ae4bfdfde4adcdce96f6e1d4dc6f6d6"
         },
-        "toolchain" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\nApple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)\nTarget: arm64-apple-macosx26.0"
+        "toolchain" : "/Library/Developer/CommandLineTools/usr/bin/swiftc\nApple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx26.0"
       },
       "configuration" : {
         "integerModel" : "mathematical",
@@ -27,17 +27,17 @@
         "textProfile" : "opaque"
       },
       "generatedHashes" : {
-        "RBTreeOps.dfy" : "4443eb0544086736f1f4209da77c28dd7a2a730fc2ad6c88cc501cf04df0e178",
+        "RBTreeOps.dfy" : "54b995bf3923daaec2f649609f275c50e83ca5dc2c823e5b68d07d461f2c42d2",
         "__LemmaSwiftSupport.dfy" : "227d2492809df86f73b788d91f17153f38106e16282c8c537f3201440527d08c"
       },
       "projectHash" : "c9560ce502cfe411430e5fcb253475a1a4c52c9979a5ab9b69aa06609d9375d0",
       "proofHashes" : {
-        "RBTreeOps.dfy" : "4443eb0544086736f1f4209da77c28dd7a2a730fc2ad6c88cc501cf04df0e178",
+        "RBTreeOps.dfy" : "54b995bf3923daaec2f649609f275c50e83ca5dc2c823e5b68d07d461f2c42d2",
         "RBTreeProofs.dfy" : "7f8ce316500b38d2e4c2b3691d62d0dcc9141d336ee6ff31aefb7e9b9f0ce044",
         "__LemmaSwiftSupport.dfy" : "227d2492809df86f73b788d91f17153f38106e16282c8c537f3201440527d08c"
       },
       "sourceHashes" : {
-        "RBTreeOps.swift" : "dbd8aabf5009ad5ee0c6b6e60467a0b6d717db97e6b961c58b19815c55b2818c",
+        "RBTreeOps.swift" : "3a024f64c6edf8db09dfe3e1be1452ff9fcf8a8604cb53993dc352efe8830327",
         "RBTypes.swift" : "b3ccd9fff8abe2dc619d6fcf5f0b33790868f8a1709aec996d783ea1147c0d7b"
       },
       "verified" : true

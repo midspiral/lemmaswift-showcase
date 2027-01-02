@@ -212,7 +212,8 @@ by method {
 lemma isActionAllowed_ensures(role: EnvelopeRole, action: VaultAction)
   ensures ((!(role == revoked())) || (!isActionAllowed(role, action)))
   ensures ((!(role == owner())) || isActionAllowed(role, action))
-  ensures ((!((role == viewer()) && (action != read()))) || (!isActionAllowed(role, action)))
+  ensures ((!(role == editor())) || (isActionAllowed(role, action) == ((action == read()) || (action == seal()))))
+  ensures ((!(role == viewer())) || (isActionAllowed(role, action) == (action == read())))
 {
 }
 
@@ -337,6 +338,9 @@ method KeyRecord_init(keyId: SwiftUUID, seed: SwiftUInt32, role: EnvelopeRole, s
   ensures ((res0).keyId == keyId)
   ensures ((res0).seed == seed)
   ensures ((res0).role == role)
+  ensures ((res0).swift_label == swift_label)
+  ensures ((res0).createdAt == createdAt)
+  ensures ((res0).expiresAtSeconds == expiresAtSeconds)
   ensures ((res0).maxPayloadBytes == maxPayloadBytes)
 {
   var self_keyId: SwiftUUID;

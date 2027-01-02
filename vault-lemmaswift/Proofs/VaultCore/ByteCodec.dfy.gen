@@ -210,7 +210,7 @@ method Data_encodeVarintUInt32(value: SwiftUInt32) returns (res0: SwiftData)
 method Data_readVarintUInt32(self_in0: SwiftData) returns (self: SwiftData, res0: SwiftResult<SwiftUInt32, VaultError>)
   requires (|self_in0.bytes| <= 9223372036854775807 && 0 <= self_in0.startIndex && self_in0.startIndex + |self_in0.bytes| <= 9223372036854775807)
   ensures (|self.bytes| <= 9223372036854775807 && 0 <= self.startIndex && self.startIndex + |self.bytes| <= 9223372036854775807)
-  ensures (match res0 { case Ok(tmp1) => (((|(self).bytes| < |(self_in0).bytes|) && (((|(self_in0).bytes| as int) - (|(self).bytes| as int)) <= 5)) && ((self).startIndex == (((self_in0).startIndex as int) + (((|(self_in0).bytes| as int) - (|(self).bytes| as int)) as int)))) case Err(tmp1) => (((self).bytes == (self_in0).bytes) && ((self).startIndex == (self_in0).startIndex)) })
+  ensures (match res0 { case Ok(tmp1) => ((((|(self).bytes| < |(self_in0).bytes|) && (((|(self_in0).bytes| as int) - (|(self).bytes| as int)) <= 5)) && ((self).startIndex == (((self_in0).startIndex as int) + (((|(self_in0).bytes| as int) - (|(self).bytes| as int)) as int)))) && ((self).bytes == (MakeSwiftData(DropFirst((self_in0).bytes, ((|(self_in0).bytes| as int) - (|(self).bytes| as int))), (self_in0).startIndex + (if ((|(self_in0).bytes| as int) - (|(self).bytes| as int)) <= |(self_in0).bytes| then ((|(self_in0).bytes| as int) - (|(self).bytes| as int)) else |(self_in0).bytes|))).bytes)) case Err(tmp1) => (((self).bytes == (self_in0).bytes) && ((self).startIndex == (self_in0).startIndex)) })
 {
   self := self_in0;
   var cursor: SwiftData := self;
@@ -1078,7 +1078,7 @@ method SealedEnvelope_verifyIntegrity(wire: SwiftData, seed: SwiftUInt32) return
 method Data_init(hexString: SwiftText) returns (res0: Option<SwiftData>)
   requires (|hexString| <= 65536)
   ensures ((res0).Some? ==> (|(res0).value.bytes| <= 9223372036854775807 && 0 <= (res0).value.startIndex && (res0).value.startIndex + |(res0).value.bytes| <= 9223372036854775807))
-  ensures (var tmp1 := res0; if tmp1.Some? then (((tmp1.value).startIndex == 0) && (((|(tmp1.value).bytes| as int) * (2 as int)) == |hexString|)) else true)
+  ensures (var tmp1 := res0; if tmp1.Some? then (((JSRem(|hexString|, 2) == 0) && ((tmp1.value).startIndex == 0)) && (((|(tmp1.value).bytes| as int) * (2 as int)) == |hexString|)) else true)
 {
   var textOriginCounter0: SwiftTextOrigin := 2;
   var self: SwiftData;

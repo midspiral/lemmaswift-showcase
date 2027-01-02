@@ -48,6 +48,7 @@ public struct CheckedArith {
   public static let maxSafeInt: Int = 9_223_372_036_854_775_807
   public static let minSafeInt: Int = -9_223_372_036_854_775_807
 
+  //@ contract Negates a 64-bit Int, returning .error(.overflow) when a == Int.min and .number(-a) otherwise.
   //@ verify
   //@ pure
   //@ ensures a == -9_223_372_036_854_775_808 ==> \result == .error(.overflow)
@@ -59,9 +60,10 @@ public struct CheckedArith {
     return .number(-a)
   }
 
+  //@ contract Adds two 64-bit Ints, returning .number(a + b) when the mathematical sum lies in [-Int.max, Int.max] and .error(.overflow) when it overflows or equals Int.min.
   //@ verify
   //@ pure
-  //@ ensures switch \result { case .number(let n): n == a + b && n != -9_223_372_036_854_775_808; case .error(let e): e == .overflow; default: false }
+  //@ ensures switch \result { case .number(let n): n == a + b && n >= -9_223_372_036_854_775_807 && n <= 9_223_372_036_854_775_807; case .error(let e): e == .overflow && (a + b < -9_223_372_036_854_775_807 || a + b > 9_223_372_036_854_775_807); default: false }
   public static func add(_ a: Int, _ b: Int) -> CellValue {
     let res = a.addingReportingOverflow(b)
     if res.overflow || res.partialValue == Int.min {
@@ -70,9 +72,10 @@ public struct CheckedArith {
     return .number(res.partialValue)
   }
 
+  //@ contract Subtracts b from a, returning .number(a - b) when the mathematical difference lies in [-Int.max, Int.max] and .error(.overflow) when it overflows or equals Int.min.
   //@ verify
   //@ pure
-  //@ ensures switch \result { case .number(let n): n == a - b && n != -9_223_372_036_854_775_808; case .error(let e): e == .overflow; default: false }
+  //@ ensures switch \result { case .number(let n): n == a - b && n >= -9_223_372_036_854_775_807 && n <= 9_223_372_036_854_775_807; case .error(let e): e == .overflow && (a - b < -9_223_372_036_854_775_807 || a - b > 9_223_372_036_854_775_807); default: false }
   public static func sub(_ a: Int, _ b: Int) -> CellValue {
     let res = a.subtractingReportingOverflow(b)
     if res.overflow || res.partialValue == Int.min {
@@ -130,11 +133,12 @@ public struct CheckedArith {
     return negResult ? .number(-mag) : .number(mag)
   }
 
+  //@ contract Divides a by b, returning .error(.divByZero) when b == 0, .error(.overflow) when a == Int.min and b is -1 or 1, and .number(a / b) otherwise.
   //@ verify
   //@ pure
   //@ ensures b == 0 ==> \result == .error(.divByZero)
-  //@ ensures (b != 0 && a == -9_223_372_036_854_775_808 && b == -1) ==> \result == .error(.overflow)
-  //@ ensures switch \result { case .number(let n): b != 0 && n == a / b; case .error: true; default: false }
+  //@ ensures (b != 0 && a == -9_223_372_036_854_775_808 && (b == -1 || b == 1)) ==> \result == .error(.overflow)
+  //@ ensures (b != 0 && !(a == -9_223_372_036_854_775_808 && (b == -1 || b == 1))) ==> \result == .number(a / b)
   public static func div(_ a: Int, _ b: Int) -> CellValue {
     if b == 0 {
       return .error(.divByZero)
@@ -196,6 +200,7 @@ public func contentDependsOn(_ content: CellContent, _ target: CellRef) -> Bool 
   }
 }
 
+//@ contract Size-bound contract for exprDependencies: returns a set of at most 10,000 CellRefs.
 //@ verify
 //@ ensures \result.count <= 10_000
 public func exprDependencies(_ expr: FormulaExpr) -> Set<CellRef> {
@@ -232,6 +237,7 @@ public func exprDependencies(_ expr: FormulaExpr) -> Set<CellRef> {
   }
 }
 
+//@ contract Given at most 256 keys, returns a set of at most keys.count CellRefs whose membership on keys matches contentDependsOn(content, keys[m]) for every index m.
 //@ verify
 //@ requires keys.count <= 256
 //@ ensures \result.count <= keys.count
@@ -418,6 +424,7 @@ public func evalContent(_ content: CellContent, _ env: [CellRef: CellValue]) -> 
   }
 }
 
+//@ contract Builds a dependency map of size <= keys.count for at most 256 distinct keys, mapping every key k to a non-nil set whose membership on keys agrees with contentDependsOn(cells[k] ?? .blank, keys[q]).
 //@ verify
 //@ requires keys.count <= 256
 //@ requires forall(i, (0 <= i && i < keys.count) ==> forall(j, (i < j && j < keys.count) ==> keys[i] != keys[j]))
@@ -436,6 +443,7 @@ public func buildDependencyMap(keys: [CellRef], cells: [CellRef: CellContent]) -
   return depsMap
 }
 
+//@ contract Returns the index of an unresolved key whose dependencies are all already in resolved, or nil if no unresolved key is ready.
 //@ verify
 //@ requires keys.count <= 256
 //@ requires forall(m, (0 <= m && m < keys.count) ==> depsMap[keys[m]] != nil)
@@ -463,6 +471,7 @@ public func findNextReadyKey(
   return nil
 }
 
+//@ contract Runs Kahn's topological sort over at most 256 distinct keys and their dependency map, partitioning keys into disjoint resolved cells (in a duplicate-free dependency-respecting rank order) and cycleCells (each having at least one unresolved dependency).
 //@ verify
 //@ requires keys.count <= 256
 //@ requires forall(i, (0 <= i && i < keys.count) ==> forall(j, (i < j && j < keys.count) ==> keys[i] != keys[j]))
@@ -472,7 +481,7 @@ public func findNextReadyKey(
 //@ ensures \result.order.count + \result.cycleCells.count == keys.count
 //@ ensures \result.deps == depsMap
 //@ ensures \result.resolved.isDisjoint(with: \result.cycleCells)
-//@ ensures forall(i, (0 <= i && i < \result.order.count) ==> (\result.resolved.contains(\result.order[i]) && \result.ranks[\result.order[i]] == i))
+//@ ensures forall(i, (0 <= i && i < \result.order.count) ==> (\result.resolved.contains(\result.order[i]) && \result.ranks[\result.order[i]] == i && keys.contains(\result.order[i])))
 //@ ensures forall(i, (0 <= i && i < \result.order.count) ==> forall(j, (i < j && j < \result.order.count) ==> \result.order[i] != \result.order[j]))
 //@ ensures forall(m, (0 <= m && m < keys.count) ==> (\result.resolved.contains(keys[m]) != \result.cycleCells.contains(keys[m])))
 //@ ensures forall(m, (0 <= m && m < keys.count && \result.resolved.contains(keys[m])) ==> (\result.ranks[keys[m]] != nil && 0 <= \result.ranks[keys[m]]! && \result.ranks[keys[m]]! < \result.order.count && \result.order[\result.ranks[keys[m]]!] == keys[m]))
@@ -498,7 +507,7 @@ public func computeTopologicalPlan(keys: [CellRef], depsMap: [CellRef: Set<CellR
     //@ invariant order.count + unresolved.count == keys.count
     //@ invariant ranks.count == order.count
     //@ invariant forall(m, (0 <= m && m < keys.count) ==> (resolved.contains(keys[m]) != unresolved.contains(keys[m])))
-    //@ invariant forall(i, (0 <= i && i < order.count) ==> (resolved.contains(order[i]) && ranks[order[i]] == i && depsMap[order[i]] != nil))
+    //@ invariant forall(i, (0 <= i && i < order.count) ==> (resolved.contains(order[i]) && ranks[order[i]] == i && depsMap[order[i]] != nil && keys.contains(order[i])))
     //@ invariant forall(m, (0 <= m && m < keys.count) ==> (resolved.contains(keys[m]) == (ranks[keys[m]] != nil)))
     //@ invariant forall(m, (0 <= m && m < keys.count && ranks[keys[m]] != nil) ==> (0 <= ranks[keys[m]]! && ranks[keys[m]]! < order.count && order[ranks[keys[m]]!] == keys[m]))
     //@ invariant forall(i, (0 <= i && i < order.count) ==> forall(m, (0 <= m && m < keys.count && depsMap[order[i]]!.contains(keys[m])) ==> (ranks[keys[m]] != nil && 0 <= ranks[keys[m]]! && ranks[keys[m]]! < i)))
@@ -519,14 +528,22 @@ public func computeTopologicalPlan(keys: [CellRef], depsMap: [CellRef: Set<CellR
   return EvaluationPlan(order: order, resolved: resolved, ranks: ranks, deps: depsMap, cycleCells: unresolved)
 }
 
+//@ contract Computes an EvaluationPlan for at most 256 distinct keys and cell contents, recording exact intra-key dependencies for every key and partitioning keys into disjoint resolved cells (in a duplicate-free dependency-respecting rank order) and cycleCells (each with at least one unresolved dependency).
 //@ verify
 //@ requires keys.count <= 256
 //@ requires forall(i, (0 <= i && i < keys.count) ==> forall(j, (i < j && j < keys.count) ==> keys[i] != keys[j]))
 //@ ensures \result.order.count <= keys.count
+//@ ensures \result.resolved.count == \result.order.count
+//@ ensures \result.order.count + \result.cycleCells.count == keys.count
 //@ ensures \result.resolved.isDisjoint(with: \result.cycleCells)
-//@ ensures forall(i, (0 <= i && i < \result.order.count) ==> (\result.resolved.contains(\result.order[i]) && \result.ranks[\result.order[i]] == i))
+//@ ensures forall(i, (0 <= i && i < \result.order.count) ==> (\result.resolved.contains(\result.order[i]) && \result.ranks[\result.order[i]] == i && keys.contains(\result.order[i])))
+//@ ensures forall(i, (0 <= i && i < \result.order.count) ==> forall(j, (i < j && j < \result.order.count) ==> \result.order[i] != \result.order[j]))
 //@ ensures forall(m, (0 <= m && m < keys.count) ==> (\result.resolved.contains(keys[m]) != \result.cycleCells.contains(keys[m])))
+//@ ensures forall(m, (0 <= m && m < keys.count && \result.resolved.contains(keys[m])) ==> (\result.ranks[keys[m]] != nil && 0 <= \result.ranks[keys[m]]! && \result.ranks[keys[m]]! < \result.order.count && \result.order[\result.ranks[keys[m]]!] == keys[m]))
 //@ ensures forall(m, (0 <= m && m < keys.count) ==> \result.deps[keys[m]] != nil)
+//@ ensures forall(m, (0 <= m && m < keys.count) ==> forall(q, (0 <= q && q < keys.count) ==> (\result.deps[keys[m]]!.contains(keys[q]) == contentDependsOn(cells[keys[m]] ?? .blank, keys[q]))))
+//@ ensures forall(i, (0 <= i && i < \result.order.count) ==> (\result.deps[\result.order[i]] != nil && forall(m, (0 <= m && m < keys.count && \result.deps[\result.order[i]]!.contains(keys[m])) ==> (\result.ranks[keys[m]] != nil && 0 <= \result.ranks[keys[m]]! && \result.ranks[keys[m]]! < i && \result.order[\result.ranks[keys[m]]!] == keys[m]))))
+//@ ensures forall(m, (0 <= m && m < keys.count && \result.cycleCells.contains(keys[m])) ==> !\result.deps[keys[m]]!.isSubset(of: \result.resolved))
 public func computeEvaluationPlan(keys: [CellRef], cells: [CellRef: CellContent]) -> EvaluationPlan {
   let depsMap = buildDependencyMap(keys: keys, cells: cells)
   return computeTopologicalPlan(keys: keys, depsMap: depsMap)
@@ -545,6 +562,7 @@ public struct SheetModel: Equatable, Sendable {
   public var undoStack: [[CellRef: CellContent]] = []
   public var redoStack: [[CellRef: CellContent]] = []
 
+  //@ contract Initializes an empty SheetModel with no cells and empty undo/redo stacks.
   //@ verify
   //@ ensures \result.cells.isEmpty && \result.undoStack.isEmpty && \result.redoStack.isEmpty
   public init() {
@@ -553,15 +571,19 @@ public struct SheetModel: Equatable, Sendable {
     self.redoStack = []
   }
 
+  //@ contract When cells.count < 256 and undoStack.count < 64, sets a valid cell ref to content (removing it if .blank) while leaving all other valid cells' contents and the set of other occupied keys unchanged, appending the previous cells snapshot onto undoStack (preserving prior undoStack entries) and clearing redoStack.
   //@ verify
   //@ requires ref.isValid
   //@ requires cells.count < 256
   //@ requires undoStack.count < 64
   //@ ensures undoStack.count == \old(self).undoStack.count + 1
   //@ ensures undoStack[undoStack.count - 1] == \old(self).cells
+  //@ ensures Array(undoStack[0 ..< \old(self).undoStack.count]) == \old(self).undoStack
   //@ ensures redoStack.isEmpty
   //@ ensures content == .blank ==> cells[ref] == nil
   //@ ensures content != .blank ==> cells[ref] == content
+  //@ ensures Set<CellRef>(cells.keys).subtracting([ref]) == Set<CellRef>(\old(self).cells.keys).subtracting([ref])
+  //@ ensures forall(c, (0 <= c && c < 26) ==> forall(r, (1 <= r && r <= 999 && CellRef(uncheckedCol: UInt8(c), row: UInt16(r)) != ref) ==> cells[CellRef(uncheckedCol: UInt8(c), row: UInt16(r))] == \old(self).cells[CellRef(uncheckedCol: UInt8(c), row: UInt16(r))]))
   public mutating func setCell(_ ref: CellRef, content: CellContent) {
     undoStack.append(cells)
     redoStack = []
@@ -572,10 +594,11 @@ public struct SheetModel: Equatable, Sendable {
     }
   }
 
+  //@ contract When undoStack is empty, leaves self unchanged and returns false; when undoStack is non-empty (and redoStack.count < 64), pops undoStack into cells and pushes the prior cells onto redoStack (preserving remaining entries of both stacks), returning true.
   //@ verify
-  //@ requires redoStack.count < 64
+  //@ requires undoStack.isEmpty || redoStack.count < 64
   //@ ensures \old(self).undoStack.isEmpty ==> (!\result && self == \old(self))
-  //@ ensures !\old(self).undoStack.isEmpty ==> (\result && cells == \old(self).undoStack[\old(self).undoStack.count - 1] && undoStack.count == \old(self).undoStack.count - 1 && redoStack.count == \old(self).redoStack.count + 1 && redoStack[redoStack.count - 1] == \old(self).cells)
+  //@ ensures !\old(self).undoStack.isEmpty ==> (\result && cells == \old(self).undoStack[\old(self).undoStack.count - 1] && undoStack == Array(\old(self).undoStack[0 ..< (\old(self).undoStack.count - 1)]) && redoStack.count == \old(self).redoStack.count + 1 && Array(redoStack[0 ..< \old(self).redoStack.count]) == \old(self).redoStack && redoStack[redoStack.count - 1] == \old(self).cells)
   public mutating func undo() -> Bool {
     guard !undoStack.isEmpty else {
       return false
@@ -587,10 +610,11 @@ public struct SheetModel: Equatable, Sendable {
     return true
   }
 
+  //@ contract When redoStack is empty, leaves self unchanged and returns false; when redoStack is non-empty (and undoStack.count < 64), pops redoStack into cells and pushes the prior cells onto undoStack (preserving remaining entries of both stacks), returning true.
   //@ verify
-  //@ requires undoStack.count < 64
+  //@ requires redoStack.isEmpty || undoStack.count < 64
   //@ ensures \old(self).redoStack.isEmpty ==> (!\result && self == \old(self))
-  //@ ensures !\old(self).redoStack.isEmpty ==> (\result && cells == \old(self).redoStack[\old(self).redoStack.count - 1] && redoStack.count == \old(self).redoStack.count - 1 && undoStack.count == \old(self).undoStack.count + 1 && undoStack[undoStack.count - 1] == \old(self).cells)
+  //@ ensures !\old(self).redoStack.isEmpty ==> (\result && cells == \old(self).redoStack[\old(self).redoStack.count - 1] && redoStack == Array(\old(self).redoStack[0 ..< (\old(self).redoStack.count - 1)]) && undoStack.count == \old(self).undoStack.count + 1 && Array(undoStack[0 ..< \old(self).undoStack.count]) == \old(self).undoStack && undoStack[undoStack.count - 1] == \old(self).cells)
   public mutating func redo() -> Bool {
     guard !redoStack.isEmpty else {
       return false
@@ -602,11 +626,20 @@ public struct SheetModel: Equatable, Sendable {
     return true
   }
 
+  //@ contract Evaluates up to 256 distinct activeKeys by partitioning them into disjoint duplicate-free order (in dependency-respecting topological rank order with a value populated for every resolved cell) and cycleCells (each marked with .error(.cycle) and having an unresolved dependency), recording exact intra-key dependencies.
   //@ verify
   //@ requires activeKeys.count <= 256
   //@ requires forall(i, (0 <= i && i < activeKeys.count) ==> forall(j, (i < j && j < activeKeys.count) ==> activeKeys[i] != activeKeys[j]))
-  //@ ensures \result.order.count <= activeKeys.count
-  //@ ensures forall(m, (0 <= m && m < activeKeys.count && \result.cycleCells.contains(activeKeys[m])) ==> \result.values[activeKeys[m]] == .error(.cycle))
+//@ ensures \result.order.count <= activeKeys.count
+//@ ensures \result.order.count + \result.cycleCells.count == activeKeys.count
+//@ ensures forall(i, (0 <= i && i < \result.order.count) ==> (!\result.cycleCells.contains(\result.order[i]) && activeKeys.contains(\result.order[i])))
+//@ ensures forall(m, (0 <= m && m < activeKeys.count) ==> (\result.order.contains(activeKeys[m]) != \result.cycleCells.contains(activeKeys[m])))
+//@ ensures forall(i, (0 <= i && i < \result.order.count) ==> forall(j, (i < j && j < \result.order.count) ==> \result.order[i] != \result.order[j]))
+  //@ ensures forall(m, (0 <= m && m < activeKeys.count) ==> \result.deps[activeKeys[m]] != nil)
+  //@ ensures forall(m, (0 <= m && m < activeKeys.count) ==> forall(q, (0 <= q && q < activeKeys.count) ==> (\result.deps[activeKeys[m]]!.contains(activeKeys[q]) == contentDependsOn(cells[activeKeys[m]] ?? .blank, activeKeys[q]))))
+  //@ ensures forall(i, (0 <= i && i < \result.order.count) ==> (\result.ranks[\result.order[i]] == i && \result.values[\result.order[i]] != nil))
+  //@ ensures forall(i, (0 <= i && i < \result.order.count) ==> (\result.deps[\result.order[i]] != nil && forall(m, (0 <= m && m < activeKeys.count && \result.deps[\result.order[i]]!.contains(activeKeys[m])) ==> (\result.ranks[activeKeys[m]] != nil && 0 <= \result.ranks[activeKeys[m]]! && \result.ranks[activeKeys[m]]! < i && \result.order[\result.ranks[activeKeys[m]]!] == activeKeys[m]))))
+  //@ ensures forall(m, (0 <= m && m < activeKeys.count && \result.cycleCells.contains(activeKeys[m])) ==> (\result.values[activeKeys[m]] == .error(.cycle) && !\result.deps[activeKeys[m]]!.isSubset(of: Set(\result.order))))
   public func evaluate(activeKeys: [CellRef]) -> SheetEvaluation {
     let plan = computeEvaluationPlan(keys: activeKeys, cells: cells)
     var values: [CellRef: CellValue] = [:]
@@ -621,6 +654,7 @@ public struct SheetModel: Equatable, Sendable {
 
     for ref in plan.order {
       //@ invariant values.count <= activeKeys.count + \index
+      //@ invariant forall(i, (0 <= i && i < \index) ==> values[plan.order[i]] != nil)
       //@ invariant forall(m, (0 <= m && m < activeKeys.count && plan.cycleCells.contains(activeKeys[m])) ==> values[activeKeys[m]] == .error(.cycle))
       let content = cells[ref] ?? .blank
       values[ref] = evaluateCellValue(content, values)
