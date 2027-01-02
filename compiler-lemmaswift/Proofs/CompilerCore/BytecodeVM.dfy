@@ -589,7 +589,7 @@ by method {
 }
 
 lemma stepVM_ensures(program: seq<OpCode>, state: VMState)
-  ensures ((!(((state).pc < 0) || ((state).pc >= |program|))) || (!(stepVM(program, state)).Some?))
+  ensures ((((state).pc < 0) || ((state).pc >= |program|)) ==> (!(stepVM(program, state)).Some?))
   ensures (var tmp1 := stepVM(program, state); if tmp1.Some? then ((0 <= (state).pc) && ((state).pc < |program|)) else true)
 {
 }
@@ -632,9 +632,9 @@ by method {
 
 lemma execVM_ensures(program: seq<OpCode>, state: VMState, fuel: int)
   requires (fuel >= 0)
-  ensures ((!((state).pc == |program|)) || (execVM(program, state, fuel) == Some(state)))
-  ensures ((!(((state).pc != |program|) && (fuel == 0))) || (!(execVM(program, state, fuel)).Some?))
-  ensures (var tmp1 := stepVM(program, state); if tmp1.Some? then ((!(((state).pc != |program|) && (fuel > 0))) || (execVM(program, state, fuel) == execVM(program, tmp1.value, (fuel - 1)))) else ((!(((state).pc != |program|) && (fuel > 0))) || (!(execVM(program, state, fuel)).Some?)))
+  ensures (((state).pc == |program|) ==> (execVM(program, state, fuel) == Some(state)))
+  ensures ((((state).pc != |program|) && (fuel == 0)) ==> (!(execVM(program, state, fuel)).Some?))
+  ensures (var tmp1 := stepVM(program, state); if tmp1.Some? then ((((state).pc != |program|) && (fuel > 0)) ==> (execVM(program, state, fuel) == execVM(program, tmp1.value, (fuel - 1)))) else ((((state).pc != |program|) && (fuel > 0)) ==> (!(execVM(program, state, fuel)).Some?)))
 {
 }
 

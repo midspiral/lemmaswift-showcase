@@ -6,13 +6,13 @@
       "compilation" : {
         "arguments" : [
           "-sdk",
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
           "-working-directory",
           "."
         ],
         "dependencyHashes" : {
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json" : "cfc042626fab6c51bb4eceb6f584015c0531d3decb7d0f0b8145f28a0b46c914",
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.plist" : "eb1a84a21f5f446966fe08516c9d23d10ae4bfdfde4adcdce96f6e1d4dc6f6d6"
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.json" : "0f3c1fc8bfe9a562bd8c9b60f6d0d7ea11b55e787441f2ddff4d08764b414a3b",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.plist" : "8a8f1c2d5f35a67571b780501884a00202a9cf1d336e648f8d2bf66e536e3cdf"
         },
         "toolchain" : "/Library/Developer/CommandLineTools/usr/bin/swiftc\nApple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx26.0"
       },
@@ -43,21 +43,21 @@
         "textProfile" : "opaque"
       },
       "generatedHashes" : {
-        "DecisionEditor.dfy" : "0c42bfc10261567855449785f4ab900493d90f03f49fdf842bdf987c20f11767",
-        "DecisionHistory.dfy" : "26112432458c8f20ffe512e046bc8794a736175f4903f9581d3a29572e05c71d",
-        "DecisionModels.dfy" : "14d3f2dc2a398b8d1661c9f60af5793413e2ec7340087012ea950b66a87db6f9",
-        "ScoringEngine.dfy" : "cf5d9e5f8816139097c926ca74c0e253d3e8edf3ce29bf30a02013beb86c5dc9",
-        "SensitivityAnalyzer.dfy" : "f3bf6e4b58547d87e76e99141ab3dc1c2a6fce2af90fbaa1a93d69e285fa621e",
+        "DecisionEditor.dfy" : "8f308eb9c1f11b5d85ba47f94be16faa461867a3d5fbb4d405320703fe25c8b3",
+        "DecisionHistory.dfy" : "651c37ff2bc606125626e06fe4eedbea602c30e80a3d4288de486ab6cc62795b",
+        "DecisionModels.dfy" : "6985d13cdeb054a825423a7e11ed87cde6e0048a132879bb57309c88e6d2749a",
+        "ScoringEngine.dfy" : "11c854cb6461455b192d33c0b3589f153df5c49569c028759debbacd143d6781",
+        "SensitivityAnalyzer.dfy" : "bd860ddaf7e6309c9d9d89f2726daa856ca604cff97ab8237d28c6d787deacfe",
         "__LemmaSwiftSupport.dfy" : "d6b0571e0f6568fd5a847ba5f5db5af12c8cbf351f0c8617d7a8d9af43289b2b"
       },
       "projectHash" : "8ba959eef41057bc7c3837ecc4abe622f9c45261a36cb4dac50c685c284d073e",
       "proofHashes" : {
-        "DecisionEditor.dfy" : "0c42bfc10261567855449785f4ab900493d90f03f49fdf842bdf987c20f11767",
-        "DecisionHistory.dfy" : "26112432458c8f20ffe512e046bc8794a736175f4903f9581d3a29572e05c71d",
-        "DecisionModels.dfy" : "14d3f2dc2a398b8d1661c9f60af5793413e2ec7340087012ea950b66a87db6f9",
+        "DecisionEditor.dfy" : "8f308eb9c1f11b5d85ba47f94be16faa461867a3d5fbb4d405320703fe25c8b3",
+        "DecisionHistory.dfy" : "651c37ff2bc606125626e06fe4eedbea602c30e80a3d4288de486ab6cc62795b",
+        "DecisionModels.dfy" : "6985d13cdeb054a825423a7e11ed87cde6e0048a132879bb57309c88e6d2749a",
         "DecisionProofs.dfy" : "bc713e61984c8308689a64f1d5ffa22a6ae9e8075f3ff9d6c52b105af87a90e2",
-        "ScoringEngine.dfy" : "cf5d9e5f8816139097c926ca74c0e253d3e8edf3ce29bf30a02013beb86c5dc9",
-        "SensitivityAnalyzer.dfy" : "f3bf6e4b58547d87e76e99141ab3dc1c2a6fce2af90fbaa1a93d69e285fa621e",
+        "ScoringEngine.dfy" : "3dd8b60c9bc8a1652be96f390abca5e775921dee1210b1d40bd76b349900f68f",
+        "SensitivityAnalyzer.dfy" : "bd860ddaf7e6309c9d9d89f2726daa856ca604cff97ab8237d28c6d787deacfe",
         "__LemmaSwiftSupport.dfy" : "d6b0571e0f6568fd5a847ba5f5db5af12c8cbf351f0c8617d7a8d9af43289b2b"
       },
       "sourceHashes" : {

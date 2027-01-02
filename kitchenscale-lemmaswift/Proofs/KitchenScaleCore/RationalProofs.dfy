@@ -383,7 +383,7 @@ lemma CanonicalEqualityTheorem(r1: Rational, r2: Rational)
   }
 }
 
-lemma ComparePositiveStepLemma(a: SwiftInt, b: SwiftInt, c: SwiftInt, d: SwiftInt)
+lemma {:isolate_assertions} ComparePositiveStepLemma(a: SwiftInt, b: SwiftInt, c: SwiftInt, d: SwiftInt)
   requires a > 0 && b > 0 && c > 0 && d > 0
   ensures var q1 := JSTruncDiv(a, b);
     var r1 := JSRem(a, b);
@@ -421,6 +421,9 @@ lemma ComparePositiveStepLemma(a: SwiftInt, b: SwiftInt, c: SwiftInt, d: SwiftIn
   if q1 > q2 {
     MulPosMonotone(q2 + 1, q1, bd);
     assert (c as int) * (b as int) < (q2 + 1) * bd <= q1 * bd <= (a as int) * (d as int);
+  }
+  if q1 == q2 {
+    assert q1 * bd == q2 * bd;
   }
 }
 
@@ -744,6 +747,11 @@ lemma {:isolate_assertions} CrossMul5ToReal(a: Rational, b: Rational, c: Rationa
   RealFracEqCross(ab, abDen, cdeNum, cdeDen);
 }
 
+lemma RealMulCast(a: int, b: int)
+  ensures ((a * b) as real) == (a as real) * (b as real)
+{
+}
+
 lemma {:isolate_assertions} UnitConvertVolToWeightAlgebra(q: Rational, fFrom: Rational, density: Rational, fTo: Rational, ml: Rational, grams: Rational, res: Rational)
   requires Rational_isPositive(q) && Rational_isPositive(fFrom) && Rational_isPositive(density) && Rational_isPositive(fTo)
   requires Rational_isCanonical(ml) && Rational_isCanonical(grams) && Rational_isCanonical(res)
@@ -791,9 +799,12 @@ lemma {:isolate_assertions} UnitConvertVolToWeightAlgebra(q: Rational, fFrom: Ra
   var j4: int := j3 * (fTo.denominator as int);
   assert (j1 as real) == qn * fn;
   assert (j2 as real) == (qn * fn) * dn;
-  assert (j3 as real) == ((qn * fn) * dn) * rd;
-  assert (j4 as real) == ((qn * fn) * dn) * (rd * td);
-  assert (i4 as real) == (j4 as real);
+  var qfnd := (qn * fn) * dn;
+  assert (j3 as real) == qfnd * rd;
+  RealMulCast(j3, fTo.denominator as int);
+  assert (j4 as real) == (j3 as real) * td;
+  assert (j4 as real) == (qfnd * rd) * td == qfnd * (rd * td);
+  assert (i4 as real) == (rn * tn) * ((qd * fd) * dd) == qfnd * (rd * td) == (j4 as real);
   assert i4 == j4;
 }
 
@@ -850,6 +861,7 @@ lemma {:isolate_assertions} UnitConvertWeightToVolAlgebra(q: Rational, fFrom: Ra
   assert (j2 as real) == (j1 as real) * rd == qfn * rd;
   assert (j3 as real) == (j2 as real) * td == qfn * (rd * td);
   assert (j4 as real) == (j3 as real) * dd == (qfn * (rd * td)) * dd == qfn * rtdd;
+  assert rtd * qfd == qfn * rtdd;
   assert (i4 as real) == (j4 as real);
   assert i4 == j4;
 }

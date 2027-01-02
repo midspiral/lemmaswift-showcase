@@ -5,9 +5,9 @@
 method TalkEditor_appendPart(part: TalkPart, plan: TalkPlan) returns (res0: SwiftResult<TalkPlan, TalkTimerError>)
   requires ((|(plan).parts| <= 9223372036854775807))
   requires TalkPlan_isValid(plan)
-  requires (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |(plan).parts|))) || (((plan).parts[q0]).id != ((plan).parts[q1]).id))))
+  requires (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((((0 <= q0) && (q0 < q1)) && (q1 < |(plan).parts|)) ==> (((plan).parts[q0]).id != ((plan).parts[q1]).id))))
   ensures (((res0).Ok? ==> ((|((res0).value).parts| <= 9223372036854775807))))
-  ensures (match res0 { case Ok(tmp1) => (((((((TalkPart_isValid(part) && (|(plan).parts| < 100)) && (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(plan).parts|))) || (((plan).parts[q0]).id != (part).id)))) && TalkPlan_isValid(tmp1)) && (|(tmp1).parts| == ((|(plan).parts| as int) + (1 as int)))) && ((tmp1).parts[|(plan).parts|] == part)) && (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(plan).parts|))) || ((tmp1).parts[q0] == (plan).parts[q0])))) && (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |(tmp1).parts|))) || (((tmp1).parts[q0]).id != ((tmp1).parts[q1]).id))))) case Err(tmp1) => ((((!TalkPart_isValid(part)) && (tmp1 == invalidDuration())) || ((TalkPart_isValid(part) && (|(plan).parts| >= 100)) && (tmp1 == tooManyParts()))) || (((TalkPart_isValid(part) && (|(plan).parts| < 100)) && (exists q0: int {:nowarn} :: (((0 <= q0) && (q0 < |(plan).parts|)) && (((plan).parts[q0]).id == (part).id)))) && (tmp1 == duplicatePartId()))) })
+  ensures (match res0 { case Ok(tmp1) => (((((((TalkPart_isValid(part) && (|(plan).parts| < 100)) && (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |(plan).parts|)) ==> (((plan).parts[q0]).id != (part).id)))) && TalkPlan_isValid(tmp1)) && (|(tmp1).parts| == ((|(plan).parts| as int) + (1 as int)))) && ((tmp1).parts[|(plan).parts|] == part)) && (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |(plan).parts|)) ==> ((tmp1).parts[q0] == (plan).parts[q0])))) && (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((((0 <= q0) && (q0 < q1)) && (q1 < |(tmp1).parts|)) ==> (((tmp1).parts[q0]).id != ((tmp1).parts[q1]).id))))) case Err(tmp1) => ((((!TalkPart_isValid(part)) && (tmp1 == invalidDuration())) || ((TalkPart_isValid(part) && (|(plan).parts| >= 100)) && (tmp1 == tooManyParts()))) || (((TalkPart_isValid(part) && (|(plan).parts| < 100)) && (exists q0: int {:nowarn} :: (((0 <= q0) && (q0 < |(plan).parts|)) && (((plan).parts[q0]).id == (part).id)))) && (tmp1 == duplicatePartId()))) })
 {
   var tmp1: bool := TalkPart_isValid(part);
   if (!tmp1) {
@@ -32,7 +32,7 @@ method TalkEditor_appendPart(part: TalkPart, plan: TalkPlan) returns (res0: Swif
   var i: SwiftInt := tmp7;
   while true
     invariant ((0 <= i) && (i <= |(plan).parts|))
-    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < i))) || (((plan).parts[q0]).id != (part).id)))
+    invariant (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < i)) ==> (((plan).parts[q0]).id != (part).id)))
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant ((|(plan).parts| <= 9223372036854775807))
     decreases ((|(plan).parts| as int) - (i as int))
@@ -78,9 +78,9 @@ method TalkEditor_updatePart(index: SwiftInt, part: TalkPart, plan: TalkPlan) re
   requires (-9223372036854775808 <= index <= 9223372036854775807)
   requires ((|(plan).parts| <= 9223372036854775807))
   requires TalkPlan_isValid(plan)
-  requires (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |(plan).parts|))) || (((plan).parts[q0]).id != ((plan).parts[q1]).id))))
+  requires (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((((0 <= q0) && (q0 < q1)) && (q1 < |(plan).parts|)) ==> (((plan).parts[q0]).id != ((plan).parts[q1]).id))))
   ensures (((res0).Ok? ==> ((|((res0).value).parts| <= 9223372036854775807))))
-  ensures (match res0 { case Ok(tmp1) => ((((((((0 <= index) && (index < |(plan).parts|)) && TalkPart_isValid(part)) && TalkPlan_isValid(tmp1)) && (|(tmp1).parts| == |(plan).parts|)) && ((tmp1).parts[index] == part)) && (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < |(plan).parts|)) && (q0 != index))) || ((tmp1).parts[q0] == (plan).parts[q0])))) && (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |(tmp1).parts|))) || (((tmp1).parts[q0]).id != ((tmp1).parts[q1]).id))))) case Err(tmp1) => (((((index < 0) || (index >= |(plan).parts|)) && (tmp1 == indexOutOfBounds())) || ((((0 <= index) && (index < |(plan).parts|)) && (!TalkPart_isValid(part))) && (tmp1 == invalidDuration()))) || (((((0 <= index) && (index < |(plan).parts|)) && TalkPart_isValid(part)) && (exists q0: int {:nowarn} :: ((((0 <= q0) && (q0 < |(plan).parts|)) && (q0 != index)) && (((plan).parts[q0]).id == (part).id)))) && (tmp1 == duplicatePartId()))) })
+  ensures (match res0 { case Ok(tmp1) => ((((((((0 <= index) && (index < |(plan).parts|)) && TalkPart_isValid(part)) && TalkPlan_isValid(tmp1)) && (|(tmp1).parts| == |(plan).parts|)) && ((tmp1).parts[index] == part)) && (forall q0: int {:nowarn} :: ((((0 <= q0) && (q0 < |(plan).parts|)) && (q0 != index)) ==> ((tmp1).parts[q0] == (plan).parts[q0])))) && (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((((0 <= q0) && (q0 < q1)) && (q1 < |(tmp1).parts|)) ==> (((tmp1).parts[q0]).id != ((tmp1).parts[q1]).id))))) case Err(tmp1) => (((((index < 0) || (index >= |(plan).parts|)) && (tmp1 == indexOutOfBounds())) || ((((0 <= index) && (index < |(plan).parts|)) && (!TalkPart_isValid(part))) && (tmp1 == invalidDuration()))) || (((((0 <= index) && (index < |(plan).parts|)) && TalkPart_isValid(part)) && (exists q0: int {:nowarn} :: ((((0 <= q0) && (q0 < |(plan).parts|)) && (q0 != index)) && (((plan).parts[q0]).id == (part).id)))) && (tmp1 == duplicatePartId()))) })
 {
   var tmp1: int := 0;
   assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
@@ -109,7 +109,7 @@ method TalkEditor_updatePart(index: SwiftInt, part: TalkPart, plan: TalkPlan) re
   var i: SwiftInt := tmp8;
   while true
     invariant ((0 <= i) && (i <= |(plan).parts|))
-    invariant (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < i)) && (q0 != index))) || (((plan).parts[q0]).id != (part).id)))
+    invariant (forall q0: int {:nowarn} :: ((((0 <= q0) && (q0 < i)) && (q0 != index)) ==> (((plan).parts[q0]).id != (part).id)))
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant ((|(plan).parts| <= 9223372036854775807))
     invariant (-9223372036854775808 <= index <= 9223372036854775807)
@@ -160,9 +160,9 @@ method TalkEditor_removePart(index: SwiftInt, plan: TalkPlan) returns (res0: Swi
   requires (-9223372036854775808 <= index <= 9223372036854775807)
   requires ((|(plan).parts| <= 9223372036854775807))
   requires TalkPlan_isValid(plan)
-  requires (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |(plan).parts|))) || (((plan).parts[q0]).id != ((plan).parts[q1]).id))))
+  requires (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((((0 <= q0) && (q0 < q1)) && (q1 < |(plan).parts|)) ==> (((plan).parts[q0]).id != ((plan).parts[q1]).id))))
   ensures (((res0).Ok? ==> ((|((res0).value).parts| <= 9223372036854775807))))
-  ensures (match res0 { case Ok(tmp1) => ((((((((0 <= index) && (index < |(plan).parts|)) && (|(plan).parts| > 1)) && TalkPlan_isValid(tmp1)) && (|(tmp1).parts| == ((|(plan).parts| as int) - (1 as int)))) && (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < index))) || ((tmp1).parts[q0] == (plan).parts[q0])))) && (forall q0: int {:nowarn} :: ((!((index <= q0) && (q0 < |(tmp1).parts|))) || ((tmp1).parts[q0] == (plan).parts[((q0 as int) + (1 as int))])))) && (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |(tmp1).parts|))) || (((tmp1).parts[q0]).id != ((tmp1).parts[q1]).id))))) case Err(tmp1) => ((((index < 0) || (index >= |(plan).parts|)) && (tmp1 == indexOutOfBounds())) || ((((0 <= index) && (index < |(plan).parts|)) && (|(plan).parts| <= 1)) && (tmp1 == emptyPartList()))) })
+  ensures (match res0 { case Ok(tmp1) => ((((((((0 <= index) && (index < |(plan).parts|)) && (|(plan).parts| > 1)) && TalkPlan_isValid(tmp1)) && (|(tmp1).parts| == ((|(plan).parts| as int) - (1 as int)))) && (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < index)) ==> ((tmp1).parts[q0] == (plan).parts[q0])))) && (forall q0: int {:nowarn} :: (((index <= q0) && (q0 < |(tmp1).parts|)) ==> ((tmp1).parts[q0] == (plan).parts[((q0 as int) + (1 as int))])))) && (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((((0 <= q0) && (q0 < q1)) && (q1 < |(tmp1).parts|)) ==> (((tmp1).parts[q0]).id != ((tmp1).parts[q1]).id))))) case Err(tmp1) => ((((index < 0) || (index >= |(plan).parts|)) && (tmp1 == indexOutOfBounds())) || ((((0 <= index) && (index < |(plan).parts|)) && (|(plan).parts| <= 1)) && (tmp1 == emptyPartList()))) })
 {
   var tmp1: int := 0;
   assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
@@ -216,15 +216,15 @@ method TalkEditor_swapAdjacent(parts: SwiftArray<TalkPart>, index: SwiftInt) ret
   requires (|parts| <= 100)
   requires ((0 <= index) && (((index as int) + (1 as int)) < |parts|))
   requires (forall i0: int {:nowarn} :: 0 <= i0 < |parts| ==> TalkPart_isValid((parts)[i0]))
-  requires (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |parts|))) || ((parts[q0]).id != (parts[q1]).id))))
+  requires (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((((0 <= q0) && (q0 < q1)) && (q1 < |parts|)) ==> ((parts[q0]).id != (parts[q1]).id))))
   ensures (|res0| <= 9223372036854775807)
   ensures (|res0| == |parts|)
   ensures (res0[index] == parts[((index as int) + (1 as int))])
   ensures (res0[((index as int) + (1 as int))] == parts[index])
-  ensures (forall q0: int {:nowarn} :: ((!((((0 <= q0) && (q0 < |parts|)) && (q0 != index)) && (q0 != ((index as int) + (1 as int))))) || (res0[q0] == parts[q0])))
+  ensures (forall q0: int {:nowarn} :: (((((0 <= q0) && (q0 < |parts|)) && (q0 != index)) && (q0 != ((index as int) + (1 as int)))) ==> (res0[q0] == parts[q0])))
   ensures Perm(res0, parts)
   ensures (forall i0: int {:nowarn} :: 0 <= i0 < |res0| ==> TalkPart_isValid((res0)[i0]))
-  ensures (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |res0|))) || ((res0[q0]).id != (res0[q1]).id))))
+  ensures (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((((0 <= q0) && (q0 < q1)) && (q1 < |res0|)) ==> ((res0[q0]).id != (res0[q1]).id))))
 {
   var updated: SwiftArray<TalkPart> := parts;
   assert 0 <= index < |updated|;
@@ -256,9 +256,9 @@ method TalkEditor_movePart(sourceIndex: SwiftInt, destinationIndex: SwiftInt, pl
   requires (-9223372036854775808 <= destinationIndex <= 9223372036854775807)
   requires ((|(plan).parts| <= 9223372036854775807))
   requires TalkPlan_isValid(plan)
-  requires (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |(plan).parts|))) || (((plan).parts[q0]).id != ((plan).parts[q1]).id))))
+  requires (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((((0 <= q0) && (q0 < q1)) && (q1 < |(plan).parts|)) ==> (((plan).parts[q0]).id != ((plan).parts[q1]).id))))
   ensures (((res0).Ok? ==> ((|((res0).value).parts| <= 9223372036854775807))))
-  ensures (match res0 { case Ok(tmp1) => (((((((((0 <= sourceIndex) && (sourceIndex < |(plan).parts|)) && (0 <= destinationIndex)) && (destinationIndex < |(plan).parts|)) && TalkPlan_isValid(tmp1)) && (|(tmp1).parts| == |(plan).parts|)) && ((tmp1).parts[destinationIndex] == (plan).parts[sourceIndex])) && Perm((tmp1).parts, (plan).parts)) && (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |(tmp1).parts|))) || (((tmp1).parts[q0]).id != ((tmp1).parts[q1]).id))))) case Err(tmp1) => (((((sourceIndex < 0) || (sourceIndex >= |(plan).parts|)) || (destinationIndex < 0)) || (destinationIndex >= |(plan).parts|)) && (tmp1 == indexOutOfBounds())) })
+  ensures (match res0 { case Ok(tmp1) => (((((((((0 <= sourceIndex) && (sourceIndex < |(plan).parts|)) && (0 <= destinationIndex)) && (destinationIndex < |(plan).parts|)) && TalkPlan_isValid(tmp1)) && (|(tmp1).parts| == |(plan).parts|)) && ((tmp1).parts[destinationIndex] == (plan).parts[sourceIndex])) && Perm((tmp1).parts, (plan).parts)) && (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((((0 <= q0) && (q0 < q1)) && (q1 < |(tmp1).parts|)) ==> (((tmp1).parts[q0]).id != ((tmp1).parts[q1]).id))))) case Err(tmp1) => (((((sourceIndex < 0) || (sourceIndex >= |(plan).parts|)) || (destinationIndex < 0)) || (destinationIndex >= |(plan).parts|)) && (tmp1 == indexOutOfBounds())) })
 {
   var tmp1: int := 0;
   assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
@@ -303,7 +303,7 @@ method TalkEditor_movePart(sourceIndex: SwiftInt, destinationIndex: SwiftInt, pl
       invariant (updated[pos] == (plan).parts[sourceIndex])
       invariant Perm(updated, (plan).parts)
       invariant (forall i0: int {:nowarn} :: 0 <= i0 < |updated| ==> TalkPart_isValid((updated)[i0]))
-      invariant (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |updated|))) || ((updated[q0]).id != (updated[q1]).id))))
+      invariant (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((((0 <= q0) && (q0 < q1)) && (q1 < |updated|)) ==> ((updated[q0]).id != (updated[q1]).id))))
       invariant (-9223372036854775808 <= sourceIndex <= 9223372036854775807)
       invariant (-9223372036854775808 <= destinationIndex <= 9223372036854775807)
       invariant (-9223372036854775808 <= pos <= 9223372036854775807)
@@ -327,7 +327,7 @@ method TalkEditor_movePart(sourceIndex: SwiftInt, destinationIndex: SwiftInt, pl
       invariant (updated[pos] == (plan).parts[sourceIndex])
       invariant Perm(updated, (plan).parts)
       invariant (forall i0: int {:nowarn} :: 0 <= i0 < |updated| ==> TalkPart_isValid((updated)[i0]))
-      invariant (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |updated|))) || ((updated[q0]).id != (updated[q1]).id))))
+      invariant (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((((0 <= q0) && (q0 < q1)) && (q1 < |updated|)) ==> ((updated[q0]).id != (updated[q1]).id))))
       invariant (-9223372036854775808 <= sourceIndex <= 9223372036854775807)
       invariant (-9223372036854775808 <= destinationIndex <= 9223372036854775807)
       invariant (-9223372036854775808 <= pos <= 9223372036854775807)
@@ -365,9 +365,9 @@ method TalkEditor_syncTargetsToActuals(records: SwiftArray<CompletedPartRecord>,
   requires (|records| <= 9223372036854775807)
   requires ((|(plan).parts| <= 9223372036854775807))
   requires TalkPlan_isValid(plan)
-  requires (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |(plan).parts|))) || (((plan).parts[q0]).id != ((plan).parts[q1]).id))))
+  requires (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((((0 <= q0) && (q0 < q1)) && (q1 < |(plan).parts|)) ==> (((plan).parts[q0]).id != ((plan).parts[q1]).id))))
   ensures (((res0).Ok? ==> ((|((res0).value).parts| <= 9223372036854775807))))
-  ensures (match res0 { case Ok(tmp1) => (((((|records| == |(plan).parts|) && TalkPlan_isValid(tmp1)) && (|(tmp1).parts| == |(plan).parts|)) && (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(plan).parts|))) || ((((((tmp1).parts[q0]).id == ((plan).parts[q0]).id) && (((tmp1).parts[q0]).plannedSeconds == (if ((records[q0]).actualSeconds < 1) then 1 else (if ((records[q0]).actualSeconds > 14400) then 14400 else (records[q0]).actualSeconds)))) && (((tmp1).parts[q0]).minExpectedSeconds == (TalkPart_clampedThresholds(((tmp1).parts[q0]).plannedSeconds, ((plan).parts[q0]).minExpectedSeconds, ((plan).parts[q0]).warnBeforeSeconds)).0)) && (((tmp1).parts[q0]).warnBeforeSeconds == (TalkPart_clampedThresholds(((tmp1).parts[q0]).plannedSeconds, ((plan).parts[q0]).minExpectedSeconds, ((plan).parts[q0]).warnBeforeSeconds)).1))))) && (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |(tmp1).parts|))) || (((tmp1).parts[q0]).id != ((tmp1).parts[q1]).id))))) case Err(tmp1) => ((|records| != |(plan).parts|) && (tmp1 == invalidActualsCount())) })
+  ensures (match res0 { case Ok(tmp1) => (((((|records| == |(plan).parts|) && TalkPlan_isValid(tmp1)) && (|(tmp1).parts| == |(plan).parts|)) && (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |(plan).parts|)) ==> ((((((tmp1).parts[q0]).id == ((plan).parts[q0]).id) && (((tmp1).parts[q0]).plannedSeconds == (if ((records[q0]).actualSeconds < 1) then 1 else (if ((records[q0]).actualSeconds > 14400) then 14400 else (records[q0]).actualSeconds)))) && (((tmp1).parts[q0]).minExpectedSeconds == (TalkPart_clampedThresholds(((tmp1).parts[q0]).plannedSeconds, ((plan).parts[q0]).minExpectedSeconds, ((plan).parts[q0]).warnBeforeSeconds)).0)) && (((tmp1).parts[q0]).warnBeforeSeconds == (TalkPart_clampedThresholds(((tmp1).parts[q0]).plannedSeconds, ((plan).parts[q0]).minExpectedSeconds, ((plan).parts[q0]).warnBeforeSeconds)).1))))) && (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((((0 <= q0) && (q0 < q1)) && (q1 < |(tmp1).parts|)) ==> (((tmp1).parts[q0]).id != ((tmp1).parts[q1]).id))))) case Err(tmp1) => ((|records| != |(plan).parts|) && (tmp1 == invalidActualsCount())) })
 {
   var tmp1: int := |records|;
   assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
@@ -388,7 +388,7 @@ method TalkEditor_syncTargetsToActuals(records: SwiftArray<CompletedPartRecord>,
   while true
     invariant ((0 <= i) && (i <= |(plan).parts|))
     invariant (|updated| == i)
-    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < i))) || ((((TalkPart_isValid(updated[q0]) && ((updated[q0]).id == ((plan).parts[q0]).id)) && ((updated[q0]).plannedSeconds == (if ((records[q0]).actualSeconds < 1) then 1 else (if ((records[q0]).actualSeconds > 14400) then 14400 else (records[q0]).actualSeconds)))) && ((updated[q0]).minExpectedSeconds == (TalkPart_clampedThresholds((updated[q0]).plannedSeconds, ((plan).parts[q0]).minExpectedSeconds, ((plan).parts[q0]).warnBeforeSeconds)).0)) && ((updated[q0]).warnBeforeSeconds == (TalkPart_clampedThresholds((updated[q0]).plannedSeconds, ((plan).parts[q0]).minExpectedSeconds, ((plan).parts[q0]).warnBeforeSeconds)).1))))
+    invariant (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < i)) ==> ((((TalkPart_isValid(updated[q0]) && ((updated[q0]).id == ((plan).parts[q0]).id)) && ((updated[q0]).plannedSeconds == (if ((records[q0]).actualSeconds < 1) then 1 else (if ((records[q0]).actualSeconds > 14400) then 14400 else (records[q0]).actualSeconds)))) && ((updated[q0]).minExpectedSeconds == (TalkPart_clampedThresholds((updated[q0]).plannedSeconds, ((plan).parts[q0]).minExpectedSeconds, ((plan).parts[q0]).warnBeforeSeconds)).0)) && ((updated[q0]).warnBeforeSeconds == (TalkPart_clampedThresholds((updated[q0]).plannedSeconds, ((plan).parts[q0]).minExpectedSeconds, ((plan).parts[q0]).warnBeforeSeconds)).1))))
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant ((|(plan).parts| <= 9223372036854775807))
     invariant (|updated| <= 9223372036854775807)

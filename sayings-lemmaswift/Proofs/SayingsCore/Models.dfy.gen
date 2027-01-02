@@ -234,9 +234,9 @@ by method {
 lemma QuietWindow_quietLengthMinutes_ensures(self: QuietWindow)
   requires QuietWindow_isValid(self)
   ensures ((0 <= QuietWindow_quietLengthMinutes(self)) && (QuietWindow_quietLengthMinutes(self) < 1440))
-  ensures ((!((self).startMinute == (self).endMinute)) || (QuietWindow_quietLengthMinutes(self) == 0))
-  ensures ((!((self).startMinute < (self).endMinute)) || (QuietWindow_quietLengthMinutes(self) == ((self).endMinute - (self).startMinute)))
-  ensures ((!((self).startMinute > (self).endMinute)) || (QuietWindow_quietLengthMinutes(self) == ((1440 - (self).startMinute) + (self).endMinute)))
+  ensures (((self).startMinute == (self).endMinute) ==> (QuietWindow_quietLengthMinutes(self) == 0))
+  ensures (((self).startMinute < (self).endMinute) ==> (QuietWindow_quietLengthMinutes(self) == ((self).endMinute - (self).startMinute)))
+  ensures (((self).startMinute > (self).endMinute) ==> (QuietWindow_quietLengthMinutes(self) == ((1440 - (self).startMinute) + (self).endMinute)))
 {
 }
 

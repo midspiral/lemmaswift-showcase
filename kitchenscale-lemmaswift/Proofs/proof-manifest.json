@@ -6,13 +6,13 @@
       "compilation" : {
         "arguments" : [
           "-sdk",
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
           "-working-directory",
           "."
         ],
         "dependencyHashes" : {
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json" : "cfc042626fab6c51bb4eceb6f584015c0531d3decb7d0f0b8145f28a0b46c914",
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.plist" : "eb1a84a21f5f446966fe08516c9d23d10ae4bfdfde4adcdce96f6e1d4dc6f6d6"
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.json" : "0f3c1fc8bfe9a562bd8c9b60f6d0d7ea11b55e787441f2ddff4d08764b414a3b",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.plist" : "8a8f1c2d5f35a67571b780501884a00202a9cf1d336e648f8d2bf66e536e3cdf"
         },
         "toolchain" : "/Library/Developer/CommandLineTools/usr/bin/swiftc\nApple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx26.0"
       },
@@ -49,25 +49,25 @@
         "textProfile" : "opaque"
       },
       "generatedHashes" : {
-        "BakersMath.dfy" : "c917ac01f64a0c950496fe430925d4950b6eac3406e832cb416012e5c5805e8c",
-        "Rational.dfy" : "d12705c5cb46d47d8722423262a3dcb20513ef6270b02f9471d3d84965f22418",
-        "Recipe.dfy" : "171cfc41a1d957f720436e8f28e82d6181036b1c127db54f567ac0155a4f5ed4",
-        "Timeline.dfy" : "67298e5d168754e8b1970c802573a90aef6bcf00e631ce42bbdc761cd3f82e99",
-        "UndoHistory.dfy" : "b1a8e96ec2b2de2e51d52529b475018f9e53176c687d71bf6bc0ac853e792c42",
-        "Units.dfy" : "71848b63c438b323007e12fa5bcb23f24506f1f26858a413ae365f6d201c366f",
+        "BakersMath.dfy" : "ac62c41505df0639d0de24e5fd92c20d6179d2de8d521d1214fadc8c05d1ab41",
+        "Rational.dfy" : "2fe0818cc9876ad2ac1adbbc7cf324bcd526adc991ff568600586bdff7731145",
+        "Recipe.dfy" : "4cdccb38310c1a6322b55ba6d4f951788e2d45b27f79aa3b969928861012d3d1",
+        "Timeline.dfy" : "560137dfd08643d1fd365512f80c3dfdccb6966aeef39be6568cd1dcb43c7236",
+        "UndoHistory.dfy" : "5b7b327924094e96769ec3c8e0237406732055611ef2742db4afda1161aab753",
+        "Units.dfy" : "385d7a9ad8b33c390e72a4c1f5e65935f2fc7a8ac09f4a9d8c0066ec7b5d6d40",
         "__LemmaSwiftSupport.dfy" : "da9c429c45b5248a1e3e8a189730360f83ddccb603521e220a7c2d94d24409b8"
       },
       "projectHash" : "f0a73aca8a46e1eaa6bb754120601f050da780541c4c42b6a9dca5abcd70ae8c",
       "proofHashes" : {
-        "BakersMath.dfy" : "738b4210f1d23fedf11dd5cd5ad7b5b362b8b3d4d3c347cb58305f57b7889736",
+        "BakersMath.dfy" : "c3b497ec6d26ef8ca8fb89e65112c56b5bd8c8f857518325be83392ffafdb49c",
         "BakersMathProofs.dfy" : "a5129f1d2d7ea9e884393518e7a223c6509268cc8c2c48978d302f162cd642f4",
-        "Rational.dfy" : "312a5965a0fa118cb930feb31db96a1e63197eda97f7229302795e08a57d6fce",
-        "RationalProofs.dfy" : "be1a53bb3f65879ad4f03b5a5b49aacdf4eb42aef319ecd336865df14a46828d",
-        "Recipe.dfy" : "bd18fa437487a88069c5ecb5375db80128f6b658bf1b77dcc7a12ae0cbbbd79d",
-        "Timeline.dfy" : "d8ed2e1cf7bca8ccc6920e8c67e3497cb0f405d0386aa322b9f91d7e94505d98",
+        "Rational.dfy" : "669f1580e682ca1019679dbf5e12221b1de72bdcc7e80a0879fd8ac73f69bb37",
+        "RationalProofs.dfy" : "82c3677ffbd6b6f193206e9852406365c3efc2ecc2008ec357a63a5dbfb33a40",
+        "Recipe.dfy" : "75a27258de055c8f1a3742bae8fd6f1b714f7fc7858887695a8dff1b651fd7b9",
+        "Timeline.dfy" : "64143d7584d77bd0a5d1310840a6a6245f2802bfcc4cb68b1cb718023fd4c651",
         "TimelineProofs.dfy" : "2c0dc294ccb50f9df0a3952396cf1bc5f9808e7a97af54ebdc97fd6672920c38",
-        "UndoHistory.dfy" : "b1a8e96ec2b2de2e51d52529b475018f9e53176c687d71bf6bc0ac853e792c42",
-        "Units.dfy" : "a4eac8586cb309d3e2b39b05538b15d8d553dcec2ebad00af2ee155ace0fba93",
+        "UndoHistory.dfy" : "5b7b327924094e96769ec3c8e0237406732055611ef2742db4afda1161aab753",
+        "Units.dfy" : "4ec1b6babed8cf0e2055c6fc8ec3ade441fd57b4ecc57c2bb3fe3144d89dc20d",
         "__LemmaSwiftSupport.dfy" : "da9c429c45b5248a1e3e8a189730360f83ddccb603521e220a7c2d94d24409b8"
       },
       "sourceHashes" : {

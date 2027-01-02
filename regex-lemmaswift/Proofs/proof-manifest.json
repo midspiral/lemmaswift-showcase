@@ -6,13 +6,13 @@
       "compilation" : {
         "arguments" : [
           "-sdk",
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
           "-working-directory",
           "."
         ],
         "dependencyHashes" : {
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json" : "cfc042626fab6c51bb4eceb6f584015c0531d3decb7d0f0b8145f28a0b46c914",
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.plist" : "eb1a84a21f5f446966fe08516c9d23d10ae4bfdfde4adcdce96f6e1d4dc6f6d6"
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.json" : "0f3c1fc8bfe9a562bd8c9b60f6d0d7ea11b55e787441f2ddff4d08764b414a3b",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.plist" : "8a8f1c2d5f35a67571b780501884a00202a9cf1d336e648f8d2bf66e536e3cdf"
         },
         "toolchain" : "/Library/Developer/CommandLineTools/usr/bin/swiftc\nApple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx26.0"
       },
@@ -27,12 +27,12 @@
         "textProfile" : "opaque"
       },
       "generatedHashes" : {
-        "BrzozowskiEngine.dfy" : "a80964bef0606a342ed3e017a2969d2fabf1b72a273c21ead26f081ab9452f11",
+        "BrzozowskiEngine.dfy" : "2821c75b1e82ec087afe97de320038046379cb608a80fc78e8aa1d9cf79ff46b",
         "__LemmaSwiftSupport.dfy" : "5523006123ee68f5b1a3058409fc84c0d233c1f7cc2d32abd55c48bbd84c4e05"
       },
       "projectHash" : "2d0eb1b6a9bdb792005698e61bd7ff1a8ebfe73a23e0fa89bc372e139f52084e",
       "proofHashes" : {
-        "BrzozowskiEngine.dfy" : "a80964bef0606a342ed3e017a2969d2fabf1b72a273c21ead26f081ab9452f11",
+        "BrzozowskiEngine.dfy" : "2821c75b1e82ec087afe97de320038046379cb608a80fc78e8aa1d9cf79ff46b",
         "BrzozowskiProofs.dfy" : "51d0107be3709a0cfa898b873cbd410d686b52f7505467a42addcb9fe0af90b5",
         "__LemmaSwiftSupport.dfy" : "5523006123ee68f5b1a3058409fc84c0d233c1f7cc2d32abd55c48bbd84c4e05"
       },

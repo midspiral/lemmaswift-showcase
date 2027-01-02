@@ -238,7 +238,7 @@ lemma OutlineCodec_digitString_ensures(digit: SwiftInt)
   requires (-9223372036854775808 <= digit <= 9223372036854775807)
   requires ((digit >= 0) && (digit <= 9))
   ensures (|OutlineCodec_digitString(digit)| == 1)
-  ensures (((((((((((!(digit == 0)) || (OutlineCodec_digitString(digit) == "0")) && ((!(digit == 1)) || (OutlineCodec_digitString(digit) == "1"))) && ((!(digit == 2)) || (OutlineCodec_digitString(digit) == "2"))) && ((!(digit == 3)) || (OutlineCodec_digitString(digit) == "3"))) && ((!(digit == 4)) || (OutlineCodec_digitString(digit) == "4"))) && ((!(digit == 5)) || (OutlineCodec_digitString(digit) == "5"))) && ((!(digit == 6)) || (OutlineCodec_digitString(digit) == "6"))) && ((!(digit == 7)) || (OutlineCodec_digitString(digit) == "7"))) && ((!(digit == 8)) || (OutlineCodec_digitString(digit) == "8"))) && ((!(digit == 9)) || (OutlineCodec_digitString(digit) == "9")))
+  ensures (((((((((((digit == 0) ==> (OutlineCodec_digitString(digit) == "0")) && ((digit == 1) ==> (OutlineCodec_digitString(digit) == "1"))) && ((digit == 2) ==> (OutlineCodec_digitString(digit) == "2"))) && ((digit == 3) ==> (OutlineCodec_digitString(digit) == "3"))) && ((digit == 4) ==> (OutlineCodec_digitString(digit) == "4"))) && ((digit == 5) ==> (OutlineCodec_digitString(digit) == "5"))) && ((digit == 6) ==> (OutlineCodec_digitString(digit) == "6"))) && ((digit == 7) ==> (OutlineCodec_digitString(digit) == "7"))) && ((digit == 8) ==> (OutlineCodec_digitString(digit) == "8"))) && ((digit == 9) ==> (OutlineCodec_digitString(digit) == "9")))
 {
 }
 
@@ -358,9 +358,9 @@ lemma OutlineCodec_formatMinutes_ensures(value: SwiftInt)
   requires (-9223372036854775808 <= value <= 9223372036854775807)
   requires ((value >= 0) && (value <= 240))
   ensures ((|OutlineCodec_formatMinutes(value)| >= 1) && (|OutlineCodec_formatMinutes(value)| <= 3))
-  ensures ((!(value < 10)) || (OutlineCodec_formatMinutes(value) == OutlineCodec_digitString(value)))
-  ensures ((!((10 <= value) && (value < 100))) || (OutlineCodec_formatMinutes(value) == ConcatString(OutlineCodec_digitString(JSTruncDiv(value, 10)), OutlineCodec_digitString(JSRem(value, 10)))))
-  ensures ((!(value >= 100)) || (OutlineCodec_formatMinutes(value) == ConcatString(ConcatString(OutlineCodec_digitString(JSTruncDiv(value, 100)), OutlineCodec_digitString(JSTruncDiv(JSRem(value, 100), 10))), OutlineCodec_digitString(JSRem(value, 10)))))
+  ensures ((value < 10) ==> (OutlineCodec_formatMinutes(value) == OutlineCodec_digitString(value)))
+  ensures (((10 <= value) && (value < 100)) ==> (OutlineCodec_formatMinutes(value) == ConcatString(OutlineCodec_digitString(JSTruncDiv(value, 10)), OutlineCodec_digitString(JSRem(value, 10)))))
+  ensures ((value >= 100) ==> (OutlineCodec_formatMinutes(value) == ConcatString(ConcatString(OutlineCodec_digitString(JSTruncDiv(value, 100)), OutlineCodec_digitString(JSTruncDiv(JSRem(value, 100), 10))), OutlineCodec_digitString(JSRem(value, 10)))))
 {
 }
 
@@ -492,8 +492,8 @@ by method {
 method OutlineCodec_parseUnsignedDigits(text: SwiftText) returns (res0: Option<SwiftInt>)
   requires (|text| <= 512)
   ensures (var tmp1 := res0; if tmp1.Some? then ((tmp1.value >= 0) && (tmp1.value <= 99999)) else true)
-  ensures ((!((|text| == 0) || (|text| > 5))) || (!(res0).Some?))
-  ensures ((!((|text| >= 1) && (|text| <= 5))) || (res0 == OutlineCodec_evalDigits(StringChars(text), |text|)))
+  ensures (((|text| == 0) || (|text| > 5)) ==> (!(res0).Some?))
+  ensures (((|text| >= 1) && (|text| <= 5)) ==> (res0 == OutlineCodec_evalDigits(StringChars(text), |text|)))
 {
   var tmp1: SwiftArray<SwiftCharacter> := StringChars(text);
   var chars: SwiftArray<SwiftCharacter> := tmp1;
@@ -521,11 +521,11 @@ method OutlineCodec_parseUnsignedDigits(text: SwiftText) returns (res0: Option<S
   while true
     invariant ((0 <= i) && (i <= |chars|))
     invariant ((0 <= acc) && (acc <= 99999))
-    invariant ((!(i == 0)) || (acc == 0))
-    invariant ((!(i == 1)) || (acc <= 9))
-    invariant ((!(i == 2)) || (acc <= 99))
-    invariant ((!(i == 3)) || (acc <= 999))
-    invariant ((!(i == 4)) || (acc <= 9999))
+    invariant ((i == 0) ==> (acc == 0))
+    invariant ((i == 1) ==> (acc <= 9))
+    invariant ((i == 2) ==> (acc <= 99))
+    invariant ((i == 3) ==> (acc <= 999))
+    invariant ((i == 4) ==> (acc <= 9999))
     invariant (OutlineCodec_evalDigits(chars, i) == Some(acc))
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant (-9223372036854775808 <= acc <= 9223372036854775807)
@@ -561,7 +561,7 @@ method OutlineCodec_parseUnsignedDigits(text: SwiftText) returns (res0: Option<S
       var j: SwiftInt := tmp19;
       while true
         invariant ((((i as int) + (1 as int)) <= j) && (j <= ((|chars| as int) + (1 as int))))
-        invariant (forall q0: int {:nowarn} :: ((!((((i as int) + (1 as int)) <= q0) && (q0 < j))) || (!(OutlineCodec_evalDigits(chars, q0)).Some?)))
+        invariant (forall q0: int {:nowarn} :: (((((i as int) + (1 as int)) <= q0) && (q0 < j)) ==> (!(OutlineCodec_evalDigits(chars, q0)).Some?)))
         invariant (-9223372036854775808 <= i <= 9223372036854775807)
         invariant (-9223372036854775808 <= j <= 9223372036854775807)
         invariant (-9223372036854775808 <= acc <= 9223372036854775807)
@@ -631,12 +631,12 @@ method OutlineCodec_sliceString(chars: SwiftArray<SwiftCharacter>, lo: SwiftInt,
 method OutlineCodec_trimSpaces(text: SwiftText) returns (res0: SwiftText)
   requires (|text| <= 512)
   ensures (|res0| <= |text|)
-  ensures ((!(|text| == 0)) || (|res0| == 0))
+  ensures ((|text| == 0) ==> (|res0| == 0))
   ensures ((|res0| == 0) || ((StringChars(res0)[0] != ((" ")[0] as SwiftCharacter)) && (StringChars(res0)[((|res0| as int) - (1 as int))] != ((" ")[0] as SwiftCharacter))))
-  ensures (exists q0: int {:nowarn} :: (exists q1: int {:nowarn} :: (((((((0 <= q0) && (q0 <= q1)) && (q1 <= |text|)) && (|res0| == ((q1 as int) - (q0 as int)))) && (StringChars(res0) == StringChars(text)[q0..q1])) && (forall q2: int {:nowarn} :: ((!((0 <= q2) && (q2 < q0))) || (StringChars(text)[q2] == ((" ")[0] as SwiftCharacter))))) && (forall q2: int {:nowarn} :: ((!((q1 <= q2) && (q2 < |text|))) || (StringChars(text)[q2] == ((" ")[0] as SwiftCharacter)))))))
-  ensures ((!(((!(|text| == 0)) && (StringChars(text)[0] != ((" ")[0] as SwiftCharacter))) && (StringChars(text)[((|text| as int) - (1 as int))] != ((" ")[0] as SwiftCharacter)))) || (res0 == text))
-  ensures ((!((((|text| >= 2) && (StringChars(text)[0] != ((" ")[0] as SwiftCharacter))) && (StringChars(text)[((|text| as int) - (1 as int))] == ((" ")[0] as SwiftCharacter))) && (StringChars(text)[((|text| as int) - (2 as int))] != ((" ")[0] as SwiftCharacter)))) || (res0 == (var tmp1 := PrefixSeq(text, ((|text| as int) - (1 as int))); tmp1)))
-  ensures ((!((((|text| >= 2) && (StringChars(text)[0] == ((" ")[0] as SwiftCharacter))) && (StringChars(text)[1] != ((" ")[0] as SwiftCharacter))) && (StringChars(text)[((|text| as int) - (1 as int))] != ((" ")[0] as SwiftCharacter)))) || (res0 == (var tmp1 := DropFirst(text, 1); tmp1)))
+  ensures (exists q0: int {:nowarn} :: (exists q1: int {:nowarn} :: (((((((0 <= q0) && (q0 <= q1)) && (q1 <= |text|)) && (|res0| == ((q1 as int) - (q0 as int)))) && (StringChars(res0) == StringChars(text)[q0..q1])) && (forall q2: int {:nowarn} :: (((0 <= q2) && (q2 < q0)) ==> (StringChars(text)[q2] == ((" ")[0] as SwiftCharacter))))) && (forall q2: int {:nowarn} :: (((q1 <= q2) && (q2 < |text|)) ==> (StringChars(text)[q2] == ((" ")[0] as SwiftCharacter)))))))
+  ensures ((((!(|text| == 0)) && (StringChars(text)[0] != ((" ")[0] as SwiftCharacter))) && (StringChars(text)[((|text| as int) - (1 as int))] != ((" ")[0] as SwiftCharacter))) ==> (res0 == text))
+  ensures (((((|text| >= 2) && (StringChars(text)[0] != ((" ")[0] as SwiftCharacter))) && (StringChars(text)[((|text| as int) - (1 as int))] == ((" ")[0] as SwiftCharacter))) && (StringChars(text)[((|text| as int) - (2 as int))] != ((" ")[0] as SwiftCharacter))) ==> (res0 == (var tmp1 := PrefixSeq(text, ((|text| as int) - (1 as int))); tmp1)))
+  ensures (((((|text| >= 2) && (StringChars(text)[0] == ((" ")[0] as SwiftCharacter))) && (StringChars(text)[1] != ((" ")[0] as SwiftCharacter))) && (StringChars(text)[((|text| as int) - (1 as int))] != ((" ")[0] as SwiftCharacter))) ==> (res0 == (var tmp1 := DropFirst(text, 1); tmp1)))
 {
   var tmp1: SwiftArray<SwiftCharacter> := StringChars(text);
   var chars: SwiftArray<SwiftCharacter> := tmp1;
@@ -645,7 +645,7 @@ method OutlineCodec_trimSpaces(text: SwiftText) returns (res0: SwiftText)
   var lo: SwiftInt := tmp2;
   while true
     invariant ((0 <= lo) && (lo <= |chars|))
-    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < lo))) || (chars[q0] == ((" ")[0] as SwiftCharacter))))
+    invariant (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < lo)) ==> (chars[q0] == ((" ")[0] as SwiftCharacter))))
     invariant (-9223372036854775808 <= lo <= 9223372036854775807)
     invariant (|chars| <= 9223372036854775807)
     decreases ((|chars| as int) - (lo as int))
@@ -671,7 +671,7 @@ method OutlineCodec_trimSpaces(text: SwiftText) returns (res0: SwiftText)
   var hi: SwiftInt := tmp9;
   while true
     invariant ((lo <= hi) && (hi <= |chars|))
-    invariant (forall q0: int {:nowarn} :: ((!((hi <= q0) && (q0 < |chars|))) || (chars[q0] == ((" ")[0] as SwiftCharacter))))
+    invariant (forall q0: int {:nowarn} :: (((hi <= q0) && (q0 < |chars|)) ==> (chars[q0] == ((" ")[0] as SwiftCharacter))))
     invariant (-9223372036854775808 <= hi <= 9223372036854775807)
     invariant (-9223372036854775808 <= lo <= 9223372036854775807)
     invariant (|chars| <= 9223372036854775807)
@@ -934,8 +934,8 @@ method OutlineCodec_parseDuration(text: SwiftText) returns (res0: SwiftResult<Sw
   while true
     invariant ((0 <= i) && (i <= |chars|))
     invariant ((colonIndex == (-1)) || (((0 <= colonIndex) && (colonIndex < i)) && (chars[colonIndex] == ((":")[0] as SwiftCharacter))))
-    invariant ((!(colonIndex == (-1))) || (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < i))) || (chars[q0] != ((":")[0] as SwiftCharacter)))))
-    invariant ((!(colonIndex != (-1))) || (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < i)) && (q0 != colonIndex))) || (chars[q0] != ((":")[0] as SwiftCharacter)))))
+    invariant ((colonIndex == (-1)) ==> (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < i)) ==> (chars[q0] != ((":")[0] as SwiftCharacter)))))
+    invariant ((colonIndex != (-1)) ==> (forall q0: int {:nowarn} :: ((((0 <= q0) && (q0 < i)) && (q0 != colonIndex)) ==> (chars[q0] != ((":")[0] as SwiftCharacter)))))
     invariant (-9223372036854775808 <= colonIndex <= 9223372036854775807)
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant (|chars| <= 9223372036854775807)
@@ -1083,8 +1083,8 @@ method OutlineCodec_parseDuration(text: SwiftText) returns (res0: SwiftResult<Sw
 // Swift: containsPipe
 method OutlineCodec_containsPipe(text: SwiftText) returns (res0: bool)
   requires (|text| <= 512)
-  ensures ((!(!res0)) == (!(!(exists q0: int {:nowarn} :: (((0 <= q0) && (q0 < |StringChars(text)|)) && (StringChars(text)[q0] == (("|")[0] as SwiftCharacter)))))))
-  ensures ((!(!(!res0))) == (!(!(forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |StringChars(text)|))) || (StringChars(text)[q0] != (("|")[0] as SwiftCharacter)))))))
+  ensures (res0 <==> (exists q0: int {:nowarn} :: (((0 <= q0) && (q0 < |StringChars(text)|)) && (StringChars(text)[q0] == (("|")[0] as SwiftCharacter)))))
+  ensures ((!res0) <==> (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |StringChars(text)|)) ==> (StringChars(text)[q0] != (("|")[0] as SwiftCharacter)))))
 {
   var tmp1: SwiftArray<SwiftCharacter> := StringChars(text);
   var chars: SwiftArray<SwiftCharacter> := tmp1;
@@ -1093,7 +1093,7 @@ method OutlineCodec_containsPipe(text: SwiftText) returns (res0: bool)
   var i: SwiftInt := tmp2;
   while true
     invariant ((0 <= i) && (i <= |chars|))
-    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < i))) || (chars[q0] != (("|")[0] as SwiftCharacter))))
+    invariant (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < i)) ==> (chars[q0] != (("|")[0] as SwiftCharacter))))
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant (|chars| <= 9223372036854775807)
     decreases ((|chars| as int) - (i as int))
@@ -1124,8 +1124,8 @@ method OutlineCodec_containsPipe(text: SwiftText) returns (res0: bool)
 method OutlineCodec_formatOutlineLine(title: SwiftText, plannedSeconds: SwiftInt) returns (res0: SwiftResult<SwiftText, OutlineCodecError>)
   requires (-9223372036854775808 <= plannedSeconds <= 9223372036854775807)
   requires (|title| <= ((512 as int) - (16 as int)))
-  ensures (match res0 { case Ok(tmp1) => ((((|tmp1| <= 512) && (!(|title| == 0))) && (plannedSeconds >= 1)) && (plannedSeconds <= 14400)) case Err(tmp1) => ((!(|title| == 0)) || (tmp1 == emptyTitle())) })
-  ensures ((!((((((!(|title| == 0)) && (StringChars(title)[0] != ((" ")[0] as SwiftCharacter))) && (StringChars(title)[((|title| as int) - (1 as int))] != ((" ")[0] as SwiftCharacter))) && (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |StringChars(title)|))) || (StringChars(title)[q0] != (("|")[0] as SwiftCharacter))))) && (plannedSeconds >= 1)) && (plannedSeconds <= 14400))) || (res0 == Ok(ConcatString(ConcatString(title, " | "), OutlineCodec_formatDuration(plannedSeconds)))))
+  ensures (match res0 { case Ok(tmp1) => ((((|tmp1| <= 512) && (!(|title| == 0))) && (plannedSeconds >= 1)) && (plannedSeconds <= 14400)) case Err(tmp1) => ((|title| == 0) ==> (tmp1 == emptyTitle())) })
+  ensures (((((((!(|title| == 0)) && (StringChars(title)[0] != ((" ")[0] as SwiftCharacter))) && (StringChars(title)[((|title| as int) - (1 as int))] != ((" ")[0] as SwiftCharacter))) && (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |StringChars(title)|)) ==> (StringChars(title)[q0] != (("|")[0] as SwiftCharacter))))) && (plannedSeconds >= 1)) && (plannedSeconds <= 14400)) ==> (res0 == Ok(ConcatString(ConcatString(title, " | "), OutlineCodec_formatDuration(plannedSeconds)))))
 {
   var tmp1: SwiftText := OutlineCodec_trimSpaces(title);
   var cleanTitle: SwiftText := tmp1;
@@ -1159,9 +1159,11 @@ method OutlineCodec_formatOutlineLine(title: SwiftText, plannedSeconds: SwiftInt
   }
   assert |cleanTitle| + |" | "| <= 9223372036854775807;
   var tmp10: SwiftText := ConcatString(cleanTitle, " | ");
+  OutlineCodec_formatDuration_ensures(plannedSeconds);
   var tmp11: SwiftText := OutlineCodec_formatDuration(plannedSeconds);
   assert |tmp10| + |tmp11| <= 9223372036854775807;
   var tmp12: SwiftText := ConcatString(tmp10, tmp11);
+  assert |tmp12| <= 512;
   res0 := Ok(tmp12);
   return;
   assert false;
@@ -1385,8 +1387,8 @@ method OutlineCodec_parseOutlineLine(line: SwiftText) returns (res0: SwiftResult
   var rawDuration: SwiftText := tmp20;
   assert (rawTitle == (var tmp21 := PrefixSeq(line, pipeIndex); tmp21));
   assert (rawDuration == (var tmp21 := DropFirst(line, ((pipeIndex as int) + (1 as int))); tmp21));
-  assert ((!(pipeIndex >= 2)) || ((var tmp21 := PrefixSeq(rawTitle, ((pipeIndex as int) - (1 as int))); tmp21) == (var tmp21 := PrefixSeq(line, ((pipeIndex as int) - (1 as int))); tmp21)));
-  assert ((!(((pipeIndex as int) + (2 as int)) < |line|)) || ((var tmp21 := DropFirst(rawDuration, 1); tmp21) == (var tmp21 := DropFirst(line, ((pipeIndex as int) + (2 as int))); tmp21)));
+  assert ((pipeIndex >= 2) ==> ((var tmp21 := PrefixSeq(rawTitle, ((pipeIndex as int) - (1 as int))); tmp21) == (var tmp21 := PrefixSeq(line, ((pipeIndex as int) - (1 as int))); tmp21)));
+  assert ((((pipeIndex as int) + (2 as int)) < |line|) ==> ((var tmp21 := DropFirst(rawDuration, 1); tmp21) == (var tmp21 := DropFirst(line, ((pipeIndex as int) + (2 as int))); tmp21)));
   var tmp21: SwiftText := OutlineCodec_trimSpaces(rawTitle);
   var cleanTitle: SwiftText := tmp21;
   var tmp22: bool := (|cleanTitle| == 0);

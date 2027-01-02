@@ -25,8 +25,8 @@ by method {
 
 lemma CheckedArith_neg_ensures(a: SwiftInt)
   requires (-9223372036854775808 <= a <= 9223372036854775807)
-  ensures ((!(a == (-9223372036854775808))) || (CheckedArith_neg(a) == error(overflow())))
-  ensures ((!(a != (-9223372036854775808))) || (CheckedArith_neg(a) == number0((-(a as int)))))
+  ensures ((a == (-9223372036854775808)) ==> (CheckedArith_neg(a) == error(overflow())))
+  ensures ((a != (-9223372036854775808)) ==> (CheckedArith_neg(a) == number0((-(a as int)))))
 {
 }
 
@@ -333,9 +333,9 @@ by method {
 lemma CheckedArith_div_ensures(a: SwiftInt, b: SwiftInt)
   requires (-9223372036854775808 <= a <= 9223372036854775807)
   requires (-9223372036854775808 <= b <= 9223372036854775807)
-  ensures ((!(b == 0)) || (CheckedArith_div(a, b) == error(divByZero())))
-  ensures ((!(((b != 0) && (a == (-9223372036854775808))) && ((b == (-1)) || (b == 1)))) || (CheckedArith_div(a, b) == error(overflow())))
-  ensures ((!((b != 0) && (!((a == (-9223372036854775808)) && ((b == (-1)) || (b == 1)))))) || (CheckedArith_div(a, b) == number0(JSTruncDiv(a, b))))
+  ensures ((b == 0) ==> (CheckedArith_div(a, b) == error(divByZero())))
+  ensures ((((b != 0) && (a == (-9223372036854775808))) && ((b == (-1)) || (b == 1))) ==> (CheckedArith_div(a, b) == error(overflow())))
+  ensures (((b != 0) && (!((a == (-9223372036854775808)) && ((b == (-1)) || (b == 1))))) ==> (CheckedArith_div(a, b) == number0(JSTruncDiv(a, b))))
 {
 }
 
@@ -607,15 +607,15 @@ method cellDepsInKeys(content: CellContent, keys: SwiftArray<CellRef>) returns (
   requires (|keys| <= 256)
   ensures (|res0| <= 9223372036854775807)
   ensures (|res0| <= |keys|)
-  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |keys|))) || ((keys[q0] in res0) == contentDependsOn(content, keys[q0]))))
+  ensures (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |keys|)) ==> ((keys[q0] in res0) == contentDependsOn(content, keys[q0]))))
 {
   var tmp1: SwiftSet<CellRef> := {};
   var deps: SwiftSet<CellRef> := tmp1;
   var tmp2: SwiftArray<CellRef> := keys;
   for tmp3: int := 0 to |tmp2|
     invariant (|deps| <= tmp3)
-    invariant (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < |keys|)) && (!contentDependsOn(content, keys[q0])))) || (!(keys[q0] in deps))))
-    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < tmp3))) || ((keys[q0] in deps) == contentDependsOn(content, keys[q0]))))
+    invariant (forall q0: int {:nowarn} :: ((((0 <= q0) && (q0 < |keys|)) && (!contentDependsOn(content, keys[q0]))) ==> (!(keys[q0] in deps))))
+    invariant (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < tmp3)) ==> ((keys[q0] in deps) == contentDependsOn(content, keys[q0]))))
   {
     var k: CellRef := tmp2[tmp3];
     var tmp4: bool := contentDependsOn(content, k);
@@ -1104,19 +1104,19 @@ method buildDependencyMap(keys: SwiftArray<CellRef>, cells: SwiftMap<CellRef, Ce
   requires (|keys| <= 9223372036854775807)
   requires (|cells| <= 9223372036854775807)
   requires (|keys| <= 256)
-  requires (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |keys|))) || (forall q1: int {:nowarn} :: ((!((q0 < q1) && (q1 < |keys|))) || (keys[q0] != keys[q1])))))
+  requires (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |keys|)) ==> (forall q1: int {:nowarn} :: (((q0 < q1) && (q1 < |keys|)) ==> (keys[q0] != keys[q1])))))
   ensures (|res0| <= 9223372036854775807)
   ensures (|res0| <= |keys|)
-  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |keys|))) || ((if keys[q0] in res0 then Some(res0[keys[q0]]) else None)).Some?))
-  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |keys|))) || (forall q1: int {:nowarn} :: ((!((0 <= q1) && (q1 < |keys|))) || ((keys[q1] in ((if keys[q0] in res0 then Some(res0[keys[q0]]) else None)).value) == contentDependsOn((var tmp1 := (if keys[q0] in cells then Some(cells[keys[q0]]) else None); if tmp1.Some? then tmp1.value else blank()), keys[q1]))))))
+  ensures (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |keys|)) ==> ((if keys[q0] in res0 then Some(res0[keys[q0]]) else None)).Some?))
+  ensures (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |keys|)) ==> (forall q1: int {:nowarn} :: (((0 <= q1) && (q1 < |keys|)) ==> ((keys[q1] in ((if keys[q0] in res0 then Some(res0[keys[q0]]) else None)).value) == contentDependsOn((var tmp1 := (if keys[q0] in cells then Some(cells[keys[q0]]) else None); if tmp1.Some? then tmp1.value else blank()), keys[q1]))))))
 {
   var tmp1: SwiftMap<CellRef, SwiftSet<CellRef>> := map[];
   var depsMap: SwiftMap<CellRef, SwiftSet<CellRef>> := tmp1;
   var tmp2: SwiftArray<CellRef> := keys;
   for tmp3: int := 0 to |tmp2|
     invariant (|depsMap| <= tmp3)
-    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < tmp3))) || ((if keys[q0] in depsMap then Some(depsMap[keys[q0]]) else None)).Some?))
-    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < tmp3))) || (forall q1: int {:nowarn} :: ((!((0 <= q1) && (q1 < |keys|))) || ((keys[q1] in ((if keys[q0] in depsMap then Some(depsMap[keys[q0]]) else None)).value) == contentDependsOn((var tmp4 := (if keys[q0] in cells then Some(cells[keys[q0]]) else None); if tmp4.Some? then tmp4.value else blank()), keys[q1]))))))
+    invariant (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < tmp3)) ==> ((if keys[q0] in depsMap then Some(depsMap[keys[q0]]) else None)).Some?))
+    invariant (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < tmp3)) ==> (forall q1: int {:nowarn} :: (((0 <= q1) && (q1 < |keys|)) ==> ((keys[q1] in ((if keys[q0] in depsMap then Some(depsMap[keys[q0]]) else None)).value) == contentDependsOn((var tmp4 := (if keys[q0] in cells then Some(cells[keys[q0]]) else None); if tmp4.Some? then tmp4.value else blank()), keys[q1]))))))
   {
     var k: CellRef := tmp2[tmp3];
     var tmp4: CellContent;
@@ -1145,15 +1145,15 @@ method findNextReadyKey(keys: SwiftArray<CellRef>, depsMap: SwiftMap<CellRef, Sw
   requires (|resolved| <= 9223372036854775807)
   requires (|unresolved| <= 9223372036854775807)
   requires (|keys| <= 256)
-  requires (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |keys|))) || ((if keys[q0] in depsMap then Some(depsMap[keys[q0]]) else None)).Some?))
-  ensures (var tmp1 := res0; if tmp1.Some? then ((((0 <= tmp1.value) && (tmp1.value < |keys|)) && (keys[tmp1.value] in unresolved)) && (((if keys[tmp1.value] in depsMap then Some(depsMap[keys[tmp1.value]]) else None)).value <= resolved)) else (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < |keys|)) && (keys[q0] in unresolved))) || (!(((if keys[q0] in depsMap then Some(depsMap[keys[q0]]) else None)).value <= resolved)))))
+  requires (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |keys|)) ==> ((if keys[q0] in depsMap then Some(depsMap[keys[q0]]) else None)).Some?))
+  ensures (var tmp1 := res0; if tmp1.Some? then ((((0 <= tmp1.value) && (tmp1.value < |keys|)) && (keys[tmp1.value] in unresolved)) && (((if keys[tmp1.value] in depsMap then Some(depsMap[keys[tmp1.value]]) else None)).value <= resolved)) else (forall q0: int {:nowarn} :: ((((0 <= q0) && (q0 < |keys|)) && (keys[q0] in unresolved)) ==> (!(((if keys[q0] in depsMap then Some(depsMap[keys[q0]]) else None)).value <= resolved)))))
 {
   var tmp1: int := 0;
   assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
   var i: SwiftInt := tmp1;
   while true
     invariant ((0 <= i) && (i <= |keys|))
-    invariant (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < i)) && (keys[q0] in unresolved))) || (!(((if keys[q0] in depsMap then Some(depsMap[keys[q0]]) else None)).value <= resolved))))
+    invariant (forall q0: int {:nowarn} :: ((((0 <= q0) && (q0 < i)) && (keys[q0] in unresolved)) ==> (!(((if keys[q0] in depsMap then Some(depsMap[keys[q0]]) else None)).value <= resolved))))
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant (|keys| <= 9223372036854775807)
     invariant (|depsMap| <= 9223372036854775807)
@@ -1206,28 +1206,28 @@ method computeTopologicalPlan(keys: SwiftArray<CellRef>, depsMap: SwiftMap<CellR
   requires (|keys| <= 9223372036854775807)
   requires (|depsMap| <= 9223372036854775807)
   requires (|keys| <= 256)
-  requires (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |keys|))) || (forall q1: int {:nowarn} :: ((!((q0 < q1) && (q1 < |keys|))) || (keys[q0] != keys[q1])))))
-  requires (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |keys|))) || ((if keys[q0] in depsMap then Some(depsMap[keys[q0]]) else None)).Some?))
+  requires (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |keys|)) ==> (forall q1: int {:nowarn} :: (((q0 < q1) && (q1 < |keys|)) ==> (keys[q0] != keys[q1])))))
+  requires (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |keys|)) ==> ((if keys[q0] in depsMap then Some(depsMap[keys[q0]]) else None)).Some?))
   ensures ((|(res0).order| <= 9223372036854775807) && (|(res0).resolved| <= 9223372036854775807) && (|(res0).ranks| <= 9223372036854775807) && (|(res0).deps| <= 9223372036854775807) && (|(res0).cycleCells| <= 9223372036854775807))
   ensures (|(res0).order| <= |keys|)
   ensures (|(res0).resolved| == |(res0).order|)
   ensures (((|(res0).order| as int) + (|(res0).cycleCells| as int)) == |keys|)
   ensures ((res0).deps == depsMap)
   ensures ((res0).resolved !! (res0).cycleCells)
-  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(res0).order|))) || ((((res0).order[q0] in (res0).resolved) && ((if (res0).order[q0] in (res0).ranks then Some((res0).ranks[(res0).order[q0]]) else None) == Some(q0))) && ((res0).order[q0] in keys))))
-  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(res0).order|))) || (forall q1: int {:nowarn} :: ((!((q0 < q1) && (q1 < |(res0).order|))) || ((res0).order[q0] != (res0).order[q1])))))
-  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |keys|))) || ((keys[q0] in (res0).resolved) != (keys[q0] in (res0).cycleCells))))
-  ensures (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < |keys|)) && (keys[q0] in (res0).resolved))) || (((((if keys[q0] in (res0).ranks then Some((res0).ranks[keys[q0]]) else None)).Some? && (0 <= ((if keys[q0] in (res0).ranks then Some((res0).ranks[keys[q0]]) else None)).value)) && (((if keys[q0] in (res0).ranks then Some((res0).ranks[keys[q0]]) else None)).value < |(res0).order|)) && ((res0).order[((if keys[q0] in (res0).ranks then Some((res0).ranks[keys[q0]]) else None)).value] == keys[q0]))))
-  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(res0).order|))) || (((if (res0).order[q0] in (res0).deps then Some((res0).deps[(res0).order[q0]]) else None)).Some? && (forall q1: int {:nowarn} :: ((!(((0 <= q1) && (q1 < |keys|)) && (keys[q1] in ((if (res0).order[q0] in (res0).deps then Some((res0).deps[(res0).order[q0]]) else None)).value))) || (((((if keys[q1] in (res0).ranks then Some((res0).ranks[keys[q1]]) else None)).Some? && (0 <= ((if keys[q1] in (res0).ranks then Some((res0).ranks[keys[q1]]) else None)).value)) && (((if keys[q1] in (res0).ranks then Some((res0).ranks[keys[q1]]) else None)).value < q0)) && ((res0).order[((if keys[q1] in (res0).ranks then Some((res0).ranks[keys[q1]]) else None)).value] == keys[q1])))))))
-  ensures (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < |keys|)) && (keys[q0] in (res0).cycleCells))) || (!(((if keys[q0] in (res0).deps then Some((res0).deps[keys[q0]]) else None)).value <= (res0).resolved))))
+  ensures (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |(res0).order|)) ==> ((((res0).order[q0] in (res0).resolved) && ((if (res0).order[q0] in (res0).ranks then Some((res0).ranks[(res0).order[q0]]) else None) == Some(q0))) && ((res0).order[q0] in keys))))
+  ensures (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |(res0).order|)) ==> (forall q1: int {:nowarn} :: (((q0 < q1) && (q1 < |(res0).order|)) ==> ((res0).order[q0] != (res0).order[q1])))))
+  ensures (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |keys|)) ==> ((keys[q0] in (res0).resolved) != (keys[q0] in (res0).cycleCells))))
+  ensures (forall q0: int {:nowarn} :: ((((0 <= q0) && (q0 < |keys|)) && (keys[q0] in (res0).resolved)) ==> (((((if keys[q0] in (res0).ranks then Some((res0).ranks[keys[q0]]) else None)).Some? && (0 <= ((if keys[q0] in (res0).ranks then Some((res0).ranks[keys[q0]]) else None)).value)) && (((if keys[q0] in (res0).ranks then Some((res0).ranks[keys[q0]]) else None)).value < |(res0).order|)) && ((res0).order[((if keys[q0] in (res0).ranks then Some((res0).ranks[keys[q0]]) else None)).value] == keys[q0]))))
+  ensures (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |(res0).order|)) ==> (((if (res0).order[q0] in (res0).deps then Some((res0).deps[(res0).order[q0]]) else None)).Some? && (forall q1: int {:nowarn} :: ((((0 <= q1) && (q1 < |keys|)) && (keys[q1] in ((if (res0).order[q0] in (res0).deps then Some((res0).deps[(res0).order[q0]]) else None)).value)) ==> (((((if keys[q1] in (res0).ranks then Some((res0).ranks[keys[q1]]) else None)).Some? && (0 <= ((if keys[q1] in (res0).ranks then Some((res0).ranks[keys[q1]]) else None)).value)) && (((if keys[q1] in (res0).ranks then Some((res0).ranks[keys[q1]]) else None)).value < q0)) && ((res0).order[((if keys[q1] in (res0).ranks then Some((res0).ranks[keys[q1]]) else None)).value] == keys[q1])))))))
+  ensures (forall q0: int {:nowarn} :: ((((0 <= q0) && (q0 < |keys|)) && (keys[q0] in (res0).cycleCells)) ==> (!(((if keys[q0] in (res0).deps then Some((res0).deps[keys[q0]]) else None)).value <= (res0).resolved))))
 {
   var tmp1: SwiftSet<CellRef> := {};
   var unresolved: SwiftSet<CellRef> := tmp1;
   var tmp2: SwiftArray<CellRef> := keys;
   for tmp3: int := 0 to |tmp2|
     invariant (|unresolved| == tmp3)
-    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < tmp3))) || (keys[q0] in unresolved)))
-    invariant (forall q0: int {:nowarn} :: ((!((tmp3 <= q0) && (q0 < |keys|))) || (!(keys[q0] in unresolved))))
+    invariant (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < tmp3)) ==> (keys[q0] in unresolved)))
+    invariant (forall q0: int {:nowarn} :: (((tmp3 <= q0) && (q0 < |keys|)) ==> (!(keys[q0] in unresolved))))
   {
     var k: CellRef := tmp2[tmp3];
     var v: CellRef := k;
@@ -1248,12 +1248,12 @@ method computeTopologicalPlan(keys: SwiftArray<CellRef>, depsMap: SwiftMap<CellR
     invariant (|order| == |resolved|)
     invariant (((|order| as int) + (|unresolved| as int)) == |keys|)
     invariant (|ranks| == |order|)
-    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |keys|))) || ((keys[q0] in resolved) != (keys[q0] in unresolved))))
-    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |order|))) || ((((order[q0] in resolved) && ((if order[q0] in ranks then Some(ranks[order[q0]]) else None) == Some(q0))) && ((if order[q0] in depsMap then Some(depsMap[order[q0]]) else None)).Some?) && (order[q0] in keys))))
-    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |keys|))) || ((keys[q0] in resolved) == ((if keys[q0] in ranks then Some(ranks[keys[q0]]) else None)).Some?)))
-    invariant (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < |keys|)) && ((if keys[q0] in ranks then Some(ranks[keys[q0]]) else None)).Some?)) || (((0 <= ((if keys[q0] in ranks then Some(ranks[keys[q0]]) else None)).value) && (((if keys[q0] in ranks then Some(ranks[keys[q0]]) else None)).value < |order|)) && (order[((if keys[q0] in ranks then Some(ranks[keys[q0]]) else None)).value] == keys[q0]))))
-    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |order|))) || (forall q1: int {:nowarn} :: ((!(((0 <= q1) && (q1 < |keys|)) && (keys[q1] in ((if order[q0] in depsMap then Some(depsMap[order[q0]]) else None)).value))) || ((((if keys[q1] in ranks then Some(ranks[keys[q1]]) else None)).Some? && (0 <= ((if keys[q1] in ranks then Some(ranks[keys[q1]]) else None)).value)) && (((if keys[q1] in ranks then Some(ranks[keys[q1]]) else None)).value < q0))))))
-    invariant ((!done) || (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < |keys|)) && (keys[q0] in unresolved))) || (!(((if keys[q0] in depsMap then Some(depsMap[keys[q0]]) else None)).value <= resolved)))))
+    invariant (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |keys|)) ==> ((keys[q0] in resolved) != (keys[q0] in unresolved))))
+    invariant (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |order|)) ==> ((((order[q0] in resolved) && ((if order[q0] in ranks then Some(ranks[order[q0]]) else None) == Some(q0))) && ((if order[q0] in depsMap then Some(depsMap[order[q0]]) else None)).Some?) && (order[q0] in keys))))
+    invariant (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |keys|)) ==> ((keys[q0] in resolved) == ((if keys[q0] in ranks then Some(ranks[keys[q0]]) else None)).Some?)))
+    invariant (forall q0: int {:nowarn} :: ((((0 <= q0) && (q0 < |keys|)) && ((if keys[q0] in ranks then Some(ranks[keys[q0]]) else None)).Some?) ==> (((0 <= ((if keys[q0] in ranks then Some(ranks[keys[q0]]) else None)).value) && (((if keys[q0] in ranks then Some(ranks[keys[q0]]) else None)).value < |order|)) && (order[((if keys[q0] in ranks then Some(ranks[keys[q0]]) else None)).value] == keys[q0]))))
+    invariant (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |order|)) ==> (forall q1: int {:nowarn} :: ((((0 <= q1) && (q1 < |keys|)) && (keys[q1] in ((if order[q0] in depsMap then Some(depsMap[order[q0]]) else None)).value)) ==> ((((if keys[q1] in ranks then Some(ranks[keys[q1]]) else None)).Some? && (0 <= ((if keys[q1] in ranks then Some(ranks[keys[q1]]) else None)).value)) && (((if keys[q1] in ranks then Some(ranks[keys[q1]]) else None)).value < q0))))))
+    invariant (done ==> (forall q0: int {:nowarn} :: ((((0 <= q0) && (q0 < |keys|)) && (keys[q0] in unresolved)) ==> (!(((if keys[q0] in depsMap then Some(depsMap[keys[q0]]) else None)).value <= resolved)))))
     invariant (|unresolved| <= 9223372036854775807)
     invariant (|order| <= 9223372036854775807)
     invariant (|ranks| <= 9223372036854775807)
@@ -1308,20 +1308,20 @@ method computeEvaluationPlan(keys: SwiftArray<CellRef>, cells: SwiftMap<CellRef,
   requires (|keys| <= 9223372036854775807)
   requires (|cells| <= 9223372036854775807)
   requires (|keys| <= 256)
-  requires (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |keys|))) || (forall q1: int {:nowarn} :: ((!((q0 < q1) && (q1 < |keys|))) || (keys[q0] != keys[q1])))))
+  requires (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |keys|)) ==> (forall q1: int {:nowarn} :: (((q0 < q1) && (q1 < |keys|)) ==> (keys[q0] != keys[q1])))))
   ensures ((|(res0).order| <= 9223372036854775807) && (|(res0).resolved| <= 9223372036854775807) && (|(res0).ranks| <= 9223372036854775807) && (|(res0).deps| <= 9223372036854775807) && (|(res0).cycleCells| <= 9223372036854775807))
   ensures (|(res0).order| <= |keys|)
   ensures (|(res0).resolved| == |(res0).order|)
   ensures (((|(res0).order| as int) + (|(res0).cycleCells| as int)) == |keys|)
   ensures ((res0).resolved !! (res0).cycleCells)
-  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(res0).order|))) || ((((res0).order[q0] in (res0).resolved) && ((if (res0).order[q0] in (res0).ranks then Some((res0).ranks[(res0).order[q0]]) else None) == Some(q0))) && ((res0).order[q0] in keys))))
-  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(res0).order|))) || (forall q1: int {:nowarn} :: ((!((q0 < q1) && (q1 < |(res0).order|))) || ((res0).order[q0] != (res0).order[q1])))))
-  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |keys|))) || ((keys[q0] in (res0).resolved) != (keys[q0] in (res0).cycleCells))))
-  ensures (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < |keys|)) && (keys[q0] in (res0).resolved))) || (((((if keys[q0] in (res0).ranks then Some((res0).ranks[keys[q0]]) else None)).Some? && (0 <= ((if keys[q0] in (res0).ranks then Some((res0).ranks[keys[q0]]) else None)).value)) && (((if keys[q0] in (res0).ranks then Some((res0).ranks[keys[q0]]) else None)).value < |(res0).order|)) && ((res0).order[((if keys[q0] in (res0).ranks then Some((res0).ranks[keys[q0]]) else None)).value] == keys[q0]))))
-  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |keys|))) || ((if keys[q0] in (res0).deps then Some((res0).deps[keys[q0]]) else None)).Some?))
-  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |keys|))) || (forall q1: int {:nowarn} :: ((!((0 <= q1) && (q1 < |keys|))) || ((keys[q1] in ((if keys[q0] in (res0).deps then Some((res0).deps[keys[q0]]) else None)).value) == contentDependsOn((var tmp1 := (if keys[q0] in cells then Some(cells[keys[q0]]) else None); if tmp1.Some? then tmp1.value else blank()), keys[q1]))))))
-  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(res0).order|))) || (((if (res0).order[q0] in (res0).deps then Some((res0).deps[(res0).order[q0]]) else None)).Some? && (forall q1: int {:nowarn} :: ((!(((0 <= q1) && (q1 < |keys|)) && (keys[q1] in ((if (res0).order[q0] in (res0).deps then Some((res0).deps[(res0).order[q0]]) else None)).value))) || (((((if keys[q1] in (res0).ranks then Some((res0).ranks[keys[q1]]) else None)).Some? && (0 <= ((if keys[q1] in (res0).ranks then Some((res0).ranks[keys[q1]]) else None)).value)) && (((if keys[q1] in (res0).ranks then Some((res0).ranks[keys[q1]]) else None)).value < q0)) && ((res0).order[((if keys[q1] in (res0).ranks then Some((res0).ranks[keys[q1]]) else None)).value] == keys[q1])))))))
-  ensures (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < |keys|)) && (keys[q0] in (res0).cycleCells))) || (!(((if keys[q0] in (res0).deps then Some((res0).deps[keys[q0]]) else None)).value <= (res0).resolved))))
+  ensures (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |(res0).order|)) ==> ((((res0).order[q0] in (res0).resolved) && ((if (res0).order[q0] in (res0).ranks then Some((res0).ranks[(res0).order[q0]]) else None) == Some(q0))) && ((res0).order[q0] in keys))))
+  ensures (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |(res0).order|)) ==> (forall q1: int {:nowarn} :: (((q0 < q1) && (q1 < |(res0).order|)) ==> ((res0).order[q0] != (res0).order[q1])))))
+  ensures (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |keys|)) ==> ((keys[q0] in (res0).resolved) != (keys[q0] in (res0).cycleCells))))
+  ensures (forall q0: int {:nowarn} :: ((((0 <= q0) && (q0 < |keys|)) && (keys[q0] in (res0).resolved)) ==> (((((if keys[q0] in (res0).ranks then Some((res0).ranks[keys[q0]]) else None)).Some? && (0 <= ((if keys[q0] in (res0).ranks then Some((res0).ranks[keys[q0]]) else None)).value)) && (((if keys[q0] in (res0).ranks then Some((res0).ranks[keys[q0]]) else None)).value < |(res0).order|)) && ((res0).order[((if keys[q0] in (res0).ranks then Some((res0).ranks[keys[q0]]) else None)).value] == keys[q0]))))
+  ensures (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |keys|)) ==> ((if keys[q0] in (res0).deps then Some((res0).deps[keys[q0]]) else None)).Some?))
+  ensures (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |keys|)) ==> (forall q1: int {:nowarn} :: (((0 <= q1) && (q1 < |keys|)) ==> ((keys[q1] in ((if keys[q0] in (res0).deps then Some((res0).deps[keys[q0]]) else None)).value) == contentDependsOn((var tmp1 := (if keys[q0] in cells then Some(cells[keys[q0]]) else None); if tmp1.Some? then tmp1.value else blank()), keys[q1]))))))
+  ensures (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |(res0).order|)) ==> (((if (res0).order[q0] in (res0).deps then Some((res0).deps[(res0).order[q0]]) else None)).Some? && (forall q1: int {:nowarn} :: ((((0 <= q1) && (q1 < |keys|)) && (keys[q1] in ((if (res0).order[q0] in (res0).deps then Some((res0).deps[(res0).order[q0]]) else None)).value)) ==> (((((if keys[q1] in (res0).ranks then Some((res0).ranks[keys[q1]]) else None)).Some? && (0 <= ((if keys[q1] in (res0).ranks then Some((res0).ranks[keys[q1]]) else None)).value)) && (((if keys[q1] in (res0).ranks then Some((res0).ranks[keys[q1]]) else None)).value < q0)) && ((res0).order[((if keys[q1] in (res0).ranks then Some((res0).ranks[keys[q1]]) else None)).value] == keys[q1])))))))
+  ensures (forall q0: int {:nowarn} :: ((((0 <= q0) && (q0 < |keys|)) && (keys[q0] in (res0).cycleCells)) ==> (!(((if keys[q0] in (res0).deps then Some((res0).deps[keys[q0]]) else None)).value <= (res0).resolved))))
 {
   var tmp1: SwiftMap<CellRef, SwiftSet<CellRef>> := buildDependencyMap(keys, cells);
   var depsMap: SwiftMap<CellRef, SwiftSet<CellRef>> := tmp1;
@@ -1351,10 +1351,10 @@ method SheetModel_setCell(self_in0: SheetModel, ref0: CellRef, content: CellCont
   ensures ((self).undoStack[((|(self).undoStack| as int) - (1 as int))] == (self_in0).cells)
   ensures ((self).undoStack[0..|(self_in0).undoStack|] == (self_in0).undoStack)
   ensures (|(self).redoStack| == 0)
-  ensures ((!(content == blank())) || (!((if ref0 in (self).cells then Some((self).cells[ref0]) else None)).Some?))
-  ensures ((!(content != blank())) || ((if ref0 in (self).cells then Some((self).cells[ref0]) else None) == Some(content)))
+  ensures ((content == blank()) ==> (!((if ref0 in (self).cells then Some((self).cells[ref0]) else None)).Some?))
+  ensures ((content != blank()) ==> ((if ref0 in (self).cells then Some((self).cells[ref0]) else None) == Some(content)))
   ensures ((((self).cells).Keys - {ref0}) == (((self_in0).cells).Keys - {ref0}))
-  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < 26))) || (forall q1: int {:nowarn} :: ((!(((1 <= q1) && (q1 <= 999)) && (CellRef_init(AsUInt8(q0), AsSwiftUInt16(q1)) != ref0))) || ((if CellRef_init(AsUInt8(q0), AsSwiftUInt16(q1)) in (self).cells then Some((self).cells[CellRef_init(AsUInt8(q0), AsSwiftUInt16(q1))]) else None) == (if CellRef_init(AsUInt8(q0), AsSwiftUInt16(q1)) in (self_in0).cells then Some((self_in0).cells[CellRef_init(AsUInt8(q0), AsSwiftUInt16(q1))]) else None))))))
+  ensures (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < 26)) ==> (forall q1: int {:nowarn} :: ((((1 <= q1) && (q1 <= 999)) && (CellRef_init(AsUInt8(q0), AsSwiftUInt16(q1)) != ref0)) ==> ((if CellRef_init(AsUInt8(q0), AsSwiftUInt16(q1)) in (self).cells then Some((self).cells[CellRef_init(AsUInt8(q0), AsSwiftUInt16(q1))]) else None) == (if CellRef_init(AsUInt8(q0), AsSwiftUInt16(q1)) in (self_in0).cells then Some((self_in0).cells[CellRef_init(AsUInt8(q0), AsSwiftUInt16(q1))]) else None))))))
 {
   self := self_in0;
   var tmp1: SwiftArray<SwiftMap<CellRef, CellContent>> := (self).undoStack;
@@ -1382,8 +1382,8 @@ method SheetModel_setCell(self_in0: SheetModel, ref0: CellRef, content: CellCont
 method SheetModel_undo(self_in0: SheetModel) returns (self: SheetModel, res0: bool)
   requires ((|(self_in0).cells| <= 9223372036854775807) && ((|(self_in0).undoStack| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(self_in0).undoStack| ==> (|(self_in0).undoStack[i0]| <= 9223372036854775807))) && ((|(self_in0).redoStack| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(self_in0).redoStack| ==> (|(self_in0).redoStack[i0]| <= 9223372036854775807))))
   requires ((|(self_in0).undoStack| == 0) || (|(self_in0).redoStack| < 64))
-  ensures ((!(|(self_in0).undoStack| == 0)) || ((!res0) && (self == self_in0)))
-  ensures ((!(!(|(self_in0).undoStack| == 0))) || (((((res0 && ((self).cells == (self_in0).undoStack[((|(self_in0).undoStack| as int) - (1 as int))])) && ((self).undoStack == (self_in0).undoStack[0..((|(self_in0).undoStack| as int) - (1 as int))])) && (|(self).redoStack| == ((|(self_in0).redoStack| as int) + (1 as int)))) && ((self).redoStack[0..|(self_in0).redoStack|] == (self_in0).redoStack)) && ((self).redoStack[((|(self).redoStack| as int) - (1 as int))] == (self_in0).cells)))
+  ensures ((|(self_in0).undoStack| == 0) ==> ((!res0) && (self == self_in0)))
+  ensures ((!(|(self_in0).undoStack| == 0)) ==> (((((res0 && ((self).cells == (self_in0).undoStack[((|(self_in0).undoStack| as int) - (1 as int))])) && ((self).undoStack == (self_in0).undoStack[0..((|(self_in0).undoStack| as int) - (1 as int))])) && (|(self).redoStack| == ((|(self_in0).redoStack| as int) + (1 as int)))) && ((self).redoStack[0..|(self_in0).redoStack|] == (self_in0).redoStack)) && ((self).redoStack[((|(self).redoStack| as int) - (1 as int))] == (self_in0).cells)))
 {
   self := self_in0;
   var tmp1: SwiftArray<SwiftMap<CellRef, CellContent>> := (self).undoStack;
@@ -1433,8 +1433,8 @@ method SheetModel_undo(self_in0: SheetModel) returns (self: SheetModel, res0: bo
 method SheetModel_redo(self_in0: SheetModel) returns (self: SheetModel, res0: bool)
   requires ((|(self_in0).cells| <= 9223372036854775807) && ((|(self_in0).undoStack| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(self_in0).undoStack| ==> (|(self_in0).undoStack[i0]| <= 9223372036854775807))) && ((|(self_in0).redoStack| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(self_in0).redoStack| ==> (|(self_in0).redoStack[i0]| <= 9223372036854775807))))
   requires ((|(self_in0).redoStack| == 0) || (|(self_in0).undoStack| < 64))
-  ensures ((!(|(self_in0).redoStack| == 0)) || ((!res0) && (self == self_in0)))
-  ensures ((!(!(|(self_in0).redoStack| == 0))) || (((((res0 && ((self).cells == (self_in0).redoStack[((|(self_in0).redoStack| as int) - (1 as int))])) && ((self).redoStack == (self_in0).redoStack[0..((|(self_in0).redoStack| as int) - (1 as int))])) && (|(self).undoStack| == ((|(self_in0).undoStack| as int) + (1 as int)))) && ((self).undoStack[0..|(self_in0).undoStack|] == (self_in0).undoStack)) && ((self).undoStack[((|(self).undoStack| as int) - (1 as int))] == (self_in0).cells)))
+  ensures ((|(self_in0).redoStack| == 0) ==> ((!res0) && (self == self_in0)))
+  ensures ((!(|(self_in0).redoStack| == 0)) ==> (((((res0 && ((self).cells == (self_in0).redoStack[((|(self_in0).redoStack| as int) - (1 as int))])) && ((self).redoStack == (self_in0).redoStack[0..((|(self_in0).redoStack| as int) - (1 as int))])) && (|(self).undoStack| == ((|(self_in0).undoStack| as int) + (1 as int)))) && ((self).undoStack[0..|(self_in0).undoStack|] == (self_in0).undoStack)) && ((self).undoStack[((|(self).undoStack| as int) - (1 as int))] == (self_in0).cells)))
 {
   self := self_in0;
   var tmp1: SwiftArray<SwiftMap<CellRef, CellContent>> := (self).redoStack;
@@ -1485,18 +1485,18 @@ method SheetModel_evaluate(self: SheetModel, activeKeys: SwiftArray<CellRef>) re
   requires ((|(self).cells| <= 9223372036854775807) && ((|(self).undoStack| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(self).undoStack| ==> (|(self).undoStack[i0]| <= 9223372036854775807))) && ((|(self).redoStack| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |(self).redoStack| ==> (|(self).redoStack[i0]| <= 9223372036854775807))))
   requires (|activeKeys| <= 9223372036854775807)
   requires (|activeKeys| <= 256)
-  requires (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |activeKeys|))) || (forall q1: int {:nowarn} :: ((!((q0 < q1) && (q1 < |activeKeys|))) || (activeKeys[q0] != activeKeys[q1])))))
+  requires (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |activeKeys|)) ==> (forall q1: int {:nowarn} :: (((q0 < q1) && (q1 < |activeKeys|)) ==> (activeKeys[q0] != activeKeys[q1])))))
   ensures ((|(res0).values| <= 9223372036854775807) && (|(res0).order| <= 9223372036854775807) && (|(res0).ranks| <= 9223372036854775807) && (|(res0).deps| <= 9223372036854775807) && (|(res0).cycleCells| <= 9223372036854775807))
   ensures (|(res0).order| <= |activeKeys|)
   ensures (((|(res0).order| as int) + (|(res0).cycleCells| as int)) == |activeKeys|)
-  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(res0).order|))) || ((!((res0).order[q0] in (res0).cycleCells)) && ((res0).order[q0] in activeKeys))))
-  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |activeKeys|))) || ((activeKeys[q0] in (res0).order) != (activeKeys[q0] in (res0).cycleCells))))
-  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(res0).order|))) || (forall q1: int {:nowarn} :: ((!((q0 < q1) && (q1 < |(res0).order|))) || ((res0).order[q0] != (res0).order[q1])))))
-  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |activeKeys|))) || ((if activeKeys[q0] in (res0).deps then Some((res0).deps[activeKeys[q0]]) else None)).Some?))
-  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |activeKeys|))) || (forall q1: int {:nowarn} :: ((!((0 <= q1) && (q1 < |activeKeys|))) || ((activeKeys[q1] in ((if activeKeys[q0] in (res0).deps then Some((res0).deps[activeKeys[q0]]) else None)).value) == contentDependsOn((var tmp1 := (if activeKeys[q0] in (self).cells then Some((self).cells[activeKeys[q0]]) else None); if tmp1.Some? then tmp1.value else blank()), activeKeys[q1]))))))
-  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(res0).order|))) || (((if (res0).order[q0] in (res0).ranks then Some((res0).ranks[(res0).order[q0]]) else None) == Some(q0)) && ((if (res0).order[q0] in (res0).values then Some((res0).values[(res0).order[q0]]) else None)).Some?)))
-  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(res0).order|))) || (((if (res0).order[q0] in (res0).deps then Some((res0).deps[(res0).order[q0]]) else None)).Some? && (forall q1: int {:nowarn} :: ((!(((0 <= q1) && (q1 < |activeKeys|)) && (activeKeys[q1] in ((if (res0).order[q0] in (res0).deps then Some((res0).deps[(res0).order[q0]]) else None)).value))) || (((((if activeKeys[q1] in (res0).ranks then Some((res0).ranks[activeKeys[q1]]) else None)).Some? && (0 <= ((if activeKeys[q1] in (res0).ranks then Some((res0).ranks[activeKeys[q1]]) else None)).value)) && (((if activeKeys[q1] in (res0).ranks then Some((res0).ranks[activeKeys[q1]]) else None)).value < q0)) && ((res0).order[((if activeKeys[q1] in (res0).ranks then Some((res0).ranks[activeKeys[q1]]) else None)).value] == activeKeys[q1])))))))
-  ensures (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < |activeKeys|)) && (activeKeys[q0] in (res0).cycleCells))) || (((if activeKeys[q0] in (res0).values then Some((res0).values[activeKeys[q0]]) else None) == Some(error(cycle()))) && (!(((if activeKeys[q0] in (res0).deps then Some((res0).deps[activeKeys[q0]]) else None)).value <= SeqToSet((res0).order))))))
+  ensures (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |(res0).order|)) ==> ((!((res0).order[q0] in (res0).cycleCells)) && ((res0).order[q0] in activeKeys))))
+  ensures (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |activeKeys|)) ==> ((activeKeys[q0] in (res0).order) != (activeKeys[q0] in (res0).cycleCells))))
+  ensures (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |(res0).order|)) ==> (forall q1: int {:nowarn} :: (((q0 < q1) && (q1 < |(res0).order|)) ==> ((res0).order[q0] != (res0).order[q1])))))
+  ensures (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |activeKeys|)) ==> ((if activeKeys[q0] in (res0).deps then Some((res0).deps[activeKeys[q0]]) else None)).Some?))
+  ensures (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |activeKeys|)) ==> (forall q1: int {:nowarn} :: (((0 <= q1) && (q1 < |activeKeys|)) ==> ((activeKeys[q1] in ((if activeKeys[q0] in (res0).deps then Some((res0).deps[activeKeys[q0]]) else None)).value) == contentDependsOn((var tmp1 := (if activeKeys[q0] in (self).cells then Some((self).cells[activeKeys[q0]]) else None); if tmp1.Some? then tmp1.value else blank()), activeKeys[q1]))))))
+  ensures (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |(res0).order|)) ==> (((if (res0).order[q0] in (res0).ranks then Some((res0).ranks[(res0).order[q0]]) else None) == Some(q0)) && ((if (res0).order[q0] in (res0).values then Some((res0).values[(res0).order[q0]]) else None)).Some?)))
+  ensures (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |(res0).order|)) ==> (((if (res0).order[q0] in (res0).deps then Some((res0).deps[(res0).order[q0]]) else None)).Some? && (forall q1: int {:nowarn} :: ((((0 <= q1) && (q1 < |activeKeys|)) && (activeKeys[q1] in ((if (res0).order[q0] in (res0).deps then Some((res0).deps[(res0).order[q0]]) else None)).value)) ==> (((((if activeKeys[q1] in (res0).ranks then Some((res0).ranks[activeKeys[q1]]) else None)).Some? && (0 <= ((if activeKeys[q1] in (res0).ranks then Some((res0).ranks[activeKeys[q1]]) else None)).value)) && (((if activeKeys[q1] in (res0).ranks then Some((res0).ranks[activeKeys[q1]]) else None)).value < q0)) && ((res0).order[((if activeKeys[q1] in (res0).ranks then Some((res0).ranks[activeKeys[q1]]) else None)).value] == activeKeys[q1])))))))
+  ensures (forall q0: int {:nowarn} :: ((((0 <= q0) && (q0 < |activeKeys|)) && (activeKeys[q0] in (res0).cycleCells)) ==> (((if activeKeys[q0] in (res0).values then Some((res0).values[activeKeys[q0]]) else None) == Some(error(cycle()))) && (!(((if activeKeys[q0] in (res0).deps then Some((res0).deps[activeKeys[q0]]) else None)).value <= SeqToSet((res0).order))))))
 {
   var tmp1: SwiftMap<CellRef, CellContent> := (self).cells;
   var tmp2: EvaluationPlan := computeEvaluationPlan(activeKeys, tmp1);
@@ -1506,7 +1506,7 @@ method SheetModel_evaluate(self: SheetModel, activeKeys: SwiftArray<CellRef>) re
   var tmp4: SwiftArray<CellRef> := activeKeys;
   for tmp5: int := 0 to |tmp4|
     invariant (|values| <= tmp5)
-    invariant (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < tmp5)) && (activeKeys[q0] in (plan).cycleCells))) || ((if activeKeys[q0] in values then Some(values[activeKeys[q0]]) else None) == Some(error(cycle())))))
+    invariant (forall q0: int {:nowarn} :: ((((0 <= q0) && (q0 < tmp5)) && (activeKeys[q0] in (plan).cycleCells)) ==> ((if activeKeys[q0] in values then Some(values[activeKeys[q0]]) else None) == Some(error(cycle())))))
   {
     var k: CellRef := tmp4[tmp5];
     var tmp6: SwiftSet<CellRef> := (plan).cycleCells;
@@ -1522,8 +1522,8 @@ method SheetModel_evaluate(self: SheetModel, activeKeys: SwiftArray<CellRef>) re
   var tmp11: SwiftArray<CellRef> := tmp10;
   for tmp12: int := 0 to |tmp11|
     invariant (|values| <= ((|activeKeys| as int) + (tmp12 as int)))
-    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < tmp12))) || ((if (plan).order[q0] in values then Some(values[(plan).order[q0]]) else None)).Some?))
-    invariant (forall q0: int {:nowarn} :: ((!(((0 <= q0) && (q0 < |activeKeys|)) && (activeKeys[q0] in (plan).cycleCells))) || ((if activeKeys[q0] in values then Some(values[activeKeys[q0]]) else None) == Some(error(cycle())))))
+    invariant (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < tmp12)) ==> ((if (plan).order[q0] in values then Some(values[(plan).order[q0]]) else None)).Some?))
+    invariant (forall q0: int {:nowarn} :: ((((0 <= q0) && (q0 < |activeKeys|)) && (activeKeys[q0] in (plan).cycleCells)) ==> ((if activeKeys[q0] in values then Some(values[activeKeys[q0]]) else None) == Some(error(cycle())))))
   {
     var ref0: CellRef := tmp11[tmp12];
     var tmp13: CellContent;

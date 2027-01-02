@@ -6,13 +6,13 @@
       "compilation" : {
         "arguments" : [
           "-sdk",
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
           "-working-directory",
           "."
         ],
         "dependencyHashes" : {
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json" : "cfc042626fab6c51bb4eceb6f584015c0531d3decb7d0f0b8145f28a0b46c914",
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.plist" : "eb1a84a21f5f446966fe08516c9d23d10ae4bfdfde4adcdce96f6e1d4dc6f6d6"
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.json" : "0f3c1fc8bfe9a562bd8c9b60f6d0d7ea11b55e787441f2ddff4d08764b414a3b",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.plist" : "8a8f1c2d5f35a67571b780501884a00202a9cf1d336e648f8d2bf66e536e3cdf"
         },
         "toolchain" : "/Library/Developer/CommandLineTools/usr/bin/swiftc\nApple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx26.0"
       },
@@ -33,14 +33,14 @@
       },
       "generatedHashes" : {
         "Cluster.dfy" : "29b3c1733fcd90bd7c7760601b736467de2f030e9becf2ae630b429f9b2e94c5",
-        "RaftNode.dfy" : "dd0ada02549dad107fb407ed7212343c7462bcb4db0454610abc0a3f19f81c06",
+        "RaftNode.dfy" : "c90a6074dcf556473ee509e9d5417e2ce458e6d8c5bd4941205ed377961ea32c",
         "RaftTypes.dfy" : "aafa2afb33f649ad7c87f93ac01828999dbc4f5d69019c8c39c8b9e5e5641f39",
         "__LemmaSwiftSupport.dfy" : "2378a3f2478bc32a94e0c87263b2ce8083f708aec4d86ef22c2093bff1b9eda4"
       },
       "projectHash" : "9fda7730507eb65a7e4dd3ebb83ac871ed0d39d1e707c72b1c385b3b99b0a289",
       "proofHashes" : {
         "Cluster.dfy" : "29b3c1733fcd90bd7c7760601b736467de2f030e9becf2ae630b429f9b2e94c5",
-        "RaftNode.dfy" : "dd0ada02549dad107fb407ed7212343c7462bcb4db0454610abc0a3f19f81c06",
+        "RaftNode.dfy" : "c90a6074dcf556473ee509e9d5417e2ce458e6d8c5bd4941205ed377961ea32c",
         "RaftSafetyProofs.dfy" : "151fa641bc628dc33eebeca63ca88e604b5698e2d8218f6351a07a4b43dc6e85",
         "RaftTypes.dfy" : "aafa2afb33f649ad7c87f93ac01828999dbc4f5d69019c8c39c8b9e5e5641f39",
         "__LemmaSwiftSupport.dfy" : "2378a3f2478bc32a94e0c87263b2ce8083f708aec4d86ef22c2093bff1b9eda4"

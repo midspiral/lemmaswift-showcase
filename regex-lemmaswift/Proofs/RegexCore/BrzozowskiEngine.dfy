@@ -228,10 +228,10 @@ by method {
 }
 
 lemma mkConcat_ensures(a: Regex, b: Regex)
-  ensures ((!((a == empty()) || (b == empty()))) || (mkConcat(a, b) == empty()))
-  ensures ((!((a == epsilon()) && (b != empty()))) || (mkConcat(a, b) == b))
-  ensures ((!(((a != empty()) && (a != epsilon())) && (b == epsilon()))) || (mkConcat(a, b) == a))
-  ensures ((!((((a != empty()) && (a != epsilon())) && (b != empty())) && (b != epsilon()))) || (mkConcat(a, b) == concat(a, b)))
+  ensures (((a == empty()) || (b == empty())) ==> (mkConcat(a, b) == empty()))
+  ensures (((a == epsilon()) && (b != empty())) ==> (mkConcat(a, b) == b))
+  ensures ((((a != empty()) && (a != epsilon())) && (b == epsilon())) ==> (mkConcat(a, b) == a))
+  ensures (((((a != empty()) && (a != epsilon())) && (b != empty())) && (b != epsilon())) ==> (mkConcat(a, b) == concat(a, b)))
 {
 }
 
@@ -652,10 +652,10 @@ by method {
 }
 
 lemma mkAlt_ensures(a: Regex, b: Regex)
-  ensures ((!(a == empty())) || (mkAlt(a, b) == b))
-  ensures ((!((a != empty()) && (b == empty()))) || (mkAlt(a, b) == a))
-  ensures ((!(((a != empty()) && (b != empty())) && (a == b))) || (mkAlt(a, b) == a))
-  ensures ((!(((a != empty()) && (b != empty())) && (a != b))) || (mkAlt(a, b) == alt(a, b)))
+  ensures ((a == empty()) ==> (mkAlt(a, b) == b))
+  ensures (((a != empty()) && (b == empty())) ==> (mkAlt(a, b) == a))
+  ensures ((((a != empty()) && (b != empty())) && (a == b)) ==> (mkAlt(a, b) == a))
+  ensures ((((a != empty()) && (b != empty())) && (a != b)) ==> (mkAlt(a, b) == alt(a, b)))
 {
 }
 
@@ -809,6 +809,6 @@ by method {
 
 lemma matches_ensures(r: Regex, input: seq<int>)
   ensures (matches(r, input) == matchesFrom(r, input, 0))
-  ensures ((!(|input| == 0)) || (matches(r, input) == nullable(r)))
+  ensures ((|input| == 0) ==> (matches(r, input) == nullable(r)))
 {
 }

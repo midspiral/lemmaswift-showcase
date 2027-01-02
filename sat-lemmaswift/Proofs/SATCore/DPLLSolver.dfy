@@ -277,7 +277,7 @@ by method {
 lemma assignVar_ensures(assignment: map<int, bool>, variable: int, value: bool)
   ensures ((if variable in assignVar(assignment, variable, value) then Some(assignVar(assignment, variable, value)[variable]) else None) == Some(value))
   ensures ((assignVar(assignment, variable, value)).Keys == ((assignment).Keys + {variable}))
-  ensures (forall q0: int {:nowarn} :: ((!(q0 != variable)) || ((if q0 in assignVar(assignment, variable, value) then Some(assignVar(assignment, variable, value)[q0]) else None) == (if q0 in assignment then Some(assignment[q0]) else None))))
+  ensures (forall q0: int {:nowarn} :: ((q0 != variable) ==> ((if q0 in assignVar(assignment, variable, value) then Some(assignVar(assignment, variable, value)[q0]) else None) == (if q0 in assignment then Some(assignment[q0]) else None))))
 {
 }
 
@@ -379,7 +379,7 @@ by method {
 lemma solveSAT_ensures(cnf: seq<seq<Literal>>, fuel: int)
   requires (fuel >= 0)
   ensures (solveSAT(cnf, fuel) == dpllSearch(cnf, map[], fuel))
-  ensures ((!hasConflict(cnf, map[])) || (solveSAT(cnf, fuel) == Some(unsat())))
-  ensures ((!((!hasConflict(cnf, map[])) && evalCNF(cnf, map[]))) || (solveSAT(cnf, fuel) == Some(sat(map[]))))
+  ensures (hasConflict(cnf, map[]) ==> (solveSAT(cnf, fuel) == Some(unsat())))
+  ensures (((!hasConflict(cnf, map[])) && evalCNF(cnf, map[])) ==> (solveSAT(cnf, fuel) == Some(sat(map[]))))
 {
 }

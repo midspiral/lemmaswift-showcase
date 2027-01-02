@@ -119,7 +119,7 @@ by method {
 lemma GCounter_increment_ensures(self: GCounter, replicaId: int, delta: int)
   requires (delta >= 0)
   ensures (GCounter_count(GCounter_increment(self, replicaId, delta), replicaId) == (GCounter_count(self, replicaId) + delta))
-  ensures (forall q0: int {:nowarn} :: ((!(q0 != replicaId)) || (GCounter_count(GCounter_increment(self, replicaId, delta), q0) == GCounter_count(self, q0))))
+  ensures (forall q0: int {:nowarn} :: ((q0 != replicaId) ==> (GCounter_count(GCounter_increment(self, replicaId, delta), q0) == GCounter_count(self, q0))))
 {
 }
 

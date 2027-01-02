@@ -80,8 +80,8 @@ method VaultKeyring_revoke(self_in0: VaultKeyring, ids: SwiftArray<SwiftUUID>) r
   ensures ((self).activeIds == ((self_in0).activeIds - SeqToSet(ids)))
   ensures ((self_in0).revokedIds <= (self).revokedIds)
   ensures ((self).activeIds !! (self).revokedIds)
-  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |ids|))) || (!(ids[q0] in (self).activeIds))))
-  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |ids|))) || ((!((if ids[q0] in (self).records then Some((self).records[ids[q0]]) else None)).Some?) || (ids[q0] in (self).revokedIds))))
+  ensures (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |ids|)) ==> (!(ids[q0] in (self).activeIds))))
+  ensures (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |ids|)) ==> (((if ids[q0] in (self).records then Some((self).records[ids[q0]]) else None)).Some? ==> (ids[q0] in (self).revokedIds))))
 {
   self := self_in0;
   var tmp1: SwiftArray<SwiftUUID> := [];
@@ -89,8 +89,8 @@ method VaultKeyring_revoke(self_in0: VaultKeyring, ids: SwiftArray<SwiftUUID>) r
   var tmp2: SwiftArray<SwiftUUID> := ids;
   for tmp3: int := 0 to |tmp2|
     invariant (|known| <= tmp3)
-    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |known|))) || (((if known[q0] in (self).records then Some((self).records[known[q0]]) else None)).Some? && (known[q0] in ids))))
-    invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < tmp3))) || ((!((if ids[q0] in (self).records then Some((self).records[ids[q0]]) else None)).Some?) || (ids[q0] in known))))
+    invariant (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |known|)) ==> (((if known[q0] in (self).records then Some((self).records[known[q0]]) else None)).Some? && (known[q0] in ids))))
+    invariant (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < tmp3)) ==> (((if ids[q0] in (self).records then Some((self).records[ids[q0]]) else None)).Some? ==> (ids[q0] in known))))
   {
     var id: SwiftUUID := tmp2[tmp3];
     var tmp4: SwiftMap<SwiftUUID, KeyRecord> := (self).records;
@@ -367,8 +367,8 @@ by method {
 lemma VaultKeyring_canonicalPairFingerprint_ensures(a: SwiftText, b: SwiftText)
   requires ((|a| <= 1024) && (|b| <= 1024))
   ensures (|VaultKeyring_canonicalPairFingerprint(a, b)| == ((((|a| as int) + (|b| as int)) as int) + (1 as int)))
-  ensures ((!(!AsciiLexLess(b, a))) || (VaultKeyring_canonicalPairFingerprint(a, b) == ConcatString(ConcatString(a, ":"), b)))
-  ensures ((!AsciiLexLess(b, a)) || (VaultKeyring_canonicalPairFingerprint(a, b) == ConcatString(ConcatString(b, ":"), a)))
+  ensures ((!AsciiLexLess(b, a)) ==> (VaultKeyring_canonicalPairFingerprint(a, b) == ConcatString(ConcatString(a, ":"), b)))
+  ensures (AsciiLexLess(b, a) ==> (VaultKeyring_canonicalPairFingerprint(a, b) == ConcatString(ConcatString(b, ":"), a)))
 {
 }
 

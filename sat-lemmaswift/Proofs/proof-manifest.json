@@ -6,13 +6,13 @@
       "compilation" : {
         "arguments" : [
           "-sdk",
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
           "-working-directory",
           "."
         ],
         "dependencyHashes" : {
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json" : "cfc042626fab6c51bb4eceb6f584015c0531d3decb7d0f0b8145f28a0b46c914",
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.plist" : "eb1a84a21f5f446966fe08516c9d23d10ae4bfdfde4adcdce96f6e1d4dc6f6d6"
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.json" : "0f3c1fc8bfe9a562bd8c9b60f6d0d7ea11b55e787441f2ddff4d08764b414a3b",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.plist" : "8a8f1c2d5f35a67571b780501884a00202a9cf1d336e648f8d2bf66e536e3cdf"
         },
         "toolchain" : "/Library/Developer/CommandLineTools/usr/bin/swiftc\nApple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx26.0"
       },
@@ -27,14 +27,14 @@
         "textProfile" : "opaque"
       },
       "generatedHashes" : {
-        "DPLLSolver.dfy" : "fb658732a1ce4bf0480fb285bb1493fa91569719316c6e985aff6c3d14bd90ce",
+        "DPLLSolver.dfy" : "e9ba60cb3e730ac1219b3b53099ff5fffefddbe05b6ba6b717bf083f5c6a7879",
         "SATTypes.dfy" : "eb495348a6c45654574013e550fe7a443dbd3f552194d2edb69b4d02d97b2979",
         "__LemmaSwiftSupport.dfy" : "f12aa2263773e306a2112824dedfdc02f1f4babca0b74901b366e8e55b6c7dc8"
       },
       "projectHash" : "6101737322c96bea16a7c982680eebed0d94f0c9887ec1ca29eb6612f4962aa0",
       "proofHashes" : {
         "DPLLProofs.dfy" : "f25cd3fec335dabe5b39991aaece00e32e476021b126c48280b6b89909599a57",
-        "DPLLSolver.dfy" : "fb658732a1ce4bf0480fb285bb1493fa91569719316c6e985aff6c3d14bd90ce",
+        "DPLLSolver.dfy" : "e9ba60cb3e730ac1219b3b53099ff5fffefddbe05b6ba6b717bf083f5c6a7879",
         "SATTypes.dfy" : "eb495348a6c45654574013e550fe7a443dbd3f552194d2edb69b4d02d97b2979",
         "__LemmaSwiftSupport.dfy" : "f12aa2263773e306a2112824dedfdc02f1f4babca0b74901b366e8e55b6c7dc8"
       },

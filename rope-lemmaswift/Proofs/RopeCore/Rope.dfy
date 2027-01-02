@@ -47,8 +47,8 @@ by method {
 
 lemma Rope_fromArray_ensures<Element>(elements: seq<Element>)
   ensures ((Rope_isWellFormed(Rope_fromArray<Element>(elements)) && Rope_isBalanced(Rope_fromArray<Element>(elements))) && (Rope_length(Rope_fromArray<Element>(elements)) == |elements|))
-  ensures ((!(|elements| == 0)) || (Rope_fromArray<Element>(elements) == empty()))
-  ensures ((!(!(|elements| == 0))) || (Rope_fromArray<Element>(elements) == leaf(elements)))
+  ensures ((|elements| == 0) ==> (Rope_fromArray<Element>(elements) == empty()))
+  ensures ((!(|elements| == 0)) ==> (Rope_fromArray<Element>(elements) == leaf(elements)))
 {
 }
 

@@ -6,13 +6,13 @@
       "compilation" : {
         "arguments" : [
           "-sdk",
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
           "-working-directory",
           "."
         ],
         "dependencyHashes" : {
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json" : "cfc042626fab6c51bb4eceb6f584015c0531d3decb7d0f0b8145f28a0b46c914",
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.plist" : "eb1a84a21f5f446966fe08516c9d23d10ae4bfdfde4adcdce96f6e1d4dc6f6d6"
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.json" : "0f3c1fc8bfe9a562bd8c9b60f6d0d7ea11b55e787441f2ddff4d08764b414a3b",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.plist" : "8a8f1c2d5f35a67571b780501884a00202a9cf1d336e648f8d2bf66e536e3cdf"
         },
         "toolchain" : "/Library/Developer/CommandLineTools/usr/bin/swiftc\nApple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx26.0"
       },
@@ -31,14 +31,14 @@
         "textProfile" : "opaque"
       },
       "generatedHashes" : {
-        "DoubleEntryLedger.dfy" : "1cdbae483362f596255aad6b1a64c82615a2094e60d6d80a554fdd88f7633781",
+        "DoubleEntryLedger.dfy" : "4726259b957e5b6d1cd49a8f9cf7235384da09d8ac2eda8ceb297727af4ebac0",
         "OrderBook.dfy" : "b66f17eca05928c4dedb6aa4c270bd57fc96bf35e21515e7bb65ff8fbd286fea",
         "__LemmaSwiftSupport.dfy" : "4e8f7ba1f137545a9d76acf2ea4b0fae321a3d84a5021ac1159903a659cff4aa"
       },
       "projectHash" : "b5618cc86a95a653e42e7713dfc6e4302ac5ce85e830108b448aed25d48e14c3",
       "proofHashes" : {
         "ConservationAndPriorityProofs.dfy" : "d2cb141a8efa95f6c0624992d7b71951865f1b70748d07f5633ba5fed1a97fdf",
-        "DoubleEntryLedger.dfy" : "1cdbae483362f596255aad6b1a64c82615a2094e60d6d80a554fdd88f7633781",
+        "DoubleEntryLedger.dfy" : "4726259b957e5b6d1cd49a8f9cf7235384da09d8ac2eda8ceb297727af4ebac0",
         "OrderBook.dfy" : "b66f17eca05928c4dedb6aa4c270bd57fc96bf35e21515e7bb65ff8fbd286fea",
         "__LemmaSwiftSupport.dfy" : "4e8f7ba1f137545a9d76acf2ea4b0fae321a3d84a5021ac1159903a659cff4aa"
       },
