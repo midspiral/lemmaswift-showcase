@@ -8,8 +8,8 @@ method UndoHistory_record<State(==)>(self_in0: UndoHistory<State>, next: State) 
   ensures (|(self).future| == 0)
   ensures (!(|(self).past| == 0))
   ensures ((self).past[((|(self).past| as int) - (1 as int))] == (self_in0).present)
-  ensures ((!(|(self_in0).past| < 10000)) || ((|(self).past| == ((|(self_in0).past| as int) + (1 as int))) && ((self).past[0..|(self_in0).past|] == (self_in0).past)))
-  ensures ((!(|(self_in0).past| >= 10000)) || ((|(self).past| == 10000) && ((self).past[0..9999] == DropFirst((self_in0).past, ((|(self_in0).past| as int) - (9999 as int))))))
+  ensures ((|(self_in0).past| < 10000) ==> ((|(self).past| == ((|(self_in0).past| as int) + (1 as int))) && ((self).past[0..|(self_in0).past|] == (self_in0).past)))
+  ensures ((|(self_in0).past| >= 10000) ==> ((|(self).past| == 10000) && ((self).past[0..9999] == DropFirst((self_in0).past, ((|(self_in0).past| as int) - (9999 as int))))))
   ensures (|(self).past| <= 10000)
 {
   self := self_in0;
@@ -51,8 +51,8 @@ method UndoHistory_record<State(==)>(self_in0: UndoHistory<State>, next: State) 
 // Swift: undo
 method UndoHistory_undo<State(==)>(self_in0: UndoHistory<State>) returns (self: UndoHistory<State>, res0: bool)
   requires ((|(self_in0).past| <= 9223372036854775807) && (|(self_in0).future| <= 9223372036854775807))
-  ensures ((!(!(|(self_in0).past| == 0))) || (((((((res0 == true) && ((self).present == (self_in0).past[((|(self_in0).past| as int) - (1 as int))])) && ((self).past == PrefixSeq((self_in0).past, ((|(self_in0).past| as int) - (1 as int))))) && (!(|(self).future| == 0))) && ((self).future[((|(self).future| as int) - (1 as int))] == (self_in0).present)) && ((!(|(self_in0).future| < 10000)) || ((|(self).future| == ((|(self_in0).future| as int) + (1 as int))) && ((self).future[0..|(self_in0).future|] == (self_in0).future)))) && ((!(|(self_in0).future| >= 10000)) || ((|(self).future| == 10000) && ((self).future[0..9999] == DropFirst((self_in0).future, ((|(self_in0).future| as int) - (9999 as int))))))))
-  ensures ((!(|(self_in0).past| == 0)) || ((res0 == false) && (self == self_in0)))
+  ensures ((!(|(self_in0).past| == 0)) ==> (((((((res0 == true) && ((self).present == (self_in0).past[((|(self_in0).past| as int) - (1 as int))])) && ((self).past == PrefixSeq((self_in0).past, ((|(self_in0).past| as int) - (1 as int))))) && (!(|(self).future| == 0))) && ((self).future[((|(self).future| as int) - (1 as int))] == (self_in0).present)) && ((|(self_in0).future| < 10000) ==> ((|(self).future| == ((|(self_in0).future| as int) + (1 as int))) && ((self).future[0..|(self_in0).future|] == (self_in0).future)))) && ((|(self_in0).future| >= 10000) ==> ((|(self).future| == 10000) && ((self).future[0..9999] == DropFirst((self_in0).future, ((|(self_in0).future| as int) - (9999 as int))))))))
+  ensures ((|(self_in0).past| == 0) ==> ((res0 == false) && (self == self_in0)))
 {
   self := self_in0;
   var tmp1: SwiftArray<State> := (self).past;
@@ -123,8 +123,8 @@ method UndoHistory_undo<State(==)>(self_in0: UndoHistory<State>) returns (self: 
 // Swift: redo
 method UndoHistory_redo<State(==)>(self_in0: UndoHistory<State>) returns (self: UndoHistory<State>, res0: bool)
   requires ((|(self_in0).past| <= 9223372036854775807) && (|(self_in0).future| <= 9223372036854775807))
-  ensures ((!(!(|(self_in0).future| == 0))) || (((((((res0 == true) && ((self).present == (self_in0).future[((|(self_in0).future| as int) - (1 as int))])) && ((self).future == PrefixSeq((self_in0).future, ((|(self_in0).future| as int) - (1 as int))))) && (!(|(self).past| == 0))) && ((self).past[((|(self).past| as int) - (1 as int))] == (self_in0).present)) && ((!(|(self_in0).past| < 10000)) || ((|(self).past| == ((|(self_in0).past| as int) + (1 as int))) && ((self).past[0..|(self_in0).past|] == (self_in0).past)))) && ((!(|(self_in0).past| >= 10000)) || ((|(self).past| == 10000) && ((self).past[0..9999] == DropFirst((self_in0).past, ((|(self_in0).past| as int) - (9999 as int))))))))
-  ensures ((!(|(self_in0).future| == 0)) || ((res0 == false) && (self == self_in0)))
+  ensures ((!(|(self_in0).future| == 0)) ==> (((((((res0 == true) && ((self).present == (self_in0).future[((|(self_in0).future| as int) - (1 as int))])) && ((self).future == PrefixSeq((self_in0).future, ((|(self_in0).future| as int) - (1 as int))))) && (!(|(self).past| == 0))) && ((self).past[((|(self).past| as int) - (1 as int))] == (self_in0).present)) && ((|(self_in0).past| < 10000) ==> ((|(self).past| == ((|(self_in0).past| as int) + (1 as int))) && ((self).past[0..|(self_in0).past|] == (self_in0).past)))) && ((|(self_in0).past| >= 10000) ==> ((|(self).past| == 10000) && ((self).past[0..9999] == DropFirst((self_in0).past, ((|(self_in0).past| as int) - (9999 as int))))))))
+  ensures ((|(self_in0).future| == 0) ==> ((res0 == false) && (self == self_in0)))
 {
   self := self_in0;
   var tmp1: SwiftArray<State> := (self).future;

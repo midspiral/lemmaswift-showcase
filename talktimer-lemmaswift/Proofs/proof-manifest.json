@@ -6,13 +6,13 @@
       "compilation" : {
         "arguments" : [
           "-sdk",
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
           "-working-directory",
           "."
         ],
         "dependencyHashes" : {
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json" : "cfc042626fab6c51bb4eceb6f584015c0531d3decb7d0f0b8145f28a0b46c914",
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.plist" : "eb1a84a21f5f446966fe08516c9d23d10ae4bfdfde4adcdce96f6e1d4dc6f6d6"
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.json" : "0f3c1fc8bfe9a562bd8c9b60f6d0d7ea11b55e787441f2ddff4d08764b414a3b",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.plist" : "8a8f1c2d5f35a67571b780501884a00202a9cf1d336e648f8d2bf66e536e3cdf"
         },
         "toolchain" : "/Library/Developer/CommandLineTools/usr/bin/swiftc\nApple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx26.0"
       },
@@ -30,13 +30,13 @@
         "textProfile" : "asciiNoCR"
       },
       "generatedHashes" : {
-        "OutlineCodec.dfy" : "421430622e1b7f9f8aa6152c521d6f2cd21a549e13e79df889755ebf53171ef8",
+        "OutlineCodec.dfy" : "d88146b254282c83eb2f39aa700bc86d9726f7a177ffb8bd8d1acff2421d5f5d",
         "__LemmaSwiftSupport.dfy" : "1717e4aa24705f68849ab63efe8c4e543b4df1ba31b3f6d91e51ff1695ef80f0"
       },
       "projectHash" : "793e2f2cdfd2462bd4a0e186fadab8612c1dd17b8488d33bf38ec88fbfd291cc",
       "proofHashes" : {
         "CodecProofs.dfy" : "aab3d5a3a684714cfe345fdeee7e927c180a45968d6d6e72746b536838392b0b",
-        "OutlineCodec.dfy" : "acdeb0428449aa8559504a71ccd7998d62d31133e14e9f93c1cb8521f5ebfb24",
+        "OutlineCodec.dfy" : "fc6181ebdf9abd54c0e4365da143f1720bf709e30f22aa161e0da6e3cf5656bb",
         "__LemmaSwiftSupport.dfy" : "1717e4aa24705f68849ab63efe8c4e543b4df1ba31b3f6d91e51ff1695ef80f0"
       },
       "sourceHashes" : {
@@ -48,13 +48,13 @@
       "compilation" : {
         "arguments" : [
           "-sdk",
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
           "-working-directory",
           "."
         ],
         "dependencyHashes" : {
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json" : "cfc042626fab6c51bb4eceb6f584015c0531d3decb7d0f0b8145f28a0b46c914",
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.plist" : "eb1a84a21f5f446966fe08516c9d23d10ae4bfdfde4adcdce96f6e1d4dc6f6d6"
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.json" : "0f3c1fc8bfe9a562bd8c9b60f6d0d7ea11b55e787441f2ddff4d08764b414a3b",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.plist" : "8a8f1c2d5f35a67571b780501884a00202a9cf1d336e648f8d2bf66e536e3cdf"
         },
         "toolchain" : "/Library/Developer/CommandLineTools/usr/bin/swiftc\nApple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx26.0"
       },
@@ -85,20 +85,20 @@
         "textProfile" : "opaque"
       },
       "generatedHashes" : {
-        "EditorHistory.dfy" : "9ab077855f6bec8ba048e2a373caa4070aaab77c661416abff7d5eabe6ecabc2",
-        "PacingEngine.dfy" : "f7f8ec22096bbd4e31f7334246b827578f3caac241a43b4d285941267132ceff",
-        "PlaybackSession.dfy" : "6ec1d8aae378cf9abc3177154db7445b551dd0adf8ac3eaffc6803279b76d8b7",
-        "TalkEditor.dfy" : "61ef3a8be2f083de35d1f7791197637382117beb9942dae8e38cf18457976ccc",
-        "TalkModels.dfy" : "bf8fa4f2110ea0aff5092d77357f1bc8354120acd2379022151d6bd83f3edd7f",
+        "EditorHistory.dfy" : "109add7b7ebbe76127f781f80fe759b477d18bd384ecae7c9918da8ab4155858",
+        "PacingEngine.dfy" : "b9a10176425ccfb51a8afee404080dff75c68f5e5ffd80fe2641baa58b221348",
+        "PlaybackSession.dfy" : "b9cb46eef7a9421504e5c8d1dea4863891df1250ed6badbbf8946fbcd9f8faee",
+        "TalkEditor.dfy" : "a2cf7c24ad01bab2a71243f6db04559813369378353e12bc4512d6423deab4c7",
+        "TalkModels.dfy" : "4b66be47afea3906bc2ddc072939da232520784a3b9b471532e1d81977104a9c",
         "__LemmaSwiftSupport.dfy" : "07818868713ffeea2d6ddfc9fb9aa99852f4ebd8f260b218485afb92667b7481"
       },
       "projectHash" : "0d0c5a38e854996bb35f34b9cf1171ee5ef067d50cc4e344d7453d0b18e86576",
       "proofHashes" : {
-        "EditorHistory.dfy" : "9ab077855f6bec8ba048e2a373caa4070aaab77c661416abff7d5eabe6ecabc2",
-        "PacingEngine.dfy" : "f7f8ec22096bbd4e31f7334246b827578f3caac241a43b4d285941267132ceff",
-        "PlaybackSession.dfy" : "6ec1d8aae378cf9abc3177154db7445b551dd0adf8ac3eaffc6803279b76d8b7",
-        "TalkEditor.dfy" : "61ef3a8be2f083de35d1f7791197637382117beb9942dae8e38cf18457976ccc",
-        "TalkModels.dfy" : "bf8fa4f2110ea0aff5092d77357f1bc8354120acd2379022151d6bd83f3edd7f",
+        "EditorHistory.dfy" : "109add7b7ebbe76127f781f80fe759b477d18bd384ecae7c9918da8ab4155858",
+        "PacingEngine.dfy" : "b9a10176425ccfb51a8afee404080dff75c68f5e5ffd80fe2641baa58b221348",
+        "PlaybackSession.dfy" : "b9cb46eef7a9421504e5c8d1dea4863891df1250ed6badbbf8946fbcd9f8faee",
+        "TalkEditor.dfy" : "a2cf7c24ad01bab2a71243f6db04559813369378353e12bc4512d6423deab4c7",
+        "TalkModels.dfy" : "4b66be47afea3906bc2ddc072939da232520784a3b9b471532e1d81977104a9c",
         "TalkTimerProofs.dfy" : "96aff2cccbdb7cc9456e423d0e61fecd53e448aa86aa7132676ddfd92f1ff95a",
         "__LemmaSwiftSupport.dfy" : "07818868713ffeea2d6ddfc9fb9aa99852f4ebd8f260b218485afb92667b7481"
       },

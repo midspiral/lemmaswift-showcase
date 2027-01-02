@@ -210,10 +210,10 @@ by method {
 }
 
 lemma isActionAllowed_ensures(role: EnvelopeRole, action: VaultAction)
-  ensures ((!(role == revoked())) || (!isActionAllowed(role, action)))
-  ensures ((!(role == owner())) || isActionAllowed(role, action))
-  ensures ((!(role == editor())) || (isActionAllowed(role, action) == ((action == read()) || (action == seal()))))
-  ensures ((!(role == viewer())) || (isActionAllowed(role, action) == (action == read())))
+  ensures ((role == revoked()) ==> (!isActionAllowed(role, action)))
+  ensures ((role == owner()) ==> isActionAllowed(role, action))
+  ensures ((role == editor()) ==> (isActionAllowed(role, action) == ((action == read()) || (action == seal()))))
+  ensures ((role == viewer()) ==> (isActionAllowed(role, action) == (action == read())))
 {
 }
 
@@ -237,7 +237,7 @@ lemma batchAuthorize_ensures(roles: SwiftArray<EnvelopeRole>, action: VaultActio
   requires (|roles| <= 9223372036854775807)
   ensures (|batchAuthorize(roles, action)| <= 9223372036854775807)
   ensures (|batchAuthorize(roles, action)| == |roles|)
-  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |roles|))) || (batchAuthorize(roles, action)[q0] == isActionAllowed(roles[q0], action))))
+  ensures (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |roles|)) ==> (batchAuthorize(roles, action)[q0] == isActionAllowed(roles[q0], action))))
 {
 }
 

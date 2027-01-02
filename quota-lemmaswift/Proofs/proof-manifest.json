@@ -6,13 +6,13 @@
       "compilation" : {
         "arguments" : [
           "-sdk",
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
           "-working-directory",
           "."
         ],
         "dependencyHashes" : {
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json" : "cfc042626fab6c51bb4eceb6f584015c0531d3decb7d0f0b8145f28a0b46c914",
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.plist" : "eb1a84a21f5f446966fe08516c9d23d10ae4bfdfde4adcdce96f6e1d4dc6f6d6"
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.json" : "0f3c1fc8bfe9a562bd8c9b60f6d0d7ea11b55e787441f2ddff4d08764b414a3b",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.plist" : "8a8f1c2d5f35a67571b780501884a00202a9cf1d336e648f8d2bf66e536e3cdf"
         },
         "toolchain" : "/Library/Developer/CommandLineTools/usr/bin/swiftc\nApple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx26.0"
       },
@@ -28,14 +28,14 @@
       },
       "generatedHashes" : {
         "BookingEngine.dfy" : "7c138f46eb3b4a8eb5bf4cf6fa27268e9e08f3de028ba78d00026aea9250e976",
-        "Models.dfy" : "14027a28e56054a776d33137d4ba6635ceffb82e008a75411cc6892488a05bcd",
+        "Models.dfy" : "553bd6d029102fe30d6dc62b5de56008551b32cec995de8c8865be892d4d1355",
         "__LemmaSwiftSupport.dfy" : "5a227d2201209d2abd3b2e69cff6d2e6a169019a5c5b0b4600643e0dc3aaa65c"
       },
       "projectHash" : "9859243b11b0fc7d50f30f1cebf96f09dbbff7180e61db391f3dec09fc04165d",
       "proofHashes" : {
         "BookingEngine.dfy" : "e58e1896c8832898d8e8b185f560b61e1e1340778876e8571fc92741d2aae83d",
         "BookingProofs.dfy" : "ff01652cf0d536536bb40cbb33e8151f6eefe3223cd75aab70e0da3121adacb4",
-        "Models.dfy" : "14027a28e56054a776d33137d4ba6635ceffb82e008a75411cc6892488a05bcd",
+        "Models.dfy" : "553bd6d029102fe30d6dc62b5de56008551b32cec995de8c8865be892d4d1355",
         "__LemmaSwiftSupport.dfy" : "5a227d2201209d2abd3b2e69cff6d2e6a169019a5c5b0b4600643e0dc3aaa65c"
       },
       "sourceHashes" : {

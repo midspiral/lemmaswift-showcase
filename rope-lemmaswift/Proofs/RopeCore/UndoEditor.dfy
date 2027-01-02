@@ -30,8 +30,8 @@ by method {
 
 lemma UndoEditor_insert_ensures<Element>(self: UndoEditor<Element>, chunk: seq<Element>, index: int)
   requires ((UndoEditor_isValid(self) && (0 <= index)) && (index <= Rope_length((self).current)))
-  ensures ((!(|chunk| == 0)) || (UndoEditor_insert<Element>(self, chunk, index) == self))
-  ensures ((!(!(|chunk| == 0))) || (((((UndoEditor_insert<Element>(self, chunk, index)).current == Rope_insert((self).current, chunk, index)) && ((UndoEditor_insert<Element>(self, chunk, index)).undoStack == ((self).undoStack + [(self).current]))) && (|(UndoEditor_insert<Element>(self, chunk, index)).redoStack| == 0)) && ((UndoEditor_insert<Element>(self, chunk, index)).cursor == (index + |chunk|))))
+  ensures ((|chunk| == 0) ==> (UndoEditor_insert<Element>(self, chunk, index) == self))
+  ensures ((!(|chunk| == 0)) ==> (((((UndoEditor_insert<Element>(self, chunk, index)).current == Rope_insert((self).current, chunk, index)) && ((UndoEditor_insert<Element>(self, chunk, index)).undoStack == ((self).undoStack + [(self).current]))) && (|(UndoEditor_insert<Element>(self, chunk, index)).redoStack| == 0)) && ((UndoEditor_insert<Element>(self, chunk, index)).cursor == (index + |chunk|))))
 {
 }
 
@@ -62,8 +62,8 @@ by method {
 
 lemma UndoEditor_delete_ensures<Element>(self: UndoEditor<Element>, start: int, count: int)
   requires (((UndoEditor_isValid(self) && (0 <= start)) && (0 <= count)) && ((start + count) <= Rope_length((self).current)))
-  ensures ((!(count == 0)) || (UndoEditor_delete<Element>(self, start, count) == self))
-  ensures ((!(count > 0)) || (((((UndoEditor_delete<Element>(self, start, count)).current == Rope_delete((self).current, start, count)) && ((UndoEditor_delete<Element>(self, start, count)).undoStack == ((self).undoStack + [(self).current]))) && (|(UndoEditor_delete<Element>(self, start, count)).redoStack| == 0)) && ((UndoEditor_delete<Element>(self, start, count)).cursor == start)))
+  ensures ((count == 0) ==> (UndoEditor_delete<Element>(self, start, count) == self))
+  ensures ((count > 0) ==> (((((UndoEditor_delete<Element>(self, start, count)).current == Rope_delete((self).current, start, count)) && ((UndoEditor_delete<Element>(self, start, count)).undoStack == ((self).undoStack + [(self).current]))) && (|(UndoEditor_delete<Element>(self, start, count)).redoStack| == 0)) && ((UndoEditor_delete<Element>(self, start, count)).cursor == start)))
 {
 }
 
@@ -120,8 +120,8 @@ by method {
 lemma UndoEditor_undo_ensures<Element>(self: UndoEditor<Element>)
   requires UndoEditor_isValid(self)
   ensures UndoEditor_isValid(UndoEditor_undo<Element>(self))
-  ensures ((!(|(self).undoStack| == 0)) || (UndoEditor_undo<Element>(self) == self))
-  ensures ((!(!(|(self).undoStack| == 0))) || (((((UndoEditor_undo<Element>(self)).current == (self).undoStack[(|(self).undoStack| - 1)]) && ((UndoEditor_undo<Element>(self)).undoStack == (self).undoStack[0..(|(self).undoStack| - 1)])) && ((UndoEditor_undo<Element>(self)).redoStack == ((self).redoStack + [(self).current]))) && ((UndoEditor_undo<Element>(self)).cursor == (if ((self).cursor <= Rope_length((self).undoStack[(|(self).undoStack| - 1)])) then (self).cursor else Rope_length((self).undoStack[(|(self).undoStack| - 1)])))))
+  ensures ((|(self).undoStack| == 0) ==> (UndoEditor_undo<Element>(self) == self))
+  ensures ((!(|(self).undoStack| == 0)) ==> (((((UndoEditor_undo<Element>(self)).current == (self).undoStack[(|(self).undoStack| - 1)]) && ((UndoEditor_undo<Element>(self)).undoStack == (self).undoStack[0..(|(self).undoStack| - 1)])) && ((UndoEditor_undo<Element>(self)).redoStack == ((self).redoStack + [(self).current]))) && ((UndoEditor_undo<Element>(self)).cursor == (if ((self).cursor <= Rope_length((self).undoStack[(|(self).undoStack| - 1)])) then (self).cursor else Rope_length((self).undoStack[(|(self).undoStack| - 1)])))))
 {
 }
 
@@ -178,8 +178,8 @@ by method {
 lemma UndoEditor_redo_ensures<Element>(self: UndoEditor<Element>)
   requires UndoEditor_isValid(self)
   ensures UndoEditor_isValid(UndoEditor_redo<Element>(self))
-  ensures ((!(|(self).redoStack| == 0)) || (UndoEditor_redo<Element>(self) == self))
-  ensures ((!(!(|(self).redoStack| == 0))) || (((((UndoEditor_redo<Element>(self)).current == (self).redoStack[(|(self).redoStack| - 1)]) && ((UndoEditor_redo<Element>(self)).redoStack == (self).redoStack[0..(|(self).redoStack| - 1)])) && ((UndoEditor_redo<Element>(self)).undoStack == ((self).undoStack + [(self).current]))) && ((UndoEditor_redo<Element>(self)).cursor == (if ((self).cursor <= Rope_length((self).redoStack[(|(self).redoStack| - 1)])) then (self).cursor else Rope_length((self).redoStack[(|(self).redoStack| - 1)])))))
+  ensures ((|(self).redoStack| == 0) ==> (UndoEditor_redo<Element>(self) == self))
+  ensures ((!(|(self).redoStack| == 0)) ==> (((((UndoEditor_redo<Element>(self)).current == (self).redoStack[(|(self).redoStack| - 1)]) && ((UndoEditor_redo<Element>(self)).redoStack == (self).redoStack[0..(|(self).redoStack| - 1)])) && ((UndoEditor_redo<Element>(self)).undoStack == ((self).undoStack + [(self).current]))) && ((UndoEditor_redo<Element>(self)).cursor == (if ((self).cursor <= Rope_length((self).redoStack[(|(self).redoStack| - 1)])) then (self).cursor else Rope_length((self).redoStack[(|(self).redoStack| - 1)])))))
 {
 }
 

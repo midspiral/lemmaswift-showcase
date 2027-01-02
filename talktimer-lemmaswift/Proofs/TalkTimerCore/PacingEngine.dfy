@@ -200,9 +200,9 @@ lemma PacingEngine_partPaceStatus_ensures(elapsedSeconds: SwiftInt, effectiveBud
   requires (effectiveBudgetSeconds >= 1)
   requires (effectiveBudgetSeconds <= ((((100 as int) * (14400 as int)) as int) + (3600 as int)))
   requires ((warnBeforeSeconds >= 0) && (warnBeforeSeconds <= 14400))
-  ensures ((!(!(PacingEngine_partPaceStatus(elapsedSeconds, effectiveBudgetSeconds, warnBeforeSeconds) == overtime()))) == (!(!(elapsedSeconds >= effectiveBudgetSeconds))))
-  ensures ((!(!(PacingEngine_partPaceStatus(elapsedSeconds, effectiveBudgetSeconds, warnBeforeSeconds) == wrapUp()))) == (!(!((elapsedSeconds < effectiveBudgetSeconds) && (elapsedSeconds >= ((effectiveBudgetSeconds as int) - ((if (warnBeforeSeconds < effectiveBudgetSeconds) then warnBeforeSeconds else effectiveBudgetSeconds) as int)))))))
-  ensures ((!(!(PacingEngine_partPaceStatus(elapsedSeconds, effectiveBudgetSeconds, warnBeforeSeconds) == onTrack()))) == (!(!(elapsedSeconds < ((effectiveBudgetSeconds as int) - ((if (warnBeforeSeconds < effectiveBudgetSeconds) then warnBeforeSeconds else effectiveBudgetSeconds) as int))))))
+  ensures ((PacingEngine_partPaceStatus(elapsedSeconds, effectiveBudgetSeconds, warnBeforeSeconds) == overtime()) <==> (elapsedSeconds >= effectiveBudgetSeconds))
+  ensures ((PacingEngine_partPaceStatus(elapsedSeconds, effectiveBudgetSeconds, warnBeforeSeconds) == wrapUp()) <==> ((elapsedSeconds < effectiveBudgetSeconds) && (elapsedSeconds >= ((effectiveBudgetSeconds as int) - ((if (warnBeforeSeconds < effectiveBudgetSeconds) then warnBeforeSeconds else effectiveBudgetSeconds) as int)))))
+  ensures ((PacingEngine_partPaceStatus(elapsedSeconds, effectiveBudgetSeconds, warnBeforeSeconds) == onTrack()) <==> (elapsedSeconds < ((effectiveBudgetSeconds as int) - ((if (warnBeforeSeconds < effectiveBudgetSeconds) then warnBeforeSeconds else effectiveBudgetSeconds) as int))))
 {
 }
 
@@ -242,8 +242,8 @@ lemma PacingEngine_completionVerdict_ensures(actualSeconds: SwiftInt, minExpecte
   requires ((minExpectedSeconds >= 0) && (minExpectedSeconds <= 14400))
   requires (effectiveBudgetSeconds >= 1)
   requires (effectiveBudgetSeconds <= ((((100 as int) * (14400 as int)) as int) + (3600 as int)))
-  ensures ((!(!(PacingEngine_completionVerdict(actualSeconds, minExpectedSeconds, effectiveBudgetSeconds) == underTime()))) == (!(!(actualSeconds < minExpectedSeconds))))
-  ensures ((!(!(PacingEngine_completionVerdict(actualSeconds, minExpectedSeconds, effectiveBudgetSeconds) == overTime()))) == (!(!((actualSeconds >= minExpectedSeconds) && (actualSeconds > effectiveBudgetSeconds)))))
+  ensures ((PacingEngine_completionVerdict(actualSeconds, minExpectedSeconds, effectiveBudgetSeconds) == underTime()) <==> (actualSeconds < minExpectedSeconds))
+  ensures ((PacingEngine_completionVerdict(actualSeconds, minExpectedSeconds, effectiveBudgetSeconds) == overTime()) <==> ((actualSeconds >= minExpectedSeconds) && (actualSeconds > effectiveBudgetSeconds)))
 {
 }
 

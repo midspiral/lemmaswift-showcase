@@ -38,8 +38,8 @@ lemma TalkPart_defaultMinExpected_ensures(plannedSeconds: SwiftInt)
   requires (plannedSeconds <= 14400)
   ensures (-9223372036854775808 <= TalkPart_defaultMinExpected(plannedSeconds) <= 9223372036854775807)
   ensures ((TalkPart_defaultMinExpected(plannedSeconds) >= 0) && (TalkPart_defaultMinExpected(plannedSeconds) <= plannedSeconds))
-  ensures ((!(plannedSeconds >= 20)) || (TalkPart_defaultMinExpected(plannedSeconds) == JSTruncDiv(((plannedSeconds as int) * (3 as int)), 4)))
-  ensures ((!(plannedSeconds < 20)) || (TalkPart_defaultMinExpected(plannedSeconds) == 0))
+  ensures ((plannedSeconds >= 20) ==> (TalkPart_defaultMinExpected(plannedSeconds) == JSTruncDiv(((plannedSeconds as int) * (3 as int)), 4)))
+  ensures ((plannedSeconds < 20) ==> (TalkPart_defaultMinExpected(plannedSeconds) == 0))
 {
 }
 
@@ -230,14 +230,14 @@ method TalkPart_makeWithDefaults(id: SwiftUUID, title: SwiftText, notes: SwiftTe
 method TalkPlan_hasDistinctPartIds(parts: SwiftArray<TalkPart>) returns (res0: bool)
   requires (|parts| <= 9223372036854775807)
   requires (|parts| <= 100)
-  ensures ((!(!res0)) == (!(!(forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |parts|))) || ((parts[q0]).id != (parts[q1]).id)))))))
+  ensures (res0 <==> (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((((0 <= q0) && (q0 < q1)) && (q1 < |parts|)) ==> ((parts[q0]).id != (parts[q1]).id)))))
 {
   var tmp1: int := 0;
   assert -9223372036854775808 <= tmp1 <= 9223372036854775807;
   var i: SwiftInt := tmp1;
   while true
     invariant ((0 <= i) && (i <= |parts|))
-    invariant (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!((((0 <= q0) && (q0 < i)) && (q0 < q1)) && (q1 < |parts|))) || ((parts[q0]).id != (parts[q1]).id))))
+    invariant (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: (((((0 <= q0) && (q0 < i)) && (q0 < q1)) && (q1 < |parts|)) ==> ((parts[q0]).id != (parts[q1]).id))))
     invariant (-9223372036854775808 <= i <= 9223372036854775807)
     invariant (|parts| <= 9223372036854775807)
     decreases ((|parts| as int) - (i as int))
@@ -252,7 +252,7 @@ method TalkPlan_hasDistinctPartIds(parts: SwiftArray<TalkPart>) returns (res0: b
     var j: SwiftInt := tmp4;
     while true
       invariant ((((i as int) + (1 as int)) <= j) && (j <= |parts|))
-      invariant (forall q0: int {:nowarn} :: ((!((((i as int) + (1 as int)) <= q0) && (q0 < j))) || ((parts[i]).id != (parts[q0]).id)))
+      invariant (forall q0: int {:nowarn} :: (((((i as int) + (1 as int)) <= q0) && (q0 < j)) ==> ((parts[i]).id != (parts[q0]).id)))
       invariant (-9223372036854775808 <= i <= 9223372036854775807)
       invariant (-9223372036854775808 <= j <= 9223372036854775807)
       invariant (|parts| <= 9223372036854775807)
@@ -294,7 +294,7 @@ method TalkPlan_make(id: SwiftUUID, title: SwiftText, parts: SwiftArray<TalkPart
   requires (|parts| <= 9223372036854775807)
   requires (-9223372036854775808 <= scheduleToleranceSeconds <= 9223372036854775807)
   ensures (((res0).Ok? ==> ((|((res0).value).parts| <= 9223372036854775807))))
-  ensures (match res0 { case Ok(tmp1) => (((((((TalkPlan_isValid(tmp1) && ((tmp1).id == id)) && ((tmp1).title == title)) && ((tmp1).parts == parts)) && ((tmp1).targetSlotSeconds == targetSlotSeconds)) && ((tmp1).pacingMode == pacingMode)) && ((tmp1).scheduleToleranceSeconds == scheduleToleranceSeconds)) && (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((!(((0 <= q0) && (q0 < q1)) && (q1 < |(tmp1).parts|))) || (((tmp1).parts[q0]).id != ((tmp1).parts[q1]).id))))) case Err(tmp1) => (((((((|parts| == 0) && (tmp1 == emptyPartList())) || ((|parts| > 100) && (tmp1 == tooManyParts()))) || ((((!(|parts| == 0)) && (|parts| <= 100)) && (!(forall i0: int {:nowarn} :: 0 <= i0 < |parts| ==> TalkPart_isValid((parts)[i0])))) && (tmp1 == invalidDuration()))) || (((((!(|parts| == 0)) && (|parts| <= 100)) && (forall i0: int {:nowarn} :: 0 <= i0 < |parts| ==> TalkPart_isValid((parts)[i0]))) && (exists q0: int {:nowarn} :: (exists q1: int {:nowarn} :: ((((0 <= q0) && (q0 < q1)) && (q1 < |parts|)) && ((parts[q0]).id == (parts[q1]).id))))) && (tmp1 == duplicatePartId()))) || (((targetSlotSeconds).Some? && (((targetSlotSeconds).value < 1) || ((targetSlotSeconds).value > ((100 as int) * (14400 as int))))) && (tmp1 == invalidTargetSlot()))) || (((scheduleToleranceSeconds < 0) || (scheduleToleranceSeconds > 3600)) && (tmp1 == invalidTolerance()))) })
+  ensures (match res0 { case Ok(tmp1) => (((((((TalkPlan_isValid(tmp1) && ((tmp1).id == id)) && ((tmp1).title == title)) && ((tmp1).parts == parts)) && ((tmp1).targetSlotSeconds == targetSlotSeconds)) && ((tmp1).pacingMode == pacingMode)) && ((tmp1).scheduleToleranceSeconds == scheduleToleranceSeconds)) && (forall q0: int {:nowarn} :: (forall q1: int {:nowarn} :: ((((0 <= q0) && (q0 < q1)) && (q1 < |(tmp1).parts|)) ==> (((tmp1).parts[q0]).id != ((tmp1).parts[q1]).id))))) case Err(tmp1) => (((((((|parts| == 0) && (tmp1 == emptyPartList())) || ((|parts| > 100) && (tmp1 == tooManyParts()))) || ((((!(|parts| == 0)) && (|parts| <= 100)) && (!(forall i0: int {:nowarn} :: 0 <= i0 < |parts| ==> TalkPart_isValid((parts)[i0])))) && (tmp1 == invalidDuration()))) || (((((!(|parts| == 0)) && (|parts| <= 100)) && (forall i0: int {:nowarn} :: 0 <= i0 < |parts| ==> TalkPart_isValid((parts)[i0]))) && (exists q0: int {:nowarn} :: (exists q1: int {:nowarn} :: ((((0 <= q0) && (q0 < q1)) && (q1 < |parts|)) && ((parts[q0]).id == (parts[q1]).id))))) && (tmp1 == duplicatePartId()))) || (((targetSlotSeconds).Some? && (((targetSlotSeconds).value < 1) || ((targetSlotSeconds).value > ((100 as int) * (14400 as int))))) && (tmp1 == invalidTargetSlot()))) || (((scheduleToleranceSeconds < 0) || (scheduleToleranceSeconds > 3600)) && (tmp1 == invalidTolerance()))) })
 {
   var tmp1: bool := (|parts| == 0);
   if tmp1 {

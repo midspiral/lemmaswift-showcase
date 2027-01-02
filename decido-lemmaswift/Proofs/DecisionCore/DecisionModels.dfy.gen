@@ -44,9 +44,9 @@ lemma DecisionFactor_withImportance_ensures(self: DecisionFactor, newImportance:
   ensures ((DecisionFactor_withImportance(self, newImportance)).notes == (self).notes)
   ensures ((DecisionFactor_withImportance(self, newImportance)).importance == newImportance)
   ensures DecisionFactor_isCanonical(DecisionFactor_withImportance(self, newImportance))
-  ensures ((!(newImportance == dealBreaker())) || (((DecisionFactor_withImportance(self, newImportance)).kind == con()) && DecisionFactor_isDealBreakerVeto(DecisionFactor_withImportance(self, newImportance))))
-  ensures ((!(newImportance == must())) || (((DecisionFactor_withImportance(self, newImportance)).kind == pro()) && DecisionFactor_isMustHave(DecisionFactor_withImportance(self, newImportance))))
-  ensures ((!(((newImportance == low()) || (newImportance == medium())) || (newImportance == high()))) || ((DecisionFactor_withImportance(self, newImportance)).kind == (self).kind))
+  ensures ((newImportance == dealBreaker()) ==> (((DecisionFactor_withImportance(self, newImportance)).kind == con()) && DecisionFactor_isDealBreakerVeto(DecisionFactor_withImportance(self, newImportance))))
+  ensures ((newImportance == must()) ==> (((DecisionFactor_withImportance(self, newImportance)).kind == pro()) && DecisionFactor_isMustHave(DecisionFactor_withImportance(self, newImportance))))
+  ensures ((((newImportance == low()) || (newImportance == medium())) || (newImportance == high())) ==> ((DecisionFactor_withImportance(self, newImportance)).kind == (self).kind))
 {
 }
 
@@ -110,9 +110,9 @@ lemma DecisionFactor_toggledKind_ensures(self: DecisionFactor)
   ensures ((DecisionFactor_toggledKind(self)).notes == (self).notes)
   ensures ((DecisionFactor_toggledKind(self)).kind != (self).kind)
   ensures DecisionFactor_isCanonical(DecisionFactor_toggledKind(self))
-  ensures ((!(((self).kind == con()) && ((self).importance == dealBreaker()))) || ((DecisionFactor_toggledKind(self)).importance == must()))
-  ensures ((!(((self).kind == pro()) && ((self).importance == must()))) || ((DecisionFactor_toggledKind(self)).importance == dealBreaker()))
-  ensures ((!((((self).importance == low()) || ((self).importance == medium())) || ((self).importance == high()))) || ((DecisionFactor_toggledKind(self)).importance == (self).importance))
+  ensures ((((self).kind == con()) && ((self).importance == dealBreaker())) ==> ((DecisionFactor_toggledKind(self)).importance == must()))
+  ensures ((((self).kind == pro()) && ((self).importance == must())) ==> ((DecisionFactor_toggledKind(self)).importance == dealBreaker()))
+  ensures (((((self).importance == low()) || ((self).importance == medium())) || ((self).importance == high())) ==> ((DecisionFactor_toggledKind(self)).importance == (self).importance))
 {
 }
 
@@ -306,8 +306,8 @@ lemma DecisionFactor_signedWeight_ensures(self: DecisionFactor)
   ensures (-9223372036854775808 <= DecisionFactor_signedWeight(self) <= 9223372036854775807)
   ensures (DecisionFactor_signedWeight(self) >= (-5))
   ensures (DecisionFactor_signedWeight(self) <= 5)
-  ensures ((!((self).kind == pro())) || (DecisionFactor_signedWeight(self) == Importance_weight((self).importance)))
-  ensures ((!((self).kind == con())) || (DecisionFactor_signedWeight(self) == (-(Importance_weight((self).importance) as int))))
+  ensures (((self).kind == pro()) ==> (DecisionFactor_signedWeight(self) == Importance_weight((self).importance)))
+  ensures (((self).kind == con()) ==> (DecisionFactor_signedWeight(self) == (-(Importance_weight((self).importance) as int))))
 {
 }
 

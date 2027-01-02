@@ -6,13 +6,13 @@
       "compilation" : {
         "arguments" : [
           "-sdk",
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
           "-working-directory",
           "."
         ],
         "dependencyHashes" : {
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json" : "cfc042626fab6c51bb4eceb6f584015c0531d3decb7d0f0b8145f28a0b46c914",
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.plist" : "eb1a84a21f5f446966fe08516c9d23d10ae4bfdfde4adcdce96f6e1d4dc6f6d6"
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.json" : "0f3c1fc8bfe9a562bd8c9b60f6d0d7ea11b55e787441f2ddff4d08764b414a3b",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.plist" : "8a8f1c2d5f35a67571b780501884a00202a9cf1d336e648f8d2bf66e536e3cdf"
         },
         "toolchain" : "/Library/Developer/CommandLineTools/usr/bin/swiftc\nApple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx26.0"
       },
@@ -33,14 +33,14 @@
       },
       "generatedHashes" : {
         "AppReducer.dfy" : "9d9f7b753b8143ff191fc44fee4ca83aa2bb1b7b086fe1bda3af49f52699f078",
-        "Models.dfy" : "ff3f134e564990634098f76d21a8252bf6b229fb9a7b79f2bc427cbd12ff32ed",
+        "Models.dfy" : "d0d0422f50f0df8fb575f1bb8c3e93a7346f62885ad3535577149e579514631c",
         "Scheduler.dfy" : "3b507d500701f6042c63542b8bb1e92885b1e0ff6b40c48974ea20de34feae8b",
         "__LemmaSwiftSupport.dfy" : "c655f463612e7e8dea9c6f92c9e9507488419e15eb7f8593daaf256566535bfc"
       },
       "projectHash" : "5b99b8ae6d322f7f826be20376d5fd833721b872a19ef4146c85a3ea023ea245",
       "proofHashes" : {
         "AppReducer.dfy" : "759f7f9bcce3b0a45f020168729a38f81b649ae7987edd53fb9c4c1f6acc71b3",
-        "Models.dfy" : "ff3f134e564990634098f76d21a8252bf6b229fb9a7b79f2bc427cbd12ff32ed",
+        "Models.dfy" : "d0d0422f50f0df8fb575f1bb8c3e93a7346f62885ad3535577149e579514631c",
         "ScheduleProofs.dfy" : "701af3527bede7bd859b3811af09d64d18ccecf51a8f1bb439cc99bac9da3998",
         "Scheduler.dfy" : "3b507d500701f6042c63542b8bb1e92885b1e0ff6b40c48974ea20de34feae8b",
         "__LemmaSwiftSupport.dfy" : "c655f463612e7e8dea9c6f92c9e9507488419e15eb7f8593daaf256566535bfc"

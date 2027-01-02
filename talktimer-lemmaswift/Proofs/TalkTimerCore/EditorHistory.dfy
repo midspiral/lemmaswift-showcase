@@ -8,9 +8,9 @@ method EditHistory_make<State(==)>(initial: State, maxDepth: SwiftInt) returns (
   ensures EditHistory_isValid(res0)
   ensures ((res0).current == initial)
   ensures ((|(res0).past| == 0) && (|(res0).future| == 0))
-  ensures ((!(maxDepth < 1)) || ((res0).maxDepth == 1))
-  ensures ((!(maxDepth > 200)) || ((res0).maxDepth == 200))
-  ensures ((!((1 <= maxDepth) && (maxDepth <= 200))) || ((res0).maxDepth == maxDepth))
+  ensures ((maxDepth < 1) ==> ((res0).maxDepth == 1))
+  ensures ((maxDepth > 200) ==> ((res0).maxDepth == 200))
+  ensures (((1 <= maxDepth) && (maxDepth <= 200)) ==> ((res0).maxDepth == maxDepth))
 {
   var clampedDepth: SwiftInt;
   var tmp1: int := 1;
@@ -44,9 +44,9 @@ method EditHistory_record<State(==)>(self_in0: EditHistory<State>, nextState: St
   requires EditHistory_isValid(self_in0)
   ensures EditHistory_isValid(self)
   ensures ((self).maxDepth == (self_in0).maxDepth)
-  ensures ((!(nextState == (self_in0).current)) || (self == self_in0))
-  ensures ((!(nextState != (self_in0).current)) || (((((self).current == nextState) && (|(self).future| == 0)) && (!(|(self).past| == 0))) && ((self).past[((|(self).past| as int) - (1 as int))] == (self_in0).current)))
-  ensures ((!((nextState != (self_in0).current) && (|(self_in0).past| < (self).maxDepth))) || ((|(self).past| == ((|(self_in0).past| as int) + (1 as int))) && ((self).past[0..|(self_in0).past|] == (self_in0).past)))
+  ensures ((nextState == (self_in0).current) ==> (self == self_in0))
+  ensures ((nextState != (self_in0).current) ==> (((((self).current == nextState) && (|(self).future| == 0)) && (!(|(self).past| == 0))) && ((self).past[((|(self).past| as int) - (1 as int))] == (self_in0).current)))
+  ensures (((nextState != (self_in0).current) && (|(self_in0).past| < (self).maxDepth)) ==> ((|(self).past| == ((|(self_in0).past| as int) + (1 as int))) && ((self).past[0..|(self_in0).past|] == (self_in0).past)))
 {
   self := self_in0;
   var tmp1: State := (self).current;
@@ -84,9 +84,9 @@ method EditHistory_undo<State(==)>(self_in0: EditHistory<State>) returns (self: 
   requires EditHistory_isValid(self_in0)
   ensures EditHistory_isValid(self)
   ensures ((self).maxDepth == (self_in0).maxDepth)
-  ensures ((!(|(self_in0).past| == 0)) || ((!res0) && (self == self_in0)))
-  ensures ((!(!(|(self_in0).past| == 0))) || ((((res0 && ((self).current == (self_in0).past[((|(self_in0).past| as int) - (1 as int))])) && ((self).past == (self_in0).past[0..((|(self_in0).past| as int) - (1 as int))])) && (!(|(self).future| == 0))) && ((self).future[((|(self).future| as int) - (1 as int))] == (self_in0).current)))
-  ensures ((!((!(|(self_in0).past| == 0)) && (|(self_in0).future| < (self).maxDepth))) || ((|(self).future| == ((|(self_in0).future| as int) + (1 as int))) && ((self).future[0..|(self_in0).future|] == (self_in0).future)))
+  ensures ((|(self_in0).past| == 0) ==> ((!res0) && (self == self_in0)))
+  ensures ((!(|(self_in0).past| == 0)) ==> ((((res0 && ((self).current == (self_in0).past[((|(self_in0).past| as int) - (1 as int))])) && ((self).past == (self_in0).past[0..((|(self_in0).past| as int) - (1 as int))])) && (!(|(self).future| == 0))) && ((self).future[((|(self).future| as int) - (1 as int))] == (self_in0).current)))
+  ensures (((!(|(self_in0).past| == 0)) && (|(self_in0).future| < (self).maxDepth)) ==> ((|(self).future| == ((|(self_in0).future| as int) + (1 as int))) && ((self).future[0..|(self_in0).future|] == (self_in0).future)))
 {
   self := self_in0;
   var tmp1: SwiftArray<State> := (self).past;
@@ -151,9 +151,9 @@ method EditHistory_redo<State(==)>(self_in0: EditHistory<State>) returns (self: 
   requires EditHistory_isValid(self_in0)
   ensures EditHistory_isValid(self)
   ensures ((self).maxDepth == (self_in0).maxDepth)
-  ensures ((!(|(self_in0).future| == 0)) || ((!res0) && (self == self_in0)))
-  ensures ((!(!(|(self_in0).future| == 0))) || ((((res0 && ((self).current == (self_in0).future[((|(self_in0).future| as int) - (1 as int))])) && ((self).future == (self_in0).future[0..((|(self_in0).future| as int) - (1 as int))])) && (!(|(self).past| == 0))) && ((self).past[((|(self).past| as int) - (1 as int))] == (self_in0).current)))
-  ensures ((!((!(|(self_in0).future| == 0)) && (|(self_in0).past| < (self).maxDepth))) || ((|(self).past| == ((|(self_in0).past| as int) + (1 as int))) && ((self).past[0..|(self_in0).past|] == (self_in0).past)))
+  ensures ((|(self_in0).future| == 0) ==> ((!res0) && (self == self_in0)))
+  ensures ((!(|(self_in0).future| == 0)) ==> ((((res0 && ((self).current == (self_in0).future[((|(self_in0).future| as int) - (1 as int))])) && ((self).future == (self_in0).future[0..((|(self_in0).future| as int) - (1 as int))])) && (!(|(self).past| == 0))) && ((self).past[((|(self).past| as int) - (1 as int))] == (self_in0).current)))
+  ensures (((!(|(self_in0).future| == 0)) && (|(self_in0).past| < (self).maxDepth)) ==> ((|(self).past| == ((|(self_in0).past| as int) + (1 as int))) && ((self).past[0..|(self_in0).past|] == (self_in0).past)))
 {
   self := self_in0;
   var tmp1: SwiftArray<State> := (self).future;

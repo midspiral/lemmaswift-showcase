@@ -325,9 +325,9 @@ method CellRef_format(self: CellRef) returns (res0: SwiftText)
   requires CellRef_isValid(self)
   ensures ((2 <= |res0|) && (|res0| <= 4))
   ensures ((if |res0| == 0 then None else Some(res0[0] as SwiftCharacter)) == Some(CellRef_columnLetter((self).col)))
-  ensures ((!((self).row < 10)) || (|res0| == 2))
-  ensures ((!((10 <= (self).row) && ((self).row < 100))) || (|res0| == 3))
-  ensures ((!((self).row >= 100)) || (|res0| == 4))
+  ensures (((self).row < 10) ==> (|res0| == 2))
+  ensures (((10 <= (self).row) && ((self).row < 100)) ==> (|res0| == 3))
+  ensures (((self).row >= 100) ==> (|res0| == 4))
 {
   var out: SwiftText := "";
   var tmp1: SwiftUInt8 := (self).col;

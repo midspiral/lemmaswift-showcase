@@ -55,8 +55,8 @@ lemma Rational_absSafe_ensures(x: SwiftInt)
   requires (x >= (-9223372036854775807))
   ensures (-9223372036854775808 <= Rational_absSafe(x) <= 9223372036854775807)
   ensures (Rational_absSafe(x) >= 0)
-  ensures ((!(x >= 0)) || (Rational_absSafe(x) == x))
-  ensures ((!(x < 0)) || (Rational_absSafe(x) == (-(x as int))))
+  ensures ((x >= 0) ==> (Rational_absSafe(x) == x))
+  ensures ((x < 0) ==> (Rational_absSafe(x) == (-(x as int))))
 {
 }
 
@@ -713,9 +713,9 @@ function {:opaque} Rational_comparePositive(a: SwiftInt, b: SwiftInt, c: SwiftIn
   decreases ((b as int) + (d as int))
   ensures (-9223372036854775808 <= Rational_comparePositive(a, b, c, d) <= 9223372036854775807)
   ensures (((Rational_comparePositive(a, b, c, d) == (-1)) || (Rational_comparePositive(a, b, c, d) == 0)) || (Rational_comparePositive(a, b, c, d) == 1))
-  ensures ((!(!(Rational_comparePositive(a, b, c, d) == 0))) == (!(!(((a as int) * (d as int)) == ((c as int) * (b as int))))))
-  ensures ((!(!(Rational_comparePositive(a, b, c, d) < 0))) == (!(!(((a as int) * (d as int)) < ((c as int) * (b as int))))))
-  ensures ((!(!(Rational_comparePositive(a, b, c, d) > 0))) == (!(!(((a as int) * (d as int)) > ((c as int) * (b as int))))))
+  ensures ((Rational_comparePositive(a, b, c, d) == 0) <==> (((a as int) * (d as int)) == ((c as int) * (b as int))))
+  ensures ((Rational_comparePositive(a, b, c, d) < 0) <==> (((a as int) * (d as int)) < ((c as int) * (b as int))))
+  ensures ((Rational_comparePositive(a, b, c, d) > 0) <==> (((a as int) * (d as int)) > ((c as int) * (b as int))))
 {
   (var q10 := JSTruncDiv(a, b); (var r10 := JSRem(a, b); (var q20 := JSTruncDiv(c, d); (var r20 := JSRem(c, d); (if (q10 < q20) then (-1) else (if (q10 > q20) then 1 else (if ((r10 == 0) && (r20 == 0)) then 0 else (if (r10 == 0) then (-1) else (if (r20 == 0) then 1 else Rational_comparePositive(d, r20, b, r10))))))))))
 }
@@ -793,9 +793,9 @@ function {:opaque} Rational_compare(self: Rational, other: Rational): SwiftInt
   requires (Rational_isCanonical(self) && Rational_isCanonical(other))
   ensures (-9223372036854775808 <= Rational_compare(self, other) <= 9223372036854775807)
   ensures (((Rational_compare(self, other) == (-1)) || (Rational_compare(self, other) == 0)) || (Rational_compare(self, other) == 1))
-  ensures ((!(!(Rational_compare(self, other) == 0))) == (!(!((((self).numerator as int) * ((other).denominator as int)) == (((other).numerator as int) * ((self).denominator as int))))))
-  ensures ((!(!(Rational_compare(self, other) < 0))) == (!(!((((self).numerator as int) * ((other).denominator as int)) < (((other).numerator as int) * ((self).denominator as int))))))
-  ensures ((!(!(Rational_compare(self, other) > 0))) == (!(!((((self).numerator as int) * ((other).denominator as int)) > (((other).numerator as int) * ((self).denominator as int))))))
+  ensures ((Rational_compare(self, other) == 0) <==> ((((self).numerator as int) * ((other).denominator as int)) == (((other).numerator as int) * ((self).denominator as int))))
+  ensures ((Rational_compare(self, other) < 0) <==> ((((self).numerator as int) * ((other).denominator as int)) < (((other).numerator as int) * ((self).denominator as int))))
+  ensures ((Rational_compare(self, other) > 0) <==> ((((self).numerator as int) * ((other).denominator as int)) > (((other).numerator as int) * ((self).denominator as int))))
 {
   (if ((self).numerator == 0) then (if ((other).numerator == 0) then 0 else (if ((other).numerator > 0) then (-1) else 1)) else (if ((other).numerator == 0) then (if ((self).numerator > 0) then 1 else (-1)) else (if (((self).numerator < 0) && ((other).numerator > 0)) then (-1) else (if (((self).numerator > 0) && ((other).numerator < 0)) then 1 else (if ((self).numerator > 0) then Rational_comparePositive((self).numerator, (self).denominator, (other).numerator, (other).denominator) else Rational_comparePositive(Rational_absSafe((other).numerator), (other).denominator, Rational_absSafe((self).numerator), (self).denominator))))))
 }

@@ -63,8 +63,8 @@ method Data_readUInt32BE(self: SwiftData, offset: SwiftInt) returns (res0: Swift
   requires (|self.bytes| <= 9223372036854775807 && 0 <= self.startIndex && self.startIndex + |self.bytes| <= 9223372036854775807)
   requires (-9223372036854775808 <= offset <= 9223372036854775807)
   requires (offset >= 0)
-  ensures ((!(((offset as int) + (4 as int)) > |(self).bytes|)) || (res0 == Err(truncated())))
-  ensures ((!(((offset as int) + (4 as int)) <= |(self).bytes|)) || (res0 == Ok(((((((((AsSwiftUInt32((self).bytes[((((self).startIndex as int) + (offset as int))) - (self).startIndex]) as int) * (16777216 as int)) as int) + (((AsSwiftUInt32((self).bytes[((((((self).startIndex as int) + (offset as int)) as int) + (1 as int))) - (self).startIndex]) as int) * (65536 as int)) as int)) as int) + (((AsSwiftUInt32((self).bytes[((((((self).startIndex as int) + (offset as int)) as int) + (2 as int))) - (self).startIndex]) as int) * (256 as int)) as int)) as int) + (AsSwiftUInt32((self).bytes[((((((self).startIndex as int) + (offset as int)) as int) + (3 as int))) - (self).startIndex]) as int)))))
+  ensures ((((offset as int) + (4 as int)) > |(self).bytes|) ==> (res0 == Err(truncated())))
+  ensures ((((offset as int) + (4 as int)) <= |(self).bytes|) ==> (res0 == Ok(((((((((AsSwiftUInt32((self).bytes[((((self).startIndex as int) + (offset as int))) - (self).startIndex]) as int) * (16777216 as int)) as int) + (((AsSwiftUInt32((self).bytes[((((((self).startIndex as int) + (offset as int)) as int) + (1 as int))) - (self).startIndex]) as int) * (65536 as int)) as int)) as int) + (((AsSwiftUInt32((self).bytes[((((((self).startIndex as int) + (offset as int)) as int) + (2 as int))) - (self).startIndex]) as int) * (256 as int)) as int)) as int) + (AsSwiftUInt32((self).bytes[((((((self).startIndex as int) + (offset as int)) as int) + (3 as int))) - (self).startIndex]) as int)))))
 {
   var tmp1: SwiftInt := AsInt64(|(self).bytes|);
   var tmp2: int := 4;
@@ -142,7 +142,7 @@ method Data_encodeVarintUInt32(value: SwiftUInt32) returns (res0: SwiftData)
   ensures (|res0.bytes| <= 9223372036854775807 && 0 <= res0.startIndex && res0.startIndex + |res0.bytes| <= 9223372036854775807)
   ensures ((1 <= |(res0).bytes|) && (|(res0).bytes| <= 5))
   ensures ((res0).startIndex == 0)
-  ensures (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < ((|(res0).bytes| as int) - (1 as int))))) || ((res0).bytes[((((res0).startIndex as int) + (q0 as int))) - (res0).startIndex] >= 128)))
+  ensures (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < ((|(res0).bytes| as int) - (1 as int)))) ==> ((res0).bytes[((((res0).startIndex as int) + (q0 as int))) - (res0).startIndex] >= 128)))
   ensures ((res0).bytes[((((((res0).startIndex as int) + (|(res0).bytes| as int)) as int) - (1 as int))) - (res0).startIndex] < 128)
 {
   var tmp1: SwiftData := MakeSwiftData([], 0);
@@ -151,15 +151,15 @@ method Data_encodeVarintUInt32(value: SwiftUInt32) returns (res0: SwiftData)
   var done: bool := false;
   while true
     invariant ((out).startIndex == 0)
-    invariant ((!(!done)) || (|(out).bytes| <= 4))
-    invariant ((!done) || ((1 <= |(out).bytes|) && (|(out).bytes| <= 5)))
-    invariant ((!((!done) && (|(out).bytes| == 1))) || (remaining < 33554432))
-    invariant ((!((!done) && (|(out).bytes| == 2))) || (remaining < 262144))
-    invariant ((!((!done) && (|(out).bytes| == 3))) || (remaining < 2048))
-    invariant ((!((!done) && (|(out).bytes| == 4))) || (remaining < 16))
-    invariant ((!(!done)) || (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(out).bytes|))) || ((out).bytes[((((out).startIndex as int) + (q0 as int))) - (out).startIndex] >= 128))))
-    invariant ((!done) || (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < ((|(out).bytes| as int) - (1 as int))))) || ((out).bytes[((((out).startIndex as int) + (q0 as int))) - (out).startIndex] >= 128))))
-    invariant ((!done) || ((out).bytes[((((((out).startIndex as int) + (|(out).bytes| as int)) as int) - (1 as int))) - (out).startIndex] < 128))
+    invariant ((!done) ==> (|(out).bytes| <= 4))
+    invariant (done ==> ((1 <= |(out).bytes|) && (|(out).bytes| <= 5)))
+    invariant (((!done) && (|(out).bytes| == 1)) ==> (remaining < 33554432))
+    invariant (((!done) && (|(out).bytes| == 2)) ==> (remaining < 262144))
+    invariant (((!done) && (|(out).bytes| == 3)) ==> (remaining < 2048))
+    invariant (((!done) && (|(out).bytes| == 4)) ==> (remaining < 16))
+    invariant ((!done) ==> (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |(out).bytes|)) ==> ((out).bytes[((((out).startIndex as int) + (q0 as int))) - (out).startIndex] >= 128))))
+    invariant (done ==> (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < ((|(out).bytes| as int) - (1 as int)))) ==> ((out).bytes[((((out).startIndex as int) + (q0 as int))) - (out).startIndex] >= 128))))
+    invariant (done ==> ((out).bytes[((((((out).startIndex as int) + (|(out).bytes| as int)) as int) - (1 as int))) - (out).startIndex] < 128))
     invariant (|out.bytes| <= 9223372036854775807 && 0 <= out.startIndex && out.startIndex + |out.bytes| <= 9223372036854775807)
     invariant (0 <= value <= 4294967295)
     invariant (0 <= remaining <= 4294967295)
@@ -395,7 +395,7 @@ method Data_op_xor(lhs: SwiftData, rhs: SwiftData) returns (res0: SwiftResult<Sw
   requires (|lhs.bytes| <= 9223372036854775807 && 0 <= lhs.startIndex && lhs.startIndex + |lhs.bytes| <= 9223372036854775807)
   requires (|rhs.bytes| <= 9223372036854775807 && 0 <= rhs.startIndex && rhs.startIndex + |rhs.bytes| <= 9223372036854775807)
   ensures (((res0).Ok? ==> (|(res0).value.bytes| <= 9223372036854775807 && 0 <= (res0).value.startIndex && (res0).value.startIndex + |(res0).value.bytes| <= 9223372036854775807)))
-  ensures (match res0 { case Ok(tmp1) => ((((|(lhs).bytes| == |(rhs).bytes|) && ((tmp1).startIndex == 0)) && (|(tmp1).bytes| == |(lhs).bytes|)) && (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < |(lhs).bytes|))) || ((tmp1).bytes[(q0) - (tmp1).startIndex] == BitXor8((lhs).bytes[((((lhs).startIndex as int) + (q0 as int))) - (lhs).startIndex], (rhs).bytes[((((rhs).startIndex as int) + (q0 as int))) - (rhs).startIndex]))))) case Err(tmp1) => (|(lhs).bytes| != |(rhs).bytes|) })
+  ensures (match res0 { case Ok(tmp1) => ((((|(lhs).bytes| == |(rhs).bytes|) && ((tmp1).startIndex == 0)) && (|(tmp1).bytes| == |(lhs).bytes|)) && (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < |(lhs).bytes|)) ==> ((tmp1).bytes[(q0) - (tmp1).startIndex] == BitXor8((lhs).bytes[((((lhs).startIndex as int) + (q0 as int))) - (lhs).startIndex], (rhs).bytes[((((rhs).startIndex as int) + (q0 as int))) - (rhs).startIndex]))))) case Err(tmp1) => (|(lhs).bytes| != |(rhs).bytes|) })
 {
   var tmp1: SwiftInt := AsInt64(|(lhs).bytes|);
   var tmp2: SwiftInt := AsInt64(|(rhs).bytes|);
@@ -642,7 +642,7 @@ method SealedEnvelope_seal(payload: SwiftData, suite: CipherSuite, seed: SwiftUI
       invariant ((0 <= idx) && (idx <= |(payload).bytes|))
       invariant ((cipher).startIndex == 0)
       invariant (|(cipher).bytes| == idx)
-      invariant (forall q0: int {:nowarn} :: ((!((0 <= q0) && (q0 < idx))) || ((cipher).bytes[(q0) - (cipher).startIndex] == BitXor8((payload).bytes[((((payload).startIndex as int) + (q0 as int))) - (payload).startIndex], (keystream).bytes[(q0) - (keystream).startIndex]))))
+      invariant (forall q0: int {:nowarn} :: (((0 <= q0) && (q0 < idx)) ==> ((cipher).bytes[(q0) - (cipher).startIndex] == BitXor8((payload).bytes[((((payload).startIndex as int) + (q0 as int))) - (payload).startIndex], (keystream).bytes[(q0) - (keystream).startIndex]))))
       invariant (-9223372036854775808 <= idx <= 9223372036854775807)
       invariant (0 <= tag <= 4294967295)
       invariant (|cipher.bytes| <= 9223372036854775807 && 0 <= cipher.startIndex && cipher.startIndex + |cipher.bytes| <= 9223372036854775807)
@@ -748,7 +748,7 @@ method SealedEnvelope_open(wire: SwiftData, seed: SwiftUInt32) returns (res0: Sw
   requires (|wire.bytes| <= 9223372036854775807 && 0 <= wire.startIndex && wire.startIndex + |wire.bytes| <= 9223372036854775807)
   requires (0 <= seed <= 4294967295)
   ensures (((res0).Ok? ==> ((|((res0).value).payload.bytes| <= 9223372036854775807 && 0 <= ((res0).value).payload.startIndex && ((res0).value).payload.startIndex + |((res0).value).payload.bytes| <= 9223372036854775807))))
-  ensures (match res0 { case Ok(tmp1) => (((|(wire).bytes| >= 14) && (((tmp1).payload).startIndex == 0)) && (|((tmp1).payload).bytes| <= 65536)) case Err(tmp1) => ((!(|(wire).bytes| < 14)) || (tmp1 == truncated())) })
+  ensures (match res0 { case Ok(tmp1) => (((|(wire).bytes| >= 14) && (((tmp1).payload).startIndex == 0)) && (|((tmp1).payload).bytes| <= 65536)) case Err(tmp1) => ((|(wire).bytes| < 14) ==> (tmp1 == truncated())) })
 {
   var tmp1: SwiftInt := AsInt64(|(wire).bytes|);
   var tmp2: int := 14;
@@ -1053,7 +1053,7 @@ method SealedEnvelope_tryOpenPayload(wire: SwiftData, seed: SwiftUInt32) returns
 method SealedEnvelope_verifyIntegrity(wire: SwiftData, seed: SwiftUInt32) returns (res0: bool)
   requires (|wire.bytes| <= 9223372036854775807 && 0 <= wire.startIndex && wire.startIndex + |wire.bytes| <= 9223372036854775807)
   requires (0 <= seed <= 4294967295)
-  ensures ((!(|(wire).bytes| < 14)) || (!res0))
+  ensures ((|(wire).bytes| < 14) ==> (!res0))
 {
   var tmp1: Option<SwiftAnyError> := None;
   label do_block0: {

@@ -6,13 +6,13 @@
       "compilation" : {
         "arguments" : [
           "-sdk",
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
           "-working-directory",
           "."
         ],
         "dependencyHashes" : {
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json" : "cfc042626fab6c51bb4eceb6f584015c0531d3decb7d0f0b8145f28a0b46c914",
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.plist" : "eb1a84a21f5f446966fe08516c9d23d10ae4bfdfde4adcdce96f6e1d4dc6f6d6"
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.json" : "0f3c1fc8bfe9a562bd8c9b60f6d0d7ea11b55e787441f2ddff4d08764b414a3b",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.plist" : "8a8f1c2d5f35a67571b780501884a00202a9cf1d336e648f8d2bf66e536e3cdf"
         },
         "toolchain" : "/Library/Developer/CommandLineTools/usr/bin/swiftc\nApple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx26.0"
       },
@@ -32,17 +32,17 @@
         "textProfile" : "asciiNoCR"
       },
       "generatedHashes" : {
-        "SheetEngine.dfy" : "ec64182e56d241f5452499f86fcd300a6a55eca367f7c565bc9e6eb635288b6f",
+        "SheetEngine.dfy" : "9bfc4dac9d7f7d7dbc8379e9ea28fd277be641c57caaf3c1b081dddd42a77661",
         "SheetParser.dfy" : "774528229a09c5a74ea05447843f3040146f7d82920ff4e1a840350bba1b6fec",
-        "SheetTypes.dfy" : "ef2e8584f97ea9a088014a5990af85cf221a36242b7131ccb0b6ce11463037d9",
+        "SheetTypes.dfy" : "1c30a7e8752fdef24c70539cd67ee7a1453be771aa903083237e093a7e363f74",
         "__LemmaSwiftSupport.dfy" : "d1dfc087ea805feecd145c31a9e6c321e5bb1c2acc8529d5567eab2b2bcd07f4"
       },
       "projectHash" : "2fb53318b67195829437fdd22bf34118864d16164d8bad7d5aab894e1091e4b0",
       "proofHashes" : {
-        "SheetEngine.dfy" : "ec64182e56d241f5452499f86fcd300a6a55eca367f7c565bc9e6eb635288b6f",
+        "SheetEngine.dfy" : "9bfc4dac9d7f7d7dbc8379e9ea28fd277be641c57caaf3c1b081dddd42a77661",
         "SheetParser.dfy" : "774528229a09c5a74ea05447843f3040146f7d82920ff4e1a840350bba1b6fec",
         "SheetProofs.dfy" : "f7b9eb7e8700601fc46ea4c86b4e0db1b9cf3a68711565bc24e6ff3e253c0ded",
-        "SheetTypes.dfy" : "ef2e8584f97ea9a088014a5990af85cf221a36242b7131ccb0b6ce11463037d9",
+        "SheetTypes.dfy" : "1c30a7e8752fdef24c70539cd67ee7a1453be771aa903083237e093a7e363f74",
         "__LemmaSwiftSupport.dfy" : "d1dfc087ea805feecd145c31a9e6c321e5bb1c2acc8529d5567eab2b2bcd07f4"
       },
       "sourceHashes" : {

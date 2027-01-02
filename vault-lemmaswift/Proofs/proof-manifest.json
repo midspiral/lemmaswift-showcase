@@ -6,13 +6,13 @@
       "compilation" : {
         "arguments" : [
           "-sdk",
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
           "-working-directory",
           "."
         ],
         "dependencyHashes" : {
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json" : "cfc042626fab6c51bb4eceb6f584015c0531d3decb7d0f0b8145f28a0b46c914",
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.plist" : "eb1a84a21f5f446966fe08516c9d23d10ae4bfdfde4adcdce96f6e1d4dc6f6d6"
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.json" : "0f3c1fc8bfe9a562bd8c9b60f6d0d7ea11b55e787441f2ddff4d08764b414a3b",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.plist" : "8a8f1c2d5f35a67571b780501884a00202a9cf1d336e648f8d2bf66e536e3cdf"
         },
         "toolchain" : "/Library/Developer/CommandLineTools/usr/bin/swiftc\nApple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx26.0"
       },
@@ -27,17 +27,17 @@
         "textProfile" : "asciiNoCR"
       },
       "generatedHashes" : {
-        "ByteCodec.dfy" : "9b57a6d0f49e3f4a3c27e9041ee3d9c49f69c78b1a33973e57ef12dcff4ced89",
-        "Keyring.dfy" : "5dd648344db6f90dc76f380ea7599dc06a8c7095c4a5199f23a38cdba57e58f5",
-        "VaultTypes.dfy" : "247f3e7d0dae4a7e0c35f37213011c1233a4746c41beacc4e82cb5ada8258ddb",
+        "ByteCodec.dfy" : "6a056c3b66315be611033d54f934d52149509bca2acc7b3e64d4874270bc8743",
+        "Keyring.dfy" : "e62d338a466c68e45782fa983aad86cbe4e80f7ee85b9f08730f08ee582547fd",
+        "VaultTypes.dfy" : "57209a341653606e9d8cd5556d6aef01ccbbd06435d41eb051b0fecd326b02cf",
         "__LemmaSwiftSupport.dfy" : "43629e1671cfc2543825ab88c1bbf23261d2a5bbbe7fb2b84fbe9e2b215cec76"
       },
       "projectHash" : "c2453deee75c068808b1d06946e8fd1aa8f67d060d09f1f0ef22861610b745c5",
       "proofHashes" : {
-        "ByteCodec.dfy" : "9b57a6d0f49e3f4a3c27e9041ee3d9c49f69c78b1a33973e57ef12dcff4ced89",
-        "Keyring.dfy" : "5dd648344db6f90dc76f380ea7599dc06a8c7095c4a5199f23a38cdba57e58f5",
+        "ByteCodec.dfy" : "6a056c3b66315be611033d54f934d52149509bca2acc7b3e64d4874270bc8743",
+        "Keyring.dfy" : "e62d338a466c68e45782fa983aad86cbe4e80f7ee85b9f08730f08ee582547fd",
         "VaultProofs.dfy" : "90ff20952f2ee2c176d3ca18755005315fc023348f880c62383242f03bc5fe99",
-        "VaultTypes.dfy" : "247f3e7d0dae4a7e0c35f37213011c1233a4746c41beacc4e82cb5ada8258ddb",
+        "VaultTypes.dfy" : "57209a341653606e9d8cd5556d6aef01ccbbd06435d41eb051b0fecd326b02cf",
         "__LemmaSwiftSupport.dfy" : "43629e1671cfc2543825ab88c1bbf23261d2a5bbbe7fb2b84fbe9e2b215cec76"
       },
       "sourceHashes" : {

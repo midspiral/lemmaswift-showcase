@@ -257,6 +257,7 @@ by method {
   }
   var tmp24: SwiftInt := (tallyA).mustCount;
   var tmp25: SwiftInt := (tallyB).mustCount;
+  assert {:split_here} true;
   if (tmp24 > tmp25) {
     var tmp26: SwiftInt := (tallyA).mustCount;
     var tmp27: SwiftInt := (tallyB).mustCount;
@@ -295,6 +296,7 @@ by method {
   }
   var tmp41: SwiftInt := (tallyB).mustCount;
   var tmp42: SwiftInt := (tallyA).mustCount;
+  assert {:split_here} true;
   if (tmp41 > tmp42) {
     var tmp43: SwiftInt := (tallyB).mustCount;
     var tmp44: SwiftInt := (tallyA).mustCount;
@@ -333,6 +335,7 @@ by method {
   }
   var tmp58: int := 0;
   assert -9223372036854775808 <= tmp58 <= 9223372036854775807;
+  assert {:split_here} true;
   if (diff != tmp58) {
     var tmp59: SwiftInt := (tallyA).proPoints;
     var tmp60: SwiftInt := (tallyA).conPoints;
@@ -426,9 +429,9 @@ lemma ScoringEngine_compareTallies_ensures(tallyA: OptionTally, tallyB: OptionTa
   ensures ((ScoringEngine_compareTallies(tallyA, tallyB)).tallyB == tallyB)
   ensures ((ScoringEngine_compareTallies(tallyA, tallyB)).scoreMargin >= 0)
   ensures (((ScoringEngine_compareTallies(tallyA, tallyB)).balancePercentA >= 0) && ((ScoringEngine_compareTallies(tallyA, tallyB)).balancePercentA <= 100))
-  ensures ((!((ScoringEngine_compareTallies(tallyA, tallyB)).winner == optionA0())) || ((ScoringEngine_compareTallies(tallyA, tallyB)).balancePercentA > 50))
-  ensures ((!((ScoringEngine_compareTallies(tallyA, tallyB)).winner == optionB0())) || ((ScoringEngine_compareTallies(tallyA, tallyB)).balancePercentA < 50))
-  ensures ((!((ScoringEngine_compareTallies(tallyA, tallyB)).winner == tie())) || ((ScoringEngine_compareTallies(tallyA, tallyB)).balancePercentA == 50))
+  ensures (((ScoringEngine_compareTallies(tallyA, tallyB)).winner == optionA0()) ==> ((ScoringEngine_compareTallies(tallyA, tallyB)).balancePercentA > 50))
+  ensures (((ScoringEngine_compareTallies(tallyA, tallyB)).winner == optionB0()) ==> ((ScoringEngine_compareTallies(tallyA, tallyB)).balancePercentA < 50))
+  ensures (((ScoringEngine_compareTallies(tallyA, tallyB)).winner == tie()) ==> ((ScoringEngine_compareTallies(tallyA, tallyB)).balancePercentA == 50))
   ensures (((ScoringEngine_compareTallies(tallyA, tallyB)).winner == tie()) == ((ScoringEngine_compareTallies(tallyA, tallyB)).reason == tied()))
   ensures ((ScoringEngine_compareTallies(tallyA, tallyB)).bothHaveDealBreakers == (((tallyA).dealBreakerCount > 0) && ((tallyB).dealBreakerCount > 0)))
 {
@@ -442,9 +445,9 @@ method ScoringEngine_evaluateDecision(decision: Decision) returns (res0: Decisio
   ensures (((((res0).tallyA).proCount as int) + (((res0).tallyA).conCount as int)) == |((decision).optionA).factors|)
   ensures (((((res0).tallyB).proCount as int) + (((res0).tallyB).conCount as int)) == |((decision).optionB).factors|)
   ensures (((res0).balancePercentA >= 0) && ((res0).balancePercentA <= 100))
-  ensures ((!((res0).winner == optionA0())) || ((res0).balancePercentA > 50))
-  ensures ((!((res0).winner == optionB0())) || ((res0).balancePercentA < 50))
-  ensures ((!((res0).winner == tie())) || ((res0).balancePercentA == 50))
+  ensures (((res0).winner == optionA0()) ==> ((res0).balancePercentA > 50))
+  ensures (((res0).winner == optionB0()) ==> ((res0).balancePercentA < 50))
+  ensures (((res0).winner == tie()) ==> ((res0).balancePercentA == 50))
 {
   var tmp1: DecisionOption := (decision).optionA;
   var tmp2: SwiftArray<DecisionFactor> := (tmp1).factors;

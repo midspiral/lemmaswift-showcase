@@ -45,8 +45,8 @@ by method {
 lemma encodeUInt16BE_ensures(value: SwiftInt)
   requires (-9223372036854775808 <= value <= 9223372036854775807)
   ensures (((encodeUInt16BE(value)).Ok? ==> (|(encodeUInt16BE(value)).value| <= 9223372036854775807)))
-  ensures ((!((0 <= value) && (value <= 65535))) || (encodeUInt16BE(value) == Ok([AsUInt8(JSTruncDiv(value, 256)), AsUInt8(JSRem(value, 256))])))
-  ensures ((!((value < 0) || (value > 65535))) || (encodeUInt16BE(value) == Err(valueOutOfRange(value))))
+  ensures (((0 <= value) && (value <= 65535)) ==> (encodeUInt16BE(value) == Ok([AsUInt8(JSTruncDiv(value, 256)), AsUInt8(JSRem(value, 256))])))
+  ensures (((value < 0) || (value > 65535)) ==> (encodeUInt16BE(value) == Err(valueOutOfRange(value))))
 {
 }
 
@@ -94,8 +94,8 @@ lemma decodeUInt16BE_ensures(bytes0: SwiftArray<SwiftUInt8>, offset: SwiftInt)
   requires ((|bytes0| <= 9223372036854775807) && (forall i0: int :: 0 <= i0 < |bytes0| ==> (0 <= bytes0[i0] <= 255)))
   requires (-9223372036854775808 <= offset <= 9223372036854775807)
   requires (offset >= 0)
-  ensures ((!(offset > ((|bytes0| as int) - (2 as int)))) || (decodeUInt16BE(bytes0, offset) == Err(truncated())))
-  ensures ((!(offset <= ((|bytes0| as int) - (2 as int)))) || (decodeUInt16BE(bytes0, offset) == Ok((((((bytes0[offset] as int) as int) * (256 as int)) as int) + ((bytes0[((offset as int) + (1 as int))] as int) as int)))))
+  ensures ((offset > ((|bytes0| as int) - (2 as int))) ==> (decodeUInt16BE(bytes0, offset) == Err(truncated())))
+  ensures ((offset <= ((|bytes0| as int) - (2 as int))) ==> (decodeUInt16BE(bytes0, offset) == Ok((((((bytes0[offset] as int) as int) * (256 as int)) as int) + ((bytes0[((offset as int) + (1 as int))] as int) as int)))))
 {
 }
 

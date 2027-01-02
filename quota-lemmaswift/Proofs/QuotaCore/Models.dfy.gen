@@ -124,8 +124,8 @@ by method {
 }
 
 lemma History_undo_ensures<State>(self: History<State>)
-  ensures ((!(!History_canUndo(self))) || (History_undo<State>(self) == self))
-  ensures ((!History_canUndo(self)) || ((((History_undo<State>(self)).present == (self).past[(|(self).past| - 1)]) && ((History_undo<State>(self)).past == PrefixSeq((self).past, (|(self).past| - 1)))) && ((History_undo<State>(self)).future == ([(self).present] + (self).future))))
+  ensures ((!History_canUndo(self)) ==> (History_undo<State>(self) == self))
+  ensures (History_canUndo(self) ==> ((((History_undo<State>(self)).present == (self).past[(|(self).past| - 1)]) && ((History_undo<State>(self)).past == PrefixSeq((self).past, (|(self).past| - 1)))) && ((History_undo<State>(self)).future == ([(self).present] + (self).future))))
 {
 }
 
@@ -158,8 +158,8 @@ by method {
 }
 
 lemma History_redo_ensures<State>(self: History<State>)
-  ensures ((!(!History_canRedo(self))) || (History_redo<State>(self) == self))
-  ensures ((!History_canRedo(self)) || ((((History_redo<State>(self)).present == (self).future[0]) && ((History_redo<State>(self)).future == DropFirst((self).future, 1))) && ((History_redo<State>(self)).past == ((self).past + [(self).present]))))
+  ensures ((!History_canRedo(self)) ==> (History_redo<State>(self) == self))
+  ensures (History_canRedo(self) ==> ((((History_redo<State>(self)).present == (self).future[0]) && ((History_redo<State>(self)).future == DropFirst((self).future, 1))) && ((History_redo<State>(self)).past == ((self).past + [(self).present]))))
 {
 }
 

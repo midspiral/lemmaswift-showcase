@@ -6,13 +6,13 @@
       "compilation" : {
         "arguments" : [
           "-sdk",
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk",
           "-working-directory",
           "."
         ],
         "dependencyHashes" : {
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json" : "cfc042626fab6c51bb4eceb6f584015c0531d3decb7d0f0b8145f28a0b46c914",
-          "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.plist" : "eb1a84a21f5f446966fe08516c9d23d10ae4bfdfde4adcdce96f6e1d4dc6f6d6"
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.json" : "0f3c1fc8bfe9a562bd8c9b60f6d0d7ea11b55e787441f2ddff4d08764b414a3b",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/SDKSettings.plist" : "8a8f1c2d5f35a67571b780501884a00202a9cf1d336e648f8d2bf66e536e3cdf"
         },
         "toolchain" : "/Library/Developer/CommandLineTools/usr/bin/swiftc\nApple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx26.0"
       },
@@ -31,14 +31,14 @@
         "textProfile" : "opaque"
       },
       "generatedHashes" : {
-        "CapabilityGraph.dfy" : "e31fac0452fa0a66a7e8ae5f0bbfafe926fb5c87cd845588044630f7847cfe1b",
-        "PolicyAST.dfy" : "610a562d65d3a114c33b50286c6906af9ccda3c3f6b760752d705fb31f24bc8a",
+        "CapabilityGraph.dfy" : "737f9567b44ce372e5376863d1cb549afb430eec7c40e06fc8034dc9f32da187",
+        "PolicyAST.dfy" : "6d4469071e609fcc9434d9fd285b2bd16650f50d6d2db907e5bb4ab61e2d6965",
         "__LemmaSwiftSupport.dfy" : "ff28755f4c7d1ad80e4914bc74eef8bd9e5adbed033e57cdf3e9fcb965d84f05"
       },
       "projectHash" : "a7347a6bfd0d58d3eea4e343bd3c45792b01ce8f49fbde55ae11cedc3b80b9f4",
       "proofHashes" : {
-        "CapabilityGraph.dfy" : "e31fac0452fa0a66a7e8ae5f0bbfafe926fb5c87cd845588044630f7847cfe1b",
-        "PolicyAST.dfy" : "610a562d65d3a114c33b50286c6906af9ccda3c3f6b760752d705fb31f24bc8a",
+        "CapabilityGraph.dfy" : "737f9567b44ce372e5376863d1cb549afb430eec7c40e06fc8034dc9f32da187",
+        "PolicyAST.dfy" : "6d4469071e609fcc9434d9fd285b2bd16650f50d6d2db907e5bb4ab61e2d6965",
         "SecurityProofs.dfy" : "48f952ae8a4dca6d4f3e20c33a34627a749539bc33285c08a8161e037517b7d0",
         "__LemmaSwiftSupport.dfy" : "ff28755f4c7d1ad80e4914bc74eef8bd9e5adbed033e57cdf3e9fcb965d84f05"
       },

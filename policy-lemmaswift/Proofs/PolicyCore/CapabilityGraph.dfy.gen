@@ -161,8 +161,8 @@ by method {
 
 lemma CapabilityGraph_authorize_ensures(self: CapabilityGraph, rules: seq<PolicyRule>, request: AccessRequest, maxHops: int)
   requires (maxHops >= 0)
-  ensures ((!((request).principal in (self).revoked)) || (CapabilityGraph_authorize(self, rules, request, maxHops) == forbid()))
-  ensures ((!(!((request).principal in (self).revoked))) || (CapabilityGraph_authorize(self, rules, request, maxHops) == (if (evaluatePolicySet(rules, request, CapabilityGraph_reachableRoles(self, (request).principal, maxHops)) == permit()) then permit() else forbid())))
+  ensures (((request).principal in (self).revoked) ==> (CapabilityGraph_authorize(self, rules, request, maxHops) == forbid()))
+  ensures ((!((request).principal in (self).revoked)) ==> (CapabilityGraph_authorize(self, rules, request, maxHops) == (if (evaluatePolicySet(rules, request, CapabilityGraph_reachableRoles(self, (request).principal, maxHops)) == permit()) then permit() else forbid())))
 {
 }
 

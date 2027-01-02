@@ -306,9 +306,9 @@ by method {
 }
 
 lemma evaluatePolicySet_ensures(rules: seq<PolicyRule>, request: AccessRequest, roles: set<SwiftText>)
-  ensures ((!(exists i0: int {:nowarn} :: 0 <= i0 < |rules| && ((((rules)[i0]).effect == deny()) && PolicyRule_matches((rules)[i0], request, roles)))) || (evaluatePolicySet(rules, request, roles) == forbid()))
-  ensures ((!((!(exists i0: int {:nowarn} :: 0 <= i0 < |rules| && ((((rules)[i0]).effect == deny()) && PolicyRule_matches((rules)[i0], request, roles)))) && (exists i0: int {:nowarn} :: 0 <= i0 < |rules| && ((((rules)[i0]).effect == allow()) && PolicyRule_matches((rules)[i0], request, roles))))) || (evaluatePolicySet(rules, request, roles) == permit()))
-  ensures ((!((!(exists i0: int {:nowarn} :: 0 <= i0 < |rules| && ((((rules)[i0]).effect == deny()) && PolicyRule_matches((rules)[i0], request, roles)))) && (!(exists i0: int {:nowarn} :: 0 <= i0 < |rules| && ((((rules)[i0]).effect == allow()) && PolicyRule_matches((rules)[i0], request, roles)))))) || (evaluatePolicySet(rules, request, roles) == notApplicable()))
+  ensures ((exists i0: int {:nowarn} :: 0 <= i0 < |rules| && ((((rules)[i0]).effect == deny()) && PolicyRule_matches((rules)[i0], request, roles))) ==> (evaluatePolicySet(rules, request, roles) == forbid()))
+  ensures (((!(exists i0: int {:nowarn} :: 0 <= i0 < |rules| && ((((rules)[i0]).effect == deny()) && PolicyRule_matches((rules)[i0], request, roles)))) && (exists i0: int {:nowarn} :: 0 <= i0 < |rules| && ((((rules)[i0]).effect == allow()) && PolicyRule_matches((rules)[i0], request, roles)))) ==> (evaluatePolicySet(rules, request, roles) == permit()))
+  ensures (((!(exists i0: int {:nowarn} :: 0 <= i0 < |rules| && ((((rules)[i0]).effect == deny()) && PolicyRule_matches((rules)[i0], request, roles)))) && (!(exists i0: int {:nowarn} :: 0 <= i0 < |rules| && ((((rules)[i0]).effect == allow()) && PolicyRule_matches((rules)[i0], request, roles))))) ==> (evaluatePolicySet(rules, request, roles) == notApplicable()))
 {
 }
 
